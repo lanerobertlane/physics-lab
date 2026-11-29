@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electromagnet strength · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
+  <!-- About this page, for search engines and school web filters -->
+  <meta name="description" content="Wind a coil of wire on an iron nail, lower it into a dish of paperclips and find out how the number of turns and the current change how many it picks up.">
+  <meta name="rating" content="general">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Robert Lane">
+  <meta name="keywords" content="physics, magnetism &amp; electromagnetism, electromagnet, coil, turns, iron core, paperclips, current, education, school, KS3, GCSE, AQA, science, simulation, revision, teacher">
+  <link rel="canonical" href="https://lanerobertlane.space/tools/electromagnet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr Lane’s Physics Lab">
+  <meta property="og:title" content="Electromagnet strength">
+  <meta property="og:description" content="Wind a coil of wire on an iron nail, lower it into a dish of paperclips and find out how the number of turns and the current change how many it picks up.">
+  <meta property="og:url" content="https://lanerobertlane.space/tools/electromagnet.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Electromagnet strength", "description": "Wind a coil of wire on an iron nail, lower it into a dish of paperclips and find out how the number of turns and the current change how many it picks up.", "url": "https://lanerobertlane.space/tools/electromagnet.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Physics Lab">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #bench { aspect-ratio: 800 / 440; }
+    #graph { width: 100%; aspect-ratio: 800 / 340; display: block; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    #diagram { width: 100%; max-width: 380px; aspect-ratio: 270 / 160; display: block; margin: 0 auto; }
+    .status { margin: 0; padding: 10px 12px 12px; min-height: 2.6em; border-top: 1px solid var(--border); }
+    .results { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: .9rem; }
+    .results th, .results td { border: 1px solid var(--border-strong); padding: 4px 6px; text-align: center; }
+    .results th { background: var(--surface-2); }
+    .del { border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 2px 6px; }
+    .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+    .graph-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 10px; }
+    .graph-head h2 { margin: 0; }
+    #how ol, #what ul { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+  </style>
+</head>
+<body>
+  <main class="tool-page">
+    <div class="tool-intro">
+      <h1>Electromagnet strength</h1>
+      <p>How do the number of turns on the coil and the current change how strong an electromagnet is? Lower the electromagnet into the paperclips, lift it out and count how many it picks up.</p>
+    </div>
+
+    <div class="tool-layout">
+      <div class="main-col">
+        <div class="panel stage">
+          <canvas id="bench" class="drag" aria-label="An electromagnet: a coil of insulated wire wound round an iron nail, held point down in a clamp on a stand, above a dish of paperclips. Crocodile clips connect the ends of the wire to a power supply, with an ammeter in series. Drag the electromagnet down into the paperclips and lift it out, or tap it to do both. Turn the current knob on the power supply to change the current, and tap its switch to turn it on or off."></canvas>
+          <p class="note status" id="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel after-aside">
+          <div class="graph-head">
+            <h2>Graph</h2>
+            <div class="chip-group" id="gx" aria-label="Plot the mean number of paperclips against"><button class="chip" data-v="turns" aria-pressed="true">Against number of turns</button><button class="chip" data-v="current" aria-pressed="false">Against current</button></div>
+          </div>
+          <canvas id="graph" aria-label="Graph of the mean number of paperclips picked up against the number of turns or the current"></canvas>
+          <p class="note" id="trend"></p>
+        </div>
+
+        <div class="panel after-aside">
+          <h2>How it works</h2>
+          <div id="what" class="hide-when-no-answers">
+            <ul>
+              <li>A current in a wire makes a magnetic field around it. Winding the wire into a coil (a <b>solenoid</b>) makes the fields from all the turns add together, so the field inside the coil is much stronger.</li>
+              <li>The iron nail inside the coil becomes an induced magnet, which makes the field much stronger still. A coil with an iron core is an <b>electromagnet</b>.</li>
+              <li><b>More turns</b> make a stronger electromagnet, so it picks up more paperclips. So does a <b>bigger current</b>.</li>
+              <li>The paperclips become induced magnets too, so they can hold up more paperclips below them.</li>
+              <li>Switch the current off and the iron loses its magnetism, so the paperclips drop off. That’s what makes electromagnets useful: in scrapyard cranes, electric door locks and relays, they can be switched on and off.</li>
+              <li>The paperclips lie differently each time, so the number picked up varies a little from one trial to the next. That’s why you repeat each one and work out a mean.</li>
+            </ul>
+          </div>
+          <p class="note">See the magnetic field of a coil, and how an electromagnet is used in a motor, in <a href="electromagnetism.html">Electromagnets &amp; the motor effect</a>.</p>
+        </div>
+
+        <div class="panel after-aside">
+          <h2>How to do it for real</h2>
+          <div id="how" class="hide-when-no-answers">
+            <ol>
+              <li>Wind insulated wire round an iron nail, counting the turns. Leave the two ends free and strip the insulation off them.</li>
+              <li>Hold the nail point down in a clamp on a stand. Use crocodile clips to connect the ends of the wire to a low-voltage d.c. power supply, with an ammeter in series.</li>
+              <li>Switch on and set the current, for example 2.0 A.</li>
+              <li>Lower the nail into a dish of paperclips, lift it out and count how many paperclips it holds. Switch off to drop them.</li>
+              <li>Repeat twice more and work out the mean.</li>
+              <li>Change the number of turns, keeping the current the same, and repeat. Plot the mean number of paperclips against the number of turns.</li>
+            </ol>
+            <p class="note"><b>Independent variable:</b> the number of turns (or the current). <b>Dependent variable:</b> the number of paperclips picked up. <b>Control variables:</b> the current (or the number of turns), the same nail and the same kind of paperclips. A big current makes the wire hot, so switch off between readings and don’t touch the coil while the current is on.</p>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <h2>Set-up</h2>
+          <div class="num-row"><label for="turns">Number of turns</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: number of turns">−</button><input type="number" id="turns" min="5" max="50" step="any" data-inc="5" data-whole value="20" inputmode="numeric"><span class="unit">turns</span><button data-step="1" aria-label="More: number of turns">+</button></div></div>
+          <div class="num-row"><label for="amps">Current</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: current">−</button><input type="number" id="amps" min="0.5" max="3" step="any" data-inc="0.5" value="2" inputmode="decimal"><span class="unit">A</span><button data-step="1" aria-label="More: current">+</button></div></div>
+          <p class="set-label">Power supply</p>
+          <div class="chip-group" id="power" aria-label="Power supply"><button class="chip" data-v="on" aria-pressed="true">On</button><button class="chip" data-v="off" aria-pressed="false">Off</button></div>
+        </div>
+        <div class="panel">
+          <h2>Circuit diagram</h2>
+          <canvas id="diagram" aria-label="Circuit diagram: a d.c. power supply, the electromagnet and an ammeter, all in series"></canvas>
+        </div>
+        <div class="panel">
+          <h2>Results</h2>
+          <div class="btn-row">
+            <button class="btn primary" id="rec">＋ Record reading</button>
+            <button class="btn" id="clear">Clear</button>
+          </div>
+          <div id="table"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/circuit-symbols.js"></script>
+  <script src="../js/electromagnet.js"></script>
+  <script src="../js/equations-data.js"></script>
+  <script src="../js/practice-core.js"></script>
+  <script src="../js/quiz-images.js"></script>
+  <script src="../js/quiz-core.js"></script>
+  <script src="../js/quiz-pages/electromagnet.js"></script>
+  <script src="../js/practice-tab.js"></script>
+</body>
+</html>

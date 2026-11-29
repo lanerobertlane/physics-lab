@@ -105,6 +105,8 @@ const TOOLS = [
   // 4.7.2 The motor effect
   { topic: 'magnetism', icon: 'motor', name: 'Electromagnets & the motor effect', href: 'tools/electromagnetism.html', gcse: true, ks3: true, ht: true,
     desc: "Explore the fields around wires and solenoids, make an electromagnet, and use F = BIl and Fleming's left-hand rule to see how a DC motor turns." },
+  { topic: 'magnetism', icon: 'electromagnet', name: 'Electromagnet strength', href: 'tools/electromagnet.html', gcse: true, ks3: true,
+    desc: 'Wind a coil on an iron nail, lower it into a dish of paperclips and see how the number of turns and the current change how many it picks up.' },
   // 4.7.3 Induced potential
   { topic: 'magnetism', icon: 'wave', name: 'Electromagnetic induction', href: 'tools/electromagnetism.html#m=induction', gcse: true, po: true, ht: true,
     desc: 'Move a magnet in and out of a coil: induced p.d., alternating current and the generator effect.' },
@@ -252,6 +254,7 @@ const TOOL_ICONS = {
   lever: '<path d="M2 10l20 -2"/><path d="M12 9l-3 9h6z"/>',
   circuit: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 3v4M14 4v2" /><circle cx="12" cy="19" r="2.5"/>',
   iv: '<path d="M12 3v18M3 12h18"/><path d="M5 19l14-14"/>',
+  electromagnet: '<path d="M8 3h8M12 3v15"/><path d="M8.5 6.5l7 1.5M8.5 9.5l7 1.5M8.5 12.5l7 1.5"/><rect x="10" y="18" width="4" height="5" rx="2"/>',
   conductor: '<circle cx="12" cy="8" r="5"/><path d="M10 13v2h4v-2M2 20h6M16 20h6M12 15v2"/><path d="M8 20l2-1M16 20l-2-1"/>',
   ldr: '<circle cx="13" cy="14" r="7"/><rect x="9.5" y="12.5" width="7" height="3"/><path d="M2 14h4M20 14h2M2 2l4 4m0 0V3m0 3H3M7 1l4 4m0 0V2m0 3H8"/>',
   magnet: '<rect x="3" y="9" width="18" height="6" rx="1"/><path d="M12 9v6"/><path d="M5 9c2-6 12-6 14 0" stroke-dasharray="2 2"/>',

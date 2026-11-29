@@ -5,7 +5,7 @@ mc | magnetism | Bar magnet fields | What are the ends of a magnet called? {both
 tf | magnetism | Bar magnet fields | All metals are magnetic. {both} | FALSE | EXP: Only iron, nickel and cobalt (and steel, which contains iron) are magnetic.
 open | energy | Energy stores | Describe the energy transfers when a ball is dropped from a height. {both} | MODEL: As the ball falls, energy is transferred from its gravitational potential store to its kinetic store. When it hits the ground, some energy is transferred to the thermal store of the surroundings and carried away by sound.
 mc | electricity | Paying for electricity | What is the definition of power? {both} | How quickly something happens; *The amount of energy transferred per second; The total energy that is transferred; The force something can apply
-open | magnetism | Electromagnets & the motor effect | Describe how to make an electromagnet. {both} | MODEL: Wrap a coil of insulated wire around an iron core (such as a nail) and pass a current through the wire. More turns or a bigger current make it stronger.
+open | magnetism | Electromagnet strength | Describe how to make an electromagnet. {both} | MODEL: Wrap a coil of insulated wire around an iron core (such as a nail) and pass a current through the wire. More turns or a bigger current make it stronger.
 
 ## 2. Density
 mc | particles | States of matter | Describe the arrangement of particles in a solid. {both} | Vibrate; *Regular; Can't be squashed; Fixed shape | EXP: Particles in a solid are in a regular pattern, touching each other. "Vibrate" describes how they move.

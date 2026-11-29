@@ -34,4 +34,4 @@ tf | forces | Newton's third law pairs | Newton's 3rd law implies that forces al
 mc | magnetism | Generators, loudspeakers & microphones | Which component in a loudspeaker is directly responsible for producing sound? | The casing; *The diaphragm; The coil; The magnet | EXP: The diaphragm (cone) in a loudspeaker vibrates to produce sound waves, driven by the motor effect.
 
 ## Motor effect   (Q1 rate of reaction, Q2 crude oil, Q4-7 gas tests: chemistry not on site, dropped. NOTE for Rob: Showbie Q6 hydrogen test marks "Bleaches damp litmus paper" as correct - should be squeaky pop)
-open | magnetism | Electromagnets & the motor effect | Describe how to make an electromagnet. | MODEL: Wrap a coil of insulated wire around an iron core and pass a current through the wire.
+open | magnetism | Electromagnet strength | Describe how to make an electromagnet. | MODEL: Wrap a coil of insulated wire around an iron core and pass a current through the wire.

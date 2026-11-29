@@ -473,6 +473,25 @@ window.SPEC_INDEX = [
   ]
  },
  {
+  "page": "electromagnet",
+  "title": "Electromagnet strength",
+  "course": "physics",
+  "spec": [
+   {
+    "code": "4.7.2.1",
+    "text": "Shaping a wire to form a solenoid increases the strength of the magnetic field created by a current through the wire"
+   },
+   {
+    "code": "4.7.2.1",
+    "text": "The magnetic effect of a solenoid can be increased by adding an iron core. A solenoid with an iron core is called an electromagnet"
+   },
+   {
+    "code": "KS3",
+    "text": "Magnetic effect of a current, electromagnets, D.C. motors (principles only)"
+   }
+  ]
+ },
+ {
   "page": "electromagnetism",
   "title": "Electromagnetism",
   "course": "physics",

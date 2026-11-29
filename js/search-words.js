@@ -31,6 +31,7 @@ window.SEARCH_WORDS = {
   'Static electricity & electric fields': 'static, charge, charging, balloon, rub, friction, attract, repel, electrons, spark, Van de Graaff, lightning, electric field',
   'Resistance of a wire': 'resistance, wire, length, thickness, ohm, required practical, ammeter, voltmeter',
   'Conductors & insulators': 'conductor, insulator, conduct, conducts electricity, metal, non-metal, plastic, wood, rubber, glass, paper, graphite, pencil, free electrons, delocalised electrons, electron flow, material test, crocodile clips',
+  'Electromagnet strength': 'electromagnet, paperclips, paper clips, nail, iron nail, iron core, coil, turns, number of turns, solenoid, current, crocodile clips, clamp stand, investigation, mean, repeat, scrapyard crane',
   'Light-dependent resistors (LDRs)': 'ldr, light dependent resistor, light sensor, street light, night light, automatic lights, dark, brightness, lamp, ohm, ammeter, voltmeter',
   'Bar magnet fields': 'magnet, magnets, magnetic field, field lines, compass, plotting compass, north, south, poles, attract, repel, iron filings',
   'Electromagnets & the motor effect': 'electromagnet, solenoid, coil, motor, motors, motor effect, F = B I l, Fleming left hand rule, magnetic field, current, relay',
