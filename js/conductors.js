@@ -17,19 +17,22 @@ const $ = (id) => document.getElementById(id);
 const font = () => PK.cssVar('--font-body') || 'sans-serif';
 const rand = (a, b) => a + Math.random() * (b - a);
 
-// The materials. R is the resistance of the piece in the gap, in ohms (none for an insulator).
+// The materials, mixed up so the conductors and insulators aren't in two groups.
+// R is the resistance of the piece in the gap, in ohms (none for an insulator).
 const ITEMS = [
-  { id: 'copper', name: 'Copper wire', mat: 'Copper', kind: 'metal', R: 0.02, ion: '#e08a4f' },
-  { id: 'nail', name: 'Steel nail', mat: 'Steel', kind: 'metal', R: 0.05, ion: '#9aa4b1' },
-  { id: 'foil', name: 'Aluminium foil', mat: 'Aluminium', kind: 'metal', R: 0.03, ion: '#c3ccd5' },
-  { id: 'key', name: 'Brass key', mat: 'Brass', kind: 'metal', R: 0.04, ion: '#d6b24a' },
-  { id: 'lead', name: 'Pencil lead', mat: 'Graphite', kind: 'graphite', R: 8 },
   { id: 'ruler', name: 'Plastic ruler', mat: 'Plastic', kind: 'insulator', tint: '#5aa0e0' },
+  { id: 'copper', name: 'Copper wire', mat: 'Copper', kind: 'metal', R: 0.02, ion: '#e08a4f' },
   { id: 'stick', name: 'Lolly stick', mat: 'Wood', kind: 'insulator', tint: '#c9a46a' },
+  { id: 'lead', name: 'Pencil lead', mat: 'Graphite', kind: 'graphite', R: 8 },
+  { id: 'foil', name: 'Aluminium foil', mat: 'Aluminium', kind: 'metal', R: 0.03, ion: '#c3ccd5' },
   { id: 'band', name: 'Rubber band', mat: 'Rubber', kind: 'insulator', tint: '#d0574a' },
   { id: 'glass', name: 'Glass rod', mat: 'Glass', kind: 'insulator', tint: '#7fc1d3' },
+  { id: 'nail', name: 'Steel nail', mat: 'Steel', kind: 'metal', R: 0.05, ion: '#9aa4b1' },
   { id: 'paper', name: 'Paper', mat: 'Paper', kind: 'insulator', tint: '#c8bfa8' },
+  { id: 'key', name: 'Brass key', mat: 'Brass', kind: 'metal', R: 0.04, ion: '#d6b24a' },
 ];
+// The order before 2 December 2026, so a link shared then still puts the same material in the gap
+const OLD_ORDER = ['copper', 'nail', 'foil', 'key', 'lead', 'ruler', 'stick', 'band', 'glass', 'paper'];
 const EMF = 3, R_IN = 0.5, R_LAMP = 12.5;   // two 1.5 V cells and a small torch lamp
 const I_FULL = EMF / (R_IN + R_LAMP);
 const state = { gap: -1, rows: [], drag: null, used: false };
@@ -410,11 +413,11 @@ $('table').addEventListener('click', (e) => { const b = e.target.closest('.del')
 // ---------- Start ----------
 
 function statusNow() {
-  const it = inGap(), I = amps(it || ITEMS[5]);
+  const it = inGap();
   if (!it) return state.used
     ? 'There’s only air in the gap, so the circuit isn’t complete and no current flows. Drag another material into the gap.'
     : 'There’s a gap in the circuit, so no current flows. Drag a material from the tray into the gap, between the crocodile clips.';
-  const name = it.name.toLowerCase();
+  const name = it.name.toLowerCase(), I = amps(it);
   if (it.kind === 'metal') return `<b>The lamp lights</b> and the ammeter reads ${I} A. A current flows through the ${name}, so it’s ${PK.ans('a conductor')}. Record the result, then try another material.`;
   if (it.kind === 'graphite') return `<b>The lamp lights, but more dimly</b>, and the ammeter reads ${I} A. A current flows through the pencil lead (graphite), so it’s ${PK.ans('a conductor')}, but not as good a one as a metal.`;
   return `<b>The lamp stays off</b> and the ammeter reads 0.00 A. No current flows through the ${name}, so it’s ${PK.ans('an insulator')}. Record the result, then try another material.`;
@@ -445,9 +448,10 @@ requestAnimationFrame(frame);
 
 // Share: what's in the gap and the results table
 PK.shareState = {
-  get: () => ({ g: state.gap, r: state.rows }),
+  get: () => ({ g: inGap() ? inGap().id : -1, r: state.rows }),
   set: (o) => {
-    if (Number.isInteger(o.g) && ITEMS[o.g]) place(o.g); else if (o.g === -1) takeOut();
+    const id = Number.isInteger(o.g) ? OLD_ORDER[o.g] : o.g, i = ITEMS.findIndex((x) => x.id === id);
+    if (i >= 0) place(i); else if (o.g === -1) takeOut();
     if (Array.isArray(o.r)) state.rows = o.r.filter((id) => ITEMS.some((x) => x.id === id));
     renderResults();
   },
