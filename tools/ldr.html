@@ -43,7 +43,14 @@
     .results th { background: var(--surface-2); }
     .del { border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 2px 6px; }
     .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
-    #how ol, #what ul { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+    #how ol, #what ul, #how-pond ol, #what-pond ul { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+    /* The hidden pondweed practical */
+    body.pond [data-mode="ldr"], body.pond .spec-line, body.pond #spec, body.pond .pq-switch { display: none !important; }
+    body:not(.pond) [data-mode="pond"] { display: none !important; }
+    /* The page background turns biology green while it's the pondweed practical. The text keeps its theme colours.
+       !important: the site's dark-mode rule is more specific than these. */
+    :root.pond:not([data-theme="dark"]) { --bg: #E1EDD8 !important; }
+    :root.pond[data-theme="dark"] { --bg: #0f1a12 !important; }
   </style>
 </head>
 <body>
@@ -61,10 +68,10 @@
         </div>
 
         <div class="panel after-aside">
-          <h2>Resistance against distance</h2>
+          <h2 id="graph-title">Resistance against distance</h2>
           <canvas id="graph" aria-label="Graph of the LDR’s resistance against its distance from the lamp"></canvas>
           <p class="note" id="trend"></p>
-          <div id="what" class="hide-when-no-answers">
+          <div id="what" class="hide-when-no-answers" data-mode="ldr">
             <ul>
               <li>Close to the lamp, a lot of light falls on the LDR: the light intensity is high, so its resistance is low.</li>
               <li>Further away, the lamp’s light has spread out more, so less of it reaches the LDR. The light intensity is lower and <b>the resistance is higher</b>.</li>
@@ -74,12 +81,22 @@
               <li>LDRs are used in circuits that switch lights on automatically when it gets dark, such as street lights and night lights.</li>
             </ul>
           </div>
-          <p class="note">You can also put an LDR in a circuit of your own in the <a href="circuits.html">Circuit builder</a>, and change the light level there.</p>
+          <p class="note" data-mode="ldr">You can also put an LDR in a circuit of your own in the <a href="circuits.html">Circuit builder</a>, and change the light level there.</p>
+          <div id="what-pond" class="hide-when-no-answers" data-mode="pond">
+            <ul>
+              <li>Pondweed photosynthesises: it uses light energy to turn carbon dioxide and water into glucose and oxygen. The bubbles are mostly oxygen, so more bubbles in a minute means a faster rate of photosynthesis.</li>
+              <li>Closer to the lamp, the light intensity is higher, so the pondweed photosynthesises faster and gives off <b>more bubbles</b>.</li>
+              <li>Light intensity is inversely proportional to the square of the distance from the lamp. Halve the distance and the light intensity goes up four times.</li>
+              <li>Very close to the lamp, the rate levels off. Light is no longer the limiting factor: something else, such as the amount of carbon dioxide or the temperature, is limiting the rate.</li>
+              <li>With the lamp off, the pondweed can’t photosynthesise, so there are no bubbles.</li>
+              <li>The physics link: this is the same lamp and ruler as the LDR practical. More light means more bubbles here, and a lower resistance for an LDR.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="panel after-aside">
           <h2>How to do it for real</h2>
-          <div id="how" class="hide-when-no-answers">
+          <div id="how" class="hide-when-no-answers" data-mode="ldr">
             <ol>
               <li>Connect the LDR in series with a cell and an ammeter, and connect a voltmeter in parallel with the LDR.</li>
               <li>Put the lamp at the end of a ruler, with the LDR facing it along the ruler. Darken the room.</li>
@@ -90,6 +107,17 @@
             </ol>
             <p class="note"><b>Independent variable:</b> the distance from the lamp. <b>Dependent variable:</b> the resistance of the LDR. <b>Control variables:</b> the same lamp at the same brightness, the same LDR, and no other light in the room. The lamp gets hot, so don’t touch the bulb or its housing.</p>
           </div>
+          <div id="how-pond" class="hide-when-no-answers" data-mode="pond">
+            <ol>
+              <li>Put a piece of pondweed, cut end up, in a boiling tube of water with a little sodium hydrogencarbonate dissolved in it. This gives the pondweed carbon dioxide.</li>
+              <li>Put the boiling tube at a measured distance from the lamp, such as 5 cm, in a darkened room.</li>
+              <li>Leave it for 2 minutes to get used to the light.</li>
+              <li>Count the bubbles the pondweed gives off in 1 minute.</li>
+              <li>Repeat at at least four more distances. Take a second set of counts and work out the means.</li>
+              <li>Plot the number of bubbles against the distance, and draw a smooth curve of best fit.</li>
+            </ol>
+            <p class="note"><b>Independent variable:</b> the distance from the lamp (the light intensity). <b>Dependent variable:</b> the number of bubbles in 1 minute. <b>Control variables:</b> the same piece of pondweed, the temperature, the amount of carbon dioxide and no other light in the room. An LED lamp, or a beaker of water between the lamp and the tube, stops the lamp warming the water.</p>
+          </div>
         </div>
       </div>
       <aside>
@@ -98,8 +126,9 @@
           <div class="num-row"><label for="dist">Distance from the lamp</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: distance from the lamp">−</button><input type="number" id="dist" min="1" max="30" step="any" data-inc="0.5" value="10" inputmode="decimal"><span class="unit">cm</span><button data-step="1" aria-label="More: distance from the lamp">+</button></div></div>
           <p class="set-label">Lamp</p>
           <div class="chip-group" id="lamp" aria-label="Lamp"><button class="chip" data-v="on" aria-pressed="true">On</button><button class="chip" data-v="off" aria-pressed="false">Off</button></div>
+          <div class="btn-row" data-mode="pond" style="margin-top:14px"><button class="btn" id="back-ldr">Back to the LDR practical</button></div>
         </div>
-        <div class="panel">
+        <div class="panel" data-mode="ldr">
           <h2>Circuit diagram</h2>
           <canvas id="diagram" aria-label="Circuit diagram: two cells and an ammeter in series with the LDR, and a voltmeter in parallel with the LDR"></canvas>
         </div>
@@ -110,7 +139,7 @@
             <button class="btn" id="clear">Clear</button>
           </div>
           <div id="table"></div>
-          <p class="note" id="working"></p>
+          <p class="note" id="working" data-mode="ldr"></p>
         </div>
       </aside>
     </div>

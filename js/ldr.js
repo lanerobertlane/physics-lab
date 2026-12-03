@@ -19,9 +19,13 @@ const EMF = 3, R_INSIDE = 0.7;   // two 1.5 V cells, with a little resistance of
 const D_MIN = 1, D_MAX = 30;     // cm from the front of the lamp
 const half = (x) => Math.round(x * 2) / 2;   // distances go to the nearest half centimetre
 const dist = () => half(PK.num('dist'));
-const state = { rows: [], moved: false };
+const state = { rows: [], moved: false, mode: 'ldr', pondRows: [], pMoved: false, count: null, pLast: null, bubbles: [] };
+const pond = () => state.mode === 'pond';
 const lampOn = () => $('lamp').querySelector('[aria-pressed="true"]')?.dataset.v !== 'off';
-function setLamp(on) { $('lamp').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.v === 'on') === on))); }
+function setLamp(on) {
+  if (state.count && on !== lampOn()) stopCount('The lamp changed, so the count has stopped. Press Count bubbles to start again.');
+  $('lamp').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.v === 'on') === on)));
+}
 // Light intensity (lux) at the LDR: the lamp's light spreads out with distance. The dark room adds a little.
 function lux(d = dist()) { return (lampOn() ? 90000 / (d * d) : 0) + 0.5; }
 // A typical LDR: about 10 kΩ in dim light, a few hundred ohms in bright light, close to 1 MΩ in the dark
@@ -43,6 +47,7 @@ function ohms(R) {
 $('lamp').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLamp(b.dataset.v === 'on'); });
 
 $('rec').addEventListener('click', () => {
+  if (pond()) { startCount(); return; }
   if (!lampOn()) { PK.toast('The lamp is off. Turn it on to take readings for the graph.'); return; }
   if (state.rows.length >= 30) { PK.toast('The table is full. Clear it to carry on.'); return; }
   const { I, V } = circuit();
@@ -163,6 +168,11 @@ function drawBench(cir) {
   const x = ldrX(), d = dist();
   lamp(lampOn());
   ruler();
+  if (pond()) {
+    pondBench(x, d); distArrow(x, d);
+    if (!state.pMoved) hint('Drag the pondweed along the ruler', x < 560 ? x + 190 : x - 190, LY - 40);
+    return;
+  }
   ldr(x, lux(d));
 
   // The circuit: cells, ammeter and LDR in series, with the voltmeter across the LDR
@@ -180,7 +190,35 @@ function drawBench(cir) {
   c.fillStyle = benchCol(); c.beginPath(); c.roundRect(nx - 22, LY - 58, 44, 24, 6); c.fill();
   label('LDR', nx, LY - 46, { s: 16, w: 800 });
 
-  // How far the LDR is from the lamp
+  distArrow(x, d);
+
+  if (!state.moved) hint('Drag the LDR along the ruler', x < 560 ? x + 170 : x - 170, LY - 40);   // beside it, clear of the meters
+}
+
+PK.dragOn(bench, W, H, {
+  hit: (p) => {
+    if (Math.abs(p.x - (ldrX() + (pond() ? 0 : 8))) < 34 && p.y > LY - (pond() ? 120 : 60) && p.y < RY + 40) return { what: 'ldr' };
+    if (p.x < 150 && p.y > LY - 80 && p.y < RY) return { what: 'lamp' };   // tap the lamp to switch it on or off
+    return null;
+  },
+  move: (dr, p) => {
+    if (dr.what !== 'ldr') return;
+    const was = dist();
+    PK.setNum('dist', half(clamp((p.x - RL) / RP, D_MIN, D_MAX)));
+    moved(dist() !== was);
+  },
+  tap: (dr) => { if (dr.what === 'lamp') setLamp(!lampOn()); },
+});
+$('dist').addEventListener('input', () => moved(true));
+// Moving the pondweed while counting spoils the count
+function moved(changed) {
+  if (pond()) state.pMoved = true; else state.moved = true;
+  if (changed && state.count) stopCount('You moved the pondweed, so the count has stopped. Press Count bubbles to start again.');
+}
+$('dist').addEventListener('change', () => PK.setNum('dist', dist()));   // a typed 10.3 becomes 10.5
+
+// How far the LDR (or the pondweed) is from the lamp
+function distArrow(x, d) {
   const y = H - 18;
   c.strokeStyle = INK; c.fillStyle = INK; c.lineWidth = 2;
   c.beginPath(); c.moveTo(RL, y); c.lineTo(x, y); c.stroke();
@@ -190,21 +228,142 @@ function drawBench(cir) {
   const tw = c.measureText(tag).width + 14, mid = x - RL < tw + 30 ? x + 8 + tw / 2 : (RL + x) / 2;   // beside a short arrow, not on it
   c.fillStyle = benchCol(); c.fillRect(mid - tw / 2, y - 12, tw, 24);
   label(tag, mid, y + 1, { s: 16, w: 800 });
-
-  if (!state.moved) hint('Drag the LDR along the ruler', x < 560 ? x + 170 : x - 170, LY - 40);   // beside it, clear of the meters
 }
 
-PK.dragOn(bench, W, H, {
-  hit: (p) => {
-    if (Math.abs(p.x - (ldrX() + 8)) < 34 && p.y > LY - 60 && p.y < RY + 40) return { what: 'ldr' };
-    if (p.x < 150 && p.y > LY - 80 && p.y < RY) return { what: 'lamp' };   // tap the lamp to switch it on or off
-    return null;
+// ---------- The hidden Biology practical: pondweed and light intensity ----------
+// Tap the cells five times to swap the LDR for a boiling tube of pondweed. The pondweed photosynthesises
+// faster in brighter light, so it gives off more bubbles of oxygen. Close to the lamp the rate levels off,
+// because something else, such as the carbon dioxide, is limiting it. Counts vary at random, as real ones do.
+
+const SPEED = 6;                                                                 // the stopwatch runs 6 times faster while counting
+const bubbleRate = (d = dist()) => { const E = lux(d); return (60 * E) / (E + 1500); };   // bubbles a minute
+const TT = 196, TB = 342, WATER = 214, CUT = 262;                                // the boiling tube: top, bottom, water level, cut end of the stem
+const POND_AXIS = { step: 10, n: 9 };
+const REC_POND = '＋ Count bubbles for 1 minute';
+const TEXT = {
+  ldr: { head: document.querySelector('.header-title')?.textContent, h1: document.querySelector('h1').innerHTML, intro: document.querySelector('.tool-intro p').innerHTML, rec: $('rec').textContent,
+    bench: bench.getAttribute('aria-label'), graph: $('graph').getAttribute('aria-label'), title: $('graph-title').textContent },
+  pond: {
+    head: 'Pondweed and light intensity',
+    h1: 'Pondweed and light intensity',
+    intro: 'How does light intensity affect the rate of photosynthesis? Move the pondweed closer to the lamp or further away, and count the bubbles of oxygen it gives off in 1 minute. This is a Biology required practical (AQA Biology 4.4.1.2), hidden in the LDR tool.',
+    rec: REC_POND,
+    bench: 'A lamp shining along a ruler onto a boiling tube of water with a piece of pondweed in it. Bubbles of oxygen rise from the cut end of its stem. Drag the boiling tube along the ruler to change its distance from the lamp, and tap the lamp to switch it on or off.',
+    graph: 'Graph of the number of bubbles the pondweed gives off in 1 minute against its distance from the lamp',
+    title: 'Bubbles against distance',
   },
-  move: (dr, p) => { if (dr.what === 'ldr') { state.moved = true; PK.setNum('dist', half(clamp((p.x - RL) / RP, D_MIN, D_MAX))); } },
-  tap: (dr) => { if (dr.what === 'lamp') setLamp(!lampOn()); },
+};
+function setMode(m) {
+  stopCount();
+  state.mode = m;
+  document.body.classList.toggle('pond', m === 'pond');
+  document.documentElement.classList.toggle('pond', m === 'pond');   // the page background turns biology green
+  const t = TEXT[m];
+  document.querySelector('h1').innerHTML = t.h1;
+  if (t.head && document.querySelector('.header-title')) document.querySelector('.header-title').textContent = t.head;
+  document.querySelector('.tool-intro p').innerHTML = t.intro;
+  $('rec').textContent = t.rec;
+  bench.setAttribute('aria-label', t.bench); $('graph').setAttribute('aria-label', t.graph); $('graph-title').textContent = t.title;
+  renderResults();
+}
+$('back-ldr').addEventListener('click', () => setMode('ldr'));
+// Five quick taps on the cells. They aren't something to drag, so they don't change the pointer and give it away.
+let taps = [];
+bench.addEventListener('click', (e) => {
+  if (pond()) return;
+  const r = bench.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
+  if (x < 190 || x > 310 || y < 30 || y > 98) { taps = []; return; }
+  const now = performance.now();
+  taps = taps.filter((t) => now - t < 3000).concat(now);
+  if (taps.length >= 5) { taps = []; setMode('pond'); PK.toast('You found the hidden Biology practical: pondweed and light intensity 🌱'); }
 });
-$('dist').addEventListener('input', () => { state.moved = true; });
-$('dist').addEventListener('change', () => PK.setNum('dist', dist()));   // a typed 10.3 becomes 10.5
+
+function startCount() {
+  if (state.count) { PK.toast('Still counting. Wait for the minute to finish.'); return; }
+  if (!lampOn()) { PK.toast('The lamp is off. Turn it on to count the bubbles.'); return; }
+  if (state.pondRows.length >= 30) { PK.toast('The table is full. Clear it to carry on.'); return; }
+  state.count = { t: 0, n: 0, d: dist(), shown: -1 }; state.pLast = null;
+}
+function stopCount(why) {
+  if (!state.count) return;
+  state.count = null;
+  $('rec').textContent = REC_POND;
+  if (why) PK.toast(why);
+}
+// The number of bubbles in a short time: random, with an average of l (a Poisson distribution)
+function poisson(l) { const L = Math.exp(-l); let k = 0, p = Math.random(); while (p > L) { k++; p *= Math.random(); } return k; }
+function stepPond(dt) {
+  const sim = dt * (state.count ? SPEED : 1);
+  const k = lampOn() ? poisson((bubbleRate() / 60) * sim) : 0;
+  for (let i = 0; i < k; i++) state.bubbles.push({ dx: (Math.random() - 0.5) * 6, y: CUT - 3 - i * 6, r: 2 + Math.random() * 1.6, v: 46 + Math.random() * 16, ph: Math.random() * 6 });
+  for (const bb of state.bubbles) { bb.y -= bb.v * dt; bb.ph += dt * 7; }
+  state.bubbles = state.bubbles.filter((bb) => bb.y > WATER + 2);
+  const n = state.count;
+  if (!n) return;
+  n.n += k; n.t += sim;
+  if (n.t >= 60) {
+    state.pondRows.push({ d: n.d, n: n.n });
+    state.pLast = { d: n.d, n: n.n };
+    stopCount();
+    renderResults();
+  } else if (Math.floor(n.t) !== n.shown) {
+    n.shown = Math.floor(n.t);
+    $('rec').textContent = `Counting… 0:${String(n.shown).padStart(2, '0')}`;
+  }
+}
+
+// A stopwatch or a counter, in the same style as the meters
+function display(cx, cy, name, value) {
+  c.fillStyle = '#343a45'; c.beginPath(); c.roundRect(cx - MW / 2, cy - 39, MW, 78, 9); c.fill();
+  c.fillStyle = '#cfe6c4'; c.fillRect(cx - 64, cy - 30, 128, 40);
+  c.fillStyle = '#17231a'; c.font = '800 26px ui-monospace, Consolas, monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(value, cx, cy - 9);
+  label(name, cx, cy + 25, { s: 14, col: '#fff' });
+}
+function pondBench(x, d) {
+  const n = state.count, last = state.pLast;
+  display(250, 64, 'Stopwatch', n ? `0:${String(Math.min(59, Math.floor(n.t))).padStart(2, '0')}` : last ? '1:00' : '0:00');
+  display(500, 64, 'Bubbles counted', String(n ? n.n : last ? last.n : 0));
+  if (n) label(`Sped up ${SPEED} times`, 250, 118, { s: 14, w: 800 });
+
+  // Light falling on the tube
+  const glow = clamp(Math.log10(lux(d)) / 4.4, 0, 1);
+  const lg = c.createRadialGradient(x, LY, 0, x, LY, 48);
+  lg.addColorStop(0, `rgba(255, 236, 150, ${0.5 * glow})`); lg.addColorStop(1, 'rgba(255, 236, 150, 0)');
+  c.fillStyle = lg; c.beginPath(); c.arc(x, LY, 48, 0, Math.PI * 2); c.fill();
+  // The rack: a base on the ruler, two posts and a bar with a hole for the tube
+  c.fillStyle = '#3a3f49';
+  c.beginPath(); c.roundRect(x - 28, RY - 12, 56, 12, 3); c.fill();
+  c.fillRect(x - 27, TB - 64, 5, RY - 12 - (TB - 64)); c.fillRect(x + 22, TB - 64, 5, RY - 12 - (TB - 64));
+  // The boiling tube and its water
+  const tube = () => { c.beginPath(); c.moveTo(x - 15, TT); c.lineTo(x - 15, TB - 15); c.arc(x, TB - 15, 15, Math.PI, 0, true); c.lineTo(x + 15, TT); };
+  c.save(); tube(); c.clip();
+  c.fillStyle = 'rgba(150, 200, 232, 0.55)'; c.fillRect(x - 16, WATER, 32, TB - WATER + 2);
+  c.strokeStyle = 'rgba(255, 255, 255, 0.8)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 15, WATER); c.lineTo(x + 15, WATER); c.stroke();
+  // The pondweed, cut end up, with whorls of small leaves
+  c.strokeStyle = '#3c7a2e'; c.lineWidth = 3; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x + 3, TB - 6); c.quadraticCurveTo(x - 4, (TB + CUT) / 2, x, CUT); c.stroke();
+  for (let y = CUT + 8, i = 0; y < TB - 10; y += 10, i++) {
+    const sx = x + (y - CUT) / (TB - CUT) * 2 - 1;
+    c.fillStyle = i % 2 ? '#4f9a3c' : '#3f8a30';
+    c.beginPath(); c.ellipse(sx - 6, y + 3, 7.5, 2.3, -0.7, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(sx + 6, y + 3, 7.5, 2.3, 0.7, 0, Math.PI * 2); c.fill();
+  }
+  c.fillStyle = '#d9ecbf'; c.beginPath(); c.arc(x, CUT, 2, 0, Math.PI * 2); c.fill();
+  // Bubbles of oxygen rising to the surface
+  c.strokeStyle = 'rgba(255, 255, 255, 0.95)'; c.fillStyle = 'rgba(255, 255, 255, 0.35)'; c.lineWidth = 1.2; c.lineCap = 'butt';
+  for (const bb of state.bubbles) { c.beginPath(); c.arc(x + bb.dx + Math.sin(bb.ph) * 0.8, bb.y, bb.r, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  c.restore();
+  c.strokeStyle = '#e4eef3'; c.lineWidth = 2; tube(); c.stroke();
+  c.beginPath(); c.moveTo(x - 19, TT); c.lineTo(x + 19, TT); c.stroke();
+  c.strokeStyle = 'rgba(255, 255, 255, 0.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 10, TT + 8); c.lineTo(x - 10, TB - 22); c.stroke();
+  c.fillStyle = '#3a3f49'; c.fillRect(x - 28, TB - 66, 56, 7);   // the rack's top bar, in front of the tube
+  // Where to read the ruler: the middle of the tube
+  c.strokeStyle = RED; c.lineWidth = 2; c.beginPath(); c.moveTo(x, TB + 2); c.lineTo(x, RY + 16); c.stroke();
+  const nx = Math.min(Math.max(x, 60), W - 60);
+  c.fillStyle = benchCol(); c.beginPath(); c.roundRect(nx - 44, TT - 32, 88, 24, 6); c.fill();
+  label('Pondweed', nx, TT - 20, { s: 16, w: 800 });
+}
 
 // ---------- The circuit diagram, drawn with the Circuit builder's symbols ----------
 
@@ -237,7 +396,7 @@ const graph = $('graph'), g = graph.getContext('2d');
 // The highest reading the bench can give is about 10 000 Ω, at 30 cm.
 const AXIS = { step: 2000, n: 6 };
 const resist = (r) => r.V / (r.I / 1000);
-const points = () => state.rows.map((r) => ({ x: r.d, y: resist(r) }));
+const points = () => (pond() ? state.pondRows.map((r) => ({ x: r.d, y: r.n })) : state.rows.map((r) => ({ x: r.d, y: resist(r) })));
 // A smooth curve of best fit: ln R = a + b ln d + c (ln d)², by least squares. Like a student, it waits
 // until the readings show the shape: five or more distances, spread over at least 10 cm of the ruler,
 // with no gap bigger than half that spread. It's only drawn between the readings, never beyond them.
@@ -257,7 +416,9 @@ function notYet(pts) {
 function curveFit(pts) {
   const xs = distances(pts);
   if (notYet(pts)) return null;
-  const rows = pts.map((p) => [1, Math.log(p.x), Math.log(p.x) ** 2, Math.log(p.y)]);
+  // Resistances are fitted by their logs. Bubble counts can be 0, so they're fitted by the log of 1 more.
+  const lin = pond();
+  const rows = pts.map((p) => [1, Math.log(p.x), Math.log(p.x) ** 2, Math.log(lin ? p.y + 1 : p.y)]);
   const n = 3;
   const A = Array.from({ length: n }, (_, i) => Array.from({ length: n + 1 }, (_, j) => rows.reduce((s, r) => s + r[i] * (j < n ? r[j] : r[3]), 0)));
   for (let i = 0; i < n; i++) {   // Gaussian elimination
@@ -267,7 +428,7 @@ function curveFit(pts) {
     for (let k = 0; k < n; k++) if (k !== i) { const f = A[k][i]; for (let j = i; j <= n; j++) A[k][j] -= f * A[i][j]; }
   }
   const [a, b, q = 0] = A.map((r) => r[n]);
-  return { lo: Math.min(...xs), hi: Math.max(...xs), at: (d) => Math.exp(a + b * Math.log(d) + q * Math.log(d) ** 2) };
+  return { lo: Math.min(...xs), hi: Math.max(...xs), at: (d) => { const v = Math.exp(a + b * Math.log(d) + q * Math.log(d) ** 2); return lin ? v - 1 : v; } };
 }
 function drawGraph() {
   if (!graph.width) return;
@@ -277,17 +438,17 @@ function drawGraph() {
   const f = font(), pts = points();
   g.fillStyle = col.surface; g.fillRect(0, 0, GW, GH);
   const L = 84, R = 20, T = 16, B = 58, pw = GW - L - R, ph = GH - T - B;
-  const ax = AXIS, yMax = ax.step * ax.n;
+  const ax = pond() ? POND_AXIS : AXIS, yMax = ax.step * ax.n;
   const X = (x) => L + (x / D_MAX) * pw, Y = (y) => T + ph - (y / yMax) * ph;
   g.lineWidth = 1; g.font = `600 15px ${f}`;
   g.textAlign = 'center'; g.textBaseline = 'top';
   for (let x = 0; x <= D_MAX; x += 5) { g.strokeStyle = col.grid; g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), T + ph); g.stroke(); g.fillStyle = col.muted; g.fillText(x, X(x), T + ph + 6); }
   g.textAlign = 'right'; g.textBaseline = 'middle';
-  for (let i = 0; i <= ax.n; i++) { const y = ax.step * i; g.strokeStyle = col.grid; g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillStyle = col.muted; g.fillText(ohms(y), L - 8, Y(y)); }
+  for (let i = 0; i <= ax.n; i++) { const y = ax.step * i; g.strokeStyle = col.grid; g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillStyle = col.muted; g.fillText(pond() ? String(y) : ohms(y), L - 8, Y(y)); }
   g.strokeStyle = col.text; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
   g.fillStyle = col.text; g.font = `700 16px ${f}`; g.textAlign = 'center'; g.textBaseline = 'bottom';
   g.fillText('Distance from the lamp (cm)', L + pw / 2, GH - 6);
-  g.save(); g.translate(20, T + ph / 2); g.rotate(-Math.PI / 2); g.textBaseline = 'middle'; g.fillText('Resistance (Ω)', 0, 0); g.restore();
+  g.save(); g.translate(20, T + ph / 2); g.rotate(-Math.PI / 2); g.textBaseline = 'middle'; g.fillText(pond() ? 'Bubbles in 1 minute' : 'Resistance (Ω)', 0, 0); g.restore();
   const fit = curveFit(pts);
   if (fit && PK.answersShown()) {
     g.save(); g.beginPath(); g.rect(L, T, pw, ph); g.clip();
@@ -299,6 +460,7 @@ function drawGraph() {
   for (const p of pts) { const x = X(p.x), y = Y(p.y); g.beginPath(); g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x - 6, y + 6); g.lineTo(x + 6, y - 6); g.stroke(); }
 }
 function renderResults() {
+  if (pond()) { renderPond(); return; }
   const rows = state.rows;
   $('table').innerHTML = rows.length
     ? `<table class="results"><thead><tr><th>Distance (cm)</th><th>p.d. (V)</th><th>Current (mA)</th><th>Resistance (Ω)</th><th><span class="sr-only">Delete</span></th></tr></thead>
@@ -315,8 +477,22 @@ function renderResults() {
       : 'Take readings at five or more distances to draw the curve of best fit.';
   drawGraph();
 }
-$('clear').addEventListener('click', () => { state.rows = []; renderResults(); });
-$('table').addEventListener('click', (e) => { const b = e.target.closest('.del'); if (b) { state.rows.splice(Number(b.dataset.row), 1); renderResults(); } });
+function renderPond() {
+  const rows = state.pondRows;
+  $('table').innerHTML = rows.length
+    ? `<table class="results"><thead><tr><th>Distance (cm)</th><th>Bubbles in 1 minute</th><th><span class="sr-only">Delete</span></th></tr></thead>
+      <tbody>${rows.map((r, n) => `<tr><td>${r.d}</td><td>${r.n}</td><td><button class="del" data-row="${n}" aria-label="Delete reading ${n + 1}">✕</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="note">No readings yet.</p>';
+  $('working').innerHTML = '';
+  const ds = rows.map((r) => r.d), lo = rows[ds.indexOf(Math.min(...ds))], hi = rows[ds.indexOf(Math.max(...ds))];
+  const why = notYet(points()), toGo = why ? ` ${why}` : '';
+  $('trend').innerHTML = lo && hi && lo.d !== hi.d
+    ? `From ${lo.d} cm to ${hi.d} cm, the number of bubbles in 1 minute ${hi.n < lo.n ? `went down from ${lo.n} to ${hi.n}` : hi.n > lo.n ? `went up from ${lo.n} to ${hi.n}` : `stayed at ${lo.n}`}.${toGo}`
+    : 'Count the bubbles at five or more distances to draw the curve of best fit.';
+  drawGraph();
+}
+$('clear').addEventListener('click', () => { if (pond()) { stopCount(); state.pondRows = []; state.pLast = null; } else state.rows = []; renderResults(); });
+$('table').addEventListener('click', (e) => { const b = e.target.closest('.del'); if (b) { (pond() ? state.pondRows : state.rows).splice(Number(b.dataset.row), 1); renderResults(); } });
 
 // ---------- Start ----------
 
@@ -329,12 +505,20 @@ function sizeAll() {
   diagramKey = '';
 }
 function statusNow() {
+  if (pond()) {
+    if (!lampOn()) return '<b>The lamp is off.</b> In the dark, the pondweed can’t photosynthesise, so it gives off no bubbles of oxygen. Turn the lamp on.';
+    if (state.count) return `Counting the bubbles at ${state.count.d} cm for 1 minute. The stopwatch is sped up ${SPEED} times, so it takes ${60 / SPEED} seconds.`;
+    if (state.pLast) return `Recorded: ${state.pLast.n} bubbles in 1 minute at ${state.pLast.d} cm. Move the pondweed to a new distance and count again. Try at least five distances.`;
+    return 'Put the pondweed at a distance from the lamp, then press <b>Count bubbles for 1 minute</b>.';
+  }
   if (!lampOn()) return '<b>The lamp is off.</b> The LDR is in the dark, so its resistance is very high and hardly any current flows. Turn the lamp on to take readings.';
   if (!state.rows.length) return 'Put the LDR at a distance from the lamp, read both meters, then press <b>Record reading</b>.';
   return 'Move the LDR to a new distance and record another reading. Try at least five distances.';
 }
-let lastStatus = '';
-function frame() {
+let lastStatus = '', lastT = performance.now();
+function frame(now = performance.now()) {
+  const dt = Math.min(0.05, Math.max(0, now - lastT) / 1000); lastT = now;
+  if (pond()) stepPond(dt);
   drawBench(circuit());
   drawDiagram();
   const s = statusNow();
@@ -350,10 +534,11 @@ requestAnimationFrame(frame);
 
 // Share: the readings (the distance and the lamp are shared anyway)
 PK.shareState = {
-  get: () => ({ r: state.rows.map((r) => [r.d, r.V, r.I]) }),
+  get: () => ({ r: state.rows.map((r) => [r.d, r.V, r.I]), ...(pond() ? { m: 'p' } : {}), ...(state.pondRows.length ? { p: state.pondRows.map((r) => [r.d, r.n]) } : {}) }),
   set: (o) => {
     if (Array.isArray(o.r)) state.rows = o.r.map(([d, V, I]) => ({ d: Number(d), V: Number(V), I: Number(I) })).filter((r) => r.I > 0 && r.d > 0);
+    if (Array.isArray(o.p)) state.pondRows = o.p.map(([d, n]) => ({ d: Number(d), n: Number(n) })).filter((r) => r.d > 0 && r.n >= 0);
     state.moved = true;
-    renderResults();
+    if (o.m === 'p') { state.pMoved = true; setMode('pond'); } else renderResults();
   },
 };
