@@ -38,8 +38,12 @@ const DEFAULT_BOX = {
   concave: { x: 110, y: 250, angle: 0 },
 };
 
+const MATERIALS = [[1.33, 'Water'], [1.5, 'Glass'], [1.49, 'Perspex'], [2.42, 'Diamond']];
+const matName = (n) => (MATERIALS.find((m) => m[0] === n) || [n, `n = ${n}`])[1];
+
 const state = {
   scene: 'block', box: { ...DEFAULT_BOX.block }, beam: 1,
+  rows: { block: [], semi: [] },   // readings for the refractive index practical: { n, i, r }
   n: 1.5, f: 160, spectrum: false,
   // Ray diagram mode, in cm (15 px per cm)
   diag: { type: 'convex', f: 8, u: 20, h: 3 },
@@ -47,15 +51,16 @@ const state = {
 
 // ---------- Optical elements for each scene ----------
 
-const SEMI_C = { x: 460, y: 250 }, SEMI_R = 150;
+const SEMI_C = { x: 460, y: 250 }, SEMI_R = 150, SEMI_STEPS = 720;
 
 function elements() {
   const s = state.scene;
   if (s === 'block') return [{ type: 'poly', n: state.n, pts: rect(330, 160, 260, 180) }];
   if (s === 'semi') {
+    // Many short edges, so the curved side is close enough to a circle that the ray doesn't bend going in
     const pts = [];
-    for (let i = 0; i <= 64; i++) {
-      const a = Math.PI / 2 + (i / 64) * Math.PI;      // left half: curved side faces the light box
+    for (let i = 0; i <= SEMI_STEPS; i++) {
+      const a = Math.PI / 2 + (i / SEMI_STEPS) * Math.PI;      // left half: curved side faces the light box
       pts.push({ x: SEMI_C.x + Math.cos(a) * SEMI_R, y: SEMI_C.y + Math.sin(a) * SEMI_R });
     }
     return [{ type: 'poly', n: state.n, pts }];
@@ -474,8 +479,8 @@ function renderReadout() {
     const e = ev.find((x, k) => k > 0) || ev[1];
     const crit = deg(Math.asin(1 / state.n));
     if (e) {
-      const i = angleFromNormal(e.n, e.din);
-      html = `<dl class="readout"><dt>Angle at the flat face (i)</dt><dd>${i.toFixed(1)}°</dd><dt>Critical angle</dt><dd>${crit.toFixed(1)}°</dd></dl>
+      const i = angleFromNormal(e.n, e.din), out = e.kind === 'refract' ? `<dt>Angle in the air (r)</dt><dd>${angleFromNormal(e.n, e.dout).toFixed(1)}°</dd>` : '';
+      html = `<dl class="readout"><dt>Angle in the glass (i)</dt><dd>${i.toFixed(1)}°</dd>${out}<dt>Critical angle</dt><dd>${crit.toFixed(1)}°</dd></dl>
         <p class="note">${e.kind === 'tir'
           ? '<b>Total internal reflection:</b> i is bigger than the critical angle, so all the light reflects back inside the glass.'
           : 'Below the critical angle most light refracts out, bending away from the normal. A little is reflected.'}</p>`;
@@ -507,6 +512,9 @@ function renderSettings() {
   const el = $('settings');
   const s = state.scene;
   $('box-bar').hidden = s === 'diagram';
+  // The refractive index practical's panels, only with the glass blocks (and, being beyond the spec, only when the footer box is ticked)
+  document.querySelectorAll('[data-practical]').forEach((p) => { p.hidden = !PRACTICAL.includes(s); });
+  document.querySelectorAll('#how-panel [data-scene]').forEach((d) => { d.hidden = d.dataset.scene !== s; });
   if (s === 'diagram') {
     const dg = state.diag;
     el.innerHTML = `<h2>Ray diagram</h2>
@@ -524,13 +532,13 @@ function renderSettings() {
   let html = '<h2>Settings</h2>';
   if (['block', 'semi', 'prism'].includes(s)) {
     html += `<div class="field"><label for="material">Material</label><select class="select" id="material">
-      <option value="1.33">Water (n = 1.33)</option><option value="1.5">Glass (n = 1.5)</option><option value="1.49">Perspex (n = 1.49)</option><option value="2.42">Diamond (n = 2.42)</option></select></div>`;
+      ${MATERIALS.map(([n, name]) => `<option value="${n}">${name} (n = ${n})</option>`).join('')}</select></div>`;
   }
   if (s === 'prism') html += '<label class="toggle"><input type="checkbox" id="spectrum"> White light (show the spectrum)</label>';
   if (s === 'convex' || s === 'concave') html += `<div class="num-row"><label for="focal">Focal length</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: focal length">−</button><input type="number" id="focal" min="4" max="20" step="any" data-inc="0.5" value="${(state.f / PXCM).toFixed(1)}" inputmode="decimal"><span class="unit">cm</span><button data-step="1" aria-label="More: focal length">+</button></div></div>`;
   el.innerHTML = html;
   el.hidden = html === '<h2>Settings</h2>';
-  if ($('material')) { $('material').value = String(state.n); $('material').addEventListener('change', (e) => { state.n = Number(e.target.value); changed(); }); }
+  if ($('material')) { $('material').value = String(state.n); $('material').addEventListener('change', (e) => { state.n = Number(e.target.value); changed(); renderResults(); }); }
   if ($('spectrum')) { $('spectrum').checked = state.spectrum; $('spectrum').addEventListener('change', (e) => { state.spectrum = e.target.checked; changed(); }); }
   if ($('focal')) $('focal').addEventListener('input', () => { state.f = PK.num('focal') * PXCM; changed(); });
 }
@@ -597,10 +605,11 @@ function setScene(id) {
   if (id === 'convex' || id === 'concave') { state.beam = 5; $('beam').value = '5'; }
   document.querySelectorAll('#scenes .btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === id)));
   renderSettings();
+  renderResults();
   changed();
 }
 
-window.addEventListener('pk-beyond', () => { if (state.scene === 'semi' && !PK.beyondShown()) setScene('block'); });
+window.addEventListener('pk-beyond', () => { if (state.scene === 'semi' && !PK.beyondShown()) setScene('block'); else renderResults(); });
 
 let queued = false;
 function changed() {
@@ -634,8 +643,162 @@ function loadHash() {
   changed();
 }
 
-window.addEventListener('resize', () => { sizeCanvas(); changed(); });
-window.addEventListener('pk-theme', changed);
+// ---------- The refractive index practical (glass block and semicircular block) ----------
+// The student records the angles for the central ray where it bends. Each scene has its own table,
+// with the material in each row. It's beyond the AQA GCSE spec, so it shows only when the footer box is ticked.
+// The graph plots sin (angle in the air)
+// against sin (angle in the glass) for the material that's chosen, so its gradient is n.
+
+const PRACTICAL = ['block', 'semi'];
+const tenth = (x) => Math.round(x * 10) / 10;
+const sinD = (a) => Math.sin((a * Math.PI) / 180);
+const fa = (a) => `${tenth(a)}°`;
+const matOrder = (n) => MATERIALS.findIndex((m) => m[0] === n);
+
+// The angles a student would measure now, or why there's nothing to record
+function measured() {
+  traceAll();
+  if (state.scene === 'block') {
+    const e = firstEvents[0];
+    if (!e) return { why: 'Aim the light box at the glass block first.' };
+    if (e.kind !== 'refract' || e.n1 !== 1) return { why: 'Put the light box outside the block, aimed at it.' };
+    return { i: tenth(angleFromNormal(e.n, e.din)), r: tenth(angleFromNormal(e.n, e.dout)) };
+  }
+  const e = firstEvents[1];
+  if (!e) return { why: 'Aim the light box at the centre of the flat face.' };
+  if (e.kind === 'tir') return { why: 'No light comes out into the air: the angle in the glass is bigger than the critical angle, so it all reflects back inside. Turn the light box to a smaller angle.' };
+  return { i: tenth(angleFromNormal(e.n, e.din)), r: tenth(angleFromNormal(e.n, e.dout)) };
+}
+
+$('rec').addEventListener('click', () => {
+  if (!PRACTICAL.includes(state.scene)) return;
+  const m = measured();
+  if (m.why) { PK.toast(m.why); return; }
+  const rows = state.rows[state.scene], name = matName(state.n).toLowerCase();
+  if (rows.some((x) => x.n === state.n && x.i === m.i)) { PK.toast(`You’ve recorded i = ${fa(m.i)} for ${name} already. Turn the light box to a new angle.`); return; }
+  if (rows.length >= 24) { PK.toast('The table is full. Clear it to carry on.'); return; }
+  rows.push({ n: state.n, i: m.i, r: m.r });
+  renderResults();
+});
+$('clear').addEventListener('click', () => { if (PRACTICAL.includes(state.scene)) { state.rows[state.scene] = []; renderResults(); } });
+$('table').addEventListener('click', (e) => {
+  const b = e.target.closest('.del');
+  if (b) { state.rows[state.scene] = state.rows[state.scene].filter((r) => `${r.n}|${r.i}` !== b.dataset.key); renderResults(); }
+});
+
+function renderResults() {
+  const s = state.scene;
+  if (!PRACTICAL.includes(s)) return;
+  const rows = [...state.rows[s]].sort((a, b) => matOrder(a.n) - matOrder(b.n) || a.i - b.i);
+  const semi = s === 'semi';
+  $('table').innerHTML = rows.length
+    ? `<table class="results"><thead><tr><th>Material</th><th>i (°)${semi ? '<small>in the glass</small>' : ''}</th><th>r (°)${semi ? '<small>in the air</small>' : ''}</th><th>sin i</th><th>sin r</th><th><span class="sr-only">Delete</span></th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td>${matName(r.n)}</td><td>${r.i.toFixed(1)}</td><td>${r.r.toFixed(1)}</td><td>${PK.ans(sinD(r.i).toFixed(3))}</td><td>${PK.ans(sinD(r.r).toFixed(3))}</td><td><button class="del" data-key="${r.n}|${r.i}" aria-label="Delete the reading for i = ${fa(r.i)} in ${matName(r.n).toLowerCase()}">✕</button></td></tr>`).join('')}</tbody></table>`
+    : `<p class="note">No readings yet. Turn the light box to an angle, then press <b>＋ Record reading</b>.</p>`;
+  drawGraph(); renderTrend();
+}
+
+// ---------- The graph: sin (angle in the air) against sin (angle in the glass) ----------
+// Like a student, it waits for the line of best fit until there are five or more angles,
+// spread out, with no big gap. The line goes through the origin (Snell's law), from 0 to the last reading.
+
+const FIT_MIN = 5;
+const AX = {
+  block: { title: 'Graph: sin i against sin r', x: 'sin r  (r is the angle in the glass)', y: 'sin i  (i is the angle in the air)', ratio: 'sin i ÷ sin r' },
+  semi: { title: 'Graph: sin r against sin i', x: 'sin i  (i is the angle in the glass)', y: 'sin r  (r is the angle in the air)', ratio: 'sin r ÷ sin i' },
+};
+function plotted() {
+  const s = state.scene;
+  if (!PRACTICAL.includes(s)) return [];
+  return state.rows[s].filter((r) => r.n === state.n).map((r) => {
+    const air = s === 'block' ? r.i : r.r, glass = s === 'block' ? r.r : r.i;
+    return { a: r.i, x: sinD(glass), y: sinD(air) };
+  }).sort((p, q) => p.a - q.a);
+}
+// The angles need to spread over 30° in the rectangular block, and over half the critical angle in the semicircular one
+const spreadNeeded = () => (state.scene === 'block' ? 30 : Math.floor(deg(Math.asin(1 / state.n)) / 2));
+function notYet(pts) {
+  const more = FIT_MIN - pts.length;
+  if (more > 0) return `Record ${more} more different angle${more > 1 ? 's' : ''} to draw the line of best fit.`;
+  const lo = pts[0].a, hi = pts[pts.length - 1].a, need = spreadNeeded();
+  if (hi - lo < need - 1e-9) return `Your angles are bunched together, between ${fa(lo)} and ${fa(hi)}. Spread them out over at least ${need}° to draw the line of best fit.`;
+  for (let k = 1; k < pts.length; k++) {
+    if (pts[k].a - pts[k - 1].a > (hi - lo) / 2 + 1e-9) return `There’s a big gap between ${fa(pts[k - 1].a)} and ${fa(pts[k].a)}. Take a reading in between to draw the line of best fit.`;
+  }
+  return '';
+}
+// Least squares for a line through the origin
+const gradient = (pts) => pts.reduce((t, p) => t + p.x * p.y, 0) / pts.reduce((t, p) => t + p.x * p.x, 0);
+
+const graph = $('graph'), g = graph.getContext('2d');
+function sizeGraph() {
+  if (!graph.clientWidth) return;
+  const dpr = window.devicePixelRatio || 1;
+  graph.width = Math.round(graph.clientWidth * dpr); graph.height = Math.round(graph.clientWidth * (340 / 800) * dpr);
+}
+function drawGraph() {
+  if (!PRACTICAL.includes(state.scene)) return;
+  sizeGraph();
+  if (!graph.width) return;
+  const GW = 800, GH = 340, k = graph.width / GW, ax = AX[state.scene];
+  g.setTransform(k, 0, 0, k, 0, 0);
+  const col = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), grid: PK.cssVar('--grid'), point: PK.cssVar('--answer') || PK.cssVar('--accent'), line: PK.cssVar('--accent') };
+  const f = PK.cssVar('--font-body') || 'sans-serif', pts = plotted();
+  g.fillStyle = col.surface; g.fillRect(0, 0, GW, GH);
+  const L = 70, R = 24, T = 16, B = 58, pw = GW - L - R, ph = GH - T - B;
+  const X = (x) => L + x * pw, Y = (y) => T + ph - y * ph;
+  g.lineWidth = 1; g.font = `600 15px ${f}`;
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  for (let t = 0; t <= 10; t++) { g.strokeStyle = col.grid; g.beginPath(); g.moveTo(X(t / 10), T); g.lineTo(X(t / 10), T + ph); g.stroke(); g.fillStyle = col.muted; g.fillText((t / 10).toFixed(1), X(t / 10), T + ph + 6); }
+  g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let t = 0; t <= 10; t += 2) { g.strokeStyle = col.grid; g.beginPath(); g.moveTo(L, Y(t / 10)); g.lineTo(L + pw, Y(t / 10)); g.stroke(); g.fillStyle = col.muted; g.fillText((t / 10).toFixed(1), L - 8, Y(t / 10)); }
+  g.strokeStyle = col.text; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+  g.fillStyle = col.text; g.font = `700 16px ${f}`; g.textAlign = 'center'; g.textBaseline = 'bottom';
+  g.fillText(ax.x, L + pw / 2, GH - 6);
+  g.save(); g.translate(18, T + ph / 2); g.rotate(-Math.PI / 2); g.textBaseline = 'middle'; g.fillText(ax.y, 0, 0); g.restore();
+  if (pts.length && !notYet(pts) && PK.answersShown()) {
+    const m = gradient(pts), hi = pts.reduce((t, p) => Math.max(t, p.x), 0);
+    g.strokeStyle = col.line; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(hi), Y(m * hi)); g.stroke();
+    g.fillStyle = col.line; g.font = `700 16px ${f}`; g.textAlign = 'left'; g.textBaseline = 'top';
+    g.fillText(`gradient = n = ${m.toFixed(2)}`, L + 16, T + 12);
+  }
+  g.strokeStyle = col.point; g.lineWidth = 2.5;
+  for (const p of pts) { const x = X(p.x), y = Y(p.y); g.beginPath(); g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x - 6, y + 6); g.lineTo(x + 6, y - 6); g.stroke(); }
+}
+function renderTrend() {
+  const s = state.scene;
+  if (!PRACTICAL.includes(s)) return;
+  const all = state.rows[s], pts = plotted(), name = matName(state.n).toLowerCase();
+  $('graph-title').textContent = AX[s].title;
+  graph.setAttribute('aria-label', `Graph of ${AX[s].title.slice(7)} for your readings in ${name}`);
+  if (!all.length) { $('trend').textContent = 'Your readings will be plotted here.'; return; }
+  let t = pts.length ? `Showing your readings for ${name}.` : `You haven’t recorded any readings for ${name} yet.`;
+  const others = all.length - pts.length;
+  if (others) t += ` ${others === 1 ? 'One reading for another material isn’t' : `${others} readings for other materials aren’t`} shown. Choose that material in Settings to see ${others === 1 ? 'it' : 'them'}.`;
+  const why = pts.length ? notYet(pts) : '';
+  if (why) t += ` ${why}`;
+  else if (pts.length) t += ` The points lie on a straight line through the origin, so ${AX[s].ratio} is the same at every angle: this is Snell’s law. The gradient is the refractive index: n = <b>${PK.ans(gradient(pts).toFixed(2))}</b>.`;
+  $('trend').innerHTML = t;
+}
+
+window.addEventListener('resize', () => { sizeCanvas(); changed(); drawGraph(); });
+window.addEventListener('pk-theme', () => { changed(); drawGraph(); });
+window.addEventListener('pk-answers', () => { drawGraph(); renderTrend(); });
+
+// Share: the readings (the scene, light box and material are in the link anyway)
+PK.shareState = {
+  get: () => ({ b: state.rows.block.map((r) => [r.n, r.i, r.r]), s: state.rows.semi.map((r) => [r.n, r.i, r.r]) }),
+  set: (o) => {
+    for (const [k, s] of [['b', 'block'], ['s', 'semi']]) {
+      if (Array.isArray(o[k])) {
+        state.rows[s] = o[k].filter((x) => Array.isArray(x)).map(([n, i, r]) => ({ n: Number(n), i: tenth(Number(i)), r: tenth(Number(r)) }))
+          .filter((x) => matOrder(x.n) >= 0 && x.i >= 0 && x.i <= 90 && x.r >= 0 && x.r <= 90).slice(0, 24);
+      }
+    }
+    renderResults();
+  },
+};
 
 sizeCanvas();
 loadHash();

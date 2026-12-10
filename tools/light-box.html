@@ -36,6 +36,13 @@
   <style>
     #optics { aspect-ratio: 800 / 500; }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
+    #graph { width: 100%; aspect-ratio: 800 / 340; display: block; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    .results { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: .9rem; }
+    .results th, .results td { border: 1px solid var(--border-strong); padding: 4px 6px; text-align: center; }
+    .results th { background: var(--surface-2); }
+    .results th small { display: block; font-weight: 400; }
+    .del { border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 2px 6px; }
+    #how-panel ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
   </style>
 </head>
 <body>
@@ -63,6 +70,39 @@
             </select>
           </div>
         </div>
+
+        <div class="panel after-aside beyond" id="graph-panel" data-practical>
+          <h2 id="graph-title">Graph: sin i against sin r</h2>
+          <canvas id="graph" aria-label="Graph of sin i against sin r for your readings"></canvas>
+          <p class="note" id="trend"></p>
+        </div>
+
+        <div class="panel after-aside beyond" id="how-panel" data-practical>
+          <h2>How to do it for real</h2>
+          <div class="hide-when-no-answers" data-scene="block">
+            <ol>
+              <li>Put a rectangular glass block on a sheet of white paper and draw round it with a sharp pencil.</li>
+              <li>Take the block away and draw a normal: a line at 90° to one side of the block. Put the block back.</li>
+              <li>Dim the room. Shine a single narrow ray from the ray box at the point where the normal meets the block, with an angle of incidence of 20°.</li>
+              <li>Mark the ray going in and the ray coming out of the block, each with two crosses far apart.</li>
+              <li>Take the block away. Join the crosses, then join the point where the ray went in to the point where it came out: that’s the ray in the glass. Measure the angle of refraction, r, from the normal with a protractor.</li>
+              <li>Repeat for angles of incidence up to 70°, in steps of 10°. Repeat each angle and work out a mean.</li>
+              <li>Do the same with a block of another material, such as Perspex, and compare.</li>
+            </ol>
+            <p class="note"><b>Analysis:</b> work out sin i and sin r for each pair, and plot sin i (y-axis) against sin r (x-axis). The points lie on a straight line through the origin, and its gradient is the refractive index, n. A large range of angles makes the gradient more reliable.</p>
+            <p class="note"><b>Independent variable:</b> the angle of incidence, i. <b>Dependent variable:</b> the angle of refraction, r. <b>Control variables:</b> the same block, and a narrow ray of the same colour. The ray box gets hot, and the room is dim, so keep bags and stools out of the way.</p>
+          </div>
+          <div class="hide-when-no-answers" data-scene="semi">
+            <ol>
+              <li>Put a semicircular glass block on white paper, draw round it and mark the centre of the flat face. Draw a normal to the flat face through the centre.</li>
+              <li>Shine the ray in through the curved side, aimed at the centre of the flat face.</li>
+              <li>Inside the block the ray travels along a radius, so it meets the curved surface along the normal and doesn’t bend there. All the bending happens at the flat face.</li>
+              <li>Mark the rays with crosses, then measure the angle in the glass, i, and the angle in the air, r, from the normal.</li>
+              <li>Repeat for several angles. Keep the angle in the glass below the critical angle, or no light comes out into the air.</li>
+            </ol>
+            <p class="note"><b>Analysis:</b> n = sin (angle in the air) ÷ sin (angle in the glass) = sin r ÷ sin i. Plot sin r (y-axis) against sin i (x-axis), as for the rectangular block: the gradient is n.</p>
+          </div>
+        </div>
       </div>
 
       <aside>
@@ -71,6 +111,14 @@
           <div id="readout"></div>
         </div>
         <div class="panel" id="settings"></div>
+        <div class="panel beyond" id="results-panel" data-practical>
+          <h2>Results</h2>
+          <div class="btn-row">
+            <button class="btn primary" id="rec">＋ Record reading</button>
+            <button class="btn" id="clear">Clear</button>
+          </div>
+          <div id="table"></div>
+        </div>
       </aside>
     </div>
   </main>
