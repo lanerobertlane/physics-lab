@@ -39,7 +39,7 @@ function arrow(x1, y1, x2, y2, col, w = 3, head = 9) {
   c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - Math.cos(a) * head * 0.6, y2 - Math.sin(a) * head * 0.6); c.stroke(); c.lineCap = 'butt';
   c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - Math.cos(a - 0.45) * head, y2 - Math.sin(a - 0.45) * head); c.lineTo(x2 - Math.cos(a + 0.45) * head, y2 - Math.sin(a + 0.45) * head); c.closePath(); c.fill();
 }
-const big = (n) => Math.round(n).toLocaleString('en-GB').replace(/,/g, ' ');   // 254 800, as AQA writes it
+const big = PK.big;   // 254 800, as AQA writes it
 const kPa = (p) => (p >= 10000 ? Math.round(p / 1000) : Number((p / 1000).toFixed(1)));
 const sky = (bottom) => { const g = c.createLinearGradient(0, 0, 0, bottom); g.addColorStop(0, '#8fcdf2'); g.addColorStop(1, '#e2f2fb'); c.fillStyle = g; c.fillRect(0, 0, W, bottom); };
 

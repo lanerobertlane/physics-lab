@@ -114,13 +114,15 @@ function draw() {
     ctx.fillStyle = `rgb(${Math.round(176 + 70 * hot)}, ${Math.round(124 - 30 * hot)}, ${Math.round(80 - 40 * hot)})`;
     ctx.fillRect(bx - bw, floorY - bh, bw, bh);
     ctx.strokeStyle = '#6d4c41'; ctx.lineWidth = 2; ctx.strokeRect(bx - bw, floorY - bh, bw, bh);
-    ctx.fillStyle = '#fff'; ctx.font = `800 14px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${BOX_M} kg`, bx - bw / 2, floorY - bh / 2);
+    ctx.fillStyle = '#fff'; ctx.font = `800 14px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${BOX_M} kg`, bx - bw / 2, floorY - 27);
     // Heat shimmer from friction
     if (hot > 0.05) { ctx.strokeStyle = `rgba(239, 83, 80, ${hot})`; ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { const x = bx - bw + 15 + i * 22, t = performance.now() / 300 + i; ctx.beginPath(); ctx.moveTo(x, floorY - 2); ctx.quadraticCurveTo(x + Math.sin(t) * 6, floorY - 10, x, floorY - 18); ctx.stroke(); } }
     person(bx - bw - 40, floorY, true, null);
     // Forces
     const f = friction();
-    arrow(bx - bw - 6, floorY - 50, bx - bw - 6 + 20 + state.F * 0.6, floorY - 50, '#1e63c6', `push ${state.F} N`);
+    arrow(bx - bw - 6, floorY - 50, bx - bw - 6 + 20 + state.F * 0.6, floorY - 50, '#1e63c6', '');
+    ctx.fillStyle = '#1e63c6'; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(`push ${state.F} N`, bx - bw / 2, floorY - bh - 7);   // above the box, clear of its mass
     if (canSetPush()) {
       ctx.fillStyle = '#1e63c6'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(pushTip(), floorY - 50, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -129,7 +131,7 @@ function draw() {
     ctx.fillStyle = '#c62828'; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
     ctx.fillText(`friction ${fmt(Math.min(state.F, f))} N`, bx - bw / 2 - 24, floorY + 54);
     // Distance moved
-    if (state.x > 0) { ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px0 + 60, 140); ctx.lineTo(px0 + 60 + state.x * scale, 140); ctx.stroke(); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(`moved ${fmt(state.x)} m`, px0 + 60 + (state.x * scale) / 2, 136); }
+    if (state.x > 0) { ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px0 + 60, 140); ctx.lineTo(px0 + 60 + state.x * scale, 140); ctx.stroke(); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(`moved ${state.x.toFixed(2)} m`, px0 + 60 + (state.x * scale) / 2, 136); }
     if (state.done && state.x === 0) { ctx.fillStyle = '#c62828'; ctx.font = `800 16px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('It won’t budge! No distance moved, so no work done.', W / 2, 60); }
   } else {
     // Lifting with a rope over a pulley
@@ -155,7 +157,7 @@ function draw() {
     ctx.fillText('Gravitational potential energy gained', 30, 30);
     ctx.fillStyle = PK.cssVar('--surface-2'); ctx.fillRect(30, 52, 300, 22);
     ctx.fillStyle = '#7c3aed'; ctx.fillRect(30, 52, 300 * Math.min(1, Ep / (50 * g * 10)), 22);
-    ctx.fillStyle = ink; ctx.fillText(`${PK.ansText(fmt(Ep))} J`, 30, 80);
+    ctx.fillStyle = ink; ctx.fillText(`${PK.ansText(Ep.toFixed(state.m * g * state.s < 100 ? 1 : 0))} J`, 30, 80);
   }
 }
 

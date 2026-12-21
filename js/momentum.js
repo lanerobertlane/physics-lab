@@ -145,15 +145,15 @@ function renderSafety() {
   const m = num('cm'), v = num('cv'), T = stopTime();
   const dp = m * v, F = dp / T, other = dp / (T === CRUMPLE_T ? RIGID_T : CRUMPLE_T);
   $('safety-readout').innerHTML = `
-    <dt>Momentum before (m v)</dt><dd>${PK.ans(`${dp.toLocaleString('en-GB')} kg m/s`)}</dd>
+    <dt>Momentum before (m v)</dt><dd>${PK.ans(`${PK.big(dp)} kg m/s`)}</dd>
     <dt>Momentum after</dt><dd>0 kg m/s</dd>
     <dt>Stopping time (Δt)</dt><dd>${T} s</dd>
-    <dt>Force (Δp ÷ Δt)</dt><dd>${PK.ans(`${Math.round(F).toLocaleString('en-GB')} N`)}</dd>
+    <dt>Force (Δp ÷ Δt)</dt><dd>${PK.ans(`${PK.big(F)} N`)}</dd>
     <dt>Deceleration (Δv ÷ Δt)</dt><dd>${PK.ans(`${Math.round(v / T)} m/s² (${(v / T / 9.8).toFixed(0)} g)`)}</dd>`;
   $('table-title').textContent = 'The force on the car';
   const max = Math.max(F, other);
-  const bar = (label, val, on) => `<div class="bar"><span>${label}</span><span><span class="fill" style="width:${(val / max) * 100}%;${on ? '' : 'opacity:.45'}"></span> ${PK.ans(`${Math.round(val).toLocaleString('en-GB')} N`)}</span></div>`;
-  $('table').innerHTML = `<p class="note" style="margin-top:0">The car’s momentum always falls by the same amount (${PK.ans(`${dp.toLocaleString('en-GB')} kg m/s`)}). What changes is how long it takes.</p>
+  const bar = (label, val, on) => `<div class="bar"><span>${label}</span><span><span class="fill" style="width:${(val / max) * 100}%;${on ? '' : 'opacity:.45'}"></span> ${PK.ans(`${PK.big(val)} N`)}</span></div>`;
+  $('table').innerHTML = `<p class="note" style="margin-top:0">The car’s momentum always falls by the same amount (${PK.ans(`${PK.big(dp)} kg m/s`)}). What changes is how long it takes.</p>
     <div class="bars">${bar(`With a crumple zone (${CRUMPLE_T} s)`, dp / CRUMPLE_T, T === CRUMPLE_T)}${bar(`Without (${RIGID_T} s)`, dp / RIGID_T, T === RIGID_T)}</div>`;
   $('verdict').textContent = PK.answersShown()
     ? `Stopping in ${CRUMPLE_T} s instead of ${RIGID_T} s makes the force ${(RIGID_T === 0 ? 0 : CRUMPLE_T / RIGID_T).toFixed(0)} times smaller, because force = change in momentum ÷ time.`

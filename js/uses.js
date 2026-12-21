@@ -357,7 +357,7 @@ function therapyStep(dt) {
 function therapyDraw() {
   ctx.fillStyle = '#f2c9a0'; ctx.beginPath(); ctx.ellipse(BX, BY, 175, 125, 0, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#c99a6e'; ctx.lineWidth = 2; ctx.stroke();
-  text('Cross-section through the patient', BX, 40, { s: 13, w: 800 });
+  text('Cross-section through the patient', 20, 20, { s: 13, w: 800, a: 'left' });   // clear of the sources as they go round
   const r = Math.max(0, 22 * (1 - dose / 400));
   if (r > 0) { ctx.fillStyle = '#6d4c41'; ctx.beginPath(); ctx.arc(TX, TY, r, 0, Math.PI * 2); ctx.fill(); text('tumour', TX, TY + 34, { s: 13 }); }
   else text('Tumour destroyed ✓', TX, TY, { s: 13, w: 800, col: '#2e7d32' });
@@ -374,7 +374,7 @@ function therapyDraw() {
   text('Source strength', 710, 140, { s: 13, w: 800 });
   text(pct(a), 710, 164, { s: 15, w: 800 });
   if (extras.length > 20) text('Red: skin and healthy tissue damaged', 20, 355, { s: 13, a: 'left', col: '#c62828' });
-  if (!state.running && state.t === 0) text('Press “Start treatment”.', BX, BY, { s: 13 });
+  if (!state.running && state.t === 0) text('Press “Start treatment”.', BX, BY + 85, { s: 13 });
 }
 
 // ---------- Loop ----------
@@ -397,6 +397,7 @@ function frame(now) {
 
 function showJob(j) {
   state.job = j; state.age = 0; state.smoke = false;
+  cv.dataset.copyAt = j === 'smoke' || j === 'tracer' ? 'bl' : 'tr';   // the clear corner in each picture
   document.querySelectorAll('#jobs .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.j === j)));
   resetJob(); renderBar(); renderVerdict();
   window.history.replaceState(null, '', `#${j}`);

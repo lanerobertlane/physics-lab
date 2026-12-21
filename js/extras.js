@@ -210,15 +210,19 @@
     }
   }
   const copyBtns = [];
-  // Keep each button in the top-right corner of its own diagram
+  // Keep each button in the top-right corner of its own diagram, or in the corner named by
+  // data-copy-at (tl, br or bl) where that one is clear. "bar" puts it with the buttons under
+  // a picture that has no clear corner.
   function placeCopyButtons() {
     for (const { el, b } of copyBtns) {
       const show = el.isConnected && el.getClientRects().length && el.clientWidth >= 160;
       b.hidden = !show;
       if (!show) continue;
       const host = b.offsetParent || b.parentElement, hr = host.getBoundingClientRect(), r = el.getBoundingClientRect();
-      b.style.top = `${r.top - hr.top + 6}px`;
-      b.style.left = `${r.right - hr.left - b.offsetWidth - 6}px`;
+      const at = el.dataset.copyAt || 'tr';
+      if (at === 'bar') continue;
+      b.style.top = `${at[0] === 't' ? r.top - hr.top + 6 : r.bottom - hr.top - b.offsetHeight - 6}px`;
+      b.style.left = `${at[1] === 'r' ? r.right - hr.left - b.offsetWidth - 6 : r.left - hr.left + 6}px`;
     }
   }
   function addCopyButtons() {
@@ -235,7 +239,8 @@
       b.setAttribute('aria-label', 'Copy this diagram as a picture');
       b.dataset.tip = 'Copies this diagram as a picture, ready to paste into PowerPoint or a worksheet.';
       b.addEventListener('click', () => copyPicture(el));
-      holder.appendChild(b);
+      const bar = el.dataset.copyAt === 'bar' && el.closest('.panel') && el.closest('.panel').querySelector('.stage-bar');
+      if (bar) { b.classList.add('in-bar'); bar.appendChild(b); } else holder.appendChild(b);
       copyBtns.push({ el, b });
     });
     placeCopyButtons();

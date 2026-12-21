@@ -100,7 +100,7 @@ function doubleArrow(x1, y1, x2, y2, colour, label, c, labelSide = -1, halo = fa
 function drawTransverse(cy, c) {
   const A = state.A * PX;
   ctx.fillStyle = c.muted; ctx.font = `700 15px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  ctx.fillText('Transverse wave (drag up or down to change the amplitude)', X0, cy - 100);
+  ctx.fillText('Transverse wave (drag up or down to change the amplitude)', X0, cy - (state.mode === 'both' ? 130 : 145));   // clear of the wavelength label, however tall the wave
 
   ctx.strokeStyle = c.muted; ctx.setLineDash([6, 6]); ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(X0, cy); ctx.lineTo(X1, cy); ctx.stroke(); ctx.setLineDash([]);
@@ -133,7 +133,14 @@ function drawTransverse(cy, c) {
   lambdaArrow([...crests, ...troughs], cy - A - 34, c, -1);   // crest to crest, or trough to trough
   // Amplitude: rest line to a crest
   const ac = crests[1] ?? crests[0];
-  if (ac != null) doubleArrow(sx(ac) + 16, cy, sx(ac) + 16, cy - A, c.f3, 'amplitude', c);
+  if (ac != null) {
+    doubleArrow(sx(ac) + 16, cy, sx(ac) + 16, cy - A, c.f3, '', c);
+    // Its label goes under the rest line, where a crest leaves room
+    const lx = Math.min(sx(ac) + 16, W - 40);
+    ctx.font = `700 14px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.strokeStyle = c.surface; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeText('amplitude', lx, cy + 6);
+    ctx.fillStyle = c.f3; ctx.fillText('amplitude', lx, cy + 6);
+  }
 }
 
 function drawLongitudinal(cy, c) {
@@ -360,7 +367,7 @@ function draw() {
     const L = PART[state.mode];
     if (L.t) drawTransverseParticles(L.t, c);
     if (L.l) drawLongitudinalParticles(L.l, c);
-  } else if (state.mode === 'both') { drawTransverse(130, c); drawLongitudinal(355, c); }
+  } else if (state.mode === 'both') { drawTransverse(140, c); drawLongitudinal(355, c); }
   else if (state.mode === 'transverse') drawTransverse(260, c);
   else drawLongitudinal(240, c);
 
@@ -458,7 +465,7 @@ PK.dragOn(canvas, W, H0, {
     if (state.mode === 'longitudinal') return null;
     const y = (p.y * H) / H0;
     if (p.x <= X0 || p.x >= X1) return null;
-    if (!state.particles) { const cy = state.mode === 'both' ? 130 : 260; return Math.abs(y - cy) < 90 ? { cy } : null; }
+    if (!state.particles) { const cy = state.mode === 'both' ? 140 : 260; return Math.abs(y - cy) < 90 ? { cy } : null; }
     // Particle view: drag away from the middle of the block to make the waves bigger
     const { cy, hb } = PART[state.mode].t, dy = Math.abs(y - cy);
     return dy < hb + state.A * PX + 30 ? { cy, dy, A: state.A } : null;

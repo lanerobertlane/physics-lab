@@ -38,6 +38,7 @@ function personSvg(x, top, { walking = false, flip = false, arms = '' } = {}) {
 
 // ---------- Scenes ----------
 // Each force: by, on (object ids), type, mag (N), arrow (x1,y1)->(x2,y2), pair (shared id with its partner).
+// l (x, y, anchor) puts the label somewhere clearer than beside the arrow's tip.
 
 const SCENES = [
   {
@@ -85,10 +86,10 @@ const SCENES = [
     art: () => `${earth('Earth (ground)')}${personSvg(300, 145, { walking: true })}${label(240, 150, 'Person', 'end')}`,
     forces: [
       { id: 'f', pair: 'f', by: 'earth', on: 'person', type: 'friction', mag: 200, text: 'The ground pushes the person forwards', a: [340, 334, 385, 334] },
-      { id: 'fr', pair: 'f', by: 'person', on: 'earth', type: 'friction', mag: 200, text: "The person's foot pushes the ground backwards", a: [335, 352, 290, 352] },
-      { id: 'w', pair: 'g', by: 'earth', on: 'person', type: 'gravitational', mag: 600, text: 'The Earth pulls the person down', a: [300, 205, 300, 295] },
-      { id: 'wr', pair: 'g', by: 'person', on: 'earth', type: 'gravitational', mag: 600, text: 'The person pulls the Earth up', a: [450, 438, 450, 348] },
-      { id: 'n', pair: 'n', by: 'earth', on: 'person', type: 'normal contact', mag: 600, text: 'The ground pushes the person up', a: [262, 335, 262, 245] },
+      { id: 'fr', pair: 'f', by: 'person', on: 'earth', type: 'friction', mag: 200, text: "The person's foot pushes the ground backwards", a: [335, 352, 290, 352], l: [312, 374, 'middle'] },
+      { id: 'w', pair: 'g', by: 'earth', on: 'person', type: 'gravitational', mag: 600, text: 'The Earth pulls the person down', a: [300, 205, 300, 295], l: [317, 254, 'start'] },
+      { id: 'wr', pair: 'g', by: 'person', on: 'earth', type: 'gravitational', mag: 600, text: 'The person pulls the Earth up', a: [450, 438, 450, 348], l: [462, 396, 'start'] },
+      { id: 'n', pair: 'n', by: 'earth', on: 'person', type: 'normal contact', mag: 600, text: 'The ground pushes the person up', a: [262, 335, 262, 245], l: [250, 257, 'end'] },
       { id: 'nr', pair: 'n', by: 'person', on: 'earth', type: 'normal contact', mag: 600, text: 'The person pushes the ground down', a: [225, 345, 225, 435] },
     ],
   },
@@ -104,9 +105,9 @@ const SCENES = [
       ${label(370, 110, 'Rocket', 'start')}
       ${label(370, 300, 'Exhaust gas', 'start')}`,
     forces: [
-      { id: 't', pair: 't', by: 'gas', on: 'rocket', type: 'contact (thrust)', mag: 30000, text: 'The gas pushes the rocket up', a: [308, 205, 308, 130] },
-      { id: 'tr', pair: 't', by: 'rocket', on: 'gas', type: 'contact (thrust)', mag: 30000, text: 'The rocket pushes the gas down', a: [308, 245, 308, 320] },
-      { id: 'w', pair: 'g', by: 'earth', on: 'rocket', type: 'gravitational', mag: 20000, text: 'The Earth pulls the rocket down', a: [334, 160, 334, 210] },
+      { id: 't', pair: 't', by: 'gas', on: 'rocket', type: 'contact (thrust)', mag: 30000, text: 'The gas pushes the rocket up', a: [308, 205, 308, 130], l: [282, 150, 'end'] },
+      { id: 'tr', pair: 't', by: 'rocket', on: 'gas', type: 'contact (thrust)', mag: 30000, text: 'The rocket pushes the gas down', a: [308, 245, 308, 320], l: [288, 300, 'end'] },
+      { id: 'w', pair: 'g', by: 'earth', on: 'rocket', type: 'gravitational', mag: 20000, text: 'The Earth pulls the rocket down', a: [334, 160, 334, 210], l: [360, 184, 'start'] },
       { id: 'wr', pair: 'g', by: 'rocket', on: 'earth', type: 'gravitational', mag: 20000, text: 'The rocket pulls the Earth up', a: [420, 432, 420, 382] },
     ],
   },
@@ -211,8 +212,7 @@ function arrow(f, colour, width, opacity) {
   const bx = x2 - ux * head, by = y2 - uy * head;
   const px = -uy * hw / 2, py = ux * hw / 2;
   // Label beside the arrow tip.
-  const lx = x2 + (Math.abs(uy) > 0.5 ? 12 : 0), ly = y2 + (Math.abs(uy) > 0.5 ? (uy > 0 ? -4 : 12) : -12);
-  const anchor = Math.abs(uy) > 0.5 ? 'start' : 'middle';
+  const [lx, ly, anchor] = f.l || [x2 + (Math.abs(uy) > 0.5 ? 12 : 0), y2 + (Math.abs(uy) > 0.5 ? (uy > 0 ? -4 : 12) : -12), Math.abs(uy) > 0.5 ? 'start' : 'middle'];
   return `<g class="force" data-id="${f.id}" opacity="${opacity}" role="button" aria-label="${f.text}">
     <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="30"/>
     <line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" style="stroke: ${colour}" stroke-width="${width}"/>

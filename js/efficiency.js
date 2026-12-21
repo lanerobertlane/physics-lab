@@ -15,7 +15,7 @@ PK.header({
 
 const $ = (id) => document.getElementById(id);
 const font = () => PK.cssVar('--font-body') || 'sans-serif';
-const num = (x) => Number(x.toPrecision(10)).toLocaleString('en-GB', { maximumFractionDigits: 3 });
+const num = (x) => { const v = Number(x.toPrecision(10)); return Math.abs(v) >= 10000 ? PK.big(v) : String(Number(v.toFixed(3))); };
 const pct = (e) => `${num(e * 100)}%`;
 
 // ---------- Devices ----------
@@ -78,7 +78,11 @@ function drawSankey(cv, { total, useful, unit, usefulName, wastedName, numbers, 
   const say = (t, x, y, o = {}) => { ctx.fillStyle = o.col || ink; ctx.font = `${o.w || 700} ${o.s || 13}px ${font()}`; ctx.textAlign = o.a || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); };
   say('Total input', x0 - 12, y0 + Hin / 2 - 10, { a: 'right', w: 800 });
   say(numbers ? `${num(total)} ${unit}` : '? (count the squares)', x0 - 12, y0 + Hin / 2 + 10, { a: 'right' });
-  say(usefulName ? `Useful: ${usefulName}` : 'Useful', xEnd + 40, y0 + hu / 2 - 10, { a: 'left', w: 800, col: '#2e7d32' });
+  // On two lines if the name would run off the edge
+  ctx.font = `800 13px ${font()}`;
+  const uName = usefulName ? `Useful: ${usefulName}` : 'Useful', long = xEnd + 40 + ctx.measureText(uName).width > 796, uy = y0 + hu / 2 - 10;
+  say(long ? 'Useful:' : uName, xEnd + 40, long ? uy - 18 : uy, { a: 'left', w: 800, col: '#2e7d32' });
+  if (long) say(usefulName, xEnd + 40, uy, { a: 'left', w: 800, col: '#2e7d32' });
   say(numbers ? `${num(useful)} ${unit}` : '?', xEnd + 40, y0 + hu / 2 + 10, { a: 'left' });
   say(`Wasted: ${wastedName}`, xs + hw + 48, H - 52, { a: 'left', w: 800, col: '#c62828' });
   say(numbers && !hideWasted ? `${num(total - useful)} ${unit}` : hideWasted && numbers ? PK.ansText(`${num(total - useful)} ${unit}`) : '?', xs + hw + 48, H - 32, { a: 'left' });

@@ -8,6 +8,7 @@ PK.header({
     { code: '4.5.6.1.2', text: 'Speed: distance travelled = speed × time' },
     { code: '4.5.6.1.4', text: 'Distance–time relationship: the gradient of a distance–time graph is the speed' },
     { code: '4.5.6.1.5', text: 'Acceleration: a = Δv ÷ t; the gradient of a velocity–time graph is the acceleration' },
+    { code: '4.5.6.1.5', text: 'Uniform acceleration: v² − u² = 2 a s' },
     { code: '4.5.6.1.5', text: 'The distance travelled is the area under a velocity–time graph', ht: true },
     { code: 'KS3', text: 'Speed and the quantitative relationship between average speed, distance and time; distance–time graphs' },
   ],
@@ -25,12 +26,15 @@ const JOURNEYS = [
   { name: 'Stop–start journey', v0: 0, segs: [[5, 2], [5, 0], [5, -2], [4, 0], [6, 1.5], [5, -1.8]] },
 ];
 
-const state = { journey: 0, running: false, t: 0, d: 0, v: 0, a: 0, pedal: 0, area: false, log: [] };
+const state = { journey: 0, running: false, t: 0, d: 0, v: 0, a: 0, pedal: 0, area: false, log: [], from: null, done: null };
+// from: where the stretch of steady acceleration you're in began. done: the last one that finished.
 
 function reset() {
   const j = JOURNEYS[state.journey];
   Object.assign(state, { running: false, t: 0, d: 0, v: j.v0, a: 0 });
   state.log = [{ t: 0, d: 0, v: j.v0 }];
+  state.from = { a: 0, v: j.v0, d: 0 }; state.done = null;
+  renderSuvat();
   $('play').textContent = '▶ Start';
 }
 
@@ -43,14 +47,38 @@ function scriptedAccel(t) {
 }
 
 function step(dt) {
+  const v0 = state.v;
   state.a = scriptedAccel(state.t);
   state.v = Math.max(0, Math.min(V_MAX, state.v + state.a * dt));
   if ((state.v === 0 && state.a < 0) || (state.v === V_MAX && state.a > 0)) state.a = 0;
-  state.d += state.v * dt;
+  if (state.a !== state.from.a) {
+    // A new stretch: keep the one that just finished, for the working
+    state.done = stretch(v0) || state.done;
+    state.from = { a: state.a, v: v0, d: state.d };
+    renderSuvat();
+  }
+  state.d += ((v0 + state.v) / 2) * dt;
   state.t += dt;
   const last = state.log[state.log.length - 1];
   if (state.t - last.t >= 0.1) state.log.push({ t: state.t, d: state.d, v: state.v });
-  if (state.t >= T_MAX) { state.running = false; $('play').textContent = '▶ Start'; }
+  if (state.t >= T_MAX) { state.running = false; $('play').textContent = '▶ Start'; renderSuvat(); }
+}
+
+// v² − u² = 2 a s for the stretch of steady acceleration you're in (once paused) or the last one
+// that finished. It changes only when a stretch ends, so there's time to read it.
+function stretch(v = state.v) {
+  const { a, v: u, d } = state.from, s = state.d - d;
+  return a !== 0 && s >= 5 ? { u, v, s } : null;
+}
+function renderSuvat() {
+  const r = (!state.running && stretch()) || state.done;
+  if (!r) { $('suvat').innerHTML = '<p class="note" style="margin:0">Speed up or slow down, then pause. You can work out the acceleration without knowing the time.</p>'; return; }
+  const [u, v, s] = [r.u, r.v, r.s].map((x) => Number(x.toFixed(1))), a = (v * v - u * u) / (2 * s);
+  $('suvat').innerHTML = `<p style="margin:0 0 8px">The car ${v > u ? 'sped up' : 'slowed down'} from u = ${u.toFixed(1)} m/s to v = ${v.toFixed(1)} m/s in a distance s = ${s.toFixed(1)} m.</p>
+    <div class="working" style="margin:0">
+      <p>v² − u² = 2 a s, so a = (v² − u²) ÷ 2s</p>
+      <p>a = (${v.toFixed(1)}² − ${u.toFixed(1)}²) ÷ (2 × ${s.toFixed(1)}) = <b>${PK.ans(`${a.toFixed(1).replace('-', '−')} m/s²`)}</b></p>
+    </div>${a < 0 ? '<p class="note" style="margin:8px 0 0">It’s negative because the car was slowing down.</p>' : ''}`;
 }
 
 // ---------- Drawing ----------
@@ -150,6 +178,7 @@ $('play').addEventListener('click', () => {
   if (state.t >= T_MAX) reset();
   state.running = !state.running;
   $('play').textContent = state.running ? '❚❚ Pause' : '▶ Start';
+  renderSuvat();
 });
 $('reset').addEventListener('click', reset);
 $('area').addEventListener('change', (e) => { state.area = e.target.checked; });

@@ -143,11 +143,21 @@ function render() {
       ? `<dt>Ruler reading</dt><dd>${state.showLength ? `${(L - state.rulerCm).toFixed(1)} cm` : 'read the ruler'}</dd>`
       : `<dt>Length now</dt><dd>${state.showLength ? `${L.toFixed(1)} cm` : 'read the ruler'}</dd>`}
     ${state.showLength ? `<dt>Extension</dt><dd>${PK.ans(`${e.toFixed(1)} cm`)}</dd>` : ''}
-    ${state.showLength && linear && F > 0 ? `<dt>Elastic potential energy</dt><dd>${PK.ans(`${(0.5 * s.k * (e / 100) ** 2).toFixed(3)} J`)}</dd>` : ''}`;
+    ${state.showLength && linear && F > 0 ? `<dt>Elastic potential energy (½ k e²)</dt><dd>${PK.ans(`${(0.5 * s.k * (Number(e.toFixed(1)) / 100) ** 2).toFixed(3)} J`)}</dd>` : ''}`;
   $('warn').innerHTML = state.set > 1e-6
     ? '<b>Past the elastic limit:</b> this spring is now permanently stretched (inelastic deformation). It won’t return to its natural length. Press “New spring”.'
     : !linear ? '<b>Past the limit of proportionality:</b> extension is no longer proportional to force, so the graph curves.' : 'Force = mass × g = mass (kg) × 9.8 N/kg.';
   renderTable();
+}
+
+// The energy stored now, worked out from the spring constant just found. With nothing on the
+// spring, past the limit of proportionality, or when you're reading the ruler yourself, it uses
+// the biggest reading on the straight part.
+function energyHtml(k) {
+  const F = force(), now = state.showLength && F > 0 && F <= sp().lp && state.set === 0;
+  const best = state.rows.filter((r) => r.F > 0 && r.F <= sp().lp + 1e-9).sort((a, b) => b.F - a.F)[0];
+  const g = now ? state.grams : best.g, e = Number(((now ? extension(F) : best.e / 100)).toFixed(3)), kr = Number(k.toFixed(1));
+  return `<br><br>Elastic potential energy with ${g} g on:<br>E<sub>e</sub> = ½ k e² = ½ × ${PK.ans(kr.toFixed(1))} × ${PK.ans(e.toFixed(3))}² = <b>${PK.ans(`${(0.5 * kr * e * e).toFixed(3)} J`)}</b>`;
 }
 
 function renderTable() {
@@ -160,8 +170,8 @@ function renderTable() {
   if (lin.length >= 2) {
     const sxx = lin.reduce((a, r) => a + (r.e / 100) ** 2, 0), sxy = lin.reduce((a, r) => a + (r.e / 100) * r.F, 0);
     const kk = sxy / sxx;
-    $('kcalc').innerHTML = `Gradient of the straight part = spring constant: <b>k ≈ ${PK.ans(`${kk.toFixed(1)} N/m`)}</b><br>(F = k e, with e in metres)`;
-  } else $('kcalc').innerHTML = 'Record at least two readings to find the spring constant from the gradient.';
+    $('kcalc').innerHTML = `Gradient of the straight part = spring constant: <b>k ≈ ${PK.ans(`${kk.toFixed(1)} N/m`)}</b><br>(F = k e, with e in metres)${energyHtml(kk)}`;
+  } else $('kcalc').innerHTML = 'Record at least two readings to find the spring constant from the gradient, then the energy stored.';
 }
 
 function drawGraph() {

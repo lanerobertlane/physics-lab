@@ -111,7 +111,9 @@ function drawChart() {
 }
 
 function renderPanel() {
-  const vv = v(), th = thinking(), br = braking(), ke = 0.5 * state.mass * vv * vv, F = ke / br;
+  const vv = v(), th = thinking(), br = braking();
+  // The energy to 3 significant figures and the force to 2, worked out from the numbers shown
+  const ke = Number((0.5 * state.mass * vv * vv).toPrecision(3)), F = Number((ke / Number(br.toFixed(1))).toPrecision(2));
   $('speed-ms').textContent = `${state.mph} mph is ${vv.toFixed(1)} m/s.`;
   $('readout').innerHTML = `
     <dt>Thinking distance</dt><dd>${PK.ans(`${th.toFixed(1)} m`)}</dd>
@@ -120,8 +122,8 @@ function renderPanel() {
     <dt>That's about</dt><dd>${PK.ans(`${Math.max(1, Math.round((th + br) / 4.5))} car lengths`)}</dd>`;
   $('working').innerHTML = `
     <p>Thinking: ${vv.toFixed(1)} m/s × ${state.react} s = <b>${PK.ans(`${th.toFixed(1)} m`)}</b></p>
-    <p>Kinetic energy: ½ × ${state.mass} × ${vv.toFixed(1)}² = <b>${PK.ans(`${Math.round(ke).toLocaleString()} J`)}</b></p>
-    <p>The brakes do this much work: W = F s, so the braking force ≈ ${PK.ans(Math.round(ke).toLocaleString())} ÷ ${br.toFixed(1)} = <b>${PK.ans(`${Math.round(F).toLocaleString()} N`)}</b> <span class="tag ht">Higher</span></p>
+    <p>Kinetic energy: ½ × ${state.mass} × ${vv.toFixed(1)}² = <b>${PK.ans(`${PK.big(ke)} J`)}</b></p>
+    <p>The brakes do this much work: W = F s, so the braking force = ${PK.ans(PK.big(ke))} ÷ ${br.toFixed(1)} ≈ <b>${PK.ans(`${PK.big(F)} N`)}</b> <span class="tag ht">Higher</span></p>
     <p class="note" style="margin-top:4px">A heavier car has more kinetic energy, so the same braking force takes longer to stop it. The brakes get hot: the energy goes to their thermal store.</p>`;
   drawChart();
 }

@@ -50,7 +50,6 @@
         <button class="chip" data-level="physics" aria-pressed="false">GCSE Physics</button>
         <button class="chip" data-level="rp" aria-pressed="false">Required practicals</button>
       </div>
-      <label class="toggle"><input type="checkbox" id="ready-only"> Ready to use only</label>
     </div>
 
     <div id="topics"></div>
@@ -75,7 +74,6 @@
       favs: PK.store.get('home.favs', []) || [],
       q: '',
       level: PK.store.get('home.level', 'all'),
-      readyOnly: PK.store.get('home.readyOnly', true),
     };
 
     const levelOk = (t) => {
@@ -136,7 +134,7 @@
       const html = top + TOPICS.map((topic) => {
         const tools = TOOLS
           .filter((t) => t.topic === topic.id || (t.also || []).includes(topic.id))
-          .filter((t) => levelOk(t) && textOk(t, topic) && (!state.readyOnly || t.href))
+          .filter((t) => levelOk(t) && textOk(t, topic))
           // Ready tools first, then a section's own tools before ones listed under it from another section
           .sort((a, b) => Boolean(b.href) - Boolean(a.href) || (a.topic !== topic.id) - (b.topic !== topic.id));
         if (!tools.length) return '';
@@ -163,14 +161,6 @@
       syncLevel();
       render();
     }));
-
-    const readyBox = document.getElementById('ready-only');
-    readyBox.checked = state.readyOnly;
-    readyBox.addEventListener('change', () => {
-      state.readyOnly = readyBox.checked;
-      PK.store.set('home.readyOnly', state.readyOnly);
-      render();
-    });
 
     // Star a tool to add it to Favourites
     function toggleFav(e) {

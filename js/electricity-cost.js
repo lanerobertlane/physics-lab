@@ -159,7 +159,7 @@ function drawCost(c) {
   tag(c, `${spaced(P)} W = ${sig(P / 1000)} kW`, 150, 240, c.muted, 'center', 15, 700);
   // How long it's been on
   const T = jobT(), u = pressed('tunit'), done = job.run * T / SEC[u];
-  tag(c, on || job.run >= 1 ? `On for ${keep3(done)} of ${PK.num('time')} ${UNIT_SHORT[u]}` : `To be on for ${PK.num('time')} ${UNIT_SHORT[u]}`, 150, 290, c.text, 'center', 15, 700);
+  tag(c, on || job.run >= 1 ? `On for ${done.toFixed(PK.num('time') >= 100 ? 0 : PK.num('time') >= 10 ? 1 : 2)} of ${PK.num('time')} ${UNIT_SHORT[u]}` : `To be on for ${PK.num('time')} ${UNIT_SHORT[u]}`, 150, 290, c.text, 'center', 15, 700);
   ctx.fillStyle = c.surface2; ctx.fillRect(40, 306, 220, 14);
   ctx.fillStyle = '#f2a900'; ctx.fillRect(40, 306, 220 * job.run, 14);
   ctx.strokeStyle = c.border; ctx.strokeRect(40, 306, 220, 14);

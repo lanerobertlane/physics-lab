@@ -190,12 +190,14 @@ function drawGraph() {
   gctx.save(); gctx.translate(16, T + ph / 2); gctx.rotate(-Math.PI / 2); gctx.textBaseline = 'middle'; gctx.fillText('velocity / m/s', 0, 0); gctx.restore();
   // Terminal velocities as dashed lines
   if ($('show-vt').checked) {
-    gctx.setLineDash([6, 5]); gctx.lineWidth = 1.5; gctx.textAlign = 'right'; gctx.textBaseline = 'bottom'; gctx.font = `700 13px ${c.font}`;
-    for (const [kk, label, col] of [[K[state.body], 'terminal velocity (no parachute)', '#1e63c6'], [K.chute, 'terminal velocity (parachute open)', '#e53935']]) {
+    gctx.setLineDash([6, 5]); gctx.lineWidth = 1.5; gctx.textBaseline = 'bottom'; gctx.font = `700 13px ${c.font}`;
+    // The top label goes on the left, clear of the Copy button; the other on the right, clear of the curve
+    for (const [kk, label, col, left] of [[K[state.body], 'terminal velocity (no parachute)', '#1e63c6', true], [K.chute, 'terminal velocity (parachute open)', '#e53935', false]]) {
       const vt = terminal(kk);
       gctx.strokeStyle = col; gctx.fillStyle = col;
       gctx.beginPath(); gctx.moveTo(L, Y(vt)); gctx.lineTo(L + pw, Y(vt)); gctx.stroke();
-      gctx.fillText(`${label}: ${PK.ansText(vt.toFixed(1))} m/s`, L + pw - 4, Y(vt) - 2);
+      gctx.textAlign = left ? 'left' : 'right';
+      gctx.fillText(`${label}: ${PK.ansText(vt.toFixed(1))} m/s`, left ? L + 6 : L + pw - 4, Y(vt) - 2);
     }
     gctx.setLineDash([]);
   }

@@ -147,7 +147,7 @@ const TOOLS = [
   // Energy
   // 4.1.1 Energy stores, changes and power
   { topic: 'energy', icon: 'stores', name: 'Energy stores', href: 'tools/energy.html', gcse: true, ks3: true,
-    desc: 'Follow the kinetic and gravitational stores of a bouncing ball or rollercoaster, with friction on or off.' },
+    desc: 'Follow the kinetic and gravitational stores of a bouncing ball, skate ramp or pendulum, with friction on or off.' },
   { topic: 'energy', icon: 'heat', name: 'Specific heat capacity', href: 'tools/shc.html', gcse: true, rp: true,
     desc: 'Heat a 1 kg block, record energy and temperature, and find c from the gradient.' },
   { topic: 'energy', icon: 'stores', name: 'Power: comparing two motors', href: 'tools/power.html', gcse: true, ks3: true,

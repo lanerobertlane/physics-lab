@@ -1079,6 +1079,10 @@ window.SPEC_INDEX = [
    },
    {
     "code": "4.5.6.1.5",
+    "text": "Uniform acceleration: v² − u² = 2 a s"
+   },
+   {
+    "code": "4.5.6.1.5",
     "text": "The distance travelled is the area under a velocity–time graph",
     "ht": 1
    },

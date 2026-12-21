@@ -302,7 +302,8 @@ function drawMeans(c) {
     if (u > 0) {
       const by = y + 46, l = X(m - u), rr = X(m + u);
       ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
-      ctx.beginPath(); ctx.moveTo(l, y + 6); ctx.lineTo(l, by + 6); ctx.moveTo(rr, y + 6); ctx.lineTo(rr, by + 6); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(l, y + 30); ctx.lineTo(l, by + 6); ctx.moveTo(rr, y + 30); ctx.lineTo(rr, by + 6);   // below the scale's numbers
+      ctx.stroke(); ctx.setLineDash([]);
       ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(l, by); ctx.lineTo(rr, by); ctx.moveTo(X(m), by - 6); ctx.lineTo(X(m), by + 6); ctx.stroke();
       ctx.fillStyle = '#7c3aed';
       for (const [x, d] of [[l, 1], [rr, -1]]) { ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(x + d * 8, by - 4); ctx.lineTo(x + d * 8, by + 4); ctx.closePath(); ctx.fill(); }

@@ -144,7 +144,7 @@ function renderFission() {
     <dt>Absorbed by control rods</dt><dd>${fis.absorbed}</dd>
     <dt>Uranium-235 left</dt><dd>${left} of ${fis.nuclei.length}</dd>
     <dt>The reaction is</dt><dd>${trend()}</dd>
-    <dt>Energy released</dt><dd>${fis.count ? `${(fis.count * 200).toLocaleString('en-GB')} MeV` : '0'}</dd>`;
+    <dt>Energy released</dt><dd>${fis.count ? `${PK.big(fis.count * 200)} MeV` : '0'}</dd>`;
   $('rods-val').textContent = `${fis.rods}%`;
 }
 

@@ -24,7 +24,7 @@ function figures() {
 }
 
 const fmtW = (w) => (w >= 1e9 ? `${(w / 1e9).toFixed(2)} GW` : w >= 1e6 ? `${parseFloat((w / 1e6).toPrecision(3))} MW` : w >= 1e3 ? `${parseFloat((w / 1e3).toPrecision(3))} kW` : `${Math.round(w)} W`);
-const fmtA = (a) => (a >= 1000 ? `${Math.round(a).toLocaleString()} A` : `${parseFloat(a.toPrecision(3))} A`);
+const fmtA = (a) => (a >= 1000 ? `${PK.big(a)} A` : `${parseFloat(a.toPrecision(3))} A`);
 const fmtV = (v) => (v >= 1000 ? `${v / 1000} kV` : `${v} V`);
 
 // ---------- Drawing ----------
@@ -140,7 +140,7 @@ function render() {
     <p>I = P ÷ V = ${fmtW(state.P)} ÷ ${fmtV(state.Vt)} = <b>${PK.ans(fmtA(f.I))}</b></p>
     <p>Power wasted = I² R = ${PK.ans(fmtA(f.I))}² × ${R_CABLE} Ω = <b>${PK.ans(fmtW(f.loss))}</b></p>
     ${stepped ? `<p>Step-up turns ratio n<sub>s</sub> ÷ n<sub>p</sub> = V<sub>s</sub> ÷ V<sub>p</sub> = ${fmtV(state.Vt)} ÷ ${fmtV(V_GEN)} = <b>${PK.ans(parseFloat(turnsUp.toPrecision(3)))}</b> <span class="tag ht">Higher</span></p>` : ''}
-    <p>Step-down: ${fmtV(state.Vt)} → 230 V, so the secondary coil has <b>${PK.ans(Math.round(turnsDown).toLocaleString())}</b> times fewer turns. <span class="tag ht">Higher</span></p>`;
+    <p>Step-down: ${fmtV(state.Vt)} → 230 V, so the secondary coil has <b>${PK.ans(PK.big(turnsDown))}</b> times fewer turns. <span class="tag ht">Higher</span></p>`;
   $('verdict').innerHTML = stepped
     ? `Raising the p.d. to ${fmtV(state.Vt)} makes the current ${PK.ans(`${parseFloat((state.Vt / V_GEN).toPrecision(3))} times`)} smaller, so the power wasted is ${PK.ans(`${Math.round((state.Vt / V_GEN) ** 2)} times`)} smaller (it depends on I²).`
     : 'Without a step-up transformer the current is huge, so the cables get very hot and much of the energy is wasted.';

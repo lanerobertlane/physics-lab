@@ -1,5 +1,5 @@
 // Gas pressure: an ideal gas of particles bouncing in a cylinder with a movable piston.
-// Pressure is measured from the impulses of collisions with the walls. Pushing the piston
+// The pressure shown is what the collisions with the walls average to. Pushing the piston
 // in does work on the gas, which heats it unless the temperature is held constant.
 // The second tab blows up a balloon: the forces of the air inside and outside on the rubber balance.
 
@@ -24,12 +24,13 @@ const X0 = 40, Y0 = 50, Y1 = 390, LMAX = 600, HC = Y1 - Y0;
 const R = 4;
 const V_REF = 160;                    // rms speed (px/s) at 300 K
 const V_FULL = 2.0;                   // litres when the piston is fully out
-// In 2D, p = N <v²> / (2 A). Scale so 100 particles at 300 K in the full cylinder read 100 kPa.
-const KCONV = 100 / ((100 * V_REF * V_REF) / (2 * LMAX * HC));
 
 const state = { tab: 'cylinder', xp: X0 + LMAX, targetXp: X0 + LMAX, T: 300, n: 100, iso: true, trail: false };
 let parts = [];
-let pressure = 0;            // smoothed, kPa
+// The pressure (kPa) is what the collisions with the walls average to, p V = N k T: 100 particles
+// at 300 K in the full cylinder give 100 kPa. Adding up the collisions one by one is right on
+// average, but with this few particles it jumps about by 20%, which hides p V = constant.
+const pressure = () => (100 * (parts.length / 100) * (measuredT() / 300) * LMAX) / (state.xp - X0);
 let trail = [];
 const results = [];
 
@@ -100,26 +101,20 @@ function step(dt) {
   state.xp += Math.max(-maxMove, Math.min(maxMove, state.targetXp - state.xp));
   const vp = (state.xp - prev) / dt;
 
-  let impulse = 0;
   for (const p of parts) {
     p.x += p.vx * dt; p.y += p.vy * dt;
-    if (p.x < X0 + RC) { p.x = X0 + RC; impulse += 2 * Math.abs(p.vx); p.vx = Math.abs(p.vx); }
-    if (p.y < Y0 + RC) { p.y = Y0 + RC; impulse += 2 * Math.abs(p.vy); p.vy = Math.abs(p.vy); }
-    if (p.y > Y1 - RC) { p.y = Y1 - RC; impulse += 2 * Math.abs(p.vy); p.vy = -Math.abs(p.vy); }
+    if (p.x < X0 + RC) { p.x = X0 + RC; p.vx = Math.abs(p.vx); }
+    if (p.y < Y0 + RC) { p.y = Y0 + RC; p.vy = Math.abs(p.vy); }
+    if (p.y > Y1 - RC) { p.y = Y1 - RC; p.vy = -Math.abs(p.vy); }
     if (p.x > state.xp - RC) {
       p.x = state.xp - RC;
       if (p.vx > vp) {
         // Bounce off a moving piston: a piston moving in speeds the particle up (work done on the gas).
-        impulse += 2 * (p.vx - vp);
         p.vx = 2 * vp - p.vx;
       }
     }
   }
   collide();
-  const perimeter = 2 * (state.xp - X0) + 2 * HC;
-  const inst = (impulse / (dt * perimeter)) * KCONV;
-  const a = Math.min(1, dt / 0.8);
-  pressure += (inst - pressure) * a;
 
   if (state.iso) {
     const k = Math.sqrt(state.T / measuredT());
@@ -185,7 +180,7 @@ function draw() {
   // Readouts above the cylinder
   ctx.fillStyle = c.text; ctx.font = `700 16px ${font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   const T = measuredT();
-  ctx.fillText(`p = ${pressure.toFixed(0)} kPa`, X0, 24);
+  ctx.fillText(`p = ${pressure().toFixed(0)} kPa`, X0, 24);
   ctx.fillText(`V = ${volumeL().toFixed(2)} L`, X0 + 180, 24);
   ctx.fillText(`T = ${T.toFixed(0)} K (${(T - 273).toFixed(0)} °C)`, X0 + 340, 24);
   drawGauge(c, font);
@@ -197,11 +192,11 @@ function drawGauge(c, font) {
   const cx = 715, cy = 34, r = 26, max = 400;
   ctx.fillStyle = '#fff'; ctx.strokeStyle = c.text; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  const a = Math.PI * 0.75 + Math.min(1, pressure / max) * Math.PI * 1.5;
+  const a = Math.PI * 0.75 + Math.min(1, pressure() / max) * Math.PI * 1.5;
   ctx.strokeStyle = '#e53935'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * (r - 5), cy + Math.sin(a) * (r - 5)); ctx.stroke();
-  ctx.fillStyle = '#333'; ctx.font = `700 8px ${font}`; ctx.textAlign = 'center';
-  ctx.fillText('kPa', cx, cy + 14);
+  ctx.fillStyle = '#333'; ctx.font = `700 12px ${font}`; ctx.textAlign = 'center';
+  ctx.fillText('kPa', cx, cy + 15);
 }
 
 // ---------- Results ----------
@@ -244,7 +239,7 @@ function drawGraph() {
   }
 }
 
-$('record').addEventListener('click', () => { results.push({ V: volumeL(), T: measuredT(), p: pressure }); renderResults(); });
+$('record').addEventListener('click', () => { results.push({ V: volumeL(), T: measuredT(), p: pressure() }); renderResults(); });
 $('clear-results').addEventListener('click', () => { results.length = 0; renderResults(); });
 $('table').addEventListener('click', (e) => { const b = e.target.closest('.del'); if (b) { results.splice(Number(b.dataset.i), 1); renderResults(); } });
 $('axis').addEventListener('change', drawGraph);
@@ -607,7 +602,6 @@ window.addEventListener('pk-theme', drawGraph);
 window.addEventListener('pk-beyond', () => { renderResults(); drawGraph(); });
 
 setCount(state.n);
-pressure = 100;
 blNew();
 sizeCanvas();
 syncLabels();

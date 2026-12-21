@@ -172,7 +172,7 @@ function drawScene() {
     for (let x = -RAMP_L; x <= RAMP_L + 1e-9; x += 0.1) (x === -RAMP_L ? ctx.moveTo(X(x), Y(rampH(x))) : ctx.lineTo(X(x), Y(rampH(x))));
     ctx.stroke();
     ruler(c, 40, ground, ppm, Math.floor(state.h0));
-    dashedLine(c, 50, Y(state.h0), 760, Y(state.h0), 'start height');
+    dashedLine(c, 50, Y(state.h0), 760, Y(state.h0), 'start height', cx);   // in the middle, clear of the ball at the ends
     // Skater: a ball sitting on the track, offset along the surface normal.
     const slope = (2 * state.h0 * sim.x) / RAMP_L ** 2;
     const sx = X(sim.x), sy = Y(rampH(sim.x));
@@ -200,7 +200,9 @@ function drawScene() {
   ctx.fillText(`h = ${height().toFixed(2)} m    v = ${speed().toFixed(2)} m/s    t = ${sim.t.toFixed(1)} s`, W - 16, H - 8);
   if (!state.running && sim.t === 0) {
     ctx.fillStyle = c.muted; ctx.font = `700 16px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText('Drag it up or down to change the starting height', 16, 12);
+    // At the bottom for the pendulum, which starts up in the corner
+    const low = state.scene === 'pendulum';
+    ctx.fillText('Drag it up or down to change the starting height', low ? 130 : 16, low ? H - 26 : 12);
   }
 }
 
@@ -221,7 +223,7 @@ function ball(x, y, r, c) {
   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 }
 
-function dashedLine(c, x1, y1, x2, y2, label) {
+function dashedLine(c, x1, y1, x2, y2, label, mid) {
   ctx.strokeStyle = c.muted;
   ctx.lineWidth = 1.5;
   ctx.setLineDash([6, 6]);
@@ -229,9 +231,9 @@ function dashedLine(c, x1, y1, x2, y2, label) {
   ctx.setLineDash([]);
   ctx.fillStyle = c.muted;
   ctx.font = `600 13px ${c.font}`;
-  ctx.textAlign = 'left';
+  ctx.textAlign = mid ? 'center' : 'left';
   ctx.textBaseline = 'bottom';
-  ctx.fillText(label, x2 + 4 > W - 90 ? x2 - 80 : x2 + 4, y1 - 3);
+  ctx.fillText(label, mid ? mid : x2 + 4 > W - 90 ? x2 - 80 : x2 + 4, y1 - 3);
 }
 
 // ---------- Bars, working, transfer sentence ----------
@@ -424,6 +426,7 @@ $('scenes').addEventListener('click', (e) => {
 
 function setScene(id) {
   state.scene = id;
+  canvas.dataset.copyAt = id === 'pendulum' ? 'bl' : 'tr';   // the pendulum swings up into the top corners
   document.querySelectorAll('#scenes .btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === id)));
   syncSliders();
   setRunning(false);

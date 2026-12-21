@@ -178,8 +178,8 @@ function draw() {
     ctx.restore();
     if (tri && show) {
       const lab = (t, x, y, a) => { ctx.font = `800 12px ${c.font}`; ctx.textAlign = a; ctx.lineWidth = 4; ctx.strokeStyle = c.surface; ctx.strokeText(t, x, y); ctx.fillStyle = TRI; ctx.fillText(t, x, y); };
-      lab(`Δx = ${PK.sig(tri.x2 - tri.x1, 3)}`, (X(tri.x1) + X(tri.x2)) / 2, Y(tri.y1) + (tri.y2 > tri.y1 ? 14 : -14), 'center');
-      lab(`Δy = ${PK.sig(tri.y2 - tri.y1, 3)}`, X(tri.x2) + 6, (Y(tri.y1) + Y(tri.y2)) / 2, 'left');
+      lab(`Δx = ${PK.sigText(tri.x2 - tri.x1, 3)}`, (X(tri.x1) + X(tri.x2)) / 2, Y(tri.y1) + (tri.y2 > tri.y1 ? 14 : -14), 'center');
+      lab(`Δy = ${PK.sigText(tri.y2 - tri.y1, 3)}`, X(tri.x2) + 6, (Y(tri.y1) + Y(tri.y2)) / 2, 'left');
     }
   }
   // The points, as crosses

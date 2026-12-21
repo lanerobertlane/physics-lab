@@ -57,7 +57,7 @@ const TOOL_FOR = {
   pressure: ['solid-pressure.html', 'Pressure on solids'], liquid: ['fluid-pressure.html', 'Pressure in fluids'],
   density: ['density.html', 'Density'], wave: ['waves.html', 'Waves'], period: ['waves.html', 'Transverse & longitudinal waves'],
   shc: ['shc.html', 'Specific heat capacity'], latent: ['states.html', 'States of matter'], gas: ['gas.html', 'Gas pressure'],
-  fbil: ['electromagnetism.html', 'Electromagnetism'], 'transformer-ratio': ['transformers.html', 'Transformers'], 'transformer-power': ['transformers.html', 'Transformers'],
+  fbil: ['electromagnetism.html#m=motor', 'Electromagnets & the motor effect'], 'transformer-ratio': ['transformers.html', 'Transformers'], 'transformer-power': ['transformers.html', 'Transformers'],
 };
 
 // ---------- Display ----------

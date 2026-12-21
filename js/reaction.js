@@ -376,7 +376,7 @@ $('add-real').addEventListener('click', () => {
 const bars = $('bars'), b = bars.getContext('2d');
 function drawBars() {
   if (!bars.clientWidth) return;
-  const BW = 270, BH = 150, L = 50, R = BW - 12, T = 26, B2 = BH - 26;
+  const BW = 270, BH = 162, L = 50, R = BW - 12, T = 26, B2 = BH - 38;
   b.setTransform(bars.width / BW, 0, 0, bars.width / BW, 0, 0);
   const col = { surface: PK.cssVar('--surface'), soft: PK.cssVar('--good-soft'), good: PK.cssVar('--good'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), grid: PK.cssVar('--grid'), point: PK.cssVar('--answer') || PK.cssVar('--accent') };
   b.fillStyle = col.surface; b.fillRect(0, 0, BW, BH);
@@ -486,7 +486,7 @@ const HOW = {
 
 function sizeAll() {
   const dpr = window.devicePixelRatio || 1;
-  for (const [cv, w, h] of [[scene, W, H], [rc, RW, RH], [bars, 270, 150], [lanesCv, 800, 176]]) {
+  for (const [cv, w, h] of [[scene, W, H], [rc, RW, RH], [bars, 270, 162], [lanesCv, 800, 176]]) {
     if (!cv.clientWidth) continue;
     cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (h / w) * dpr);
   }

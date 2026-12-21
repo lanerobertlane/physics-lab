@@ -21,7 +21,7 @@ const FLOOR = 300, PXM = 40;   // the floor's y, and pixels per metre (a fixed s
 const MOTORS = { A: { col: '#1e63c6', cx: 200 }, B: { col: '#e65100', cx: 600 } };
 const state = { tab: 'same', mystery: false, myst: { A: 40, B: 20 }, t: 0, running: false, speed: 1 };
 const sig = (x, n = 3) => String(parseFloat(x.toPrecision(n)));
-const fmt = (x) => (Math.abs(x) >= 10000 ? Math.round(x).toLocaleString('en-GB').replace(/,/g, ' ') : Math.abs(x) >= 1000 ? String(Math.round(x)) : sig(x));
+const fmt = (x) => (Math.abs(x) >= 1000 ? PK.big(x) : sig(x));
 
 function colours() {
   return { surface: PK.cssVar('--surface'), surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), border: PK.cssVar('--border'), font: PK.cssVar('--font-body') || 'sans-serif' };

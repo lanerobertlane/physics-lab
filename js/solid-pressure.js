@@ -31,7 +31,7 @@ function arrow(x1, y1, x2, y2, col, w = 4, head = 11) {
   c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - Math.cos(a) * head * 0.6, y2 - Math.sin(a) * head * 0.6); c.stroke(); c.lineCap = 'butt';
   c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - Math.cos(a - 0.45) * head, y2 - Math.sin(a - 0.45) * head); c.lineTo(x2 - Math.cos(a + 0.45) * head, y2 - Math.sin(a + 0.45) * head); c.closePath(); c.fill();
 }
-const nice = (x) => (x >= 100 ? Math.round(x).toLocaleString('en-GB').replace(/,/g, ' ') : x >= 10 ? Number(x.toFixed(1)) : Number(x.toFixed(2)));
+const nice = (x) => (x >= 100 ? PK.big(x) : x >= 10 ? Number(x.toFixed(1)) : Number(x.toFixed(2)));
 
 // When you walk, all your weight is on one foot at a time, so each area is for one foot.
 // hole: how wide a hole the footwear makes; contact: the part actually touching the snow;

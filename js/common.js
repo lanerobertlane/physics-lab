@@ -4,7 +4,7 @@
 const SITE = {
   name: "Mr Lane's Physics Lab",
   byline: 'KS3 & AQA GCSE Physics · Beta', // shown under the name in the header
-  version: 86,   // shown in the footer; keep it the same as VERSION in sw.js
+  version: 87,   // shown in the footer; keep it the same as VERSION in sw.js
   bugEmail: 'bug@lanerobertlane.space',
 };
 
@@ -288,8 +288,15 @@ const PK = (() => {
       const [m, e] = x.toExponential(n - 1).split('e');
       return `${parseFloat(m)} × 10<sup>${parseInt(e, 10)}</sup>`;
     }
-    return String(parseFloat(x.toPrecision(n)));
+    const v = parseFloat(x.toPrecision(n));
+    return Math.abs(v) >= 10000 ? big(v) : String(v);
   }
+
+  // The same for text drawn on a canvas, which can't use HTML: 2.99 × 10⁻⁴
+  const sigText = (x, n = 3) => sig(x, n).replace(/<sup>(.*?)<\/sup>/, (_, e) => [...e].map((k) => (k === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[k])).join(''));
+
+  // A big whole number as AQA writes it: 4200, then 42 000. The space doesn't break; never a comma.
+  const big = (x) => { const n = Math.round(x); return Math.abs(n) >= 10000 ? n.toLocaleString('en-GB').replace(/,/g, '\u00a0') : String(n); };
 
   // Dragging on a canvas drawn in W × H units. hit(p) returns what is under the finger (or null);
   // move(what, p, start) follows the drag; end(what) runs after a drag and tap(what) after a tap.
@@ -409,5 +416,5 @@ const PK = (() => {
   extras.src = `${root}js/extras.js`;
   document.head.appendChild(extras);
 
-  return { root, store, header, toast, copyLink, cssVar, sig, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn };
+  return { root, store, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn };
 })();

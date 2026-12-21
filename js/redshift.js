@@ -114,8 +114,8 @@ function renderPanel() {
   const g = galaxies[state.sel];
   const d = distanceMly(g), v = H0 * d, z = v / C;
   $('readout').innerHTML = `
-    <dt>Distance</dt><dd>${Math.round(d).toLocaleString()} million light-years</dd>
-    <dt>Moving away at</dt><dd>${Math.round(v).toLocaleString()} km/s</dd>
+    <dt>Distance</dt><dd>${PK.big(d)} million light-years</dd>
+    <dt>Moving away at</dt><dd>${PK.big(v)} km/s</dd>
     <dt>Red-shift</dt><dd>lines moved ${(z * 100).toFixed(1)}% longer</dd>`;
   $('explain').textContent = 'Tap a galaxy further from us: its lines shift further towards red, because it is moving away faster.';
   drawSpectra(z);
