@@ -6811,6 +6811,172 @@ window.QUIZ_BANK = {
   },
   {
    "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "How do the electrons move in a wire that's connected to the mains?",
+   "lv": "ks4",
+   "opts": [
+    "They move back and forth about the same place",
+    "They flow one way, all the way round the circuit",
+    "They stay still",
+    "They travel from the power station to the appliance and stop there"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The mains is an alternating supply. The p.d. keeps changing direction, so the electrons are pushed one way and then the other.",
+   "id": "ele1g5ns",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "How do the electrons move in a wire that's connected to a battery?",
+   "lv": "ks4",
+   "opts": [
+    "They flow one way round the circuit",
+    "They move back and forth about the same place",
+    "They stay still",
+    "They move back and forth 50 times a second"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The p.d. of a battery is always in the same direction, so the electrons always flow the same way round. This is direct current.",
+   "id": "ele16iqu",
+   "pg": "mains"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "The electrons in a kettle's heating element have travelled there from the power station.",
+   "lv": "ks4",
+   "ans": false,
+   "exp": "The electrons were already in the metal. The alternating p.d. makes them move back and forth, and that's how the energy is transferred.",
+   "id": "ele1deyr",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "A graph of p.d. against time for a supply is a straight, horizontal line above zero. What type of supply is it?",
+   "lv": "ks4",
+   "opts": [
+    "A direct supply, such as a battery",
+    "An alternating supply, such as the mains",
+    "A supply that's switched off",
+    "A supply with a frequency of 50 Hz"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The p.d. always has the same size and direction, so it's a direct p.d. An alternating p.d. gives a wave that goes above and below zero.",
+   "id": "ele1a6ef",
+   "pg": "mains"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "One cycle of the UK mains supply takes 0.02 s. Work out its frequency.",
+   "lv": "ks4",
+   "num": 50,
+   "unit": "Hz",
+   "exp": "Frequency = 1 ÷ time for one cycle = 1 ÷ 0.02 = 50 Hz.",
+   "id": "ele13d41",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "Why can the live wire in an appliance still be dangerous when the appliance is switched off?",
+   "lv": "ks4",
+   "opts": [
+    "It's still at about 230 V, all the way to the switch",
+    "It still has a large current in it",
+    "It gets very hot",
+    "It becomes connected to the earth wire"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Switching off breaks the circuit, so no current flows, but the live wire is still connected to the supply. If you touched it, there would be a p.d. of about 230 V across you.",
+   "id": "ele1yvdh",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "Why is the fuse connected in the live wire and not in the neutral wire?",
+   "lv": "ks4",
+   "opts": [
+    "When it melts, it cuts the appliance off from the 230 V supply",
+    "The current is bigger in the live wire",
+    "The neutral wire has no current in it",
+    "The live wire is thicker"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The current is the same in the live and neutral wires. If the fuse were in the neutral wire, it would stop the current when it melted, but the appliance would still be at 230 V.",
+   "id": "ele1aqpm",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "When does a current flow in the earth wire?",
+   "lv": "ks4",
+   "opts": [
+    "Only when there's a fault",
+    "Whenever the appliance is switched on",
+    "All the time",
+    "Only when the appliance is switched off"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The earth wire is a safety wire. It carries a current only if the live wire touches the metal case.",
+   "id": "ele2kuix",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "A fan heater has a power of 2.8 kW. The mains is 230 V. Which fuse should be in its plug?",
+   "lv": "ks4",
+   "opts": [
+    "13 A",
+    "3 A",
+    "5 A",
+    "1 A"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "I = P ÷ V = 2800 ÷ 230 = 12.2 A. The fuse must be rated just above this, so choose 13 A.",
+   "id": "elezk3oh",
+   "pg": "mains"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "A lamp is connected to the mains. The electrons only move back and forth, so how can the lamp light?",
+   "lv": "ks4",
+   "model": "The electrons transfer energy to the lamp's filament whichever way they are moving, so it stays hot and glows. They don't need to travel round the circuit.",
+   "id": "ele12gyo",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
    "topic": "space",
    "tool": "Planets, moons & satellites",
    "q": "What is a moon?",

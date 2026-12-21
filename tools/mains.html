@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mains electricity · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
   <!-- About this page, for search engines and school web filters -->
-  <meta name="description" content="AC and DC on an oscilloscope, wiring a three-pin plug, and how the earth wire and fuse keep you safe.">
+  <meta name="description" content="See how electrons move in AC mains and DC battery circuits, wire a three-pin plug, and find out how the earth wire and fuse keep you safe.">
   <meta name="rating" content="general">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Robert Lane">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mr Lane’s Physics Lab">
   <meta property="og:title" content="Mains electricity">
-  <meta property="og:description" content="AC and DC on an oscilloscope, wiring a three-pin plug, and how the earth wire and fuse keep you safe.">
+  <meta property="og:description" content="See how electrons move in AC mains and DC battery circuits, wire a three-pin plug, and find out how the earth wire and fuse keep you safe.">
   <meta property="og:url" content="https://lanerobertlane.space/tools/mains.html">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Mains electricity", "description": "AC and DC on an oscilloscope, wiring a three-pin plug, and how the earth wire and fuse keep you safe.", "url": "https://lanerobertlane.space/tools/mains.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Mains electricity", "description": "See how electrons move in AC mains and DC battery circuits, wire a three-pin plug, and find out how the earth wire and fuse keep you safe.", "url": "https://lanerobertlane.space/tools/mains.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
   <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Physics Lab">
@@ -34,24 +34,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    #scope { aspect-ratio: 800 / 420; }
-    #plug { aspect-ratio: 800 / 460; max-width: 640px; margin: 0 auto; }
-    #safe { aspect-ratio: 800 / 360; }
+    #acdc { aspect-ratio: 800 / 524; }
+    #plug, #safe { aspect-ratio: 800 / 470; }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
-    .wire-key { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-    .wire-key li { display: flex; gap: 10px; align-items: center; }
-    .wire-key i { width: 34px; height: 12px; border-radius: 6px; display: inline-block; }
+    .with-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    #appliance { width: auto; }
+    .status { margin: 0; padding: 10px 12px 12px; min-height: 5.2em; border-top: 1px solid var(--border); }
+    .wire-key { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .wire-key li { display: flex; gap: 10px; align-items: baseline; }
+    .wire-key i { flex: none; width: 30px; height: 11px; border-radius: 6px; display: inline-block; }
+    i.gy { background: repeating-linear-gradient(90deg, #43a047 0 7px, #fdd835 7px 14px); }
+    .versus, .wires { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .versus th, .versus td, .wires th, .wires td { border: 1px solid var(--border-strong); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .versus thead th, .wires thead th { background: var(--surface-2); }
+    .wires tbody th i { width: 18px; height: 10px; border-radius: 5px; display: inline-block; margin-right: 7px; }
+    .points { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
   </style>
 </head>
 <body>
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Mains electricity</h1>
-      <p>Mains electricity in the UK is an alternating supply at 230 V and 50 Hz. See a.c. and d.c. on an oscilloscope, wire a three-pin plug, and find out how the earth wire and the fuse keep you safe.</p>
+      <p>What comes out of a plug socket, and how is it different from a battery? Watch the electrons in each circuit, wire a three-pin plug, and find out how the earth wire and the fuse keep you safe.</p>
     </div>
 
     <div class="chip-group" id="tabs" style="margin-bottom:12px">
-      <button class="chip" data-t="scope" aria-pressed="true">A.c. and d.c.</button>
+      <button class="chip" data-t="acdc" aria-pressed="true">A.c. and d.c.</button>
       <button class="chip" data-t="plug" aria-pressed="false">Wire a plug</button>
       <button class="chip" data-t="safe" aria-pressed="false">Earth wire &amp; fuse</button>
     </div>
@@ -59,75 +67,111 @@
     <div class="tool-layout">
       <div class="main-col">
         <!-- A.c. and d.c. -->
-        <div class="panel stage" data-tab="scope">
-          <canvas id="scope" aria-label="Oscilloscope trace"></canvas>
+        <div class="panel stage" data-tab="acdc">
+          <canvas id="acdc" class="drag" aria-label="Two circuits, one above the other. In the top one a 12 volt battery lights a lamp: the electrons flow one way, all the way round, and the graph of p.d. against time is a flat line. In the bottom one the mains lights a lamp: the electrons move back and forth about the same place, and the graph of p.d. against time is a wave between plus 325 volts and minus 325 volts. Drag along the graphs to move time."></canvas>
           <div class="stage-bar">
-            <div class="chip-group" id="source" aria-label="Supply">
-              <button class="chip" data-s="ac" aria-pressed="true">Mains (a.c.)</button>
-              <button class="chip" data-s="battery" aria-pressed="false">12 V battery (d.c.)</button>
-              <button class="chip" data-s="dc" aria-pressed="false">230 V d.c.</button>
-            </div>
+            <button class="btn primary" id="play">⏸ Pause</button>
+          </div>
+          <p class="note status" id="acdc-status"></p>
+        </div>
+        <div class="panel after-aside" data-tab="acdc">
+          <h2>How it works</h2>
+          <div class="hide-when-no-answers">
+            <ul class="points">
+              <li><b>Battery:</b> the p.d. is always in the same direction, so the electrons always flow the same way round the circuit, from the negative terminal to the positive terminal. This is <b>direct current (d.c.)</b>.</li>
+              <li><b>Mains:</b> the p.d. keeps changing direction. The live wire is positive, then negative, then positive again, so the electrons are pulled one way and then pushed back the other. This is <b>alternating current (a.c.)</b>.</li>
+              <li>UK mains has a frequency of <b>50 Hz</b>: it goes through 50 cycles every second. In each cycle the electrons move one way and then back again.</li>
+              <li><b>How can the lamp light if the electrons don’t get anywhere?</b> They transfer energy to the filament whichever way they’re moving. Rub your hands together: they only go back and forth, but they still get warm.</li>
+              <li>The electrons in a kettle or a lamp didn’t come from the power station. They were in the metal all along. The power station makes the p.d. that moves them, and that’s how the energy is transferred.</li>
+              <li><b>Not to scale:</b> in a real mains wire there are far more electrons, and they swing back and forth by less than a hundredth of a millimetre.</li>
+              <li><b>Why does the graph reach 325 V if the mains is 230 V?</b> The p.d. is below its peak for most of each cycle. 230 V is a kind of average: a steady 230 V supply would heat a kettle just as quickly.</li>
+            </ul>
           </div>
         </div>
         <!-- Plug -->
         <div class="panel stage" data-tab="plug" hidden>
-          <canvas id="plug" aria-label="Inside a three-pin plug"></canvas>
+          <canvas id="plug" class="drag" aria-label="Inside a three-pin plug with its cover off. The earth terminal is at the top, the neutral terminal is at the bottom left, and the live terminal is at the bottom right, next to the fuse. Drag the brown, blue, and green and yellow wires to their terminals."></canvas>
           <div class="stage-bar">
-            <button class="btn primary" id="plug-check">Check my wiring</button>
-            <button class="btn" id="plug-show">Show me</button>
+            <button class="btn primary" id="plug-show">Show me</button>
             <button class="btn" id="plug-clear">Start again</button>
           </div>
+          <p class="note status" id="plug-status" aria-live="polite"></p>
         </div>
         <!-- Safety -->
         <div class="panel stage" data-tab="safe" hidden>
-          <canvas id="safe" aria-label="Appliance with a metal case, the earth wire and a fuse"></canvas>
+          <canvas id="safe" aria-label="A mains socket, a plug and a cable, both opened up to show the live, neutral and earth wires, and an appliance with a metal case. The fuse is in the live wire, inside the plug. The earth wire joins the metal case to the ground. A person stands next to the appliance. Tap the switch to turn the appliance on or off, and tap the person to make them touch the case."></canvas>
           <div class="stage-bar">
             <button class="btn primary" id="power" aria-pressed="false">⏻ Switch on</button>
             <button class="btn" id="fault">⚡ Cause a fault</button>
             <button class="btn" id="replace" disabled>🔧 Replace the fuse</button>
             <label class="toggle"><input type="checkbox" id="earth" checked> Earth wire connected</label>
+            <label class="toggle"><input type="checkbox" id="touch"> Person touches the case</label>
+            <span class="with-label"><label for="appliance">Appliance</label><select class="select" id="appliance"></select></span>
+            <span class="with-label"><span>Fuse</span>
+              <span class="chip-group" id="fuses">
+                <button class="chip" data-f="3">3 A</button>
+                <button class="chip" data-f="5">5 A</button>
+                <button class="chip" data-f="13">13 A</button>
+              </span>
+            </span>
           </div>
+          <p class="note status" id="safe-status" aria-live="polite"></p>
         </div>
         <div class="panel after-aside" data-tab="safe" hidden>
-          <h2>What happens</h2>
-          <p style="margin:0" id="safe-result"></p>
+          <h2>How it works</h2>
+          <div class="hide-when-no-answers">
+            <ul class="points">
+              <li>The <b>live wire</b> carries the alternating p.d. from the supply. The <b>neutral wire</b> completes the circuit, and stays at or close to 0 V. A current flows in both of them when the appliance is on.</li>
+              <li>The <b>earth wire</b> joins the metal case to the ground. No current flows in it unless there’s a fault.</li>
+              <li>If a loose live wire touches the case, the earth wire gives the current an easy path with a very low resistance, so a very large current flows. This melts the <b>fuse</b>, which cuts off the live wire. The case can’t stay live.</li>
+              <li>The fuse has to be in the live wire. In the neutral wire, a melted fuse would stop the current, but the appliance would still be connected to 230 V.</li>
+              <li><b>The live wire is dangerous even when the appliance is switched off</b>, because it’s still at 230 V up to the switch. Your body is at 0 V, so there would be a p.d. of 230 V across you, and a current would flow through you to the ground.</li>
+              <li>A fuse can’t protect someone who’s touching a live wire. The current through them is far too small to melt it, but big enough to kill.</li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <aside>
         <!-- A.c. and d.c. -->
-        <div class="panel" data-tab="scope">
-          <h2>Oscilloscope</h2>
-          <div class="field"><label for="vdiv">Y-gain (volts per square) <b id="vdiv-val"></b></label>
-            <select class="select" id="vdiv"><option value="2">2 V</option><option value="5">5 V</option><option value="10">10 V</option><option value="20">20 V</option><option value="50">50 V</option><option value="100" selected>100 V</option><option value="200">200 V</option></select></div>
-          <div class="field"><label for="tdiv">Time-base (time per square) <b id="tdiv-val"></b></label>
-            <select class="select" id="tdiv"><option value="1">1 ms</option><option value="2">2 ms</option><option value="5" selected>5 ms</option><option value="10">10 ms</option></select></div>
-          <dl class="readout" id="scope-read"></dl>
-          <p class="note"><b>Why does the trace peak at 325 V, not 230 V?</b> The mains p.d. is always changing, and it spends most of each cycle below its peak. 230 V is a kind of average: it heats things as much as a steady 230 V d.c. supply would. To manage that, the a.c. has to swing higher, up to about 325 V (230 × √2).</p>
+        <div class="panel" data-tab="acdc">
+          <h2>Compare them</h2>
+          <table class="versus">
+            <thead><tr><th></th><th>Battery</th><th>UK mains</th></tr></thead>
+            <tbody id="versus"></tbody>
+          </table>
+        </div>
+        <div class="panel" data-tab="acdc">
+          <h2>Frequency</h2>
+          <div class="working" id="freq"></div>
+          <p class="note" style="margin-bottom:0">Read the time for one cycle from the mains graph, then change it from milliseconds to seconds.</p>
         </div>
         <!-- Plug -->
         <div class="panel" data-tab="plug" hidden>
           <h2>The three wires</h2>
           <ul class="wire-key">
             <li><i style="background:#8d5524"></i><span><b>Live</b> (brown): carries the alternating p.d. from the supply, about 230 V. It goes through the fuse.</span></li>
-            <li><i style="background:#1e63c6"></i><span><b>Neutral</b> (blue): completes the circuit, at or close to 0 V.</span></li>
-            <li><i style="background:repeating-linear-gradient(90deg,#43a047 0 8px,#fdd835 8px 16px)"></i><span><b>Earth</b> (green and yellow): a safety wire at 0 V. It only carries current if there is a fault.</span></li>
+            <li><i style="background:#3d8fe0"></i><span><b>Neutral</b> (blue): completes the circuit, at or close to 0 V.</span></li>
+            <li><i class="gy"></i><span><b>Earth</b> (green and yellow): a safety wire at 0 V. It only carries a current if there’s a fault.</span></li>
           </ul>
-          <p class="note" id="plug-result" style="margin-top:12px"></p>
+        </div>
+        <div class="panel" data-tab="plug" hidden>
+          <h2>The other parts</h2>
+          <ul class="points">
+            <li><b>Fuse:</b> a thin wire that melts if the current is too big.</li>
+            <li><b>Cable grip:</b> holds the cable, so the wires can’t be pulled out of their terminals.</li>
+            <li><b>Case:</b> plastic, because it’s an insulator.</li>
+            <li><b>Pins and terminals:</b> brass, because it’s a good conductor, hard and doesn’t rust.</li>
+          </ul>
         </div>
         <!-- Safety -->
         <div class="panel" data-tab="safe" hidden>
-          <h2>Set-up</h2>
-          <div class="field"><label for="appliance">Appliance</label><select class="select" id="appliance"></select></div>
-          <div class="field"><span class="label">Fuse</span>
-            <div class="chip-group" id="fuses">
-              <button class="chip" data-f="3">3 A</button>
-              <button class="chip" data-f="5">5 A</button>
-              <button class="chip" data-f="13">13 A</button>
-            </div>
-          </div>
+          <h2>The wires now</h2>
+          <div id="wires-now"></div>
+        </div>
+        <div class="panel" data-tab="safe" hidden>
+          <h2>Choosing the fuse</h2>
           <div class="working" id="fuse-working"></div>
-          <p class="note">The live wire is dangerous even when a switch is off, because it is still connected to the supply. A p.d. of 230 V between your body (at 0 V, the earth) and the live wire makes a current flow through you.</p>
         </div>
       </aside>
     </div>

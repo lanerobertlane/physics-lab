@@ -84,7 +84,7 @@ const TOOLS = [
     desc: 'Slide an LDR closer to a lamp or further away, read the meters and plot how its resistance changes with light intensity.' },
   // 4.2.3 Domestic uses and safety
   { topic: 'electricity', icon: 'plug', name: 'Mains electricity', href: 'tools/mains.html', gcse: true, ks3: true,
-    desc: 'Compare a.c. and d.c. on an oscilloscope, wire a three-pin plug, and see how the earth wire and fuse keep you safe.' },
+    desc: 'Watch the electrons in mains (a.c.) and battery (d.c.) circuits, wire a three-pin plug, and see how the earth wire and fuse keep you safe.' },
   // 4.2.4 Energy transfers
   { topic: 'electricity', icon: 'bill', name: 'Paying for electricity', href: 'tools/electricity-cost.html', gcse: true, ks3: true,
     desc: 'Switch on appliances and watch the meter count the energy and the cost, then work out E = P t in joules and kWh.' },

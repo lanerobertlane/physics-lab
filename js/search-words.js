@@ -24,7 +24,7 @@ window.SEARCH_WORDS = {
   'Reaction time test': 'reaction time, ruler drop, catch, reflex, thinking distance',
   'Circuit builder': 'circuit, battery, batteries, cell, bulb, lamp, switch, resistor, voltmeter, ammeter, current, voltage, potential difference, series, parallel, V = I R, ohm, resistance, LDR, thermistor, diode, fuse',
   'I–V characteristics': 'current voltage graph, IV graph, I-V, filament lamp, diode, resistor, ohmic, required practical',
-  'Mains electricity': 'plug, three pin plug, live, neutral, earth wire, fuse, alternating current, ac, dc, 230 V, 50 Hz, socket, oscilloscope',
+  'Mains electricity': 'plug, three pin plug, live, neutral, earth wire, fuse, alternating current, ac, dc, 230 V, 50 Hz, socket, electrons, battery, frequency, electric shock, live case',
   'Paying for electricity': 'electricity bill, bills, cost, price, kilowatt hour, kWh, units, meter, smart meter, kettle, appliances, power rating, watts, E = P t, energy',
   'The National Grid': 'grid, pylon, power station, transmission, step-up, step-down, transformer, cables, power lines, P = I² R, energy loss',
   'Transformers': 'transformer, coil, turns, primary, secondary, step-up, step-down, iron core, voltage, alternating current',
