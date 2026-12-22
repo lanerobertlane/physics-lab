@@ -68,25 +68,22 @@ let jig = 0;
 function drawCond(dt) {
   const k = cc.width / CW;
   cx.setTransform(k, 0, 0, k, 0, 0);
-  cx.fillStyle = PK.cssVar('--surface'); cx.fillRect(0, 0, CW, CH);
+  const made = FIG.made();
+  cx.fillStyle = made.room; cx.fillRect(0, 0, CW, CH);
   jig += dt;
   const X0 = 150, X1 = 700, cell = (X1 - X0) / N;
   cond.mats.forEach((m, r) => {
     const y = 90 + r * 170, mat = MATERIALS[m];
-    // Bunsen burner and flame at the left end
-    cx.fillStyle = '#6b7280'; cx.fillRect(98, y + 40, 20, 70); cx.fillRect(84, y + 104, 48, 10);
-    if (cond.on) {
-      const fl = 1 + 0.08 * Math.sin(jig * 20 + r);
-      cx.fillStyle = 'rgba(80, 140, 255, .85)'; cx.beginPath(); cx.ellipse(108, y + 22, 12 * fl, 24 * fl, 0, 0, Math.PI * 2); cx.fill();
-      cx.fillStyle = 'rgba(255, 190, 60, .8)'; cx.beginPath(); cx.ellipse(108, y + 26, 6, 14 * fl, 0, 0, Math.PI * 2); cx.fill();
-    }
+    // A shelf for the Bunsen burner, and to catch the pins
+    FIG.paint(cx, [FIG.fill(FIG.box(64, y + 105, X1 - 44, 6, 2), made.wood)]);
+    FIG.bunsen(cx, 128, y + 105, 50, cond.on, 34);
     // The rod, coloured by temperature, with its particles vibrating
     for (let i = 0; i < N; i++) {
       const f = (cond.T[r][i] - ROOM) / (FLAME - ROOM);
       cx.fillStyle = $('c-colour').checked ? heatCol(f) : mat.col;
       cx.fillRect(X0 + i * cell - 40 * (i === 0), y, cell + 1 + 40 * (i === 0), 24);
     }
-    cx.strokeStyle = '#333'; cx.lineWidth = 1.5; cx.strokeRect(X0 - 40, y, X1 - X0 + 40, 24);
+    cx.strokeStyle = made.lead; cx.lineWidth = 1.5; cx.strokeRect(X0 - 40, y, X1 - X0 + 40, 24);
     if ($('c-particles').checked) {
       cx.fillStyle = 'rgba(20, 20, 30, .55)';
       for (let i = 0; i < N; i++) for (let row = 0; row < 2; row++) {
@@ -96,13 +93,11 @@ function drawCond(dt) {
         cx.beginPath(); cx.arc(px, py, 3.4, 0, Math.PI * 2); cx.fill();
       }
     }
-    // Tray to catch the pins
-    cx.fillStyle = '#c9ced6'; cx.fillRect(X0 - 10, y + 104, X1 - X0 + 20, 5);
     // Wax and pins underneath
     cond.pins[r].forEach((p, j) => {
       const px = X0 + (PINS[j] + 0.5) * cell;
       if (!p.fallen) { cx.fillStyle = '#fff3c4'; cx.beginPath(); cx.ellipse(px, y + 28, 9, 6, 0, 0, Math.PI * 2); cx.fill(); cx.strokeStyle = '#c9b46b'; cx.lineWidth = 1; cx.stroke(); }
-      cx.strokeStyle = '#555'; cx.fillStyle = '#555'; cx.lineWidth = 2.5;
+      cx.strokeStyle = made.lead; cx.fillStyle = made.lead; cx.lineWidth = 2.5;
       if (p.fallen && p.y >= 44) {
         // Landed: lying on its side in the tray
         cx.beginPath(); cx.moveTo(px - 15, y + 101); cx.lineTo(px + 15, y + 101); cx.stroke();
@@ -137,7 +132,7 @@ function renderCond() {
 // ---------- Convection ----------
 
 const vc = $('conv'), vx = vc.getContext('2d');
-const VW = 800, VH = 420, BX0 = 180, BX1 = 620, BY0 = 70, BY1 = 360;
+const VW = 800, VH = 420, BX0 = 180, BX1 = 620, BY0 = 64, BY1 = 330;
 const conv = { on: true, strength: 0, pts: [], dye: [] };
 function resetConv() {
   conv.pts = Array.from({ length: 260 }, () => ({ x: BX0 + Math.random() * (BX1 - BX0), y: BY0 + 10 + Math.random() * (BY1 - BY0 - 10), T: 0 }));
@@ -166,17 +161,13 @@ function stepConv(dt) {
 function drawConv() {
   const k = vc.width / VW;
   vx.setTransform(k, 0, 0, k, 0, 0);
-  vx.fillStyle = PK.cssVar('--surface'); vx.fillRect(0, 0, VW, VH);
-  // Water and beaker
-  vx.fillStyle = 'rgba(120, 180, 255, .25)'; vx.fillRect(BX0, BY0, BX1 - BX0, BY1 - BY0);
-  vx.strokeStyle = '#555'; vx.lineWidth = 3;
-  vx.beginPath(); vx.moveTo(BX0 - 6, BY0 - 30); vx.lineTo(BX0 - 6, BY1 + 6); vx.lineTo(BX1 + 6, BY1 + 6); vx.lineTo(BX1 + 6, BY0 - 30); vx.stroke();
-  // Heater under the left side
-  vx.fillStyle = '#6b7280'; vx.fillRect(BX0 + 50, BY1 + 30, 40, 40);
-  if (conv.on) {
-    vx.fillStyle = 'rgba(80, 140, 255, .85)'; vx.beginPath(); vx.ellipse(BX0 + 70, BY1 + 18, 14, 14, 0, 0, Math.PI * 2); vx.fill();
-    vx.fillStyle = 'rgba(255, 190, 60, .85)'; vx.beginPath(); vx.ellipse(BX0 + 70, BY1 + 20, 6, 9, 0, 0, Math.PI * 2); vx.fill();
-  }
+  FIG.room(vx, VW, VH, VH - 14);
+  // The beaker on its tripod, with a Bunsen burner under the left side
+  const iron = FIG.made().iron, foot = VH - 14, under = BY1 + 6;
+  FIG.paint(vx, [FIG.stroke(FIG.line([BX0 - 20, under], [BX0 - 34, foot]), iron, 6), FIG.stroke(FIG.line([BX1 + 20, under], [BX1 + 34, foot]), iron, 6)]);
+  FIG.bunsen(vx, BX0 + 70, foot, 44, conv.on, 26);
+  FIG.paint(vx, [FIG.fill(FIG.box(BX0 - 34, under - 3, BX1 - BX0 + 68, 7, 3), iron)]);
+  FIG.beaker(vx, (BX0 + BX1) / 2, BY1 + 2, BX1 - BX0 + 8, BY1 - BY0 + 34, BY0, FIG.tone('rgba(86, 164, 226, .25)', 'rgba(78, 146, 204, .25)'));
   for (const p of conv.pts) { vx.fillStyle = $('v-colour').checked ? heatCol(p.T) : '#3a6ea5'; vx.beginPath(); vx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); vx.fill(); }
   for (const d of conv.dye) { vx.fillStyle = `rgba(128, 0, 128, ${Math.min(0.8, d.life / 6)})`; vx.beginPath(); vx.arc(d.x, d.y, 4, 0, Math.PI * 2); vx.fill(); }
   // Arrows showing the current
@@ -233,10 +224,9 @@ function stepRad(dt) {
 function drawRad() {
   const k = rc.width / RW;
   rx.setTransform(k, 0, 0, k, 0, 0);
-  rx.fillStyle = $('r-vacuum').checked ? '#1b1f2a' : PK.cssVar('--surface'); rx.fillRect(0, 0, RW, RH);
-  // Heater
-  rx.fillStyle = '#6b7280'; rx.fillRect(370, 110, 60, 160);
-  for (let i = 0; i < 6; i++) { rx.fillStyle = rad.on ? `rgba(255, ${80 + 20 * Math.sin(rad.t * 6 + i)}, 0, .95)` : '#9aa1ab'; rx.fillRect(378, 122 + i * 25, 44, 10); }
+  FIG.room(rx, RW, RH, 290);
+  if ($('r-vacuum').checked) { rx.fillStyle = '#1b1f2a'; rx.fillRect(0, 0, RW, 290); }
+  FIG.radiant(rx, 400, 290, 62, 180, rad.on);
   // Infrared waves travelling out to each can
   const canX = [130, 670];
   rx.lineWidth = 2;
@@ -251,16 +241,12 @@ function drawRad() {
   // Two cans with thermometers
   rad.picks.forEach((p, i) => {
     const x = canX[i], s = SURF[p];
-    rx.fillStyle = s.col; rx.strokeStyle = '#555'; rx.lineWidth = 2;
-    rx.fillRect(x - 50, 140, 100, 150); rx.strokeRect(x - 50, 140, 100, 150);
+    FIG.paint(rx, [FIG.fill(FIG.box(x - 50, 140, 100, 150, 5), s.col), FIG.stroke(FIG.box(x - 50, 140, 100, 150, 5), FIG.made().glass, 2)]);
     if (p === 'silver') { const g = rx.createLinearGradient(x - 50, 0, x + 50, 0); g.addColorStop(0, 'rgba(255,255,255,.0)'); g.addColorStop(0.35, 'rgba(255,255,255,.9)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); rx.fillStyle = g; rx.fillRect(x - 50, 140, 100, 150); }
-    rx.fillStyle = '#fff'; rx.fillRect(x - 5, 60, 10, 150); rx.strokeRect(x - 5, 60, 10, 150);
-    const h = Math.min(140, ((rad.T[i] - 10) / 60) * 140);
-    rx.fillStyle = '#e53935'; rx.fillRect(x - 3, 206 - h, 6, h);
-    const txt = $('r-vacuum').checked ? '#ffffff' : PK.cssVar('--text');
-    rx.fillStyle = txt; rx.font = `800 18px ${font()}`; rx.textAlign = 'center'; rx.textBaseline = 'top';
-    rx.fillText(`${rad.T[i].toFixed(1)} °C`, x, 300);
-    rx.font = `700 13px ${font()}`; rx.fillText(s.name, x, 326);
+    FIG.thermometer(rx, x, 60, 222, 212 - Math.min(140, ((rad.T[i] - 10) / 60) * 140), 12);
+    rx.fillStyle = PK.cssVar('--text'); rx.font = `800 18px ${font()}`; rx.textAlign = 'center'; rx.textBaseline = 'top';
+    rx.fillText(`${rad.T[i].toFixed(1)} °C`, x, 304);
+    rx.font = `700 13px ${font()}`; rx.fillText(s.name, x, 330);
   });
   rx.fillStyle = $('r-vacuum').checked ? '#cfd8dc' : PK.cssVar('--muted'); rx.font = `700 13px ${font()}`; rx.textAlign = 'left'; rx.textBaseline = 'top';
   rx.fillText($('r-vacuum').checked ? 'In a vacuum: no particles, but infrared still gets through.' : 'Infrared radiation: an electromagnetic wave', 12, 12);

@@ -78,21 +78,16 @@ function spring(x1, x2, y, col) {
 }
 
 function trolley(x) {
-  const a = slopeAt(x), r = 0.019 * S, L = HALF * S, slabs = Math.round((state.m - 0.5) / 0.25);
-  ctx.save(); ctx.translate(X(x), Y(heightAt(x)) - 2); ctx.rotate(-a);
-  paint(FIG.fill(FIG.box(-L, -r * 2 - 0.045 * S, L * 2, 0.045 * S, 4), tone('#d6453d', '#c4423b')), FIG.fill(FIG.box(-L, -r * 2 - 0.012 * S, L * 2, 0.012 * S, 2), tone('#a9322c', '#8f2f29')),
-    Array.from({ length: slabs }, (_, i) => [FIG.fill(FIG.box(-L * 0.55, -r * 2 - (0.045 + 0.014 * (i + 1)) * S, L * 1.1, 0.0125 * S, 2), tone('#7d8a94', '#9aa7b0'))]).flat(),
-    // A card on top, which blocks the light gate's beam
-    FIG.stroke(FIG.line([L * 0.78, -r * 2 - 0.045 * S], [L * 0.78, -r * 2 - 0.088 * S]), tone('#3a4148', '#e6ebef'), 4),
-    [-0.6, 0.6].map((k) => [FIG.fill(FIG.circle(k * L, -r, r), '#2b2f36'), FIG.fill(FIG.circle(k * L, -r, r * 0.42), '#cfd6dc')]).flat());
-  ctx.restore();
+  const r = 0.019 * S, L = HALF * S;
+  // The card on top blocks the light gate's beam
+  FIG.trolley(ctx, X(x), Y(heightAt(x)) - 2, L, r, { tilt: -slopeAt(x), load: Math.round((state.m - 0.5) / 0.25), slab: 0.0135 * S, card: () => paint(FIG.stroke(FIG.line([L * 0.78, -r * 4.4], [L * 0.78, -r * 6.6]), tone('#3a4148', '#e6ebef'), 4)) });
 }
 
 function drawScene() {
   const k = scene.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const muted = PK.cssVar('--muted'), wood = tone('#b98d62', '#8d6c4d'), deep = tone('#94704f', '#6b523b'), metal = tone('#7d8a94', '#9aa7b0'), e = energies(), held = !sim.going && !sim.done;
-  ctx.fillStyle = tone('#f1f6fa', '#1c262f'); ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = FIG.made().room; ctx.fillRect(0, 0, W, H);
 
   // The track: a flat part, then the ramp
   const left = X(-LONGEST - HALF - 0.05), right = X(FLAT + RAMP);
@@ -103,7 +98,7 @@ function drawScene() {
 
   // How far the spring is stretched: a ruler in centimetres
   const ry = track + 19;
-  paint(FIG.fill(FIG.box(X(-LONGEST) - 9, ry, LONGEST * S + 18, 32, 3), tone('#fff3c4', '#d8c98f')));
+  FIG.rule(ctx, X(-LONGEST) - 9, ry, LONGEST * S + 18, 32);
   for (let c = 0; c <= LONGEST * 100; c++) {
     const x = X(-c / 100), five = c % 5 === 0;
     ctx.strokeStyle = '#4a4030'; ctx.lineWidth = five ? 1.8 : 1; ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + (five ? 11 : 6)); ctx.stroke();
@@ -122,11 +117,8 @@ function drawScene() {
 
   // Light gate, with its reading above it
   const gx = X(GATE) + HALF * S * 0.78, gy = track - 0.165 * S;
-  paint(FIG.fill(FIG.box(gx - 11, gy, 22, 0.05 * S, 4), tone('#3a4148', '#c2ccd3')), FIG.stroke(FIG.line([gx + 16, gy + 6], [gx + 16, track]), metal, 4), FIG.stroke(FIG.line([gx, gy + 6], [gx + 16, gy + 6]), metal, 4));
-  const blocked = Math.abs(sim.x - GATE) < 0.012 && sim.going;
-  ctx.strokeStyle = blocked ? 'rgba(229, 57, 53, .25)' : '#e53935'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(gx, gy + 0.05 * S); ctx.lineTo(gx, track - 0.05 * S); ctx.stroke(); ctx.setLineDash([]);
-  paint(FIG.fill(FIG.box(gx - 48, gy - 40, 96, 32, 6), '#2b343b'), FIG.fill(FIG.box(gx - 42, gy - 34, 84, 20, 3), '#cfe3c4'));
-  words(sim.gate === null ? '-.-- m/s' : `${sim.gate.toFixed(2)} m/s`, gx, gy - 24, { s: 15, col: '#1c2a1c', halo: false });
+  FIG.gate(ctx, gx, gy, track, { blocked: Math.abs(sim.x - GATE) < 0.012 && sim.going, to: track - 0.05 * S, h: 0.05 * S });
+  FIG.readout(ctx, gx - 48, gy - 40, 96, 32, sim.gate === null ? '-.-- m/s' : `${sim.gate.toFixed(2)} m/s`, 15);
   words('light gate', gx, gy - 52, { s: 13, col: muted });
 
   // The post holding the spring, which is beside the track so that the trolley can pass it

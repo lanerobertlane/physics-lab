@@ -230,13 +230,8 @@ function drawRuler(font) {
   ctx.save();
   ctx.translate(r.x * PX_PER_CM, r.y * PX_PER_CM);
   if (r.vertical) ctx.rotate(Math.PI / 2);
-  ctx.fillStyle = 'rgba(255, 236, 140, 0.88)';
-  ctx.strokeStyle = '#7a6a1f';
-  ctx.lineWidth = 1.5;
-  ctx.fillRect(0, 0, L, T);
-  ctx.strokeRect(0, 0, L, T);
-  ctx.strokeStyle = '#222';
-  ctx.fillStyle = '#222';
+  ctx.globalAlpha = 0.9; FIG.rule(ctx, 0, 0, L, T); ctx.globalAlpha = 1;
+  ctx.strokeStyle = ctx.fillStyle = FIG.made().ruleInk;
   ctx.font = `700 13px ${font}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';

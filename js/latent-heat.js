@@ -60,36 +60,15 @@ function sizeAll() {
   drawGraph();
 }
 
-function display(x, y, w, h, t, s = 16) {
-  paint(FIG.fill(FIG.box(x, y, w, h, 3), '#cfe3c4'));
-  words(t, x + w - 8, y + h / 2 + 1, { a: 'right', s, col: '#1c2a1c', halo: false });
-}
 // The power supply and joulemeter, with wires to the heater
 function joulemeter(r, hx, hy, base) {
-  const x = 18, w = 168, h = 74, y = base - h - 8, up = (v) => Math.max(6, hy - v), wire = tone('#c62828', '#ff8a80'), back = tone('#37474f', '#b0bec5');
-  paint(FIG.stroke(`M${x + w - 34} ${y}C${x + w - 34} ${up(90)} ${hx - 60} ${up(50)} ${hx - 3} ${hy}`, wire, 3), FIG.stroke(`M${x + w - 18} ${y}C${x + w - 18} ${up(66)} ${hx - 44} ${up(32)} ${hx + 3} ${hy}`, back, 3),
-    FIG.fill(FIG.box(x, y, w, h, 7), tone('#39414d', '#4a5563')), FIG.fill(FIG.box(x + 6, base - 8, 18, 8), '#22272e'), FIG.fill(FIG.box(x + w - 24, base - 8, 18, 8), '#22272e'));
-  display(x + 12, y + 12, w - 24, 30, `${PK.big(Math.round(r.E))} J`, 18);
-  words(`joulemeter · ${state.power[state.tab]} W`, x + w / 2, y + 58, { s: 13, col: '#ffffff', halo: false });
+  const x = 18, w = 168, y = base - 82, up = (v) => Math.max(6, hy - v), wire = tone('#c62828', '#ff8a80'), back = FIG.made().lead;
+  paint(FIG.stroke(`M${x + w - 34} ${y}C${x + w - 34} ${up(90)} ${hx - 60} ${up(50)} ${hx - 3} ${hy}`, wire, 3), FIG.stroke(`M${x + w - 18} ${y}C${x + w - 18} ${up(66)} ${hx - 44} ${up(32)} ${hx + 3} ${hy}`, back, 3));
+  FIG.supply(ctx, x, base, w, `${PK.big(Math.round(r.E))} J`, `joulemeter · ${state.power[state.tab]} W`);
   const m = Math.floor(r.t / 60), s = Math.floor(r.t % 60);
   words(`time: ${m} min ${String(s).padStart(2, '0')} s`, x, y - 14, { a: 'left', s: 14, col: PK.cssVar('--muted') });
 }
-function balance(cx, base, w, reading) {
-  const h = 32 * K;
-  paint(FIG.fill(FIG.box(cx - w / 2, base - h, w, h, 5), tone('#8b99a4', '#5d6b76')), FIG.fill(FIG.box(cx - w / 2 + 6, base - h - 5, w - 12, 7, 3), tone('#c3ccd3', '#8a97a1')));
-  display(cx - 46, base - h + 5, 92, h - 10, `${reading} g`, 16);
-  return base - h - 5;
-}
-function beaker(cx, floor, w, h, fillTo, water) {
-  const L = cx - w / 2, R = cx + w / 2;
-  if (fillTo < floor) { ctx.fillStyle = water; ctx.fillRect(L, fillTo, w, floor - fillTo); ctx.strokeStyle = tone('#3c86bd', '#8cc4ee'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, fillTo); ctx.lineTo(R, fillTo); ctx.stroke(); }
-  paint(FIG.stroke(`M${L - 6} ${floor - h}L${L} ${floor - h + 6}L${L} ${floor}L${R} ${floor}L${R} ${floor - h}`, tone('#90a4b0', '#a9b8c2'), 3));
-}
-function heater(x, top, bottom, on) {
-  const w = 13 * K;
-  if (on) { const g = ctx.createRadialGradient(x, bottom - 24, 4, x, bottom - 24, 46 * K); g.addColorStop(0, 'rgba(255, 120, 40, .5)'); g.addColorStop(1, 'rgba(255, 120, 40, 0)'); ctx.fillStyle = g; ctx.fillRect(x - 60 * K, bottom - 24 - 50 * K, 120 * K, 100 * K); }
-  paint(FIG.fill(FIG.box(x - w / 2, top, w, bottom - top, 5), on ? '#ff7043' : tone('#6b7680', '#8a97a1')), FIG.fill(FIG.box(x - w * 0.85, top - 6, w * 1.7, 13, 4), '#2b2f36'));
-}
+const balance = (cx, base, w, reading) => FIG.balance(ctx, cx, base, w, `${reading} g`, K);
 
 // Lumps of ice packed in a funnel. Each has a place, so the same ones disappear from the top as it melts.
 const LUMPS = (() => {
@@ -98,12 +77,11 @@ const LUMPS = (() => {
   return out;
 })();
 function funnel(cx, base, r, heated) {
-  const top = base - 210 * K, wide = 62 * K, deep = 78 * K, stem = 6 * K, left = (ICE - (heated ? r.a : r.b)) / ICE, level = Math.sqrt(Math.max(0, left)), metal = tone('#8b99a4', '#71808b'), glass = tone('#90a4b0', '#a9b8c2'), sx = cx + 96 * K;
-  // Clamp stand
-  paint(FIG.fill(FIG.box(sx - 46 * K, base - 7, 62 * K, 7, 2), metal), FIG.fill(FIG.box(sx - 3, top - 26 * K, 6, base - top + 26 * K, 2), metal), FIG.fill(FIG.box(cx + wide * 0.8, top + 13 * K, sx - cx - wide * 0.8 + 8, 7, 3), metal));
+  const top = base - 210 * K, wide = 62 * K, deep = 78 * K, stem = 6 * K, left = (ICE - (heated ? r.a : r.b)) / ICE, level = Math.sqrt(Math.max(0, left)), glass = FIG.made().glass, sx = cx + 96 * K;
+  FIG.stand(ctx, sx, base, top - 26 * K, -44 * K, 18 * K); FIG.clamp(ctx, sx, top + 16 * K, cx + wide * 0.8, 0.9, 0);
   // Beaker of meltwater on its balance
   const floor = balance(cx, base, 132 * K, g1(heated ? r.a : r.b)), got = heated ? r.a : r.b;
-  beaker(cx, floor, 80 * K, 70 * K, floor - (got / 260) * 70 * K, tone('rgba(86, 164, 226, .55)', 'rgba(78, 146, 204, .6)'));
+  FIG.beaker(ctx, cx, floor, 80 * K, 70 * K, floor - (got / 260) * 70 * K);
   if (r.on || got > 0) {
     // Drips: quicker in the heated funnel
     const surface = floor - (got / 260) * 70 * K, from = top + deep + 22 * K, beat = heated ? 0.55 : 2.6, u = ((performance.now() / 1000) % beat) / 0.5;
@@ -117,7 +95,7 @@ function funnel(cx, base, r, heated) {
     paint(lump(x, y, s, q));
   }
   ctx.restore();
-  if (heated) heater(cx, top - 38 * K, top + 48 * K, r.on);
+  if (heated) FIG.heater(ctx, cx, top - 38 * K, top + 48 * K, 13 * K, r.on);
   paint(FIG.stroke(FIG.line([cx - wide, top], [cx - stem, top + deep], [cx - stem, top + deep + 20 * K]), glass, 3), FIG.stroke(FIG.line([cx + wide, top], [cx + stem, top + deep], [cx + stem, top + deep + 20 * K]), glass, 3));
   words(heated ? 'heater' : 'control: no heater', cx, base + 17, { s: 14 });
   return [cx, top - 44 * K];
@@ -133,8 +111,8 @@ function drawMelt(r, base) {
 }
 // z makes it bigger. says is written above it: whether the temperature is changing
 function thermometer(x, y, px, py, T, says, z = 1) {
-  paint(FIG.stroke(`M${x + 8} ${y + 14}Q${px + 14} ${y - 14} ${px} ${py}`, tone('#5d6b76', '#a9b4bd'), 3), FIG.fill(FIG.circle(px, py, 4), '#c62828'), FIG.fill(FIG.box(x, y, 78 * z, 32 * z, 6), '#2b343b'));
-  display(x + 6 * z, y + 6 * z, 66 * z, 20 * z, `${String(Math.round(T) || 0).replace('-', '−')} °C`, 15 * z);
+  FIG.probe(ctx, `M${x + 8} ${y + 14}Q${px + 14} ${y - 14} ${px} ${py}`, px, py);
+  FIG.readout(ctx, x, y, 78 * z, 32 * z, `${String(Math.round(T) || 0).replace('-', '−')} °C`, 15 * z);
   if (says) words(says, x + 39 * z, y - 13, { s: 15, col: says === 'rising' ? undefined : PK.cssVar('--f4') });
 }
 // Bubbles rising through boiling water from x, and steam above it
@@ -162,7 +140,7 @@ function drawCurveScene(r, base) {
   // The water comes up through the ice as it melts, then the ice that's left floats, with most of it under the
   // water. The level stays the same from then on, because floating ice makes room for the water it melts into.
   const thick = 1 - h.melted, rise = 0.66 * Math.min(1, h.melted / 0.22) * (1 - h.gone), under = Math.max(thick, rise + 0.15 * thick) - thick, level = floor - full * rise;
-  beaker(cx, floor, w, tall, level, tone('rgba(86, 164, 226, .5)', 'rgba(78, 146, 204, .6)'));
+  FIG.beaker(ctx, cx, floor, w, tall, level);
   if (h.i < 2) for (const q of CUBES) {
     const s = 13.5 * K * q.r * Math.min(1, (q.at - h.melted) / 0.12);
     if (s > 1) paint(lump(cx + q.x * (w / 2 - 14 * K), floor - full * (under + thick * q.y), s, q));
@@ -176,14 +154,11 @@ function drawBoil(r, base) {
   const cx = Math.max(400, W * 0.5), w = 150 * K, h = 150 * K, now = performance.now() / 1000;
   const floor = balance(cx, base, 210 * K, g1(GLASS + WATER - r.a)), level = floor - ((WATER - r.a) / 560) * h, top = floor - h;
   if (state.insulated) {
-    paint(FIG.fill(FIG.box(cx - w / 2 - 17, top + 16, w + 34, h - 16, 7), tone('#f2e6c9', '#8f805c')));
-    ctx.strokeStyle = tone('#d8c79c', '#a99a72'); ctx.lineWidth = 2;
-    for (let i = 0; i * 15 < h - 30; i++) for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + s * (w / 2 + 9), top + 28 + i * 15, 5, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.fillStyle = tone('#f1f6fa', '#1c262f'); ctx.fillRect(cx - w / 2, top, w, h);
+    FIG.jacket(ctx, cx, top + 16, floor, w, 17, FIG.made().room);
   }
   joulemeter(r, cx - 30 * K, top - 32 * K, base);
-  beaker(cx, floor, w, h, level, tone('rgba(86, 164, 226, .5)', 'rgba(78, 146, 204, .6)'));
-  heater(cx - 30 * K, top - 26 * K, floor - 26 * K, r.on);
+  FIG.beaker(ctx, cx, floor, w, h, level);
+  FIG.heater(ctx, cx - 30 * K, top - 26 * K, floor - 26 * K, 13 * K, r.on);
   if (r.on) {
     bubbles(cx - 30 * K, cx, w, level, floor);
     if (!state.insulated) { ctx.strokeStyle = PK.cssVar('--f4'); ctx.lineWidth = 3; for (const s of [-1, 1]) for (const q of [0.45, 0.7]) { ctx.beginPath(); for (let i = 0; i <= 34; i++) { const x = cx + s * (w / 2 + 12 + i), y = top + h * q + Math.sin(i * 0.5 - now * 6) * 4; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); } words('energy to the room', cx + w / 2 + 52, top + h * 0.58, { a: 'left', s: 13, col: PK.cssVar('--f4') }); }
@@ -195,9 +170,7 @@ function drawBoil(r, base) {
 function drawScene() {
   const k = scene.width / W, base = H - 34;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  ctx.fillStyle = tone('#f1f6fa', '#1c262f'); ctx.fillRect(0, 0, W, base);
-  ctx.fillStyle = PK.cssVar('--surface-2'); ctx.fillRect(0, base, W, H - base);
-  ctx.fillStyle = tone('#b98d62', '#8d6c4d'); ctx.fillRect(0, base, W, 5);
+  FIG.room(ctx, W, H, base);
   if (curving()) drawCurveScene(run(), base); else if (melting()) drawMelt(run(), base); else drawBoil(run(), base);
 }
 

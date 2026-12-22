@@ -52,22 +52,23 @@ function drawRoad() {
   const W = 800, H = 230, k = road.width / W;
   rctx.setTransform(k, 0, 0, k, 0, 0);
   const font = PK.cssVar('--font-body') || 'sans-serif';
-  rctx.fillStyle = '#9ccc65'; rctx.fillRect(0, 0, W, H);
-  rctx.fillStyle = '#4a4f57'; rctx.fillRect(0, 90, W, 70);
+  const C = FIG.land(), ink = PK.cssVar('--text');
+  FIG.country(rctx, W, 90, { trees: 0, hills: 44 }); FIG.road(rctx, W, 90, 160, { every: 0 });
+  rctx.fillStyle = C.grass; rctx.fillRect(0, 160, W, H - 160);
   // Scale the road so this stop fits, in steps of 50 m
   const maxStop = Math.max(100, Math.ceil((thinking() + braking()) / 50) * 50);
   const tick = maxStop > 300 ? 100 : 50;
   const ppm = 700 / maxStop, x0 = 60;
-  rctx.fillStyle = '#fff';
+  rctx.fillStyle = C.line;
   for (let m = 0; m <= maxStop; m += 10) rctx.fillRect(x0 + m * ppm - 6, 123, 12, 3);
-  rctx.fillStyle = '#1b1f2a'; rctx.font = `600 13px ${font}`; rctx.textAlign = 'center'; rctx.textBaseline = 'top';
+  rctx.fillStyle = ink; rctx.font = `600 13px ${font}`; rctx.textAlign = 'center'; rctx.textBaseline = 'top';
   for (let m = 0; m <= maxStop; m += tick) rctx.fillText(`${m} m`, x0 + m * ppm, 166);
 
   // Thinking and braking bars
   const tx = x0 + thinking() * ppm, bx = x0 + (thinking() + braking()) * ppm;
   rctx.fillStyle = '#ffb300'; rctx.fillRect(x0, 60, tx - x0, 18);
   rctx.fillStyle = '#e53935'; rctx.fillRect(tx, 60, bx - tx, 18);
-  rctx.fillStyle = '#1b1f2a'; rctx.font = `700 13px ${font}`; rctx.textBaseline = 'bottom'; rctx.textAlign = 'left';
+  rctx.fillStyle = ink; rctx.font = `700 13px ${font}`; rctx.textBaseline = 'bottom'; rctx.textAlign = 'left';
   const thinks = `thinking ${PK.ansText(thinking().toFixed(0))} m`, brakes = `braking ${braking().toFixed(0)} m`;
   rctx.fillText(thinks, x0, 56);
   rctx.fillText(brakes, Math.max(x0 + rctx.measureText(thinks).width + 14, Math.min(W - 6, bx) - rctx.measureText(brakes).width), 56);   // never on top of each other
@@ -80,7 +81,7 @@ function drawRoad() {
   const cx = x0 + state.x * ppm, k0 = 0.27;   // cx is the front of the car
   FIG.car(rctx, cx - 108 * k0, 144, { k: k0, spin: (state.x * ppm) / (21 * k0), brake: state.phase === 'braking' || state.phase === 'stopped', dark: PK.isDark() });
   const label = { ready: 'Press Hazard!', thinking: 'Driver reacting… (thinking distance)', braking: 'Braking… (braking distance)', stopped: 'Stopped' }[state.phase];
-  rctx.fillStyle = '#1b1f2a'; rctx.font = `700 15px ${font}`; rctx.textAlign = 'left'; rctx.textBaseline = 'top';
+  rctx.fillStyle = ink; rctx.font = `700 15px ${font}`; rctx.textAlign = 'left'; rctx.textBaseline = 'top';
   rctx.fillText(label, 12, 10);
 }
 

@@ -22,7 +22,7 @@ const val = PK.num;
 const state = { tab: 'lever', xP: 0.6, xL: 0.2, xE: 1.8, angle: -0.06, lockScale: null, phi: 0, spinning: true };
 
 function colours() {
-  return { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
+  return { surface: FIG.made().room, text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
 }
 
 function arrowLine(x0, y0, x1, y1, colour, width = 4) {
@@ -108,8 +108,7 @@ function drawLever(dt, c) {
   ctx.fillStyle = c.text; ctx.beginPath(); ctx.arc(x0, PY, 6, 0, Math.PI * 2); ctx.fill();
 
   // Load: a box on the bar, with its weight acting down
-  ctx.fillStyle = '#6b7380'; ctx.strokeStyle = c.text; ctx.lineWidth = 1.5;
-  ctx.fillRect(pL.x - bw / 2, pL.y - 9 - bh, bw, bh); ctx.strokeRect(pL.x - bw / 2, pL.y - 9 - bh, bw, bh);
+  FIG.load(ctx, pL.x, pL.y - 9 - bh, bw, bh);
   ctx.fillStyle = '#fff'; ctx.font = `800 15px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(`${fmt(l.L, 1)} N`, pL.x, pL.y - 9 - bh * 0.76);
   // The weight acts at the centre of mass: the middle of the box

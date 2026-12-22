@@ -27,7 +27,7 @@ function colours() {
 function tag(c, text, x, y, col, align = 'center', size = 13, weight = 800, halo = c.surface) {
   ctx.font = `${weight} ${size}px ${c.font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   if (halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = halo; ctx.strokeText(text, x, y); }
-  ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
+  ctx.fillStyle = halo ? FIG.ink(col, halo) : col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
 }
 const rayLine = (x1, y1, x2, y2, col, w = 1.8, a = 1) => { ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.globalAlpha = 1; ctx.lineWidth = 1; };
 // A candle with its base at (x, AX + 60) and its flame tip at (x, AX − 60). s < 0 draws it upside down.
@@ -128,7 +128,7 @@ function drawEye(c) {
     tag(c, 'book, close up', bxp, AX + 70, c.text, 'center', 13);
     src = () => [bxp, AX - 50];
   } else {
-    ctx.fillStyle = '#6d4c41'; ctx.fillRect(36, AX - 6, 6, 24); ctx.fillStyle = '#43a047'; ctx.beginPath(); ctx.arc(39, AX - 16, 14, 0, Math.PI * 2); ctx.fill();
+    FIG.paint(ctx, FIG.tree(39, AX + 18, 0.54, PK.isDark()));
     tag(c, 'tree, far away', 10, AX + 34, c.text, 'left', 13);
     src = (hy) => [70, hy - 0.08 * (LENS - 70)];
   }
@@ -157,7 +157,7 @@ function drawEye(c) {
     ctx.globalAlpha = a;
     const cx = bx + bw / 2 + dx, cy = by + bh / 2 + dy;
     if (o.near) { ctx.fillStyle = '#5c6bc0'; ctx.fillRect(cx - 10, cy - 34, 20, 68); ctx.fillStyle = '#fff'; for (let k = 0; k < 5; k++) ctx.fillRect(cx - 6, cy + 26 - k * 13, 12, 2); }
-    else { ctx.fillStyle = '#6d4c41'; ctx.fillRect(cx - 4, cy - 28, 8, 26); ctx.fillStyle = '#43a047'; ctx.beginPath(); ctx.arc(cx, cy + 12, 22, 0, Math.PI * 2); ctx.fill(); }
+    else { ctx.save(); ctx.translate(cx, cy - 34); ctx.scale(1, -1); FIG.paint(ctx, FIG.tree(0, 0, 0.78).map((q) => ({ ...q, op: a }))); ctx.restore(); }
     ctx.globalAlpha = 1;
   }, alpha);
   ctx.restore();

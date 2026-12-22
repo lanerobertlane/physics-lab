@@ -26,15 +26,15 @@ const SHOWN = ['mass'];
 const state = { tab: START };
 const pressed = (id) => document.querySelector(`#${id} [aria-pressed="true"]`).dataset.v;
 const spaced = (n) => { const s = String(Math.round(n)); return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s; };
-const COL = { push: '#1e88e5', friction: '#e53935', weight: '#2e7d32', normal: '#8e24aa' };
+const COL = { get push() { return FIG.forces().push; }, get friction() { return FIG.forces().drag; }, get weight() { return FIG.forces().weight; }, get normal() { return FIG.forces().normal; } };
 
 function colours() {
-  return { surface: PK.cssVar('--surface'), surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), border: PK.cssVar('--border'), font: PK.cssVar('--font-body') || 'sans-serif' };
+  return { surface: FIG.made().room, surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), border: PK.cssVar('--border'), font: PK.cssVar('--font-body') || 'sans-serif' };
 }
 function tag(c, text, x, y, col, align = 'center', size = 14, weight = 700, halo = c.surface) {
   ctx.font = `${weight} ${size}px ${c.font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   if (halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = halo; ctx.strokeText(text, x, y); }
-  ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
+  ctx.fillStyle = halo ? FIG.ink(col, halo) : col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
 }
 // A force arrow from (x, y), dx and dy long, with a label beside its tip
 function forceArrow(c, x, y, dx, dy, col, label, halo) {
@@ -69,10 +69,10 @@ function ruler(c, camX, ppm, y, ink) {
 
 // ---------- Keep moving ----------
 const SURF = {
-  carpet: { name: 'carpet', mu: 0.35, floor: '#b5736a', dark: '#8d5149' },
-  wood: { name: 'a wooden floor', mu: 0.15, floor: '#d2a36c', dark: '#a87b47' },
-  ice: { name: 'ice', mu: 0.02, floor: '#d6eef8', dark: '#9cc9dd' },
-  space: { name: 'deep space', mu: 0, floor: null },
+  carpet: { name: 'carpet', mu: 0.35 },
+  wood: { name: 'a wooden floor', mu: 0.15 },
+  ice: { name: 'ice', mu: 0.02 },
+  space: { name: 'deep space', mu: 0 },
 };
 const BOX = { m: 2, w: 0.5, h: 0.34 };
 const PPM = 100, FLOOR = 280;
@@ -107,18 +107,18 @@ function setStatus() {
   if (s !== mv.status) { mv.status = s; if (state.tab === 'move') render(); }
 }
 function drawMove(c) {
-  const sf = SURF[pressed('surface')], inSpace = !sf.floor, ink = inSpace ? '#cfd8dc' : c.text;
+  const sf = SURF[pressed('surface')], [floor, dark] = FIG.floors()[pressed('surface')] || [], inSpace = !floor, ink = inSpace ? '#cfd8dc' : c.text;
   if (inSpace) space();
   else {
     ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = sf.floor; ctx.fillRect(0, FLOOR, W, H - FLOOR);
+    ctx.fillStyle = floor; ctx.fillRect(0, FLOOR, W, H - FLOOR);
     // Texture that moves with the floor, so you can see the box move past it
-    ctx.strokeStyle = sf.dark; ctx.lineWidth = 1;
+    ctx.strokeStyle = dark; ctx.lineWidth = 1;
     const step = pressed('surface') === 'wood' ? 1 : 0.25;
     for (let m = Math.floor(mv.camX / step) * step; m < mv.camX + W / PPM + step; m += step) {
       const x = (m - mv.camX) * PPM;
       if (pressed('surface') === 'wood') { ctx.beginPath(); ctx.moveTo(x, FLOOR); ctx.lineTo(x, H); ctx.stroke(); }
-      else if (pressed('surface') === 'carpet') { for (let y = FLOOR + 40; y < H; y += 10) { ctx.fillStyle = sf.dark; ctx.fillRect(x + ((y / 10) % 2) * 12, y, 2, 2); } }
+      else if (pressed('surface') === 'carpet') { for (let y = FLOOR + 40; y < H; y += 10) { ctx.fillStyle = dark; ctx.fillRect(x + ((y / 10) % 2) * 12, y, 2, 2); } }
       else { ctx.beginPath(); ctx.moveTo(x, FLOOR + 44); ctx.lineTo(x + 14, FLOOR + 40); ctx.stroke(); }
     }
   }
@@ -134,20 +134,18 @@ function drawMove(c) {
     mv.graph.forEach((p, i) => { const x = gx + (p.t / tMax) * gw, y = gy + gh - (Math.min(p.v, vMax) / vMax) * gh; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
     ctx.stroke(); ctx.lineWidth = 1;
   }
-  ruler(c, mv.camX, PPM, FLOOR, inSpace ? ink : '#3b2f2a');
+  ruler(c, mv.camX, PPM, FLOOR, inSpace ? ink : FIG.tone('#3b2f2a', '#e6dcd4'));
   if (inSpace) { ctx.strokeStyle = 'rgba(207, 216, 220, .5)'; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(0, FLOOR); ctx.lineTo(W, FLOOR); ctx.stroke(); ctx.setLineDash([]); }
   // Where the box was every half second
   ctx.fillStyle = inSpace ? '#ffd54f' : '#1e88e5';
   for (const m of mv.marks) { const x = (m - mv.camX) * PPM; ctx.beginPath(); ctx.moveTo(x, FLOOR - 1); ctx.lineTo(x - 5, FLOOR - 9); ctx.lineTo(x + 5, FLOOR - 9); ctx.closePath(); ctx.fill(); }
   // The box (it floats just above the line in space)
   const bx = (mv.x - mv.camX) * PPM, bw = BOX.w * PPM, bh = BOX.h * PPM, by = FLOOR - bh - (inSpace ? 26 : 0);
-  ctx.fillStyle = '#ef8a3a'; ctx.fillRect(bx - bw / 2, by, bw, bh);
-  ctx.strokeStyle = '#a5531a'; ctx.lineWidth = 2; ctx.strokeRect(bx - bw / 2, by, bw, bh); ctx.lineWidth = 1;
-  tag(c, '2 kg', bx, by + bh / 2, '#fff', 'center', 14, 800, null);
+  FIG.crate(ctx, bx, by + bh, bw, bh, '2 kg');
   if ($('forces').checked) {
     const halo = inSpace ? '#0b1020' : c.surface;
     if (!inSpace) {
-      forceArrow(c, bx, by + bh, 0, 62, COL.weight, 'weight 20 N', sf.floor);
+      forceArrow(c, bx, by + bh, 0, 62, COL.weight, 'weight 20 N', floor);
       forceArrow(c, bx, by, 0, -62, COL.normal, 'normal contact force 20 N', halo);
       if (mv.v !== 0 && !mv.held) forceArrow(c, bx - Math.sign(mv.v) * bw / 2, by + bh - 6, -Math.sign(mv.v) * Math.max(12, friction() * 6), 0, COL.friction, `friction ${friction().toFixed(1)} N`, halo);
     } else tag(c, 'no forces act on it', bx, by - 22, '#ffd54f', 'center', 13, 800, halo);
@@ -229,7 +227,7 @@ function drawCoin(c) {
 const OBJ = {
   ball: { name: 'football', m: 0.45, shape: 'ball', r: 0.11, col: '#eceff1' },
   bowl: { name: 'bowling ball', m: 6, shape: 'ball', r: 0.11, col: '#37474f' },
-  books: { name: 'box of books', m: 20, shape: 'box', w: 0.5, h: 0.36, col: '#ef8a3a' },
+  books: { name: 'box of books', m: 20, shape: 'box', w: 0.5, h: 0.36 },
   car: { name: 'small car', m: 1000, shape: 'car', w: 3.6 },
 };
 const PLACE = { earth: { name: 'on Earth', g: 9.8 }, moon: { name: 'on the Moon', g: 1.6 }, space: { name: 'in deep space', g: 0 } };
@@ -249,21 +247,21 @@ function stepMass(dt) {
 }
 function drawMass(c) {
   const pl = pressed('place'), o = OBJ[pressed('obj')], inSpace = pl === 'space', ink = inSpace ? '#cfd8dc' : c.text, halo = inSpace ? '#0b1020' : c.surface;
-  const floor = pl === 'moon' ? '#b0b0b0' : '#d6eef8';
+  const floor = pl === 'moon' ? FIG.tone('#b0b0b0', '#5a6066') : FIG.floors().ice[0];
   if (inSpace) space();
   else {
     ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = floor; ctx.fillRect(0, FLOOR3, W, H - FLOOR3);
   }
-  ruler(c, im.camX, PPM3, H - 38, inSpace ? ink : '#37474f');   // along the front edge, below the weight arrow
+  ruler(c, im.camX, PPM3, H - 38, inSpace ? ink : FIG.tone('#37474f', '#cfd8dc'));   // along the front edge, below the weight arrow
   const x = (im.x - im.camX) * PPM3, lift = inSpace ? 30 : 0;
   let top, w, h;
   if (o.shape === 'ball') {
     const r = o.r * PPM3 * 1.6; w = 2 * r; h = 2 * r; top = FLOOR3 - h - lift;
-    ctx.fillStyle = o.col; ctx.strokeStyle = inSpace ? '#b0bec5' : '#263238'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, top + r, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1;
+    if (o.name === 'football') FIG.football(ctx, x, top + r, r, inSpace ? 0 : (im.x * PPM3) / r); else { ctx.fillStyle = o.col; ctx.strokeStyle = inSpace ? '#b0bec5' : '#263238'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, top + r, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1; }
   } else if (o.shape === 'box') {
     w = o.w * PPM3; h = o.h * PPM3; top = FLOOR3 - h - lift;
-    ctx.fillStyle = o.col; ctx.fillRect(x - w / 2, top, w, h); ctx.strokeStyle = '#a5531a'; ctx.lineWidth = 2; ctx.strokeRect(x - w / 2, top, w, h); ctx.lineWidth = 1;
+    FIG.crate(ctx, x, top + h, w, h);
   } else {
     const k = (o.w * PPM3) / 213; w = o.w * PPM3; h = 92 * k; top = FLOOR3 - h - lift;
     FIG.car(ctx, x, FLOOR3 - lift, { k, spin: inSpace ? 0 : (im.x * PPM3) / (21 * k), dark: PK.isDark(), shadow: !inSpace });

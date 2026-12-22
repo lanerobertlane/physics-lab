@@ -181,13 +181,12 @@ const velocityHandle = (id) => ({ x: X0 + (id === 'ua' ? sim.xa : sim.xb) * PPM 
 function drawGlider(x, colour, letter, m, v, c) {
   const px = X0 + x * PPM, w = WID * PPM, top = TRACK_Y - 34;
   // Body: an upside-down V sitting on the track, with a flag
-  ctx.fillStyle = colour; ctx.fillRect(px, top, w, 26);
-  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(px, top + 20, w, 6);
+  FIG.paint(ctx, [FIG.fill(FIG.box(px, top, w, 26, 4), colour), FIG.fill(FIG.box(px, top + 20, w, 6, 2), 'rgba(0, 0, 0, .2)')]);
   ctx.fillStyle = '#fff'; ctx.font = `800 15px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(letter, px + w / 2, top + 11);
   // Mass blocks on top
   const blocks = Math.round(m * 10);
-  for (let i = 0; i < blocks; i++) { ctx.fillStyle = i % 2 ? '#b08d57' : '#c9a66b'; ctx.fillRect(px + 4 + (i % 5) * 10, top - 9 - Math.floor(i / 5) * 9, 9, 8); }
+  for (let i = 0; i < blocks; i++) FIG.mass(ctx, px + 8.5 + (i % 5) * 10, top - 9 - Math.floor(i / 5) * 9, 9, 8.5, i);
   ctx.fillStyle = c.text; ctx.font = `700 12px ${c.font}`; ctx.textBaseline = 'top';
   ctx.fillText(`${m.toFixed(1)} kg`, px + w / 2, TRACK_Y + 26);
   // Velocity arrow
@@ -199,11 +198,12 @@ function drawGlider(x, colour, letter, m, v, c) {
 }
 
 function drawTrack(c) {
-  ctx.fillStyle = '#9aa3ae'; ctx.fillRect(X0 - 10, TRACK_Y - 8, W - 2 * X0 + 20, 16);
-  ctx.fillStyle = '#6d7580';
+  const m = FIG.made();
+  FIG.paint(ctx, [80, W - 92].map((x) => FIG.fill(FIG.box(x, TRACK_Y + 6, 12, 72, 2), m.iron)));
+  FIG.paint(ctx, [FIG.fill(FIG.box(X0 - 10, TRACK_Y - 8, W - 2 * X0 + 20, 16, 3), m.metal)]);
+  ctx.fillStyle = FIG.tone('#56626c', '#5f6c77');
   for (let x = X0; x < W - X0; x += 14) { ctx.beginPath(); ctx.arc(x, TRACK_Y - 1, 1.6, 0, Math.PI * 2); ctx.fill(); }
-  ctx.fillStyle = '#5d6470'; ctx.fillRect(X0 - 22, TRACK_Y - 30, 12, 46); ctx.fillRect(W - X0 + 10, TRACK_Y - 30, 12, 46);
-  ctx.fillRect(80, TRACK_Y + 8, 12, 70); ctx.fillRect(W - 92, TRACK_Y + 8, 12, 70);
+  FIG.paint(ctx, [X0 - 22, W - X0 + 10].map((x) => FIG.fill(FIG.box(x, TRACK_Y - 30, 12, 46, 3), m.iron)));
   ctx.fillStyle = c.muted; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   ctx.fillText('air track (no friction)', 102, TRACK_Y + 52);
 }
@@ -217,10 +217,7 @@ function drawCrash() {
     FIG.fill(FIG.box(0, top, W, H - top), tone('#69737d', '#3f4850')), FIG.fill(FIG.box(0, top, W, 3), tone('#dfe5ea', '#7d8790')));
   ctx.fillStyle = tone('#ffffff', '#aeb7bf'); for (let x = 14; x < W; x += 120) ctx.fillRect(x, roadY + 17, 58, 5);
   // The wall
-  const wh = 134, ww = 56;
-  paint(FIG.fill(FIG.box(wx, roadY - wh, ww, wh + 6, 2), tone('#b5583f', '#8f4735')));
-  ctx.strokeStyle = tone('#d9a795', '#5e2f24'); ctx.lineWidth = 2;
-  for (let i = 1; i * 17 < wh + 6; i++) { const by = roadY - wh + i * 17, bx = wx + (i % 2 ? 18 : 38); ctx.beginPath(); ctx.moveTo(wx, by); ctx.lineTo(wx + ww, by); ctx.moveTo(bx, by - 17); ctx.lineTo(bx, by); ctx.stroke(); }
+  FIG.wall(ctx, wx, roadY + 6, 56, 140);
   // The car. Its front stays against the wall while the rest of it carries on, squashing the front in
   const crush = Math.min(1, crash.squash / 1.2), front = X0 + Math.min(crash.x + CAR_LEN, WALL) * ppm, x = front - (NOSE - crush * PUSHED) * CAR_K, rolled = crash.x + Math.min(crash.squash, 1.2) * 0.4;
   FIG.car(ctx, x, roadY, { k: CAR_K, spin: (rolled * ppm) / (21 * CAR_K), dark, crush });
@@ -237,7 +234,7 @@ function draw() {
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
-  ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = FIG.made().room; ctx.fillRect(0, 0, W, H);
   if (state.tab === 'safety') return drawCrash();
   drawTrack(c);
   const explode = state.tab === 'explode';

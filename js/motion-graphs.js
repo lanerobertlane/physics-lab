@@ -101,19 +101,19 @@ function drawRoad() {
   const k = road.width / W;
   rctx.setTransform(k, 0, 0, k, 0, 0);
   const font = PK.cssVar('--font-body') || 'sans-serif';
-  rctx.fillStyle = '#9ccc65'; rctx.fillRect(0, 0, W, H);
-  rctx.fillStyle = '#4a4f57'; rctx.fillRect(0, 70, W, 60);
   // Distance markers scroll past (1 m = 8 px); the car stays near the middle
-  const ppm = 8, carX = 260;
-  rctx.fillStyle = '#fff'; rctx.font = `700 14px ${font}`; rctx.textAlign = 'center'; rctx.textBaseline = 'top';
+  const ppm = 8, carX = 260, C = FIG.land(), ink = PK.cssVar('--text');
+  FIG.country(rctx, W, 70, { moved: state.d * ppm, trees: 0.42, every: 170, hills: 26 }); FIG.road(rctx, W, 70, 130, { every: 0 });
+  rctx.fillStyle = C.grass; rctx.fillRect(0, 130, W, H - 130);
+  rctx.fillStyle = C.line; rctx.font = `700 14px ${font}`; rctx.textAlign = 'center'; rctx.textBaseline = 'top';
   const first = Math.floor((state.d - carX / ppm) / 10) * 10;
   for (let m = first; m < state.d + (W - carX) / ppm + 10; m += 10) {
     const x = carX + (m - state.d) * ppm;
     rctx.fillRect(x - 12, 98, 24, 4);
-    if (m >= 0 && m % 50 === 0) { rctx.fillStyle = '#222'; rctx.fillText(`${m} m`, x, 132); rctx.fillStyle = '#fff'; }
+    if (m >= 0 && m % 50 === 0) { rctx.fillStyle = ink; rctx.fillText(`${m} m`, x, 132); rctx.fillStyle = C.line; }
   }
   FIG.car(rctx, carX, 124, { k: 0.44, spin: (state.d * ppm) / (21 * 0.44), brake: state.a < 0, dark: PK.isDark() });
-  rctx.fillStyle = '#1b1f2a'; rctx.font = `700 16px ${font}`; rctx.textAlign = 'left'; rctx.textBaseline = 'top';
+  rctx.fillStyle = ink; rctx.font = `700 16px ${font}`; rctx.textAlign = 'left'; rctx.textBaseline = 'top';
   rctx.fillText(`t = ${state.t.toFixed(1)} s    distance = ${state.d.toFixed(1)} m    speed = ${PK.ansText(state.v.toFixed(1))} m/s`, 12, 10);
 }
 

@@ -39,7 +39,7 @@ function colours() {
 function tag(c2, c, text, x, y, col, align = 'center', size = 13, weight = 800) {
   c2.font = `${weight} ${size}px ${c.font}`; c2.textAlign = align; c2.textBaseline = 'middle';
   c2.lineWidth = 4; c2.lineJoin = 'round'; c2.strokeStyle = c.surface; c2.strokeText(text, x, y);
-  c2.fillStyle = col; c2.fillText(text, x, y); c2.lineWidth = 1;
+  c2.fillStyle = FIG.ink(col, c.surface); c2.fillText(text, x, y); c2.lineWidth = 1;
 }
 // The tightest round-numbered axis that fits
 function axis(max, ticks) {
@@ -142,12 +142,12 @@ function drawGas(c) {
   const up = wide ? 32 : 0, k = wide ? Math.min(4, (SW - 380) / 100) : 2, big = wide ? 4 : 0;
   ctx.save(); ctx.translate(0, -up);
   // Bench
-  ctx.fillStyle = c.surface2; ctx.fillRect(0, 270, SW, 30);
-  ctx.strokeStyle = c.art; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 270); ctx.lineTo(SW, 270); ctx.stroke();
+  const M = FIG.made();
+  FIG.room(ctx, SW, SH() + up, 270);
   // The conical flask and what's in it
   const flask = () => { ctx.beginPath(); ctx.moveTo(88, 268); ctx.lineTo(212, 268); ctx.lineTo(166, 150); ctx.lineTo(166, 112); ctx.lineTo(134, 112); ctx.lineTo(134, 150); ctx.closePath(); };
   ctx.save(); flask(); ctx.clip();
-  ctx.fillStyle = gas.reaction === 'mg' ? 'rgba(160, 205, 240, .55)' : 'rgba(190, 220, 245, .55)';
+  ctx.fillStyle = M.water;
   ctx.fillRect(80, 200, 140, 70);
   ctx.restore();
   if (gas.reaction === 'mg') {
@@ -166,17 +166,17 @@ function drawGas(c) {
   }
   ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(80,120,160,.7)';
   for (const b of gas.bubbles) { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-  flask(); ctx.strokeStyle = c.art; ctx.lineWidth = 2.5; ctx.stroke();
+  flask(); ctx.strokeStyle = M.glass; ctx.lineWidth = 3; ctx.stroke();
   // Bung and delivery tube
   ctx.fillStyle = '#5d4037'; ctx.fillRect(128, 100, 44, 16);
-  ctx.strokeStyle = c.art; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+  ctx.strokeStyle = M.glass; ctx.lineWidth = 4; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(150, 100); ctx.lineTo(150, 70); ctx.lineTo(300, 70); ctx.stroke();
   // The gas syringe: 0 to 100 cm³, k px for each cm³
   const x0 = 320, mx = x0 + 50 * k + (wide ? 0 : 10);
-  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(300, 55, 100 * k + 40, 30);
+  ctx.fillStyle = FIG.tone('rgba(255, 255, 255, .7)', 'rgba(255, 255, 255, .12)'); ctx.fillRect(300, 55, 100 * k + 40, 30);
   ctx.fillStyle = 'rgba(160, 205, 240, .5)'; ctx.fillRect(x0, 57, V * k, 26);
-  ctx.strokeStyle = c.art; ctx.lineWidth = 2; ctx.strokeRect(300, 55, 100 * k + 40, 30);
-  ctx.fillStyle = '#5f6770'; ctx.fillRect(x0 + V * k - 3, 55, 6, 30);
+  ctx.strokeStyle = M.glass; ctx.lineWidth = 2; ctx.strokeRect(300, 55, 100 * k + 40, 30);
+  ctx.fillStyle = M.iron; ctx.fillRect(x0 + V * k - 3, 55, 6, 30);
   ctx.fillRect(x0 + V * k, 66, Math.max(0, 100 * k + 58 - V * k), 8);
   ctx.strokeStyle = c.text; ctx.lineWidth = 1;
   for (let v = 0; v <= 100; v += 5) {
@@ -334,7 +334,7 @@ function drawCross(c) {
   ctx.globalAlpha = 1; ctx.lineCap = 'butt';
   ctx.fillStyle = 'rgba(200, 225, 245, .25)'; ctx.beginPath(); ctx.arc(165, 155, 108, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = `rgba(242, 236, 200, ${cloud})`; ctx.beginPath(); ctx.arc(165, 155, 108, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = c.art; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(165, 155, 108, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = FIG.made().glass; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(165, 155, 108, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.arc(165, 155, 30, 0, Math.PI * 2); ctx.stroke();
   const up = wide ? 2 : 0;   // there's room for bigger words beside it on a wide screen
   tag(ctx, c, 'looking down through the flask', 165, 18, c.muted, 'center', 12 + up, 700);
@@ -627,8 +627,9 @@ function draw() {
   const c = colours();
   if (scene.clientWidth) {
     ctx.setTransform(scene.width / SW, 0, 0, scene.width / SW, 0, 0);
-    ctx.fillStyle = c.surface; ctx.fillRect(0, 0, SW, SH());
-    ({ gas: drawGas, cross: drawCross, collide: drawCollide })[state.tab](c);
+    const lab = { ...c, surface: FIG.made().room };
+    ctx.fillStyle = lab.surface; ctx.fillRect(0, 0, SW, SH());
+    ({ gas: drawGas, cross: drawCross, collide: drawCollide })[state.tab](lab);
   }
   if (graph.clientWidth && state.tab !== 'collide') {
     g.setTransform(graph.width / GW, 0, 0, graph.width / GW, 0, 0);

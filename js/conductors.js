@@ -54,46 +54,19 @@ function label(s, x, y, o = {}) {
   c.font = `${o.w || 700} ${o.s || 15}px ${font()}`; c.textAlign = o.a || 'center'; c.textBaseline = o.b || 'middle';
   c.fillStyle = o.col || INK; c.fillText(s, x, y);
 }
-function meter(cx, cy, name, value, unit) {
-  const h = 78;
-  c.fillStyle = '#343a45'; c.beginPath(); c.roundRect(cx - MW / 2, cy - h / 2, MW, h, 9); c.fill();
-  c.fillStyle = '#cfe6c4'; c.fillRect(cx - 60, cy - 30, 120, 40);
-  c.fillStyle = '#17231a'; c.font = `800 26px ui-monospace, Consolas, monospace`; c.textAlign = 'right'; c.textBaseline = 'middle';
-  c.fillText(value, cx + 26, cy - 9);
-  c.font = `800 22px ${font()}`; c.textAlign = 'left'; c.fillText(unit, cx + 30, cy - 9);
-  label(name, cx, cy + 25, { s: 14, col: '#fff' });
-}
+const meter = (cx, cy, name, value, unit) => FIG.meter(c, cx, cy, name, value, unit, MW, false);
 function battery(cx, cy) {
-  const each = 44, n = 2, w = n * each + 24;
-  c.fillStyle = '#4a5260'; c.beginPath(); c.roundRect(cx - w / 2, cy - 28, w, 56, 7); c.fill();
-  for (let i = 0; i < n; i++) {
-    const x = cx - (n * each) / 2 + i * each + 2;
-    c.fillStyle = '#d6a92e'; c.fillRect(x, cy - 16, each - 12, 32);
-    c.fillStyle = '#1b1e24'; c.fillRect(x + (each - 12) * 0.55, cy - 16, (each - 12) * 0.45, 32);
-    c.fillStyle = '#bfc5cf'; c.fillRect(x + each - 12, cy - 6, 5, 12);
-  }
+  const at = FIG.cells(c, cx, cy, 2);
   label('3.0 V', cx, cy - 42, { s: 15, w: 800 });
-  label('−', cx - w / 2 - 12, cy - 16, { s: 22, w: 800 });
-  label('+', cx + w / 2 + 12, cy - 16, { s: 20, w: 800 });
-  return { left: cx - w / 2, right: cx + w / 2 };
+  label('−', at.left - 12, cy - 16, { s: 22, w: 800 });
+  label('+', at.right + 12, cy - 16, { s: 20, w: 800 });
+  return at;
 }
 // A torch lamp in a holder. b is how bright it is, from 0 (off) to 1.
 function lamp(b) {
   const x = LX, gy = TOP - 30;
-  if (b > 0) {
-    const g = c.createRadialGradient(x, gy, 4, x, gy, 30 + 50 * b);
-    g.addColorStop(0, `rgba(255, 214, 90, ${0.7 * b})`); g.addColorStop(1, 'rgba(255, 214, 90, 0)');
-    c.fillStyle = g; c.beginPath(); c.arc(x, gy, 30 + 50 * b, 0, Math.PI * 2); c.fill();
-  }
+  FIG.bulb(c, x, gy, 20, b);
   c.fillStyle = '#4a515c'; c.beginPath(); c.roundRect(x - 26, TOP - 7, 52, 14, 4); c.fill();
-  c.fillStyle = '#b9a46a'; c.fillRect(x - 9, TOP - 15, 18, 9);
-  c.fillStyle = b > 0 ? `rgba(255, 236, 150, ${0.35 + 0.6 * b})` : 'rgba(226, 234, 242, 0.9)';
-  c.beginPath(); c.arc(x, gy, 20, 0, Math.PI * 2); c.fill();
-  c.strokeStyle = '#7c8796'; c.lineWidth = 1.5; c.stroke();
-  c.strokeStyle = b > 0 ? '#ff8a00' : '#5b6370'; c.lineWidth = 1.6;
-  c.beginPath(); c.moveTo(x - 6, TOP - 14); c.lineTo(x - 6, gy + 2);
-  for (let i = 1; i <= 6; i++) c.lineTo(x - 6 + i * 2, gy + 2 + (i % 2 ? -4 : 0));
-  c.lineTo(x + 6, TOP - 14); c.stroke();
   label('Lamp', x, TOP + 22, { s: 14, w: 800 });
 }
 // A crocodile clip whose jaws are at x. dir is +1 when the jaws point right, −1 when they point left.

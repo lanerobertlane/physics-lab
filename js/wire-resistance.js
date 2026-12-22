@@ -94,27 +94,11 @@ function lead(x1, y1, cx1, cy1, cx2, cy2, x2, y2, col) {
   c.strokeStyle = col; c.lineWidth = 3.5; c.lineCap = 'round';
   c.beginPath(); c.moveTo(x1, y1); c.bezierCurveTo(cx1, cy1, cx2, cy2, x2, y2); c.stroke(); c.lineCap = 'butt';
 }
-function meter(cx, cy, name, value, unit) {
-  const w = 132, h = 78;
-  c.fillStyle = '#343a45'; c.beginPath(); c.roundRect(cx - w / 2, cy - h / 2, w, h, 9); c.fill();
-  c.fillStyle = '#cfe6c4'; c.fillRect(cx - 52, cy - 30, 104, 40);
-  c.fillStyle = '#17231a'; c.font = `800 26px ui-monospace, Consolas, monospace`; c.textAlign = 'right'; c.textBaseline = 'middle';
-  c.fillText(value, cx + 26, cy - 9);
-  c.font = `800 22px ${font()}`; c.textAlign = 'left'; c.fillText(unit, cx + 30, cy - 9);
-  label(name, cx, cy + 25, { s: 14, col: '#fff' });
-  for (const [x, col] of [[cx - w / 2, BLACK], [cx + w / 2, RED]]) { c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, cy, 6, 0, Math.PI * 2); c.fill(); c.stroke(); }
-}
+const meter = (cx, cy, name, value, unit) => FIG.meter(c, cx, cy, name, value, unit, 132);
 function battery(cx, cy, n) {
-  const each = 44, w = n * each + 24;
-  c.fillStyle = '#4a5260'; c.beginPath(); c.roundRect(cx - w / 2, cy - 28, w, 56, 7); c.fill();
-  for (let i = 0; i < n; i++) {
-    const x = cx - (n * each) / 2 + i * each + 2;
-    c.fillStyle = '#d6a92e'; c.fillRect(x, cy - 16, each - 12, 32);
-    c.fillStyle = '#1b1e24'; c.fillRect(x + (each - 12) * 0.55, cy - 16, (each - 12) * 0.45, 32);
-    c.fillStyle = '#bfc5cf'; c.fillRect(x + each - 12, cy - 6, 5, 12);
-  }
+  const at = FIG.cells(c, cx, cy, n);
   label(`${(1.5 * n).toFixed(1)} V`, cx, cy + 42, { s: 15, w: 800 });
-  return { left: cx - w / 2, right: cx + w / 2 };
+  return at;
 }
 const SW = { x1: 96, x2: 166, y: 66 };
 function knife(closed) {
@@ -146,10 +130,10 @@ function drawBench(cir, now) {
   const x = clipX(), L = PK.num('len'), n = PK.num('cells');
 
   // The metre ruler
-  c.fillStyle = '#f6e7a3'; c.fillRect(RL - 10, RY, 100 * RP + 20, 34);
-  c.strokeStyle = '#333'; c.lineWidth = 1;
+  FIG.rule(c, RL - 10, RY, 100 * RP + 20, 34);
+  c.strokeStyle = FIG.made().ruleInk; c.lineWidth = 1;
   for (let cm = 0; cm <= 100; cm++) { const tx = RL + cm * RP; c.beginPath(); c.moveTo(tx, RY); c.lineTo(tx, RY + (cm % 10 ? (cm % 5 ? 6 : 10) : 15)); c.stroke(); }
-  for (let cm = 0; cm <= 100; cm += 10) label(String(cm), RL + cm * RP, RY + 25, { s: 14, col: '#222' });
+  for (let cm = 0; cm <= 100; cm += 10) label(String(cm), RL + cm * RP, RY + 25, { s: 14, col: FIG.made().ruleInk });
 
   // The wire on the ruler
   c.strokeStyle = '#8b93a0'; c.lineWidth = 3; c.beginPath(); c.moveTo(RL - 8, WY); c.lineTo(RL + 100 * RP + 8, WY); c.stroke();

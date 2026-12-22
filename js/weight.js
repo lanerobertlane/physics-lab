@@ -18,7 +18,7 @@ const $ = (id) => document.getElementById(id);
 const WORLDS = {
   mercury: { name: 'Mercury', g: 3.7, colour: '#9e958a', sky: '#07080f', ground: '#8c8378', stars: true },
   venus: { name: 'Venus', g: 8.9, colour: '#d9a441', sky: '#e8c47a', ground: '#b8863d' },
-  earth: { name: 'Earth', g: 9.8, colour: '#2e7dd7', sky: '#a8d4ff', ground: '#6aa84f' },
+  earth: { name: 'Earth', g: 9.8, colour: '#2e7dd7', sky: '#cfe6f8', ground: '#9fca85' },
   moon: { name: 'The Moon', g: 1.6, colour: '#7d8a99', sky: '#07080f', ground: '#a3a3a3', stars: true },
   mars: { name: 'Mars', g: 3.7, colour: '#d0603a', sky: '#e7bb96', ground: '#b8552f' },
   jupiter: { name: 'Jupiter', g: 23.1, colour: '#c98a50', sky: '#e2c3a0', ground: '#c47f4a', gas: true },
@@ -86,11 +86,9 @@ function draw(dt) {
   ctx.fillStyle = '#1b1f27'; ctx.fillText(label, 22, 27);
 
   // Clamp stand
-  ctx.fillStyle = '#5d6470'; ctx.fillRect(400, 40, 12, GROUND - 52); ctx.fillRect(340, GROUND - 14, 140, 14);
-  ctx.fillRect(X - 10, 40, 412 - (X - 10), 10);
-  ctx.fillStyle = '#3a3f48'; ctx.fillRect(390, 34, 32, 22);
+  FIG.stand(ctx, 406, GROUND, 26, -66, 74, 1.6); FIG.clamp(ctx, 406, 45, X - 8, 1.6, 0);
   // Hook from the arm
-  ctx.strokeStyle = '#3a3f48'; ctx.lineWidth = 3;
+  ctx.strokeStyle = FIG.made().iron; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(X, 50); ctx.lineTo(X, HOOK_Y - 6); ctx.stroke();
   ctx.beginPath(); ctx.arc(X, HOOK_Y, 6, 0, 7); ctx.stroke();
 
@@ -121,9 +119,7 @@ function draw(dt) {
   if (n) {
     ctx.fillStyle = '#4b525d'; ctx.fillRect(X - 2, hy, 4, 12);
     for (let i = 0; i < n; i++) {
-      const my = hy + 12 + i * 7;
-      ctx.fillStyle = i % 2 ? '#b08d57' : '#c9a66b'; ctx.fillRect(X - 28, my, 56, 6);
-      ctx.strokeStyle = '#6b5532'; ctx.lineWidth = 1; ctx.strokeRect(X - 28, my, 56, 6);
+      FIG.mass(ctx, X, hy + 12 + i * 7, 56, 6, i);
     }
     ctx.font = `700 13px ${font}`; ctx.textAlign = 'right';
     const ty = hy + 12 + n * 3.5;
@@ -132,26 +128,23 @@ function draw(dt) {
     ctx.fillStyle = '#1b1f27'; ctx.fillText(t, X - 40, ty);
   }
   // Tray of 100 g masses to drag onto the hanger
-  for (let i = 0; i < 4; i++) {
-    ctx.fillStyle = i % 2 ? '#b08d57' : '#c9a66b'; ctx.fillRect(TRAY.x - 28, TRAY.y - i * 7, 56, 6);
-    ctx.strokeStyle = '#6b5532'; ctx.lineWidth = 1; ctx.strokeRect(TRAY.x - 28, TRAY.y - i * 7, 56, 6);
-  }
+  for (let i = 0; i < 4; i++) FIG.mass(ctx, TRAY.x, TRAY.y - i * 7, 56, 6, i);
   ctx.font = `700 13px ${font}`; ctx.textAlign = 'center';
   { const t = 'drag on: 100 g', tw = ctx.measureText(t).width + 12; ctx.fillStyle = 'rgba(255, 255, 255, .85)'; roundRect(TRAY.x - tw / 2, TRAY.y - 52, tw, 20, 5); ctx.fill(); ctx.fillStyle = '#1b1f27'; ctx.fillText(t, TRAY.x, TRAY.y - 42); }
-  if (carried && carried.moved) { ctx.fillStyle = '#c9a66b'; ctx.fillRect(carried.x - 28, carried.y - 3, 56, 6); ctx.strokeStyle = '#6b5532'; ctx.strokeRect(carried.x - 28, carried.y - 3, 56, 6); }
+  if (carried && carried.moved) FIG.mass(ctx, carried.x, carried.y - 3, 56, 6);
 
   // Weight arrow
   if (state.grams) {
     // Weight acts at the centre of mass: the middle of the stack
     const ay = hy + 12 + n * 3.5, len = Math.min(GROUND - 6 - ay, 20 + Math.min(1, weight() / 25) * 60);
-    ctx.strokeStyle = ctx.fillStyle = '#e53935'; ctx.lineWidth = 3;
+    ctx.strokeStyle = ctx.fillStyle = FIG.forces(true).weight; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(X, ay); ctx.lineTo(X, ay + len); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(X - 7, ay + len - 8); ctx.lineTo(X, ay + len + 2); ctx.lineTo(X + 7, ay + len - 8); ctx.fill();
     ctx.beginPath(); ctx.arc(X, ay, 4.5, 0, Math.PI * 2); ctx.fill();
     ctx.font = `800 13px ${font}`; ctx.textAlign = 'left';
     const t = 'weight', tw = ctx.measureText(t).width;
     ctx.fillStyle = 'rgba(255, 255, 255, .85)'; roundRect(X + 10, ay + len / 2 - 10, tw + 12, 20, 5); ctx.fill();
-    ctx.fillStyle = '#c62828'; ctx.fillText(t, X + 16, ay + len / 2);
+    ctx.fillStyle = FIG.forces(true).weight; ctx.fillText(t, X + 16, ay + len / 2);
   }
 }
 

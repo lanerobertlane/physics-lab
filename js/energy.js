@@ -208,7 +208,7 @@ function drawScene() {
   const k = canvas.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = colours();
-  ctx.fillStyle = c.surface;
+  ctx.fillStyle = FIG.made().room;
   ctx.fillRect(0, 0, W, H);
 
   if (state.scene === 'ball') {
@@ -330,10 +330,8 @@ function drawCar(c) {
   }
   const hitAt = state.cv * WALL, crush = mode === 'crash' ? Math.max(0, Math.min(1, (sim.d - hitAt) / CRUMPLE)) : 0;
   if (mode === 'crash') {
-    const wx = crush ? x + FRONT - crush * 30 : x + FRONT + (hitAt - sim.d) * K_CAR, wh = 104;
-    paint(FIG.fill(FIG.box(wx, y - wh, 46, wh + 6, 2), tone('#b5583f', '#8f4735')));
-    ctx.strokeStyle = tone('#d9a795', '#5e2f24'); ctx.lineWidth = 2;
-    for (let i = 1; i * 15 < wh + 6; i++) { const by = y - wh + i * 15, bx = wx + (i % 2 ? 15 : 31); ctx.beginPath(); ctx.moveTo(wx, by); ctx.lineTo(wx + 46, by); ctx.moveTo(bx, by - 15); ctx.lineTo(bx, by); ctx.stroke(); }
+    const wx = crush ? x + FRONT - crush * 30 : x + FRONT + (hitAt - sim.d) * K_CAR;
+    FIG.wall(ctx, wx, y + 6, 46, 110, 15);
   }
   const hot = mode === 'up' ? 0 : e.eth / e.e0;
   FIG.car(ctx, x, y, { spin: (Math.min(sim.d, mode === 'crash' ? hitAt : Infinity) * K_CAR) / 21, brake: mode === 'brake' && sim.t > 0 && sim.v > 0, dark, crush });
@@ -401,8 +399,8 @@ function drawKettle(c) {
   // Thermometer with a probe in the water
   const tx = Math.max(16, x - w / 2 - 176), ty = top + h * 0.4, bulb = level + 15;
   ctx.strokeStyle = tone('#5d6b76', '#a9b4bd'); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx + 47, ty + 6); ctx.bezierCurveTo(tx + 47, top - 26, x - w * 0.2, top - 66, x - w * 0.2, top - 10); ctx.lineTo(x - w * 0.2, bulb); ctx.stroke();
-  paint(FIG.fill(FIG.circle(x - w * 0.2, bulb, 5), '#c62828'), FIG.fill(FIG.box(tx, ty, 94, 42, 7), '#2b343b'), FIG.fill(FIG.box(tx + 7, ty + 7, 80, 28, 3), '#cfe3c4'));
-  words(`${Math.round(sim.T)} °C`, tx + 47, ty + 22, { col: '#1c2a1c', s: 18, halo: false });
+  paint(FIG.fill(FIG.circle(x - w * 0.2, bulb, 5), '#c62828'));
+  FIG.readout(ctx, tx, ty, 94, 42, `${Math.round(sim.T)} °C`, 18);
   words(`${state.wm} kg of water`, x, Math.max(level + 32, floor - 28), { s: 14, halo: PK.isDark(), col: tone('#153a57', '#ffffff') });
   if (waiting()) gripRing(x + side(level) - 26, level, tone('#1f6fa8', '#8cc4ee'));
   words(on ? 'transferred by the current' : 'mains socket', Math.min(px0, W - 100), sy - 44, { s: 13 });

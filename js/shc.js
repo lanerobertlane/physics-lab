@@ -43,53 +43,27 @@ function sizeAll() {
 function draw() {
   const k = rig.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
-  ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
-  const m = MATS[state.mat];
-  const bx = 150, by = 150, bw = 220, bh = 190;
+  const m = MATS[state.mat], muted = PK.cssVar('--muted'), say = (...a) => FIG.words(ctx, ...a);
+  const bx = 150, by = 150, bw = 220, bh = 190, base = by + bh, mid = bx + bw / 2, wet = state.mat === 'water', hx = bx + 61, tx = bx + 157;
+  FIG.room(ctx, W, H, base);
+  if (state.insulated) FIG.jacket(ctx, mid, by - 10, base, bw, 22, wet ? FIG.made().room : null);
 
-  if (state.insulated) {
-    ctx.fillStyle = '#f2e6c9';
-    ctx.fillRect(bx - 22, by - 10, bw + 44, bh + 22);
-    ctx.strokeStyle = '#d8c79c'; ctx.lineWidth = 2;
-    for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(bx - 11 + (i % 2) * (bw + 22), by + i * 14, 8, 0, Math.PI * 2); ctx.stroke(); }
-  }
-  // Block (or beaker of water)
+  // The block, with a hole for the heater and one for the thermometer. Water goes in a beaker
   const warm = Math.min(1, (state.temp - ROOM) / 40);
-  ctx.fillStyle = m.col; ctx.fillRect(bx, by, bw, bh);
-  ctx.fillStyle = `rgba(255, 80, 30, ${warm * 0.35})`; ctx.fillRect(bx, by, bw, bh);
-  ctx.strokeStyle = c.text; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
-  ctx.fillStyle = c.text; ctx.font = `700 14px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(`${m.name} · 1 kg`, bx + bw / 2, by + bh - 20);
+  if (wet) FIG.beaker(ctx, mid, base, bw, bh + 4, by + 16);
+  else FIG.paint(ctx, [FIG.fill(FIG.box(bx, by, bw, bh, 4), m.col), FIG.stroke(FIG.box(bx, by, bw, bh, 4), 'rgba(0, 0, 0, .35)', 2), FIG.fill(FIG.box(hx - 13, by, 26, 124, 3), 'rgba(0, 0, 0, .22)'), FIG.fill(FIG.box(tx - 11, by, 22, 130, 11), 'rgba(0, 0, 0, .22)')]);
+  ctx.fillStyle = `rgba(255, 80, 30, ${warm * 0.35})`; ctx.fillRect(bx, wet ? by + 16 : by, bw, wet ? bh - 16 : bh);
+  say(`${m.name} · 1 kg`, mid, base - 20, { s: 14, col: wet ? undefined : '#1c2430', halo: wet });
 
-  // Heater
-  ctx.fillStyle = state.on ? '#ff7043' : '#5d6470';
-  ctx.fillRect(bx + 50, by - 70, 22, 190);
-  if (state.on) { ctx.fillStyle = 'rgba(255,140,60,.35)'; ctx.beginPath(); ctx.arc(bx + 61, by + 80, 40, 0, Math.PI * 2); ctx.fill(); }
-  // Thermometer
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = c.text; ctx.lineWidth = 1.5;
-  ctx.fillRect(bx + 150, by - 110, 14, 220); ctx.strokeRect(bx + 150, by - 110, 14, 220);
-  const fill = Math.min(1, (state.temp - 0) / 100);
-  ctx.fillStyle = '#e53935'; ctx.fillRect(bx + 154, by + 110 - fill * 200, 6, fill * 200);
-  ctx.beginPath(); ctx.arc(bx + 157, by + 116, 10, 0, Math.PI * 2); ctx.fill();
+  // Joulemeter, and its wires to the heater
+  const jx = 520, jw = 220, jy = base - 82, wire = FIG.tone('#c62828', '#ff8a80');
+  FIG.paint(ctx, [FIG.stroke(`M${jx + 40} ${jy}C${jx + 40} 90 ${hx + 130} 16 ${hx + 4} ${by - 72}`, FIG.made().lead, 3), FIG.stroke(`M${jx + 66} ${jy}C${jx + 66} 66 ${hx + 130} -8 ${hx - 4} ${by - 72}`, wire, 3)]);
+  FIG.supply(ctx, jx, base, jw, `${PK.big(Math.round(state.E))} J`, `joulemeter · heater ${P} W (${V} V)`, 22);
+  FIG.heater(ctx, hx, by - 66, by + 120, 20, state.on);
+  FIG.thermometer(ctx, tx, by - 110, by + 116, by + 106 - Math.min(1, state.temp / 100) * 200, 14);
 
-  // Power pack and joulemeter
-  ctx.fillStyle = '#39414d'; ctx.fillRect(500, 70, 240, 110);
-  ctx.fillStyle = '#0d1a0d'; ctx.fillRect(520, 90, 200, 50);
-  ctx.fillStyle = '#7CFC00'; ctx.font = `700 26px ui-monospace, Consolas, monospace`; ctx.textAlign = 'right';
-  ctx.fillText(`${Math.round(state.E)} J`, 710, 116);
-  ctx.fillStyle = '#fff'; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center';
-  ctx.fillText(`joulemeter · heater ${P} W (${V} V)`, 620, 162);
-  ctx.strokeStyle = c.text; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(bx + 61, by - 70); ctx.lineTo(bx + 61, 50); ctx.lineTo(560, 50); ctx.lineTo(560, 70); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(bx + 66, by - 70); ctx.lineTo(bx + 66, 60); ctx.lineTo(600, 60); ctx.lineTo(600, 70); ctx.stroke();
-
-  // Readouts
-  ctx.fillStyle = c.text; ctx.font = `700 18px ${c.font}`; ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`${state.temp.toFixed(1)} °C`, bx + 142, by - 58);   // beside the thermometer, below the heater wires
-  ctx.font = `600 14px ${c.font}`; ctx.fillStyle = c.muted;
-  ctx.fillText(`time: ${Math.floor(state.t / 60)} min ${String(Math.floor(state.t % 60)).padStart(2, '0')} s`, 500, 220);
+  say(`${state.temp.toFixed(1)} °C`, tx + 18, by - 58, { s: 18, a: 'left' });   // beside the thermometer
+  say(`time: ${Math.floor(state.t / 60)} min ${String(Math.floor(state.t % 60)).padStart(2, '0')} s`, jx + jw, jy - 18, { s: 14, a: 'right', col: muted });
 }
 
 // ---------- Panel, results, graph ----------

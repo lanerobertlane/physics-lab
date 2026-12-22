@@ -68,19 +68,14 @@ function draw(dt) {
   const k = rig.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
-  ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
-
-  // Clamp stand
-  ctx.fillStyle = '#5d6470'; ctx.fillRect(60, 20, 12, 520); ctx.fillRect(30, 530, 260, 16); ctx.fillRect(60, 50, 200, 12);
-  ctx.fillStyle = '#3a3f48'; ctx.fillRect(225, 44, 30, 24);
+  FIG.room(ctx, W, H, 544);
+  FIG.stand(ctx, 66, 544, 20, -36, 224, 1.6); FIG.clamp(ctx, 66, 56, 252, 1.5, 18);
 
   // Ruler (its zero is at R0; it moves when the movable ruler is switched on)
   const R0 = TOP + state.rulerCm * PX_CM;
   if (state.moveRuler) { ctx.save(); ctx.shadowColor = 'rgba(0, 0, 0, .25)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 2; }
-  ctx.fillStyle = 'rgba(255, 236, 140, .95)'; ctx.strokeStyle = '#7a6a1f'; ctx.lineWidth = 1.5;
-  ctx.fillRect(RULER_X, R0 - 6, 54, 62 * PX_CM);
+  FIG.rule(ctx, RULER_X, R0 - 6, 54, 62 * PX_CM);
   if (state.moveRuler) ctx.restore();
-  ctx.strokeRect(RULER_X, R0 - 6, 54, 62 * PX_CM);
   ctx.strokeStyle = '#222'; ctx.fillStyle = '#222'; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   for (let mm = 0; mm <= 600; mm++) {
     const y = R0 + (mm / 10) * PX_CM;
@@ -91,7 +86,7 @@ function draw(dt) {
     ctx.beginPath(); ctx.moveTo(RULER_X, y); ctx.lineTo(RULER_X + len, y); ctx.stroke();
     if (mm % 50 === 0) ctx.fillText(mm / 10, RULER_X + 50, y);
   }
-  ctx.textAlign = 'center'; ctx.fillText('cm', RULER_X + 27, R0 - 14);
+  ctx.fillStyle = c.text; ctx.textAlign = 'center'; ctx.fillText('cm', RULER_X + 27, R0 - 14);
   if (state.moveRuler) {
     ctx.fillStyle = c.muted; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'left';
     ctx.fillText('↕ drag the ruler', RULER_X + 60, R0 + 20);
@@ -100,7 +95,7 @@ function draw(dt) {
   // Spring
   const x = 240, y0 = TOP, y1 = TOP + state.y;
   const coils = 18;
-  ctx.strokeStyle = '#8a929f'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.strokeStyle = FIG.made().metal; ctx.lineWidth = 3; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(x, y0);
   const body0 = y0 + 8, body1 = y1 - 8;
   ctx.lineTo(x, body0);
@@ -110,22 +105,17 @@ function draw(dt) {
   ctx.strokeStyle = '#e53935'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(RULER_X + 4, y1); ctx.stroke();
   // Hanger and slotted masses (100 g each)
-  ctx.fillStyle = '#4b525d'; ctx.fillRect(x - 2, y1, 4, 16);
+  ctx.fillStyle = FIG.made().iron; ctx.fillRect(x - 2, y1, 4, 16);
   const n = state.grams / 100;
   for (let i = 0; i < n; i++) {
-    const my = y1 + 16 + i * 12;
-    ctx.fillStyle = i % 2 ? '#b08d57' : '#c9a66b'; ctx.fillRect(x - 30, my, 60, 11);
-    ctx.strokeStyle = '#6b5532'; ctx.lineWidth = 1; ctx.strokeRect(x - 30, my, 60, 11);
+    FIG.mass(ctx, x, y1 + 16 + i * 12, 60, 11, i);
   }
   if (n) { ctx.fillStyle = c.text; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(`${state.grams} g`, x - 38, y1 + 16 + n * 6); }
   // Tray of 100 g masses to drag onto the hanger
-  for (let i = 0; i < 4; i++) {
-    ctx.fillStyle = i % 2 ? '#b08d57' : '#c9a66b'; ctx.fillRect(TRAY.x - 30, TRAY.y - i * 12, 60, 11);
-    ctx.strokeStyle = '#6b5532'; ctx.lineWidth = 1; ctx.strokeRect(TRAY.x - 30, TRAY.y - i * 12, 60, 11);
-  }
+  for (let i = 0; i < 4; i++) FIG.mass(ctx, TRAY.x, TRAY.y + 1 - i * 12, 60, 11, i);
   ctx.fillStyle = c.muted; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
   ctx.fillText('100 g masses', TRAY.x, TRAY.y - 44); ctx.fillText('drag one on', TRAY.x, TRAY.y - 58 - 2);
-  if (carried && carried.moved) { ctx.fillStyle = '#c9a66b'; ctx.fillRect(carried.x - 30, carried.y - 6, 60, 11); ctx.strokeStyle = '#6b5532'; ctx.strokeRect(carried.x - 30, carried.y - 6, 60, 11); }
+  if (carried && carried.moved) FIG.mass(ctx, carried.x, carried.y - 6, 60, 11);
 }
 
 // ---------- Panel, table and graph ----------

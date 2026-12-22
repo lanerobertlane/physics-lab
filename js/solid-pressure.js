@@ -68,11 +68,11 @@ function stiletto(x, y) {
 }
 function drawSnow() {
   c.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0);
-  const g = c.createLinearGradient(0, 0, 0, SNOW_TOP); g.addColorStop(0, '#8fcdf2'); g.addColorStop(1, '#e8f5fd');
+  const g = c.createLinearGradient(0, 0, 0, SNOW_TOP), sky = FIG.land().sky, weight = FIG.forces(true).weight; g.addColorStop(0, sky[0]); g.addColorStop(1, sky[1]);
   c.fillStyle = g; c.fillRect(0, 0, W, SNOW_TOP);
-  c.fillStyle = '#dfe9f1'; c.beginPath(); c.moveTo(0, 150); c.quadraticCurveTo(180, 90, 340, 160); c.quadraticCurveTo(520, 110, 800, 170); c.lineTo(800, SNOW_TOP); c.lineTo(0, SNOW_TOP); c.closePath(); c.fill();
-  c.fillStyle = '#ffffff'; c.fillRect(0, SNOW_TOP, W, SNOW_BOTTOM - SNOW_TOP);   // clears the last frame, inside the hole too
-  c.fillStyle = '#7a5a3c'; c.fillRect(0, SNOW_BOTTOM, W, H - SNOW_BOTTOM);
+  c.fillStyle = FIG.tone('#dfe9f1', '#41566a'); c.beginPath(); c.moveTo(0, 150); c.quadraticCurveTo(180, 90, 340, 160); c.quadraticCurveTo(520, 110, 800, 170); c.lineTo(800, SNOW_TOP); c.lineTo(0, SNOW_TOP); c.closePath(); c.fill();
+  c.fillStyle = FIG.tone('#ffffff', '#c6d3de'); c.fillRect(0, SNOW_TOP, W, SNOW_BOTTOM - SNOW_TOP);   // clears the last frame, inside the hole too
+  c.fillStyle = FIG.tone('#7a5a3c', '#5c452f'); c.fillRect(0, SNOW_BOTTOM, W, H - SNOW_BOTTOM);
   const shoe = SHOES[snow.shoe], p = snowP(), sink = sinkCm(p) * CM, foot = SNOW_TOP + sink, cx = 400;
   const h1 = cx + shoe.hole[0], h2 = cx + shoe.hole[1];
   c.fillStyle = 'rgba(160,190,215,.35)'; c.fillRect(h1, SNOW_TOP, h2 - h1, sink);   // the hole the foot has made
@@ -85,18 +85,18 @@ function drawSnow() {
   else if (snow.shoe === 2) { c.fillStyle = '#c62828'; c.beginPath(); c.roundRect(cx - 150, foot - 6, 300, 6, 3); c.fill(); c.beginPath(); c.moveTo(cx + 150, foot - 6); c.quadraticCurveTo(cx + 166, foot - 8, cx + 168, foot - 19); c.lineTo(cx + 162, foot - 19); c.quadraticCurveTo(cx + 158, foot - 5, cx + 146, foot); c.fill(); }
   else if (heel) stiletto(cx, foot);
   // The snow in front, with a hole where the foot has pushed in
-  c.fillStyle = '#ffffff';
+  c.fillStyle = FIG.tone('#ffffff', '#c6d3de');
   c.beginPath(); c.moveTo(0, SNOW_TOP); c.lineTo(h1, SNOW_TOP); c.lineTo(h1, foot); c.lineTo(h2, foot); c.lineTo(h2, SNOW_TOP); c.lineTo(W, SNOW_TOP);
   c.lineTo(W, SNOW_BOTTOM); c.lineTo(0, SNOW_BOTTOM); c.closePath(); c.fill();
   c.strokeStyle = '#c5d7e6'; c.lineWidth = 2; c.stroke();
   // The force, and the area it acts on: only the part touching the snow
-  arrow(cx + 60, hip - 30, cx + 60, hip + 40, '#c62828');
-  pill(`weight ${nice(PK.num('force'))} N`, cx + 60, hip - 46, '#c62828', 13);
+  arrow(cx + 60, hip - 30, cx + 60, hip + 40, weight);
+  pill(`weight ${nice(PK.num('force'))} N`, cx + 60, hip - 46, weight, 13);
   c.fillStyle = '#e65100'; c.fillRect(cx + shoe.contact[0], foot - 1, shoe.contact[1] - shoe.contact[0], 4);
   pill(`area ${nice(PK.num('area'))} cm²`, clamp(h1 - 70, 70, W - 70), Math.min(foot + 16, SNOW_BOTTOM - 14), '#e65100', 13);
   pill(`pressure ${PK.ansText(`${nice(p)} N/cm²`)}`, 140, 40, '#1e3a5f', 16);
   if (sink > 0) text(sink >= 69 * CM ? 'sinks right in!' : `sinks ${Math.round(sinkCm(p))} cm`, h2 + 50, Math.min(foot, SNOW_BOTTOM - 14), { s: 14, w: 800, col: '#3a5a78' });
-  else text('stays on top', h2 + 56, SNOW_TOP - 14, { s: 14, w: 800, col: '#2e7d32' });
+  else text('stays on top', h2 + 56, SNOW_TOP - 14, { s: 14, w: 800, col: FIG.tone('#2e7d32', '#7fe08a') });
 }
 function snowStatus() {
   const s = SHOES[snow.shoe];

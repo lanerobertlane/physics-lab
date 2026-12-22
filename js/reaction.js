@@ -137,31 +137,6 @@ PK.chips('cond', (v) => {
 const scene = $('scene'), c = scene.getContext('2d');
 const W = 800, H = 340, HOR = 128;
 function poly(ctx, pts) { ctx.beginPath(); pts.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x, y)); ctx.closePath(); ctx.fill(); }
-function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
-
-function drawCar(scale, lit) {
-  c.save();
-  c.translate(400, 268); c.scale(scale, scale);
-  c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(0, 8, 128, 12, 0, 0, Math.PI * 2); c.fill();
-  c.fillStyle = '#1c1f24'; rrect(c, -104, -18, 38, 30, 5); rrect(c, 66, -18, 38, 30, 5);
-  c.fillStyle = '#2b529a'; poly(c, [[-86, -70], [-62, -124], [62, -124], [86, -70]]);
-  c.fillStyle = '#c4dcec'; poly(c, [[-72, -76], [-54, -116], [54, -116], [72, -76]]);
-  c.fillStyle = '#3563b5'; rrect(c, -114, -76, 228, 68, 14);
-  c.fillStyle = '#ffd83a'; c.fillRect(-40, -44, 80, 20);
-  c.fillStyle = '#111'; c.font = `800 15px ${font()}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('R3 ACT', 0, -33);
-  // The brake lights
-  const glass = lit ? '#ff2a2a' : '#6e2020';
-  for (const x of [-79, 79]) {
-    if (lit) {
-      const g = c.createRadialGradient(x, -56, 6, x, -56, 74);
-      g.addColorStop(0, 'rgba(255, 60, 40, .95)'); g.addColorStop(1, 'rgba(255, 60, 40, 0)');
-      c.fillStyle = g; c.fillRect(x - 74, -130, 148, 148);
-    }
-    c.fillStyle = glass; rrect(c, x - 26, -66, 52, 20, 5);
-  }
-  c.fillStyle = glass; rrect(c, -30, -128, 60, 6, 3);
-  c.restore();
-}
 function banner(big, small, col) {
   c.fillStyle = 'rgba(255,255,255,.94)'; c.strokeStyle = col; c.lineWidth = 3;
   c.beginPath(); c.roundRect(280, 12, 240, 76, 12); c.fill(); c.stroke();
@@ -171,17 +146,16 @@ function banner(big, small, col) {
 }
 function drawRoad(now, dt) {
   c.setTransform(scene.width / W, 0, 0, scene.width / W, 0, 0);
-  const sky = c.createLinearGradient(0, 0, 0, HOR);
-  sky.addColorStop(0, '#8fcdf2'); sky.addColorStop(1, '#e2f2fb');
-  c.fillStyle = sky; c.fillRect(0, 0, W, HOR);
-  c.fillStyle = '#7fb765'; c.fillRect(0, HOR, W, H - HOR);
-  c.fillStyle = '#565c66'; poly(c, [[368, HOR], [432, HOR], [800, H], [0, H]]);
-  c.fillStyle = '#eef0f3'; poly(c, [[368, HOR], [371, HOR], [22, H], [0, H]]); poly(c, [[429, HOR], [432, HOR], [800, H], [778, H]]);
+  const C = FIG.land();
+  FIG.country(c, W, HOR, { trees: 0, hills: 34 });
+  c.fillStyle = C.grass; c.fillRect(0, HOR, W, H - HOR);
+  c.fillStyle = C.road; poly(c, [[368, HOR], [432, HOR], [800, H], [0, H]]);
+  c.fillStyle = C.kerb; poly(c, [[368, HOR], [371, HOR], [22, H], [0, H]]); poly(c, [[429, HOR], [432, HOR], [800, H], [778, H]]);
 
   if (driving()) run.scroll = (run.scroll + dt * 1.6) % 1;
   for (let i = 0; i < 8; i++) {
     const s = (i + run.scroll) / 8, a = s * s, y = HOR + (H - HOR) * a;
-    c.fillStyle = '#f5f6f8'; c.fillRect(400 - (1 + 7 * a), y, 2 + 14 * a, 6 + 52 * a);
+    c.fillStyle = C.line; c.fillRect(400 - (1 + 7 * a), y, 2 + 14 * a, 6 + 52 * a);
     for (const side of [-1, 1]) {   // posts at the side of the road
       c.fillStyle = '#dfe3e8'; c.fillRect(400 + side * (46 + 470 * a) - (1 + 3 * a), y - (6 + 54 * a), 2 + 6 * a, 6 + 54 * a);
       c.fillStyle = '#d0392b'; c.fillRect(400 + side * (46 + 470 * a) - (1 + 3 * a), y - (6 + 54 * a), 2 + 6 * a, 2 + 12 * a);
@@ -190,7 +164,8 @@ function drawRoad(now, dt) {
 
   const lit = run.phase === 'lit' || run.phase === 'done' || run.phase === 'slow';
   const since = lit ? (run.phase === 'lit' ? now : run.endAt) - run.litAt : 0;
-  drawCar(1 + 0.3 * Math.min(1, Math.max(0, since) / 900), lit);
+  // The car in front, seen from behind. It gets bigger as it slows down and you don't
+  FIG.carBack(c, 400, 276, { k: 1.75 * (1 + 0.3 * Math.min(1, Math.max(0, since) / 900)), brake: lit, dark: PK.isDark(), plate: 'R3 ACT' });
 
   if (run.phase === 'done') banner(`${run.result.toFixed(2)} s`, 'Your reaction time', '#14632f');
   else if (run.phase === 'early') banner('Too soon!', 'That try doesn’t count', '#c62828');
@@ -238,7 +213,7 @@ $('rule').addEventListener('pointerdown', (e) => { if (falling()) press(pressCat
 
 const rc = $('rule'), r = rc.getContext('2d');
 const RW = 800, RH = 440, RX = 120, RHALF = 27, Y0 = 376, PX = 3.4;
-const SKIN = '#e8b08e', WOOD = '#f6e7a3', RED = '#d0392b';
+const SKIN = '#d99a6c', WOOD = '#f6e7a3', RED = '#d0392b';   // the same as FIG.person and FIG.rule
 function rtext(s, x, y, o = {}) {
   r.font = `${o.w || 700} ${o.s || 14}px ${font()}`; r.textAlign = o.a || 'center'; r.textBaseline = o.b || 'middle';
   r.fillStyle = o.col || PK.cssVar('--text'); r.fillText(s, x, y);
@@ -257,13 +232,12 @@ function drawRuler(now) {
   const y = (cm) => Y0 - cm * PX + d * PX, TOP = 18;
   handBack(TOP, true); handBack(Y0, false);
   if (rule.phase !== 'missed') {
-    r.fillStyle = WOOD; r.fillRect(RX - RHALF, y(100), RHALF * 2, 100 * PX);
-    r.strokeStyle = '#8f7a35'; r.lineWidth = 1; r.strokeRect(RX - RHALF, y(100), RHALF * 2, 100 * PX);
-    r.strokeStyle = '#333';
+    FIG.rule(r, RX - RHALF, y(100), RHALF * 2, 100 * PX);
+    r.strokeStyle = '#3a3016'; r.lineWidth = 1;
     for (let cm = 0; cm <= 100; cm++) {
       const len = cm % 10 ? (cm % 5 ? 6 : 11) : 18;
       r.beginPath(); r.moveTo(RX - RHALF, y(cm)); r.lineTo(RX - RHALF + len, y(cm)); r.stroke();
-      if (cm % 10 === 0) rtext(String(cm), RX + 8, y(cm), { s: 15, col: '#222' });
+      if (cm % 10 === 0) rtext(String(cm), RX + 8, y(cm), { s: 15, col: '#3a3016' });
     }
   }
   const dropped = rule.phase === 'fall' || rule.phase === 'done' || rule.phase === 'missed';
@@ -279,12 +253,12 @@ function drawZoom() {
   if (rule.phase === 'done') {
     const y = (cm) => MID - (cm - rule.d) * Z;
     r.fillStyle = WOOD; r.fillRect(X, y(100), Wd, 100 * Z);
-    r.strokeStyle = '#333'; r.lineWidth = 1.2;
+    r.strokeStyle = '#3a3016'; r.lineWidth = 1.2;
     const lo = Math.max(0, Math.floor(rule.d - 10)), hi = Math.min(100, Math.ceil(rule.d + 10));
     for (let i = lo * 2; i <= hi * 2; i++) {
       const cm = i / 2, whole = Number.isInteger(cm);
       r.beginPath(); r.moveTo(X, y(cm)); r.lineTo(X + (whole ? 26 : 13), y(cm)); r.stroke();
-      if (whole) rtext(String(cm), X + 46, y(cm), { s: 14, col: '#222' });
+      if (whole) rtext(String(cm), X + 46, y(cm), { s: 14, col: '#3a3016' });
     }
     r.strokeStyle = RED; r.lineWidth = 2.5; r.beginPath(); r.moveTo(X, MID); r.lineTo(X + Wd, MID); r.stroke();
   } else {
@@ -448,14 +422,14 @@ function drawLanes(v, list) {
   list.forEach(([name, t], i) => {
     const y = y0 + i * laneH + laneH / 2, d = v * t;
     g.fillStyle = text; g.font = `700 14px ${f}`; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(name, L - 10, y);
-    g.fillStyle = '#6a7180'; g.fillRect(L, y - 15, R - L, 30);
+    g.fillStyle = FIG.land().road; g.fillRect(L, y - 15, R - L, 30);
     const key = state.tab === 'ruler' ? '--f1' : LANE_COL[CONDS.indexOf(name)];
     if (show) {
       const c0 = PK.cssVar(key);
       g.fillStyle = c0; g.globalAlpha = 0.85; g.fillRect(L, y - 8, X(d) - L, 16); g.globalAlpha = 1;
-      g.fillStyle = c0; g.beginPath(); g.roundRect(X(d) - 2, y - 11, 34, 22, 6); g.fill();
-      g.fillStyle = '#c4dcec'; g.fillRect(X(d) + 18, y - 8, 7, 16);
-      g.fillStyle = text; g.font = `800 15px ${f}`; g.textAlign = 'left'; g.fillText(`${d.toFixed(1)} m`, Math.min(X(d) + 38, LW - 60), y);
+      FIG.car(g, X(d) + 24, y + 12, { k: 0.25, spin: d, dark: PK.isDark(), shadow: false });
+      const at = Math.min(X(d) + 58, LW - 60), said = `${d.toFixed(1)} m`;
+      g.font = `800 15px ${f}`; g.textAlign = 'left'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#2b323a'; g.strokeText(said, at, y); g.fillStyle = '#fff'; g.fillText(said, at, y); g.lineWidth = 1;
     } else {
       g.fillStyle = '#fff'; g.font = `800 15px ${f}`; g.textAlign = 'left'; g.fillText('? m', L + 10, y);
     }

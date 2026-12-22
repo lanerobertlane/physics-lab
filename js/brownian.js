@@ -28,7 +28,7 @@ function colours() {
 function tag(c, text, x, y, col, align = 'center', size = 13, weight = 800, halo = c.surface) {
   ctx.font = `${weight} ${size}px ${c.font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   if (halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = halo; ctx.strokeText(text, x, y); }
-  ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
+  ctx.fillStyle = halo ? FIG.ink(col, halo) : col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
 }
 function dots(list, r, col) {
   ctx.fillStyle = col; ctx.beginPath();

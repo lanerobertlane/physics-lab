@@ -78,34 +78,17 @@ function lead(x1, y1, cx1, cy1, cx2, cy2, x2, y2, col) {
   c.beginPath(); c.moveTo(x1, y1); c.bezierCurveTo(cx1, cy1, cx2, cy2, x2, y2); c.stroke(); c.lineCap = 'butt';
 }
 const MW = 156;   // meter width
-function meter(cx, cy, name, value, unit) {
-  const h = 78;
-  c.fillStyle = '#343a45'; c.beginPath(); c.roundRect(cx - MW / 2, cy - h / 2, MW, h, 9); c.fill();
-  c.fillStyle = '#cfe6c4'; c.fillRect(cx - 64, cy - 30, 128, 40);
-  c.fillStyle = '#17231a'; c.font = `800 26px ui-monospace, Consolas, monospace`; c.textAlign = 'right'; c.textBaseline = 'middle';
-  c.fillText(value, cx + 20, cy - 9);
-  c.font = `800 22px ${font()}`; c.textAlign = 'left'; c.fillText(unit, cx + 24, cy - 9);
-  label(name, cx, cy + 25, { s: 14, col: '#fff' });
-  for (const [x, col] of [[cx - MW / 2, BLACK], [cx + MW / 2, RED]]) { c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, cy, 6, 0, Math.PI * 2); c.fill(); c.stroke(); }
-}
+const meter = (cx, cy, name, value, unit) => FIG.meter(c, cx, cy, name, value, unit, MW);
 function battery(cx, cy, n) {
-  const each = 44, w = n * each + 24;
-  c.fillStyle = '#4a5260'; c.beginPath(); c.roundRect(cx - w / 2, cy - 28, w, 56, 7); c.fill();
-  for (let i = 0; i < n; i++) {
-    const x = cx - (n * each) / 2 + i * each + 2;
-    c.fillStyle = '#d6a92e'; c.fillRect(x, cy - 16, each - 12, 32);
-    c.fillStyle = '#1b1e24'; c.fillRect(x + (each - 12) * 0.55, cy - 16, (each - 12) * 0.45, 32);
-    c.fillStyle = '#bfc5cf'; c.fillRect(x + each - 12, cy - 6, 5, 12);
-  }
+  const at = FIG.cells(c, cx, cy, n);
   label(`${(1.5 * n).toFixed(1)} V`, cx, cy - 42, { s: 15, w: 800 });   // above it, clear of the leads
-  return { left: cx - w / 2, right: cx + w / 2 };
+  return at;
 }
 
 // The ruler, in the same style as the Ripple tank's: millimetre marks, a number every centimetre
 function ruler() {
   const end = RL + (D_MAX + 2.1) * RP;
-  c.fillStyle = '#f6e7a3'; c.fillRect(RL - 12, RY, end - RL + 12, 40);
-  c.strokeStyle = '#7a6a1f'; c.lineWidth = 1.5; c.strokeRect(RL - 12, RY, end - RL + 12, 40);
+  FIG.rule(c, RL - 12, RY, end - RL + 12, 40);
   c.strokeStyle = '#222';
   for (let mm = 0; mm <= D_MAX * 10; mm++) {
     const x = RL + (mm / 10) * RP, h = mm % 10 === 0 ? 14 : mm % 5 === 0 ? 10 : 6;

@@ -23,15 +23,15 @@ const cv = $('scene'), ctx = cv.getContext('2d');
 const W = 800, H = 420;
 const state = { tab: 'gen', t: 0 };
 const pressed = (id) => document.querySelector(`#${id} [aria-pressed="true"]`).dataset.v;
-const RED = '#d84315', BLUE = '#1565c0', COPPER = '#c98b2b';
+const RED = '#d93025', BLUE = '#1f5fd1', COPPER = '#c87533';   // the same colours as Bar magnet fields
 
 function colours() {
-  return { surface: PK.cssVar('--surface'), surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), border: PK.cssVar('--border'), font: PK.cssVar('--font-body') || 'sans-serif' };
+  return { surface: FIG.made().room, surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), border: PK.cssVar('--border'), font: PK.cssVar('--font-body') || 'sans-serif' };
 }
 function tag(c, text, x, y, col, align = 'center', size = 13, weight = 800, halo = c.surface) {
   ctx.font = `${weight} ${size}px ${c.font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   if (halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = halo; ctx.strokeText(text, x, y); }
-  ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
+  ctx.fillStyle = halo ? FIG.ink(col, halo) : col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
 }
 function pointer(x1, y1, x2, y2, col, w = 2.5) {
   const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -42,19 +42,19 @@ function pointer(x1, y1, x2, y2, col, w = 2.5) {
 }
 // An oscilloscope screen showing the last few seconds of a trace (newest on the right)
 function scope(c, x, y, w, h, trace, now, span, vmax, label, unitText) {
-  ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.roundRect(x - 10, y - 10, w + 20, h + 54, 10); ctx.fill();
-  ctx.fillStyle = '#0d1a14'; ctx.fillRect(x, y, w, h);
-  ctx.strokeStyle = 'rgba(143, 217, 168, .18)'; ctx.lineWidth = 1; ctx.beginPath();
+  ctx.fillStyle = Scope.CASE; ctx.beginPath(); ctx.roundRect(x - 10, y - 10, w + 20, h + 54, 10); ctx.fill();
+  ctx.fillStyle = Scope.GLASS; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = 'rgba(120, 255, 160, .18)'; ctx.lineWidth = 1; ctx.beginPath();
   for (let i = 1; i < 8; i++) { ctx.moveTo(x + (w * i) / 8, y); ctx.lineTo(x + (w * i) / 8, y + h); }
   for (let i = 1; i < 6; i++) { ctx.moveTo(x, y + (h * i) / 6); ctx.lineTo(x + w, y + (h * i) / 6); }
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(143, 217, 168, .45)'; ctx.beginPath(); ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(120, 255, 160, .4)'; ctx.beginPath(); ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2); ctx.stroke();
   ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-  ctx.strokeStyle = '#8fd9a8'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath();
+  ctx.strokeStyle = Scope.GREEN; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath();
   trace.forEach((p, i) => { const px = x + w - ((now - p.t) / span) * w, py = y + h / 2 - (p.v / vmax) * (h / 2); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
   ctx.stroke(); ctx.restore();
-  tag(c, label, x + w / 2, y + h + 16, '#cfd8dc', 'center', 12, 700, null);
-  tag(c, unitText, x + w / 2, y + h + 34, '#90a4ae', 'center', 11, 600, null);
+  tag(c, label, x + w / 2, y + h + 16, Scope.LABEL, 'center', 12, 700, null);
+  tag(c, unitText, x + w / 2, y + h + 34, '#9dbba6', 'center', 11, 600, null);
 }
 
 // ---------- Alternator & dynamo ----------
@@ -208,7 +208,7 @@ function drawSpeaker(c) {
   ctx.beginPath(); ctx.moveTo(front, 176); ctx.lineTo(316 + d, 70); ctx.moveTo(front, 244); ctx.lineTo(316 + d, 350); ctx.stroke();
   ctx.lineWidth = 1;
   // The force on the coil (motor effect), reversing with the current
-  if (Math.abs(current) > 0.12) pointer(150, 120, 150 + 40 * Math.sign(current) * Math.min(1, Math.abs(current) + 0.3), 120, '#2e7d32', 3);
+  if (Math.abs(current) > 0.12) pointer(150, 120, 150 + 40 * Math.sign(current) * Math.min(1, Math.abs(current) + 0.3), 120, FIG.ink('#2e7d32'), 3);
   tag(c, 'force on the coil', 150, 102, '#2e7d32', 'center', 12, 800);
   tag(c, 'cone', 262, 52, c.text, 'center', 12, 800);
   tag(c, 'coil', 204, 300, COPPER, 'center', 12, 800);
@@ -219,10 +219,10 @@ function drawSpeaker(c) {
   tag(c, 'orange dots: the current', 236, 384, FLOW, 'center', 12, 800);
   snd.trace.push({ t: state.t, v: current * loudness() });
   while (snd.trace.length && snd.trace[0].t < state.t - 3) snd.trace.shift();
-  ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.roundRect(10, 310, 120, 104, 8); ctx.fill();
-  ctx.fillStyle = '#0d1a14'; ctx.fillRect(18, 318, 104, 58);
+  ctx.fillStyle = FIG.made().case; ctx.beginPath(); ctx.roundRect(10, 310, 120, 104, 8); ctx.fill();
+  ctx.fillStyle = Scope.GLASS; ctx.fillRect(18, 318, 104, 58);
   ctx.save(); ctx.beginPath(); ctx.rect(18, 318, 104, 58); ctx.clip();
-  ctx.strokeStyle = '#ffcc80'; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.strokeStyle = Scope.AMBER; ctx.lineWidth = 2; ctx.beginPath();
   snd.trace.forEach((p, i) => { const px = 122 - ((state.t - p.t) / 3) * 104, py = 347 - p.v * 8; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
   ctx.stroke(); ctx.restore();
   tag(c, 'current from', 70, 387, '#cfd8dc', 'center', 10, 700, null); tag(c, 'the amplifier', 70, 403, '#cfd8dc', 'center', 10, 700, null);
@@ -232,9 +232,9 @@ function drawMic(c) {
   const src = 96, at = 452;   // the sound leaves the speaker on the left; the diaphragm is at 452
   drawAir(c, 110, 440, src);
   // A loudspeaker making the sound
-  ctx.fillStyle = '#546e7a'; ctx.fillRect(20, 150, 50, 120);
+  ctx.fillStyle = '#4a5260'; ctx.fillRect(20, 150, 50, 120);
   const s0 = airShift(src + 1, src);
-  ctx.fillStyle = '#90a4ae'; ctx.beginPath(); ctx.moveTo(70, 170); ctx.lineTo(src + s0, 120); ctx.lineTo(src + s0, 300); ctx.lineTo(70, 250); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#7b8494'; ctx.beginPath(); ctx.moveTo(70, 170); ctx.lineTo(src + s0, 120); ctx.lineTo(src + s0, 300); ctx.lineTo(70, 250); ctx.closePath(); ctx.fill();
   tag(c, 'sound', 58, 132, c.muted, 'center', 12, 800);
   // The microphone, facing left: diaphragm, coil and magnet
   const d = airShift(at, src);

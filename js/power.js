@@ -24,12 +24,12 @@ const sig = (x, n = 3) => String(parseFloat(x.toPrecision(n)));
 const fmt = (x) => (Math.abs(x) >= 1000 ? PK.big(x) : sig(x));
 
 function colours() {
-  return { surface: PK.cssVar('--surface'), surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), border: PK.cssVar('--border'), font: PK.cssVar('--font-body') || 'sans-serif' };
+  return { surface: FIG.made().room, surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), border: PK.cssVar('--border'), font: PK.cssVar('--font-body') || 'sans-serif' };
 }
 function tag(c, text, x, y, col, align = 'center', size = 13, weight = 800, halo = c.surface) {
   ctx.font = `${weight} ${size}px ${c.font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   if (halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = halo; ctx.strokeText(text, x, y); }
-  ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
+  ctx.fillStyle = halo ? FIG.ink(col, halo) : col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
 }
 
 // ---------- The two jobs ----------
@@ -67,9 +67,8 @@ const crateSize = (m) => 30 + 16 * Math.sqrt(Math.min(m, 50) / 50);
 function drawRig(c, k) {
   const M = MOTORS[k], j = job(k), cx = M.cx, up = lifted(j);
   // The frame: two posts and a beam
-  ctx.fillStyle = c.surface2; ctx.fillRect(cx - 150, FLOOR, 300, 8);
-  ctx.fillStyle = '#90a4ae';
-  ctx.fillRect(cx - 104, 20, 8, FLOOR - 20); ctx.fillRect(cx + 96, 20, 8, FLOOR - 20); ctx.fillRect(cx - 108, 14, 216, 10);
+  const m = FIG.made();
+  FIG.paint(ctx, [FIG.fill(FIG.box(cx - 150, FLOOR, 300, 6, 2), m.wood), ...[cx - 104, cx + 96].map((x) => FIG.fill(FIG.box(x, 20, 8, FLOOR - 20), m.metal)), FIG.fill(FIG.box(cx - 108, 14, 216, 10, 3), m.metal)]);
   // The ruler, 0 to 5 m
   const rx = cx - 128;
   ctx.strokeStyle = c.text; ctx.lineWidth = 1.5;
@@ -94,13 +93,9 @@ function drawRig(c, k) {
   ctx.fillStyle = M.col; ctx.beginPath(); ctx.roundRect(cx - 34, 22, 68, 36, 6); ctx.fill();
   tag(c, `Motor ${k}`, cx, 40, '#fff', 'center', 13, 800, null);
   // The load
-  ctx.fillStyle = '#c8a27a'; ctx.strokeStyle = '#7a5a3a'; ctx.lineWidth = 2;
-  ctx.fillRect(cx - s / 2, yb - s, s, s); ctx.strokeRect(cx - s / 2, yb - s, s, s); ctx.lineWidth = 1;
-  tag(c, `${j.m} kg`, cx, yb - s / 2, '#3e2a14', 'center', 12, 800, null);
+  FIG.crate(ctx, cx, yb, s, s, `${j.m} kg`, { s: 12 });
   // Its stopwatch
-  ctx.fillStyle = '#10161c'; ctx.beginPath(); ctx.roundRect(cx + 28, 68, 64, 30, 6); ctx.fill();
-  const t = Math.min(state.t, j.t);
-  tag(c, `${t.toFixed(2)} s`, cx + 60, 83, finished(j) && state.t > 0 ? '#8fd9a8' : '#fff', 'center', 15, 800, null);
+  FIG.readout(ctx, cx + 16, 66, 78, 34, `${Math.min(state.t, j.t).toFixed(2)} s`, 14);
   // Under the floor: the power and the energy transferred so far
   tag(c, `Motor ${k}: ${hidden() ? '? W' : `${j.P} W`}`, cx, 318, M.col, 'center', 16, 800);
   // While it's lifting, keep 3 figures with their zeros (52.0, not 52) so the number doesn't jump about

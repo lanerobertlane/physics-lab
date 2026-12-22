@@ -193,11 +193,11 @@ function drawLanes(c) {
 const ROAD_TOP = 66, ROAD_H = 104;
 
 function drawRoad(px, from, to, dash, tree) {
-  ctx.fillStyle = '#5c6470'; ctx.fillRect(0, ROAD_TOP, SW, ROAD_H);
-  ctx.fillStyle = '#fff';
+  FIG.country(ctx, SW, ROAD_TOP, { trees: 0, hills: 0 }); FIG.road(ctx, SW, ROAD_TOP, ROAD_TOP + ROAD_H, { every: 0 });
+  ctx.fillStyle = FIG.land().line;
   const dashPx = Math.max(6, (px(dash) - px(0)) * 0.5);
   for (let d = Math.floor(from / dash) * dash; d <= to; d += dash) ctx.fillRect(px(d), ROAD_TOP + ROAD_H / 2 - 2, dashPx, 4);
-  for (let d = Math.floor(from / tree) * tree; d <= to; d += tree) drawIcon('🌳', px(d), ROAD_TOP - 16, false, 26);
+  for (let d = Math.floor(from / tree) * tree; d <= to; d += tree) FIG.paint(ctx, FIG.tree(px(d), ROAD_TOP, 0.36, PK.isDark()));
 }
 
 // UK roads: traffic keeps left, and an overtaking car goes round on the right

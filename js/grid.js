@@ -39,17 +39,16 @@ function label(text, x, y, col, size = 12, weight = 700) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(text, x, y);
 }
 
-function transformer(x, y, up, col) {
-  ctx.fillStyle = '#7b8794'; ctx.fillRect(x - 26, y - 30, 52, 60);
-  ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(x - 26, y - 30, 52, 60);
+function transformer(x, y, up) {
+  FIG.paint(ctx, [FIG.fill(FIG.box(x - 26, y - 30, 52, 60, 6), FIG.made().case)]);
   // Two coils: fewer turns on the low-voltage side
-  ctx.strokeStyle = '#ffb74d'; ctx.lineWidth = 2;
+  ctx.strokeStyle = '#d98a4a'; ctx.lineWidth = 2;
   const coil = (cx, turns) => { for (let i = 0; i < turns; i++) { const yy = y - 20 + (40 * i) / Math.max(1, turns - 1); ctx.beginPath(); ctx.ellipse(cx, yy, 7, 2.5, 0, 0, Math.PI * 2); ctx.stroke(); } };
   coil(x - 12, up ? 3 : 8); coil(x + 12, up ? 8 : 3);
 }
 
 function pylon(x, base, top) {
-  ctx.strokeStyle = '#5f6b78'; ctx.lineWidth = 2;
+  ctx.strokeStyle = FIG.tone('#5f6b78', '#93a1ae'); ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(x - 16, base); ctx.lineTo(x - 4, top); ctx.lineTo(x + 4, top); ctx.lineTo(x + 16, base);
   ctx.moveTo(x - 12, base - 30); ctx.lineTo(x + 12, base - 30); ctx.moveTo(x - 9, base - 60); ctx.lineTo(x + 9, base - 60);
@@ -62,23 +61,22 @@ function draw(dt) {
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted') };
-  ctx.fillStyle = '#d7ecff'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#8bc34a'; ctx.fillRect(0, 250, W, H - 250);
+  FIG.country(ctx, W, 250, { trees: 0 });
+  ctx.fillStyle = FIG.land().grass; ctx.fillRect(0, 250, W, H - 250);
   const f = figures();
 
   // Power station
-  ctx.fillStyle = '#9e9e9e'; ctx.fillRect(20, 170, 90, 80);
-  ctx.fillStyle = '#757575'; ctx.fillRect(34, 110, 20, 60); ctx.fillRect(70, 124, 20, 46);
-  ctx.fillStyle = 'rgba(255,255,255,.8)';
-  for (let i = 0; i < 3; i++) { const yy = 100 - ((phase * 12 + i * 18) % 54); ctx.beginPath(); ctx.arc(44 + i * 3, yy, 8 + i * 2, 0, Math.PI * 2); ctx.fill(); }
-  label('Power station', 65, 256, '#1b1f2a');
-  label(fmtV(V_GEN), 65, 272, '#1b1f2a', 13, 800);
+  FIG.device(ctx, 'station', 65, 197, 122);
+  ctx.fillStyle = FIG.tone('rgba(207, 217, 225, .8)', 'rgba(143, 160, 173, .6)');
+  for (let i = 0; i < 3; i++) { const up = (phase * 12 + i * 18) % 54; ctx.beginPath(); ctx.arc(40 + (i % 2) * 48 + up * 0.15, 142 - up, 8 + up * 0.08, 0, Math.PI * 2); ctx.fill(); }
+  label('Power station', 65, 256, c.text);
+  label(fmtV(V_GEN), 65, 272, c.text, 13, 800);
 
   const stepped = state.Vt !== V_GEN;
   // Step-up transformer
-  transformer(165, 210, true, c.text);
-  label(stepped ? 'Step-up' : 'No step-up', 165, 256, '#1b1f2a');
-  label('transformer', 165, 270, '#1b1f2a');
+  transformer(165, 210, true);
+  label(stepped ? 'Step-up' : 'No step-up', 165, 256, c.text);
+  label('transformer', 165, 270, c.text);
 
   // Pylons and cables
   const pylons = [250, 380, 510, 640];
@@ -111,16 +109,15 @@ function draw(dt) {
   ctx.fillStyle = '#ffeb3b';
   const offset = (phase * speed) % 40;
   for (let x = 190 + offset; x < 720; x += 40) { ctx.beginPath(); ctx.arc(x, cableY(x), 3.2, 0, Math.PI * 2); ctx.fill(); }
-  label(`Transmission cables: ${fmtV(state.Vt)}`, 445, 86, '#1b1f2a', 14, 800);
-  label(`current ${PK.ansText(fmtA(f.I))}`, 445, 104, '#1b1f2a', 12, 700);
+  label(`Transmission cables: ${fmtV(state.Vt)}`, 445, 86, c.text, 14, 800);
+  label(`current ${PK.ansText(fmtA(f.I))}`, 445, 104, c.text, 12, 700);
 
   // Step-down transformer and homes
-  transformer(745, 210, false, c.text);
-  label('Step-down', 745, 256, '#1b1f2a');
-  label('transformer', 745, 270, '#1b1f2a');
-  ctx.fillStyle = '#e57373';
-  for (let i = 0; i < 2; i++) { const hx = 690 + i * 40; ctx.fillStyle = '#ffe0b2'; ctx.fillRect(hx - 15, 296, 30, 24); ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(hx - 19, 297); ctx.lineTo(hx, 282); ctx.lineTo(hx + 19, 297); ctx.closePath(); ctx.fill(); }
-  label('Homes: 230 V', 614, 304, '#1b1f2a', 12, 800);
+  transformer(745, 210, false);
+  label('Step-down', 745, 256, c.text);
+  label('transformer', 745, 270, c.text);
+  for (let i = 0; i < 2; i++) FIG.house(ctx, 690 + i * 40, 320, 0.3);
+  label('Homes: 230 V', 614, 304, c.text, 12, 800);
 }
 
 // ---------- Panel ----------

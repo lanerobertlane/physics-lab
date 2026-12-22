@@ -79,9 +79,10 @@ function arrow(c, x, y1, y2, col, label, side) {
   c.beginPath(); c.moveTo(x, y2); c.lineTo(x - 13, y2 - dir * 18); c.lineTo(x + 13, y2 - dir * 18); c.closePath(); c.fill();
   c.font = `800 15px ${PK.cssVar('--font-body') || 'sans-serif'}`; c.textBaseline = 'middle';
   c.textAlign = side < 0 ? 'right' : 'left';
-  c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.85)';
+  c.lineWidth = 4; c.strokeStyle = FIG.tone('rgba(255, 255, 255, .85)', 'rgba(20, 32, 44, .85)');
   const lx = x + side * 17, ly = (y1 + y2) / 2;
-  c.lineJoin = 'round'; c.strokeText(label, lx, ly); c.fillText(label, lx, ly);
+  c.lineJoin = 'round';
+  label.split('\n').forEach((t, i) => { c.strokeText(t, lx, ly + i * 18); c.fillText(t, lx, ly + i * 18); });
 }
 
 function drawScene() {
@@ -90,35 +91,24 @@ function drawScene() {
   const font = PK.cssVar('--font-body') || 'sans-serif';
   // Sky gets lighter nearer the ground
   const sky = ctx.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#5aa9e6'); sky.addColorStop(1, '#bfe3ff');
+  FIG.highSky().forEach((col, i) => sky.addColorStop(i, col));
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   // Clouds drift upwards as the skydiver falls (a sense of speed)
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, SKY, H); ctx.clip();
-  ctx.fillStyle = 'rgba(255,255,255,.85)';
-  for (let i = 0; i < Math.round(SKY / 80); i++) {
-    const cx = (i * 137 + 60) % SKY;
-    const cy = ((i * 173 - sim.cloudY * 4) % (H + 120) + H + 120) % (H + 120) - 60;
-    ctx.beginPath(); ctx.ellipse(cx, cy, 46, 16, 0, 0, Math.PI * 2); ctx.ellipse(cx + 30, cy - 8, 30, 14, 0, 0, Math.PI * 2); ctx.fill();
-  }
+  FIG.clouds(ctx, SKY, H, sim.cloudY * 4);
   ctx.restore();
   // Ground comes into view for the last 250 m
   const CY = wide ? 165 : 200;
   if (sim.h < 250) {
     const gy = CY + 60 + sim.h * 1.2;
-    ctx.fillStyle = '#6aa84f'; ctx.fillRect(0, gy, SKY, H - gy + 1);
-    ctx.fillStyle = '#4e8a37'; for (let x = 10; x < SKY; x += 40) ctx.fillRect(x, gy, 18, 4);
+    ctx.fillStyle = FIG.land().grass; ctx.fillRect(0, gy, SKY, H - gy + 1);
+    ctx.fillStyle = FIG.tone('#7db361', '#3c5e33'); for (let x = 10; x < SKY; x += 40) ctx.fillRect(x, gy, 18, 4);
   }
 
   // Skydiver (and parachute)
   const X = SKY / 2, f = sim.chute;
   if (f > 0) {
-    const cw = 40 + 120 * f, ch = 20 + 50 * f, top = CY - 50 - 90 * f;
-    ctx.fillStyle = '#e53935';
-    ctx.beginPath(); ctx.ellipse(X, top + ch, cw, ch, 0, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.ellipse(X, top + ch, cw * 0.33, ch, 0, Math.PI, 0); ctx.fill();
-    ctx.strokeStyle = '#333'; ctx.lineWidth = 1;
-    for (const sx of [-1, -0.5, 0.5, 1]) { ctx.beginPath(); ctx.moveTo(X + sx * cw, top + ch); ctx.lineTo(X, CY - 26); ctx.stroke(); }
+    if (wide) FIG.parachute(ctx, X, CY - 40 - 42 * f, 30 + 70 * f, CY - 30); else FIG.parachute(ctx, X, CY - 40 - 55 * f, 35 + 70 * f, CY - 30);
   }
   // Falling flat or head first, then hanging from the parachute, then standing on the ground
   const down = sim.phase === 'landed', TALL = 130;
@@ -131,25 +121,25 @@ function drawScene() {
   const scale = 110 / weight();
   const wLen = weight() * scale, dRaw = drag() * scale, longest = wide ? 165 : 190, dLen = Math.min(dRaw, longest);
   if (sim.phase !== 'landed') {
-    const off = wide ? Math.max(174, Math.min(190, SKY / 2 - 120)) : 120;   // on a wide screen, clear of the parachute
-    arrow(ctx, X - off, CY + 10, CY + 10 + wLen, '#1e63c6', 'weight', -1);
-    if (drag() > 1) arrow(ctx, X + off, CY + 10, CY + 10 - dLen, '#ea6a00', dRaw > longest ? 'air resistance (off the scale)' : 'air resistance', 1);
+    const F = FIG.forces(), off = wide ? Math.max(174, Math.min(190, SKY / 2 - 120)) : 120;   // on a wide screen, clear of the parachute
+    arrow(ctx, X - off, CY + 10, CY + 10 + wLen, F.weight, 'weight', -1);
+    if (drag() > 1) arrow(ctx, X + off, CY + 10, CY + 10 - dLen, F.drag, dRaw > longest ? 'air resistance\n(off the scale)' : 'air resistance', 1);
   }
 
   // Altimeter and status on the right: the bar goes under the numbers, or beside them on a wide screen
   const PX = SKY + 20, BX = wide ? SKY + 250 : PX, B0 = wide ? 48 : 150, BH = wide ? 230 : 240;
-  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(SKY, 0, W - SKY, H);
-  ctx.fillStyle = '#1b1f2a'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillStyle = PK.cssVar('--surface'); ctx.fillRect(SKY, 0, W - SKY, H);
+  ctx.fillStyle = PK.cssVar('--text'); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   ctx.font = `700 13px ${font}`; ctx.fillText('Height', PX, 20);
   ctx.font = `800 28px ${font}`; ctx.fillText(`${Math.round(sim.h)} m`, PX, 38);
   ctx.font = `700 13px ${font}`; ctx.fillText('Speed', PX, 84);
   ctx.font = `800 28px ${font}`; ctx.fillText(`${sim.v.toFixed(1)} m/s`, PX, 102);
   // Height bar
-  ctx.fillStyle = '#dfe6ee'; ctx.fillRect(BX, B0, 24, BH);
-  ctx.fillStyle = '#6aa84f'; ctx.fillRect(BX, B0 + BH - 4, 24, 4);
+  ctx.fillStyle = PK.cssVar('--surface-2'); ctx.fillRect(BX, B0, 24, BH);
+  ctx.fillStyle = FIG.land().grass; ctx.fillRect(BX, B0 + BH - 4, 24, 4);
   const hy = B0 + (BH - 4) * (1 - sim.h / H0);
   ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(BX + 12, hy, 7, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#1b1f2a'; ctx.font = `600 13px ${font}`; ctx.fillText(`${H0} m`, BX + 32, B0 - 4); ctx.fillText('ground', BX + 32, B0 + BH - 8);
+  ctx.fillStyle = PK.cssVar('--text'); ctx.font = `600 13px ${font}`; ctx.fillText(`${H0} m`, BX + 32, B0 - 4); ctx.fillText('ground', BX + 32, B0 + BH - 8);
   // What is happening
   ctx.font = `700 ${wide ? 15 : 13}px ${font}`;
   if (wide) wrap(ctx, phaseText(), PX, 160, 210, 20); else wrap(ctx, phaseText(), 612, 200, 175, 17);

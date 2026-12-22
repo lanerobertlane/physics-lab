@@ -43,8 +43,7 @@ function dimension(c, x1, x2, y, text) {
 }
 // A ruler: zero at x0, cm marks, numbers every 10 cm
 function ruler(c, x0, y, cm, pxPerCm) {
-  ctx.fillStyle = '#fff3c4'; ctx.strokeStyle = '#b08d2a'; ctx.lineWidth = 1;
-  ctx.fillRect(x0 - 4, y, cm * pxPerCm + 8, 18); ctx.strokeRect(x0 - 4, y, cm * pxPerCm + 8, 18);
+  FIG.rule(ctx, x0 - 4, y, cm * pxPerCm + 8, 18); ctx.lineWidth = 1;
   ctx.strokeStyle = '#5d4a12';
   ctx.beginPath();
   for (let i = 0; i <= cm; i++) { const x = x0 + i * pxPerCm, h = i % 10 === 0 ? 9 : i % 5 === 0 ? 6 : 3; ctx.moveTo(x, y); ctx.lineTo(x, y + h); }
@@ -77,22 +76,20 @@ function shapeAt(s, ms) {
 function drawString(c) {
   const sx = spindleX(), f = PK.num('freq'), m = PK.num('mass'), ms = modes(), slow = pressed('view') === 'slow';
   // The bench, with a ruler along its front edge (zero at the far left)
-  ctx.fillStyle = '#c8a27a'; ctx.fillRect(0, 300, 706, 20);
-  ctx.fillStyle = '#a07a52'; ctx.fillRect(0, 318, 706, 4);
+  const m0 = FIG.made();
+  FIG.paint(ctx, [FIG.fill(FIG.box(0, 300, 706, 22), m0.wood), FIG.fill(FIG.box(0, 319, 706, 4), m0.deep)]);
   // The pulley, clamped to the end of the bench
-  ctx.fillStyle = '#607d8b'; ctx.fillRect(700, 290, 14, 34);
+  FIG.paint(ctx, [FIG.fill(FIG.box(700, 290, 14, 36, 2), m0.iron)]);
   ruler(c, 142, 301, 150, PXM / 100);
-  ctx.strokeStyle = '#607d8b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(712, 212); ctx.lineTo(704, 292); ctx.stroke();
-  ctx.fillStyle = '#b0bec5'; ctx.strokeStyle = '#455a64'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(712, 212, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#455a64'; ctx.beginPath(); ctx.arc(712, 212, 3, 0, Math.PI * 2); ctx.fill();
+  FIG.paint(ctx, [FIG.stroke(FIG.line([712, 212], [706, 292]), m0.iron, 5)]);
+  FIG.pulley(ctx, 712, 212, 12);
   // String over the pulley and down to the masses
   ctx.strokeStyle = c.text; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(712, 212, 12, -Math.PI / 2, 0); ctx.lineTo(724, 338); ctx.stroke();
   const discs = Math.round(m / 50) - 1;   // a 50 g hanger plus 50 g slotted masses
-  ctx.fillStyle = '#78909c'; ctx.fillRect(722, 338, 4, 8 + discs * 7);
-  ctx.fillStyle = '#546e7a'; ctx.fillRect(708, 346 + discs * 7, 32, 6);
-  for (let i = 0; i < discs; i++) { ctx.fillStyle = i % 2 ? '#8d99a6' : '#a7b2bd'; ctx.fillRect(710, 346 + i * 7, 28, 7); }
+  ctx.fillStyle = m0.iron; ctx.fillRect(722, 338, 4, 8 + discs * 7);
+  for (let i = 0; i < discs; i++) FIG.mass(ctx, 724, 346 + i * 7, 30, 6.5, i);
+  FIG.mass(ctx, 724, 346 + discs * 7, 36, 6.5);
   tag(c, `${m} g`, 762, 360, c.text, 'center', 13, 800);
   // The vibrating string
   const N = 160, len = PULLEY_X - sx, t = state.t;
@@ -115,17 +112,15 @@ function drawString(c) {
   // The vibration generator, and its spindle shaking the end of the string
   const buzz = 1.5 * Math.sin(2 * Math.PI * f * t);
   ctx.fillStyle = '#90a4ae'; ctx.fillRect(sx - 3, STRING_Y + buzz, 6, 236 - STRING_Y - buzz);
-  ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.roundRect(sx - 36, 236, 72, 64, 6); ctx.fill();
+  FIG.paint(ctx, [FIG.fill(FIG.box(sx - 36, 236, 72, 64, 7), m0.case)]);
   tag(c, 'vibration', sx, 258, '#fff', 'center', 11, 700, null); tag(c, 'generator', sx, 272, '#fff', 'center', 11, 700, null);
   tag(c, '⇔ drag', sx, 289, '#b0bec5', 'center', 10, 700, null);
   // The signal generator, and the wires to the vibration generator
   ctx.strokeStyle = '#d32f2f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(100, 262); ctx.bezierCurveTo(130, 262, sx - 70, 262, sx - 36, 268); ctx.stroke();
   ctx.strokeStyle = PK.isDark() ? '#9e9e9e' : '#212121'; ctx.beginPath(); ctx.moveTo(100, 280); ctx.bezierCurveTo(130, 282, sx - 70, 286, sx - 36, 284); ctx.stroke(); ctx.lineWidth = 1;
-  ctx.fillStyle = c.surface2; ctx.strokeStyle = c.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(10, 206, 92, 94, 6); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1;
-  ctx.fillStyle = '#10161c'; ctx.fillRect(18, 216, 76, 30);
-  tag(c, `${f.toFixed(1)} Hz`, 56, 231, '#8fd9a8', 'center', 16, 800, null);
-  ctx.fillStyle = c.muted; ctx.beginPath(); ctx.arc(28, 264, 8, 0, Math.PI * 2); ctx.fill();
-  tag(c, 'signal', 68, 265, c.text, 'center', 10, 700, null); tag(c, 'generator', 56, 284, c.text, 'center', 10, 700, null);
+  FIG.paint(ctx, [FIG.fill(FIG.box(10, 206, 92, 94, 7), m0.case), FIG.fill(FIG.circle(28, 264, 8), '#c3ccd3')]);
+  FIG.display(ctx, 18, 216, 76, 30, `${f.toFixed(1)} Hz`, 15);
+  tag(c, 'signal', 68, 265, '#fff', 'center', 10, 700, null); tag(c, 'generator', 56, 284, '#fff', 'center', 10, 700, null);
   // The length of string that vibrates
   dimension(c, sx, PULLEY_X, 140, `L = ${PK.num('len').toFixed(2)} m`);
 }
@@ -152,8 +147,8 @@ function tapRod() {
 function drawRod(c) {
   const L = PK.num('rlen'), half = (L * RPXM) / 2, x0 = ROD_C - half, x1 = ROD_C + half, M = metal();
   // Bench and clamp stand: the rod is held at its middle
-  ctx.fillStyle = '#c8a27a'; ctx.fillRect(0, 330, W, 20); ctx.fillStyle = '#a07a52'; ctx.fillRect(0, 348, W, 4);
-  ctx.fillStyle = '#546e7a'; ctx.fillRect(ROD_C - 34, 322, 68, 8); ctx.fillRect(ROD_C - 3, ROD_Y, 7, 322 - ROD_Y);
+  FIG.paint(ctx, [FIG.fill(FIG.box(0, 330, W, 22), FIG.made().wood), FIG.fill(FIG.box(0, 349, W, 4), FIG.made().deep)]);
+  FIG.stand(ctx, ROD_C, 330, ROD_Y, -40, 40, 1.1);
   // The rod, with lines showing its particles. They're shown slowed right down.
   const grad = ctx.createLinearGradient(0, ROD_Y - 10, 0, ROD_Y + 10);
   grad.addColorStop(0, M.col[0]); grad.addColorStop(1, M.col[1]);
@@ -167,7 +162,7 @@ function drawRod(c) {
   }
   ctx.stroke(); ctx.lineWidth = 1;
   // The clamp, holding the middle
-  ctx.fillStyle = '#37474f'; ctx.fillRect(ROD_C - 9, ROD_Y - 14, 18, 28);
+  FIG.paint(ctx, [FIG.fill(FIG.box(ROD_C - 9, ROD_Y - 14, 18, 28, 3), FIG.made().iron)]);
   tag(c, 'held at its middle', ROD_C + 14, ROD_Y + 30, c.muted, 'left', 12, 700);
   // The hammer: it swings in when the rod is tapped
   // It swings up from below, so it stays clear of the ruler
@@ -340,7 +335,7 @@ function frame(now) {
     const c = colours();
     const k = cv.width / W;
     ctx.setTransform(k, 0, 0, k, 0, 0);
-    ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = FIG.made().room; ctx.fillRect(0, 0, W, H);
     ctx.setTransform(k, 0, 0, k, 0, -TOP * k);
     if (state.tab === 'string') drawString(c); else drawRod(c);
   }

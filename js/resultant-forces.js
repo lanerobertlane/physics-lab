@@ -55,16 +55,11 @@ const PRESETS = [
 
 // Each shape fits inside a 64 × 64 square centred on (0, 0), so the arrows start at its edges.
 const SHAPES = {
-  box: { name: 'Box', svg: (c, w) => `<rect x="-32" y="-32" width="64" height="64" rx="4" fill="${c('--surface-2')}" stroke="${c('--art')}" stroke-width="${w}"/>` },
-  ball: { name: 'Ball', svg: (c, w) => `<circle r="31" fill="${c('--surface-2')}" stroke="${c('--art')}" stroke-width="${w}"/>
-      <path d="M-31 0 Q0 -14 31 0 M-31 0 Q0 14 31 0" fill="none" stroke="${c('--art')}" stroke-width="${w * 0.6}"/>` },
-  car: { name: 'Car', svg: (c, w) => `<path d="M-34 14 L-34 0 L-24 -4 L-14 -18 L12 -18 L22 -4 L34 0 L34 14 Z" fill="${c('--surface-2')}" stroke="${c('--art')}" stroke-width="${w}" stroke-linejoin="round"/>
-      <path d="M-10 -14 L-1 -14 L-1 -4 L-17 -4 Z M3 -14 L10 -14 L17 -4 L3 -4 Z" fill="${c('--grid')}" stroke="${c('--art')}" stroke-width="${w * 0.6}"/>
-      <circle cx="-19" cy="16" r="8" fill="${c('--art')}"/><circle cx="19" cy="16" r="8" fill="${c('--art')}"/>` },
+  box: { name: 'Box', svg: () => FIG.small.crate() },
+  ball: { name: 'Ball', svg: () => FIG.small.football() },
+  car: { name: 'Car', svg: () => FIG.small.car() },
   person: { name: 'Person', svg: () => FIG.svg(FIG.person(-1, 32, 64).shapes) },
-  rocket: { name: 'Rocket', svg: (c, w) => `<path d="M-13 22 L-22 31 L-13 28 Z M13 22 L22 31 L13 28 Z" fill="${c('--art')}"/>
-      <path d="M0 -34 C12 -22 13 -8 13 4 L13 28 L-13 28 L-13 4 C-13 -8 -12 -22 0 -34 Z" fill="${c('--surface-2')}" stroke="${c('--art')}" stroke-width="${w}" stroke-linejoin="round"/>
-      <circle cy="-8" r="5" fill="${c('--grid')}" stroke="${c('--art')}" stroke-width="${w * 0.6}"/>` },
+  rocket: { name: 'Rocket', svg: () => FIG.small.rocket() },
 };
 
 const state = {

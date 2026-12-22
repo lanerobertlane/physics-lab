@@ -22,7 +22,7 @@ const canvas = $('em'), ctx = canvas.getContext('2d');
 const R3 = S3D.renderer();
 const V = S3D;   // vectors and shapes
 let W = 736, H = 480, Z = 1;   // the canvas in CSS px, and how much bigger labels are on a big screen
-const RED = '#d93025', BLUE = '#1f5fd1', COPPER = '#a9622f', FLOW = '#ff9800', STEEL = '#98a2ae', PLUS = '#d93025';
+const RED = '#d93025', BLUE = '#1f5fd1', COPPER = '#c87533', FLOW = '#ff9800', STEEL = '#98a2ae', PLUS = '#d93025';
 let MINUS = '#30363f';   // the black lead, grey on a dark background
 const pressed = (id) => document.querySelector(`#${id} [aria-pressed="true"]`).dataset.v;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

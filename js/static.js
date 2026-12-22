@@ -86,7 +86,7 @@ function charges(c, x0, y0, w, h, nPlus, nMinus, seed) {
 function drawRub() {
   const k = rc.width / RW;
   rx.setTransform(k, 0, 0, k, 0, 0);
-  rx.fillStyle = PK.cssVar('--surface'); rx.fillRect(0, 0, RW, RH);
+  rx.fillStyle = FIG.made().room; rx.fillRect(0, 0, RW, RH);
   const r = ROD[rub.rod], h = ROD[rub.hang];
   const base = 8, landed = rub.flying.filter((f) => f.t >= 1).length;
   const toRod = r.sign < 0;
@@ -129,7 +129,7 @@ function drawRub() {
   }
   if (rub.near) {
     const same = r.sign === h.sign;
-    text(rx, PK.ansText(same ? 'Repel!' : 'Attract!'), 440, 120, { s: 22, w: 800, col: same ? '#c62828' : '#2e7d32' });
+    text(rx, PK.ansText(same ? 'Repel!' : 'Attract!'), 440, 120, { s: 22, w: 800, col: FIG.ink(same ? '#c62828' : '#2e7d32') });
   }
   text(rx, '+ positive charge    − negative charge (electron)', 20, RH - 16, { a: 'left', s: 13, col: PK.cssVar('--muted') });
 }
@@ -159,10 +159,10 @@ function traceLine(x, y, sign) {
 function drawField() {
   const k = fc.width / FW;
   fx.setTransform(k, 0, 0, k, 0, 0);
-  fx.fillStyle = PK.cssVar('--surface'); fx.fillRect(0, 0, FW, FH);
+  fx.fillStyle = FIG.made().room; fx.fillRect(0, 0, FW, FH);
   const pos = fld.charges.filter((c) => c.q > 0), neg = fld.charges.filter((c) => c.q < 0);
   const starts = (pos.length ? pos : neg).flatMap((c) => Array.from({ length: 14 }, (_, i) => ({ x: c.x + Math.cos((i / 14) * Math.PI * 2) * 16, y: c.y + Math.sin((i / 14) * Math.PI * 2) * 16, s: pos.length ? 1 : -1 })));
-  fx.strokeStyle = '#7c3aed'; fx.lineWidth = 1.6;
+  fx.strokeStyle = FIG.ink('#7c3aed'); fx.lineWidth = 1.6;
   for (const st of starts) {
     const pts = traceLine(st.x, st.y, st.s);
     fx.beginPath(); pts.forEach(([x, y], i) => (i ? fx.lineTo(x, y) : fx.moveTo(x, y))); fx.stroke();
@@ -184,13 +184,13 @@ function drawField() {
   const T = fld.test, [ex, ey] = E(T.x, T.y), m = Math.hypot(ex, ey);
   if (m > 0 && fld.charges.length) {
     const len = Math.min(110, 10 + m * 2e6), ux = ex / m, uy = ey / m;
-    fx.strokeStyle = '#2e7d32'; fx.fillStyle = '#2e7d32'; fx.lineWidth = 3;
+    fx.strokeStyle = fx.fillStyle = FIG.ink('#2e7d32'); fx.lineWidth = 3;
     fx.beginPath(); fx.moveTo(T.x, T.y); fx.lineTo(T.x + ux * len, T.y + uy * len); fx.stroke();
     fx.save(); fx.translate(T.x + ux * len, T.y + uy * len); fx.rotate(Math.atan2(uy, ux)); fx.beginPath(); fx.moveTo(8, 0); fx.lineTo(-6, -6); fx.lineTo(-6, 6); fx.closePath(); fx.fill(); fx.restore();
   }
   fx.fillStyle = '#2e7d32'; fx.beginPath(); fx.arc(T.x, T.y, 8, 0, Math.PI * 2); fx.fill();
   text(fx, '+', T.x, T.y + 0.5, { s: 13, w: 800, col: '#fff' });
-  text(fx, 'test charge: drag me', T.x, T.y + (ey < 0 ? 20 : -18), { s: 13, col: '#2e7d32' });
+  text(fx, 'test charge: drag me', T.x, T.y + (ey < 0 ? 20 : -18), { s: 13, col: FIG.ink('#2e7d32') });
   text(fx, fld.charges.length ? 'Tap to add or remove charges. Green arrow: the force on a small positive charge.' : 'Tap to add a charge.', 14, FH - 14, { a: 'left', s: 13, col: PK.cssVar('--muted') });
 }
 function point(e) { const r = fc.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * FW, y: ((e.clientY - r.top) / r.height) * FH }; }
@@ -239,7 +239,7 @@ function stepBal(dt) {
 function drawBal() {
   const k = rc.width / RW;
   rx.setTransform(k, 0, 0, k, 0, 0);
-  rx.fillStyle = PK.cssVar('--surface'); rx.fillRect(0, 0, RW, RH);
+  rx.fillStyle = FIG.made().room; rx.fillRect(0, 0, RW, RH);
   rx.fillStyle = PK.cssVar('--surface-2'); rx.fillRect(0, FLOOR, RW, RH - FLOOR);
   // Woolly jumper
   const J = JUMPER;
@@ -278,7 +278,7 @@ function drawBal() {
     text(rx, '−', bal.x + Math.cos(a) * 24, bal.y + Math.sin(a) * 30, { s: 17, w: 800, col: '#fff' });
   }
   if (bal.e) text(rx, `balloon (${PK.ansText('negative')})`, bal.x, bal.y - BR - 18, { s: 13 });
-  if (bal.stuck) text(rx, PK.ansText('Stuck!'), bal.x - BR - 14, bal.y, { a: 'right', s: 20, w: 800, col: '#2e7d32' });
+  if (bal.stuck) text(rx, PK.ansText('Stuck!'), bal.x - BR - 14, bal.y, { a: 'right', s: 20, w: 800, col: FIG.ink('#2e7d32') });
   text(rx, '− electron', 20, RH - 6, { a: 'left', b: 'bottom', s: 13, col: PK.cssVar('--muted') });
 }
 rc.addEventListener('pointerdown', (e) => {
@@ -428,7 +428,7 @@ function tag(s, x, y, col, size = 13) {
   const c = vx;
   c.font = `800 ${size}px ${font()}`;
   const w = c.measureText(s).width + 10;
-  c.fillStyle = PK.cssVar('--surface'); c.globalAlpha = 0.9; c.fillRect(x - w / 2, y - size / 2 - 3, w, size + 6); c.globalAlpha = 1;
+  c.fillStyle = FIG.made().room; c.globalAlpha = 0.9; c.fillRect(x - w / 2, y - size / 2 - 3, w, size + 6); c.globalAlpha = 1;
   text(c, s, x, y, { s: size, w: 800, col });
 }
 // The insulating mat stays put. On it the person keeps their charge; off it, standing on the
@@ -487,7 +487,7 @@ function drawPerson(now) {
 function drawVdg(now) {
   const c = vx, k = vc.width / VW;
   c.setTransform(k, 0, 0, k, 0, 0);
-  c.fillStyle = PK.cssVar('--surface'); c.fillRect(0, 0, VW, VH);
+  c.fillStyle = FIG.made().room; c.fillRect(0, 0, VW, VH);
   c.fillStyle = PK.cssVar('--surface-2'); c.fillRect(0, VFLOOR, VW, VH - VFLOOR);
   if ($('vdg-field').checked) drawVdgField();
 

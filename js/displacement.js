@@ -276,7 +276,7 @@ function drawMap(c) {
     if (r.ball) {
       const atBall = s >= 50;
       const b = atBall ? here : { x: 50, y: 0 };
-      emoji(ctx, '⚽', X(b.x) + (atBall ? -10 : 0), Y(b.y) - (atBall ? 2 : 0), false, atBall ? 14 : 18);
+      FIG.football(ctx, X(b.x) + (atBall ? -10 : 0), Y(b.y) - (atBall ? 2 : 0), atBall ? 6 : 8);
     }
     if (r.who === 'car') drawCar(X(here.x), Y(here.y), Math.atan2(-here.dy, here.dx), k);
     else {
@@ -307,8 +307,8 @@ function drawCar(x, y, ang, k) {
 
 function drawRoad(c) {
   const j = tj(), D = j.d(j.T), X0 = 30, X1 = SW - 30, x = (d) => X0 + (d / D) * (X1 - X0), y = 96;
-  ctx.fillStyle = '#5c6470'; ctx.fillRect(0, y - 26, SW, 52);
-  ctx.fillStyle = '#fff'; for (let d = 0; d < D; d += 10) ctx.fillRect(x(d) + 4, y - 2, (x(10) - x(0)) * 0.45, 4);
+  FIG.country(ctx, SW, y - 26, { trees: 0, hills: 34 }); FIG.road(ctx, SW, y - 26, y + 26, { every: 0 });
+  ctx.fillStyle = FIG.land().line; for (let d = 0; d < D; d += 10) ctx.fillRect(x(d) + 4, y - 2, (x(10) - x(0)) * 0.45, 4);
   ctx.font = `600 12px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   for (let d = 0; d <= D + 1e-6; d += axis(D, 10).step) {
     ctx.strokeStyle = c.muted; ctx.beginPath(); ctx.moveTo(x(d), y + 26); ctx.lineTo(x(d), y + 31); ctx.stroke();

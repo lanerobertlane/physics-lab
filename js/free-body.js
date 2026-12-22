@@ -287,21 +287,14 @@ const DRAW = {
     return { x: R + 20, y: y - h / 2, beside: true };
   },
   skydiver(cx) {
-    const k = 7, every = 190, off = st.d * k, first = Math.floor(off / every) - 1;
-    backdrop(tone('#5fa9e4', '#16283a'), tone('#c4e2f8', '#2c4a63'));
-    for (let i = first; i < first + 5; i++) {
-      const y = i * every - off + 60, x = SW * [0.14, 0.82, 0.3, 0.92, 0.55][((i % 5) + 5) % 5];
-      paint([[0, 0, 44, 15], [-26, 7, 30, 11], [30, 8, 34, 11], [8, -11, 25, 13]].map(([a, b, p, q]) => FIG.fill(FIG.oval(x + a, y + b, p, q), tone('#ffffff', '#7f97ab'), { op: 0.8 })));
-    }
+    backdrop(...FIG.highSky());
+    FIG.clouds(sx, SW, 400, st.d * 7);
     if (!st.open) {
       paint(FIG.person(cx - 12, 212, 172, { pose: FIG.POSE.skydive }).shapes);
       return { x: Math.min(cx + 140, SW - 56), y: 212, vertical: true };
     }
-    const T = 116, w = 104, edge = (a, b) => `Q${cx + ((a + b) / 2) * w} ${T - 12} ${cx + b * w} ${T}`;
-    paint(FIG.fill(`M${cx - w} ${T}A${w} ${w * 0.8} 0 0 1 ${cx + w} ${T}${edge(1, 0.34)}${edge(0.34, -0.34)}${edge(-0.34, -1)}Z`, '#e53935'),
-      FIG.fill(`M${cx - w * 0.34} ${T}Q${cx - w * 0.3} ${T - 66} ${cx} ${T - w * 0.8}Q${cx + w * 0.3} ${T - 66} ${cx + w * 0.34} ${T}${edge(0.34, -0.34)}Z`, '#ffffff'),
-      [-1, -0.34, 0.34, 1].map((s) => FIG.stroke(FIG.line([cx + s * w, T], [cx + 4, 218]), tone('#37474f', '#b0bec5'), 1.5)),
-      FIG.person(cx, 262, 150, { pose: FIG.POSE.hang }).shapes);
+    FIG.parachute(sx, cx, 116, 104, 218);
+    paint(FIG.person(cx, 262, 150, { pose: FIG.POSE.hang }).shapes);
     return { x: Math.min(cx + 140, SW - 56), y: 262, vertical: true };
   },
   football() {
@@ -312,12 +305,7 @@ const DRAW = {
       FIG.person(X(0) - 42, GR + 4, 118, { pose: foot ? { lean: -0.16, hip: 0.49, legs: [{ to: [X(0) - 24, GR - 5], foot: 0.1 }, [-0.12, 0.05]], arms: [[-0.8, 0.4], [0.7, 0.5]] } : { lean: -0.12, legs: [[0.85, 0.15], [-0.08, 0.05]], arms: [[-0.7, 0.4], [0.6, 0.5]] } }).shapes);
     sx.strokeStyle = tone('#5f7384', '#93a7b7'); sx.lineWidth = 2; sx.setLineDash([3, 7]); sx.lineCap = 'round'; sx.beginPath();
     FLIGHT.path.forEach((p, i) => (i ? sx.lineTo(X(p.x), Y(p.y)) : sx.moveTo(X(p.x), Y(p.y)))); sx.stroke(); sx.setLineDash([]);
-    const patch = (px, py, s, a) => FIG.fill(FIG.poly(...[0, 1, 2, 3, 4].map((i) => [px + Math.cos(a + i * 1.2566) * s, py + Math.sin(a + i * 1.2566) * s])), '#263238');
-    paint(FIG.fill(FIG.circle(x, y, r), '#ffffff'));
-    sx.save(); sx.beginPath(); sx.arc(x, y, r, 0, Math.PI * 2); sx.clip();
-    paint(patch(x, y, 5.5, turn), [0, 1, 2, 3, 4].map((i) => { const a = turn + i * 1.2566, c = Math.cos(a), s = Math.sin(a); return [FIG.stroke(FIG.line([x + c * 5.5, y + s * 5.5], [x + c * 11, y + s * 11]), '#263238', 1.2), patch(x + c * 14.5, y + s * 14.5, 5, a)]; }));
-    sx.restore();
-    paint(FIG.stroke(FIG.circle(x, y, r), '#37474f', 1.5));
+    FIG.football(sx, x, y, r, turn);
     return { x, y, free: true };
   },
   sledge(cx) {

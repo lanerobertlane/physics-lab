@@ -41,7 +41,7 @@ const tree = () => flat([
 function magnet(x, y, w, h) {
   const d = h * 0.2;
   return [F.fill(F.oval(x + w / 2, y + h + 1, w * 0.52, 5), '#000', { op: 0.16 }),
-    F.fill(F.box(x, y, w / 2, h, 3), pick('#d64541', '#b23a37')), F.fill(F.box(x + w / 2, y, w / 2, h, 3), pick('#3d78c9', '#3466ab')),
+    F.fill(F.box(x, y, w / 2, h, 3), pick('#d93025', '#bd3a30')), F.fill(F.box(x + w / 2, y, w / 2, h, 3), pick('#1f5fd1', '#2f62bd')),
     F.fill(F.box(x, y, w / 2, d, 3), pick('#e8726e', '#c95450')), F.fill(F.box(x + w / 2, y, w / 2, d, 3), pick('#6f9fe0', '#5583c2'))];
 }
 const pole = (x, y, t, size) => `<text x="${x}" y="${y + size * 0.2}" text-anchor="middle" font-size="${size}" font-weight="800" fill="#fff">${t}</text>`;

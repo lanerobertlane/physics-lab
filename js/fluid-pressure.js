@@ -41,7 +41,7 @@ function arrow(x1, y1, x2, y2, col, w = 3, head = 9) {
 }
 const big = PK.big;   // 254 800, as AQA writes it
 const kPa = (p) => (p >= 10000 ? Math.round(p / 1000) : Number((p / 1000).toFixed(1)));
-const sky = (bottom) => { const g = c.createLinearGradient(0, 0, 0, bottom); g.addColorStop(0, '#8fcdf2'); g.addColorStop(1, '#e2f2fb'); c.fillStyle = g; c.fillRect(0, 0, W, bottom); };
+const sky = (bottom) => { const g = c.createLinearGradient(0, 0, 0, bottom); FIG.land().sky.forEach((col, i) => g.addColorStop(i, col)); c.fillStyle = g; c.fillRect(0, 0, W, bottom); };
 
 // ---------- The dam ----------
 
@@ -61,9 +61,9 @@ function keepSensorsIn() {
 }
 function drawDam() {
   sky(DAM.base);
-  c.fillStyle = '#9ccc7a'; c.beginPath(); c.moveTo(0, 150); c.quadraticCurveTo(170, 60, 330, 140); c.lineTo(330, DAM.base); c.lineTo(0, DAM.base); c.closePath(); c.fill();
-  c.fillStyle = '#7cb35f'; c.beginPath(); c.moveTo(560, 200); c.quadraticCurveTo(700, 110, 800, 170); c.lineTo(800, DAM.base); c.lineTo(560, DAM.base); c.closePath(); c.fill();
-  c.fillStyle = '#8d6e4c'; c.fillRect(0, DAM.base, W, H - DAM.base);
+  c.fillStyle = FIG.land().hill; c.beginPath(); c.moveTo(0, 150); c.quadraticCurveTo(170, 60, 330, 140); c.lineTo(330, DAM.base); c.lineTo(0, DAM.base); c.closePath(); c.fill();
+  c.fillStyle = FIG.land().grass; c.beginPath(); c.moveTo(560, 200); c.quadraticCurveTo(700, 110, 800, 170); c.lineTo(800, DAM.base); c.lineTo(560, DAM.base); c.closePath(); c.fill();
+  c.fillStyle = FIG.tone('#8d6e4c', '#5c452f'); c.fillRect(0, DAM.base, W, H - DAM.base);
   // The reservoir
   const top = surfaceY(), L = liquid();
   c.fillStyle = L.col; c.beginPath(); c.moveTo(0, top); c.lineTo(faceX(top), top); c.lineTo(faceX(DAM.base), DAM.base); c.lineTo(0, DAM.base); c.closePath(); c.fill();
@@ -71,7 +71,7 @@ function drawDam() {
   // The river below the dam
   c.fillStyle = 'rgba(52, 140, 220, .78)'; c.fillRect(612, DAM.base - 10, W - 612, 10);
   // The dam: thin at the top, thick at the bottom
-  c.fillStyle = '#a3abb5'; c.beginPath(); c.moveTo(420, DAM.crest); c.lineTo(458, DAM.crest); c.lineTo(612, DAM.base); c.lineTo(400, DAM.base); c.closePath(); c.fill();
+  c.fillStyle = FIG.tone('#a3abb5', '#87919c'); c.beginPath(); c.moveTo(420, DAM.crest); c.lineTo(458, DAM.crest); c.lineTo(612, DAM.base); c.lineTo(400, DAM.base); c.closePath(); c.fill();
   c.strokeStyle = 'rgba(60,70,80,.35)'; c.lineWidth = 1;
   for (let y = DAM.crest + 35; y < DAM.base; y += 35) { const x2 = 458 + ((y - DAM.crest) / (DAM.base - DAM.crest)) * 154; c.beginPath(); c.moveTo(faceX(y), y); c.lineTo(x2, y); c.stroke(); }
   c.fillStyle = '#6b7480'; c.fillRect(416, DAM.crest - 6, 46, 6);
@@ -154,7 +154,7 @@ function stepSpouts(dt) {
 }
 function drawSpouts() {
   sky(GROUND);
-  c.fillStyle = '#8d6e4c'; c.fillRect(0, GROUND, W, H - GROUND);
+  c.fillStyle = FIG.tone('#8d6e4c', '#5c452f'); c.fillRect(0, GROUND, W, H - GROUND);
   // Distances along the ground, from the side of the tank
   c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2;
   for (let m = 0; T.right + m * T.px < W - 10; m += 0.5) {
@@ -271,14 +271,15 @@ function drawThing(t) {
   else text(t.name === 'pine wood' ? 'pine' : t.name, t.x + t.w / 2, t.y + t.h / 2, { s: 12, w: 800, col: t.name === 'steel' ? '#fff' : INK });
 }
 function drawFloat() {
-  c.fillStyle = PK.cssVar('--surface'); c.fillRect(0, 0, W, H);
-  c.fillStyle = '#b48a5a'; c.fillRect(0, SHELF, 312, 12); c.fillRect(0, F.bottom + 6, W, H - F.bottom - 6);
+  const M = FIG.made();
+  c.fillStyle = M.room; c.fillRect(0, 0, W, H);
+  c.fillStyle = M.wood; c.fillRect(0, SHELF, 312, 12); c.fillRect(0, F.bottom + 6, W, H - F.bottom - 6);
   const L = fliquid();
   c.fillStyle = L.col; c.fillRect(F.left, F.surface, F.right - F.left, F.bottom - F.surface);
   c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(F.left, F.surface); c.lineTo(F.right, F.surface); c.stroke();
   for (const t of THINGS) if (t !== fl.sel) drawThing(t);
   if (fl.sel) drawThing(fl.sel);
-  c.strokeStyle = '#5b6470'; c.lineWidth = 4; c.beginPath(); c.moveTo(F.left, 90); c.lineTo(F.left, F.bottom); c.lineTo(F.right, F.bottom); c.lineTo(F.right, 90); c.stroke();
+  c.strokeStyle = M.glass; c.lineWidth = 4; c.beginPath(); c.moveTo(F.left, 90); c.lineTo(F.left, F.bottom); c.lineTo(F.right, F.bottom); c.lineTo(F.right, 90); c.stroke();
   text(`tank of ${L.name}`, (F.left + F.right) / 2, 76, { s: 14, w: 800, col: PK.cssVar('--muted') });
 
   // Forces on the object that was moved last
@@ -296,15 +297,15 @@ function drawFloat() {
       const mid = Math.max(0, cm(cy - F.surface) / 100) * fliquid().rho * G;
       if (mid > 0) { arrow(t.x - len(mid) - 2, cy, t.x - 2, cy, PUSH, 2.5, 8); arrow(t.x + t.w + len(mid) + 2, cy, t.x + t.w + 2, cy, PUSH, 2.5, 8); }
     } else {
-      const f = forces(t);
-      arrow(cx, cy, cx, cy + 10 + Wt * k, '#c62828', 4, 11);
-      if (U > 0.001) arrow(cx, cy, cx, cy - 10 - U * k, '#1565c0', 4, 11);
-      if (f.R > 0) arrow(cx + 16, t.y + t.h, cx + 16, t.y + t.h - 10 - f.R * k, '#2e7d32', 4, 11);   // the bottom of the tank pushing up
+      const f = forces(t), col = FIG.forces(true);
+      arrow(cx, cy, cx, cy + 10 + Wt * k, col.weight, 4, 11);
+      if (U > 0.001) arrow(cx, cy, cx, cy - 10 - U * k, col.normal, 4, 11);
+      if (f.R > 0) arrow(cx + 16, t.y + t.h, cx + 16, t.y + t.h - 10 - f.R * k, col.push, 4, 11);   // the bottom of the tank pushing up
       // Labels on whichever side has more room
       const lx = t.x + t.w / 2 > (F.left + F.right) / 2 ? t.x - 82 : t.x + t.w + 82;
-      pill(`upthrust ${newtons(f.U)}`, lx, cy - 36, '#1565c0', 12);
-      pill(`weight ${newtons(f.W)}`, lx, cy - 12, '#c62828', 12);
-      if (f.R > 0) pill(`push from the bottom ${newtons(f.R)}`, lx, cy + 12, '#2e7d32', 12);
+      pill(`upthrust ${newtons(f.U)}`, lx, cy - 36, col.normal, 12);
+      pill(`weight ${newtons(f.W)}`, lx, cy - 12, col.weight, 12);
+      if (f.R > 0) pill(`push from the bottom ${newtons(f.R)}`, lx, cy + 12, col.push, 12);
       pill(f.res === 0 ? 'forces balanced' : `resultant ${newtons(Math.abs(f.res))} ${f.res > 0 ? 'down' : 'up'}`, lx, cy + (f.R > 0 ? 36 : 12), f.res === 0 ? '#2e7d32' : INK, 12);
     }
   }
@@ -401,7 +402,7 @@ function drawAir() {
   c.beginPath(); c.moveTo(250, A.ground); c.lineTo(345, altY(5.2)); c.lineTo(390, altY(6.4)); c.lineTo(445, altY(8.8)); c.lineTo(495, altY(6.9)); c.lineTo(550, altY(4.5)); c.lineTo(550, A.ground); c.closePath(); c.fill();
   c.fillStyle = '#f4f7fb';
   c.beginPath(); c.moveTo(398, altY(6.6)); c.lineTo(445, altY(8.8)); c.lineTo(488, altY(7.1)); c.lineTo(462, altY(7.4)); c.lineTo(445, altY(7.0)); c.lineTo(420, altY(7.3)); c.closePath(); c.fill();
-  c.fillStyle = '#6c9b4f'; c.fillRect(0, A.ground, 550, H - A.ground);
+  c.fillStyle = FIG.land().grass; c.fillRect(0, A.ground, 550, H - A.ground);
   // The air particles
   c.fillStyle = 'rgba(255,255,255,.85)';
   for (const d of air.dots) { c.beginPath(); c.arc(d.x, d.y, 2.2, 0, Math.PI * 2); c.fill(); }
@@ -412,7 +413,7 @@ function drawAir() {
     c.beginPath(); c.moveTo(0, y); c.lineTo(12, y); c.stroke();
     text(`${k} km`, 16, y, { s: 14, a: 'left', col: '#fff' });
   }
-  emoji('✈️', 150, altY(11), 26);
+  FIG.device(c, 'plane', 150, altY(11), 48);
   text('airliner, 11 km', 150, altY(11) + 22, { s: 14, w: 800, col: '#fff' });
   text('Everest, 8.8 km', 445, altY(8.8) - 16, { s: 14, w: 800, col: '#fff' });
   // The crisp packet, sealed at sea level: the air inside keeps it as big as the outside lets it
@@ -459,15 +460,11 @@ function drawAir() {
   const ex = 675, R = 420, ey = 330 + R, thick = (100 / 6371) * R;
   c.save(); c.beginPath(); c.rect(560, 250, W - 570, H - 260); c.clip();
   c.fillStyle = '#8fcdf2'; c.beginPath(); c.arc(ex, ey, R + thick, 0, Math.PI * 2); c.fill();
-  c.fillStyle = '#4f8f3c'; c.beginPath(); c.arc(ex, ey, R, 0, Math.PI * 2); c.fill();
+  c.fillStyle = FIG.EARTH.land; c.beginPath(); c.arc(ex, ey, R, 0, Math.PI * 2); c.fill();
   c.restore();
   text('The atmosphere to scale:', ex, 268, { s: 13, w: 800, col: PK.cssVar('--text') });
   text('a thin layer round the Earth', ex, 285, { s: 13, w: 700, col: PK.cssVar('--muted') });
   arrow(ex + 70, 304, ex + 40, 327, PK.cssVar('--muted'), 2, 8);
-}
-function emoji(s, x, y, size) {
-  c.font = `${size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = '#000'; c.fillText(s, x, y);
 }
 function airHit(p) {
   const h = altNow(), grow = Math.min(3, airP(0) / airP(h)), y = altY(h) - 23 * Math.sqrt(grow) - 8;

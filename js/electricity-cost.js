@@ -47,18 +47,18 @@ function tag(c, text, x, y, col, align = 'center', size = 13, weight = 800, halo
 
 // Typical power ratings, and where each one transfers the energy from the mains
 const APPS = [
-  { id: 'shower', em: '🚿', name: 'Electric shower', p: 9000, to: 'the thermal energy store of the water' },
-  { id: 'car', em: '🚗', name: 'Electric car charger', p: 7000, to: 'the chemical energy store of the car’s battery' },
-  { id: 'kettle', em: '🫖', name: 'Kettle', p: 3000, to: 'the thermal energy store of the water' },
-  { id: 'hair', em: '💨', name: 'Hairdryer', p: 2000, to: 'the thermal energy store of the air, and the kinetic energy store of the fan’s motor' },
-  { id: 'toaster', em: '🍞', name: 'Toaster', p: 1000, to: 'the thermal energy store of the bread' },
-  { id: 'console', em: '🎮', name: 'Games console', p: 200, to: 'light and sound from the screen, and heating the surroundings' },
-  { id: 'fridge', em: '🧊', name: 'Fridge', p: 150, to: 'the kinetic energy store of the pump’s motor, which carries energy out of the inside' },
-  { id: 'tv', em: '📺', name: 'Television', p: 100, to: 'light and sound, and heating the surroundings' },
-  { id: 'filament', em: '💡', name: 'Filament lamp', p: 60, to: 'light, but most of it heats the surroundings' },
-  { id: 'laptop', em: '💻', name: 'Laptop', p: 50, to: 'the chemical energy store of its battery, light from the screen and heating' },
-  { id: 'led', em: '💡', name: 'LED lamp', p: 10, to: 'light, with very little wasted by heating' },
-  { id: 'phone', em: '📱', name: 'Phone charger', p: 5, to: 'the chemical energy store of the phone’s battery' },
+  { id: 'shower', name: 'Electric shower', p: 9000, to: 'the thermal energy store of the water' },
+  { id: 'car', name: 'Electric car charger', p: 7000, to: 'the chemical energy store of the car’s battery' },
+  { id: 'kettle', name: 'Kettle', p: 3000, to: 'the thermal energy store of the water' },
+  { id: 'hair', name: 'Hairdryer', p: 2000, to: 'the thermal energy store of the air, and the kinetic energy store of the fan’s motor' },
+  { id: 'toaster', name: 'Toaster', p: 1000, to: 'the thermal energy store of the bread' },
+  { id: 'console', name: 'Games console', p: 200, to: 'light and sound from the screen, and heating the surroundings' },
+  { id: 'fridge', name: 'Fridge', p: 150, to: 'the kinetic energy store of the pump’s motor, which carries energy out of the inside' },
+  { id: 'tv', name: 'Television', p: 100, to: 'light and sound, and heating the surroundings' },
+  { id: 'filament', name: 'Filament lamp', p: 60, to: 'light, but most of it heats the surroundings' },
+  { id: 'laptop', name: 'Laptop', p: 50, to: 'the chemical energy store of its battery, light from the screen and heating' },
+  { id: 'led', name: 'LED lamp', p: 10, to: 'light, with very little wasted by heating' },
+  { id: 'phone', name: 'Phone charger', p: 5, to: 'the chemical energy store of the phone’s battery' },
 ];
 const byId = Object.fromEntries(APPS.map((a) => [a.id, a]));
 const price = () => PK.num('price');   // pence per kWh
@@ -105,8 +105,7 @@ function drawPower(c) {
   used.forEach((a, i) => {
     const y = top + i * rowH + rowH / 2, on = meter.on.has(a.id), e = meter.each[a.id] || 0;
     ctx.globalAlpha = on ? 1 : 0.5;
-    ctx.font = `${Math.min(20, rowH - 6)}px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = c.text;
-    ctx.fillText(a.em, x0, y + 1);
+    FIG.device(ctx, a.id, x0 + 11, y, Math.min(26, rowH - 3));
     tag(c, `${a.name}${on ? '' : ' (off)'}`, x0 + 28, y, c.text, 'left', 13, 700);
     const bx = x0 + 180, bw = x1 - bx - 90;
     ctx.fillStyle = c.surface2; ctx.fillRect(bx, y - rowH * 0.3, bw, rowH * 0.6);
@@ -116,7 +115,7 @@ function drawPower(c) {
   });
 }
 function renderApps() {
-  appsEl.innerHTML = APPS.map((a) => `<button class="app" data-app="${a.id}" aria-pressed="${meter.on.has(a.id)}"><span class="em" aria-hidden="true">${a.em}</span><span class="nm">${a.name}</span><span class="pw">${spaced(a.p)} W</span></button>`).join('');
+  appsEl.innerHTML = APPS.map((a) => `<button class="app" data-app="${a.id}" aria-pressed="${meter.on.has(a.id)}">${FIG.deviceSvg(a.id, 34)}<span class="nm">${a.name}</span><span class="pw">${spaced(a.p)} W</span></button>`).join('');
 }
 appsEl.addEventListener('click', (e) => {
   const b = e.target.closest('.app');
@@ -153,8 +152,7 @@ function drawCost(c) {
     g.addColorStop(0, 'rgba(255, 193, 7, .55)'); g.addColorStop(1, 'rgba(255, 193, 7, 0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(150, 130, 95, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.font = `86px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = c.text;
-  ctx.fillText(a ? a.em : '🔌', 150, 132);
+  FIG.device(ctx, a ? a.id : 'plug', 150, 132, 112);
   tag(c, a ? a.name : 'Your appliance', 150, 215, c.text, 'center', 17, 800);
   tag(c, `${spaced(P)} W = ${sig(P / 1000)} kW`, 150, 240, c.muted, 'center', 15, 700);
   // How long it's been on
@@ -369,6 +367,7 @@ function frame(now) {
 }
 
 newReading();
+window.addEventListener('pk-theme', renderApps);
 renderApps();
 syncRun();
 showTab(PK.initialHash === '#cost' ? 'cost' : 'power');

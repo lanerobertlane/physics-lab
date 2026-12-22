@@ -17,7 +17,7 @@ const cv = $('work'), ctx = cv.getContext('2d');
 const W = 800, H = 360, g = 9.8, BOX_M = 20;
 function size() { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (H / W) * dpr); }
 const fmt = (x) => PK.sig(x, 3);
-const SURF = { ice: { name: 'ice', mu: 0.05, col: '#b3e5fc' }, wood: { name: 'a wooden floor', mu: 0.3, col: '#c8a27a' }, carpet: { name: 'carpet', mu: 0.6, col: '#b0566b' } };
+const SURF = { ice: { name: 'ice', mu: 0.05 }, wood: { name: 'a wooden floor', mu: 0.3 }, carpet: { name: 'carpet', mu: 0.6 } };
 
 const state = { tab: 'push', surface: 'wood', F: 80, m: 10, s: 5, x: 0, v: 0, running: false, done: false, heat: 0 };
 const friction = () => SURF[state.surface].mu * BOX_M * g;
@@ -98,38 +98,35 @@ function arrow(x0, y0, x1, y1, col, label) {
 function draw() {
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  ctx.fillStyle = PK.cssVar('--surface'); ctx.fillRect(0, 0, W, H);
-  const ink = PK.cssVar('--text');
+  ctx.fillStyle = FIG.made().room; ctx.fillRect(0, 0, W, H);
+  const ink = PK.cssVar('--text'), F = FIG.forces();
   if (state.tab === 'push') {
-    const S = SURF[state.surface], floorY = 280, px0 = 120, scale = 52;
-    ctx.fillStyle = S.col; ctx.fillRect(0, floorY, W, 30);
+    const floorY = 280, px0 = 120, scale = 52;
+    ctx.fillStyle = FIG.floors()[state.surface][0]; ctx.fillRect(0, floorY, W, 30);
     // Distance markers
     ctx.strokeStyle = PK.cssVar('--muted'); ctx.lineWidth = 1; ctx.fillStyle = PK.cssVar('--muted'); ctx.font = `600 13px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (let m = 0; m <= 10; m++) { const x = px0 + 60 + m * scale; ctx.beginPath(); ctx.moveTo(x, floorY + 30); ctx.lineTo(x, floorY + 38); ctx.stroke(); ctx.fillText(`${m} m`, x, floorY + 40); }
     const goalX = px0 + 60 + state.s * scale;
-    ctx.strokeStyle = '#2e7d32'; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(goalX, 120); ctx.lineTo(goalX, floorY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#2e7d32'; ctx.textBaseline = 'bottom'; ctx.font = `700 13px ${font()}`; ctx.fillText(`${state.s} m`, goalX, 116);
+    ctx.strokeStyle = FIG.ink('#2e7d32'); ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(goalX, 120); ctx.lineTo(goalX, floorY); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = FIG.ink('#2e7d32'); ctx.textBaseline = 'bottom'; ctx.font = `700 13px ${font()}`; ctx.fillText(`${state.s} m`, goalX, 116);
     // Box (front edge at the distance moved)
     const bx = px0 + 60 + state.x * scale - 0, bw = 90, bh = 80;
     const hot = state.heat;
-    ctx.fillStyle = `rgb(${Math.round(176 + 70 * hot)}, ${Math.round(124 - 30 * hot)}, ${Math.round(80 - 40 * hot)})`;
-    ctx.fillRect(bx - bw, floorY - bh, bw, bh);
-    ctx.strokeStyle = '#6d4c41'; ctx.lineWidth = 2; ctx.strokeRect(bx - bw, floorY - bh, bw, bh);
-    ctx.fillStyle = '#fff'; ctx.font = `800 14px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${BOX_M} kg`, bx - bw / 2, floorY - 27);
+    FIG.crate(ctx, bx - bw / 2, floorY, bw, bh, `${BOX_M} kg`, { hot });
     // Heat shimmer from friction
     if (hot > 0.05) { ctx.strokeStyle = `rgba(239, 83, 80, ${hot})`; ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { const x = bx - bw + 15 + i * 22, t = performance.now() / 300 + i; ctx.beginPath(); ctx.moveTo(x, floorY - 2); ctx.quadraticCurveTo(x + Math.sin(t) * 6, floorY - 10, x, floorY - 18); ctx.stroke(); } }
     pusher(bx - bw, floorY);
     // Forces
     const f = friction();
-    arrow(bx - bw - 6, floorY - 50, bx - bw - 6 + 20 + state.F * 0.6, floorY - 50, '#1e63c6', '');
-    ctx.fillStyle = '#1e63c6'; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    arrow(bx - bw - 6, floorY - 50, bx - bw - 6 + 20 + state.F * 0.6, floorY - 50, F.push, '');
+    ctx.fillStyle = F.push; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     ctx.fillText(`push ${state.F} N`, bx - bw / 2, floorY - bh - 7);   // above the box, clear of its mass
     if (canSetPush()) {
-      ctx.fillStyle = '#1e63c6'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.fillStyle = F.push; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(pushTip(), floorY - 50, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
-    if (state.running || state.done || state.F > 0) arrow(bx - bw / 2, floorY + 8, bx - bw / 2 - 20 - Math.min(state.F, f) * 0.6, floorY + 8, '#c62828', '');
-    ctx.fillStyle = '#c62828'; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    if (state.running || state.done || state.F > 0) arrow(bx - bw / 2, floorY + 8, bx - bw / 2 - 20 - Math.min(state.F, f) * 0.6, floorY + 8, F.drag, '');
+    ctx.fillStyle = F.drag; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
     ctx.fillText(`friction ${fmt(Math.min(state.F, f))} N`, bx - bw / 2 - 24, floorY + 54);
     // Distance moved
     if (state.x > 0) { ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px0 + 60, 140); ctx.lineTo(px0 + 60 + state.x * scale, 140); ctx.stroke(); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(`moved ${state.x.toFixed(2)} m`, px0 + 60 + (state.x * scale) / 2, 136); }
@@ -138,21 +135,20 @@ function draw() {
     // Lifting with a rope over a pulley
     const groundY = 320, scale = 26, h = state.x * scale;
     ctx.fillStyle = PK.cssVar('--surface-2'); ctx.fillRect(0, groundY, W, 40);
-    ctx.fillStyle = '#90a4ae'; ctx.fillRect(390, 20, 220, 10);
-    ctx.strokeStyle = '#607d8b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(560, 40, 14, 0, Math.PI * 2); ctx.stroke();
+    FIG.paint(ctx, [FIG.fill(FIG.box(390, 16, 220, 10, 3), FIG.made().metal), FIG.stroke(FIG.line([560, 24], [560, 40]), FIG.made().iron, 5)]);
+    FIG.pulley(ctx, 560, 40, 14);
     const top = groundY - 60 - h;
     ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(574, 40); ctx.lineTo(574, top); ctx.moveTo(546, 40); ctx.lineTo(462, groundY - 74); ctx.quadraticCurveTo(452, groundY - 30, 472, groundY - 4); ctx.stroke();
     const grip = (k) => { const s = (h * 0.6 + k * 30) % 60, y = groundY - 118 + s * 0.75; return [462 + (groundY - 74 - y) * (84 / 206), y]; };   // each hand slides down the rope, then reaches up again
     const side = 30 + Math.sqrt(state.m) * 5;
-    ctx.fillStyle = '#78909c'; ctx.fillRect(574 - side / 2, top, side, 60);
-    ctx.fillStyle = '#fff'; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${state.m} kg`, 574, top + 30);
+    FIG.load(ctx, 574, top, side, 60, `${state.m} kg`, 13);
     hauler(430, groundY, [grip(0), grip(1)]);
     // Height scale
     ctx.strokeStyle = PK.cssVar('--muted'); ctx.fillStyle = PK.cssVar('--muted'); ctx.lineWidth = 1; ctx.font = `600 13px ${font()}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (let m = 0; m <= 10; m++) { const y = groundY - m * scale; ctx.beginPath(); ctx.moveTo(670, y); ctx.lineTo(680, y); ctx.stroke(); ctx.fillText(`${m} m`, 664, y); }
-    ctx.strokeStyle = '#2e7d32'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(600, groundY - state.s * scale); ctx.lineTo(690, groundY - state.s * scale); ctx.stroke(); ctx.setLineDash([]);
-    arrow(612, top + 60, 612, top + 10, '#1e63c6', '');
-    ctx.fillStyle = '#1e63c6'; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'right'; ctx.fillText(`${fmt(state.m * g)} N`, 574 - side / 2 - 8, top + 35);
+    ctx.strokeStyle = FIG.ink('#2e7d32'); ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(600, groundY - state.s * scale); ctx.lineTo(690, groundY - state.s * scale); ctx.stroke(); ctx.setLineDash([]);
+    arrow(612, top + 60, 612, top + 10, F.push, '');
+    ctx.fillStyle = F.push; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'right'; ctx.fillText(`${fmt(state.m * g)} N`, 574 - side / 2 - 8, top + 35);
     // Energy bar
     const Ep = state.m * g * state.x;
     ctx.fillStyle = ink; ctx.font = `700 13px ${font()}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';

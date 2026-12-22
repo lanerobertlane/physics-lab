@@ -178,10 +178,8 @@ function figure(x, ground, hand1, hand2, who = {}, bend = [1, 1]) {
   FIG.paint(c, FIG.person(x, ground, 112, { ...who, pose: { ...FIG.POSE.stand, arms: [to(hand1, 0), to(hand2, 1)] } }).shapes);
 }
 function outdoors(ground) {
-  const sky = c.createLinearGradient(0, 0, 0, ground);
-  sky.addColorStop(0, '#a8d8f5'); sky.addColorStop(1, '#e5f4fd');
-  c.fillStyle = sky; c.fillRect(0, 0, W, ground);
-  c.fillStyle = '#6fae55'; c.fillRect(0, ground, W, H - ground);
+  FIG.country(c, W, ground, { trees: 0, hills: ground * 0.28 });
+  c.fillStyle = FIG.land().grass; c.fillRect(0, ground, W, H - ground);
 }
 function arrowBetween(x1, x2, y, text) {
   c.strokeStyle = '#123'; c.fillStyle = '#123'; c.lineWidth = 2;
@@ -201,7 +199,7 @@ function drawField(now) {
   for (let m = 0; m <= 600; m += 100) {
     c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 2; const tx = fieldX(m);
     c.beginPath(); c.moveTo(tx, GROUND + 1); c.lineTo(tx, GROUND + 14); c.stroke();
-    label(`${m} m`, tx, GROUND + 32, { s: 14, col: '#143' });
+    label(`${m} m`, tx, GROUND + 32, { s: 14 });
   }
   arrowBetween(F_X, x, GROUND + 62, `${d} m`);
 
@@ -239,7 +237,7 @@ function drawField(now) {
     c.fillStyle = '#fff'; c.strokeStyle = '#d0392b'; c.lineWidth = 3; c.beginPath(); c.roundRect(bx - 44, GROUND - 158, 88, 34, 10); c.fill(); c.stroke();
     c.fillStyle = '#d0392b'; c.fillText('BANG!', bx, GROUND - 140);
   }
-  if (!state.moved.field && field.phase === 'idle') label('Drag this person to change the distance', clamp(x - 40, 180, W - 260), 26, { s: 16, w: 800, col: '#14324f' });
+  if (!state.moved.field && field.phase === 'idle') label('Drag this person to change the distance', clamp(x - 40, 180, W - 260), 26, { s: 16, w: 800 });
 }
 
 // ----- Echo -----
@@ -250,9 +248,7 @@ function drawEcho(now) {
   c.fillStyle = PK.cssVar('--surface'); c.fillRect(0, E_G + 18, W, H - E_G - 18);
   const d = PK.num('wall'), x = wallX(d);
   // Wall
-  c.fillStyle = '#b5563f'; c.fillRect(x, 8, 34, E_G - 8);
-  c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1;
-  for (let y = 8; y < E_G; y += 12) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 34, y); c.stroke(); for (let bx = ((y / 12) % 2 ? 0 : 8); bx < 34; bx += 16) { c.beginPath(); c.moveTo(x + bx, y); c.lineTo(x + bx, y + 12); c.stroke(); } }
+  FIG.wall(c, x, E_G, 34, E_G - 8, 12);
   // Person
   const justClapped = echoRun.on && now - echoRun.last < 90;
   figure(E_X, E_G, justClapped ? [27, 74] : [28, 88], justClapped ? [28, 76] : [24, 60]);
@@ -280,28 +276,25 @@ function drawEcho(now) {
     const e = t + Te;
     if (e <= span) { c.strokeStyle = '#f39c12'; c.beginPath(); c.moveTo(X(e), y2 - 14); c.lineTo(X(e), y2 + 14); c.stroke(); }
   }
-  if (!state.moved.echo) label('Drag the wall to change the distance', x > 430 ? x - 160 : x + 190, 60, { s: 16, w: 800, col: '#14324f' });
+  if (!state.moved.echo) label('Drag the wall to change the distance', x > 430 ? x - 160 : x + 190, 60, { s: 16, w: 800 });
 }
 
 // ----- Microphones -----
 const BENCH = 196;
 function drawMic(x, name) {
-  c.strokeStyle = '#20262e'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, BENCH); c.lineTo(x, BENCH - 74); c.stroke();
-  c.fillStyle = '#4a5260'; c.fillRect(x - 16, BENCH - 3, 32, 7);
-  c.fillStyle = '#4a5260'; c.beginPath(); c.roundRect(x - 11, BENCH - 106, 22, 36, 8); c.fill();
-  c.strokeStyle = '#c3cad6'; c.lineWidth = 2;
-  for (let y = BENCH - 100; y < BENCH - 76; y += 6) { c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.stroke(); }
+  FIG.mic(c, x, BENCH);
   label(name, x, BENCH - 114, { s: 18, w: 800 });
 }
 function drawMics(now) {
-  c.fillStyle = PK.cssVar('--surface-2'); c.fillRect(0, 0, W, H);
-  c.fillStyle = '#b48a5a'; c.fillRect(0, BENCH, W, 16);
-  c.fillStyle = '#8f6c44'; c.fillRect(0, BENCH + 16, W, H - BENCH - 16);
+  const M = FIG.made();
+  c.fillStyle = M.room; c.fillRect(0, 0, W, H);
+  c.fillStyle = M.wood; c.fillRect(0, BENCH, W, 16);
+  c.fillStyle = M.deep; c.fillRect(0, BENCH + 16, W, H - BENCH - 16);
   const b = micB(), d = PK.num('mic-d');
 
   // Metre ruler
-  c.fillStyle = '#f6e7a3'; c.fillRect(MIC_L, BENCH + 2, 560, 14);
-  c.strokeStyle = '#333'; c.lineWidth = 1;
+  FIG.rule(c, MIC_L, BENCH + 2, 560, 14);
+  c.strokeStyle = M.ruleInk; c.lineWidth = 1;
   for (let i = 0; i <= 20; i++) {
     const x = MIC_L + i * 0.1 * MIC_PX;
     c.beginPath(); c.moveTo(x, BENCH + 2); c.lineTo(x, BENCH + (i % 5 ? 9 : 15)); c.stroke();
@@ -314,7 +307,7 @@ function drawMics(now) {
   // Hands clapping, in line with the two microphones
   const since = now - micRun.start, shut = since < 110;
   const hx = 70, hy = BENCH - 88;
-  c.fillStyle = '#e8b08e';
+  c.fillStyle = '#d99a6c';
   c.beginPath(); c.ellipse(hx - (shut ? 4 : 18), hy, 9, 20, 0.2, 0, Math.PI * 2); c.fill();
   c.beginPath(); c.ellipse(hx + (shut ? 4 : 18), hy, 9, 20, -0.2, 0, Math.PI * 2); c.fill();
 

@@ -158,7 +158,7 @@ const PCOL = { solid: '#4a90d9', liquid: '#2bb3c0', gas: '#e8833a' };
 function drawBox() {
   const k = box.width / W;
   bctx.setTransform(k, 0, 0, k, 0, 0);
-  const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), art: PK.cssVar('--art') };
+  const c = { surface: FIG.made().room, text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), art: PK.cssVar('--art') };
   const font = PK.cssVar('--font-body') || 'sans-serif';
   bctx.fillStyle = c.surface;
   bctx.fillRect(0, 0, W, H);
@@ -199,11 +199,7 @@ function drawBox() {
   // Thermometer
   const [tx, ty0, ty1] = wide ? [W - 40, 56, 250] : [720, 170, 400];
   const frac = (st.T - T_MIN) / (T_MAX - T_MIN);
-  bctx.fillStyle = c.surface; bctx.strokeStyle = c.text; bctx.lineWidth = 2;
-  bctx.beginPath(); bctx.roundRect ? bctx.roundRect(tx - 9, ty0, 18, ty1 - ty0, 9) : bctx.rect(tx - 9, ty0, 18, ty1 - ty0); bctx.fill(); bctx.stroke();
-  bctx.fillStyle = '#e53935';
-  bctx.fillRect(tx - 5, ty1 - frac * (ty1 - ty0 - 10) - 5, 10, frac * (ty1 - ty0 - 10) + 5);
-  bctx.beginPath(); bctx.arc(tx, ty1 + 10, 15, 0, Math.PI * 2); bctx.fill(); bctx.stroke();
+  FIG.thermometer(bctx, tx, ty0, ty1 + 10, ty1 - frac * (ty1 - ty0 - 10) - 5, 18);
   bctx.font = `600 13px ${font}`; bctx.textAlign = 'right'; bctx.fillStyle = c.muted;
   for (const t of [-40, 0, 50, 100, 150]) {
     const y = ty1 - ((t - T_MIN) / (T_MAX - T_MIN)) * (ty1 - ty0 - 10) - 5;

@@ -23,12 +23,12 @@ const CAT_X = 210, AN_X = 350;
 const state = { tab: 'molten', power: false };
 
 function colours() {
-  return { surface: PK.cssVar('--surface'), surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), art: PK.cssVar('--art'), font: PK.cssVar('--font-body') || 'sans-serif' };
+  return { surface: FIG.made().room, surface2: PK.cssVar('--surface-2'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), art: PK.cssVar('--art'), font: PK.cssVar('--font-body') || 'sans-serif' };
 }
 function tag(c, text, x, y, col, align = 'center', size = 13, weight = 800) {
   ctx.font = `${weight} ${size}px ${c.font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = c.surface; ctx.strokeText(text, x, y);
-  ctx.fillStyle = col; ctx.fillText(text, x, y); ctx.lineWidth = 1;
+  ctx.fillStyle = FIG.ink(col, c.surface); ctx.fillText(text, x, y); ctx.lineWidth = 1;
 }
 
 // ---------- The compounds ----------
@@ -276,14 +276,12 @@ function drawFlow() {
 
 function drawCircuit(c, current) {
   // d.c. supply, a lamp, and wires down to the two electrodes
-  ctx.fillStyle = c.surface2; ctx.strokeStyle = c.art; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(225, 14, 110, 42, 6); ctx.fill(); ctx.stroke();
-  tag(c, 'd.c. supply', 280, 35, c.text, 'center', 12);
-  ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.arc(322, 56, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#212121'; ctx.beginPath(); ctx.arc(238, 56, 6, 0, Math.PI * 2); ctx.fill();
+  FIG.paint(ctx, [FIG.fill(FIG.box(225, 14, 110, 42, 7), FIG.made().case)]);
+  FIG.words(ctx, 'd.c. supply', 280, 35, { col: '#ffffff', s: 12, halo: false });
+  for (const [x, col] of [[238, '#23272e'], [322, '#d0392b']]) FIG.paint(ctx, [FIG.fill(FIG.circle(x, 56, 6), col), FIG.stroke(FIG.circle(x, 56, 6), '#ffffff', 1.5)]);
   ctx.strokeStyle = c.text; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(238, 56); ctx.lineTo(238, 80); ctx.lineTo(CAT_X, 80); ctx.lineTo(CAT_X, 112); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(322, 56); ctx.lineTo(322, 80); ctx.lineTo(AN_X, 80); ctx.lineTo(AN_X, 112); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(238, 62); ctx.lineTo(238, 80); ctx.lineTo(CAT_X, 80); ctx.lineTo(CAT_X, 112); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(322, 62); ctx.lineTo(322, 80); ctx.lineTo(AN_X, 80); ctx.lineTo(AN_X, 112); ctx.stroke();
   // The lamp on the cathode side
   ctx.fillStyle = current ? '#ffeb3b' : c.surface; ctx.strokeStyle = c.text;
   ctx.beginPath(); ctx.arc(CAT_X, 96, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -330,12 +328,10 @@ function drawBubbles(col) {
 function drawMolten(c) {
   const m = molten(), b = box(), on = state.power && mobile();
   // Tripod, Bunsen burner and crucible
-  ctx.strokeStyle = c.art; ctx.lineWidth = 3;
+  const M = FIG.made();
+  ctx.strokeStyle = M.iron; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(140, 345); ctx.lineTo(160, 368); ctx.moveTo(420, 345); ctx.lineTo(400, 368); ctx.stroke();
-  if (sim.heating) {
-    ctx.fillStyle = 'rgba(66, 133, 244, .55)'; ctx.beginPath(); ctx.moveTo(262, 368); ctx.quadraticCurveTo(280, 330, 298, 368); ctx.fill();
-    ctx.fillStyle = 'rgba(255, 152, 0, .7)'; ctx.beginPath(); ctx.moveTo(270, 368); ctx.quadraticCurveTo(280, 345, 290, 368); ctx.fill();
-  }
+  FIG.bunsen(ctx, 280, 434, 74, sim.heating, 24);   // only the top of it shows
   ctx.fillStyle = sim.heat >= 1 ? 'rgba(255, 183, 77, .35)' : c.surface2;
   ctx.fillRect(b.l, b.t, b.r - b.l, b.b - b.t);
   ctx.strokeStyle = c.art; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.l - 6, b.t - 25); ctx.lineTo(b.l - 6, b.b + 6); ctx.lineTo(b.r + 6, b.b + 6); ctx.lineTo(b.r + 6, b.t - 25); ctx.stroke();
@@ -364,10 +360,10 @@ function drawMolten(c) {
 function drawSolution(c) {
   const s = soln(), b = box(), gasCat = s.cat === 'hydrogen', gasAn = GASES.includes(s.an);
   // Beaker of solution
-  ctx.fillStyle = s.pos === 'Cu²⁺' ? 'rgba(66, 165, 245, .32)' : 'rgba(160, 205, 240, .22)';
+  ctx.fillStyle = s.pos === 'Cu²⁺' ? 'rgba(66, 165, 245, .5)' : FIG.tone('rgba(150, 200, 240, .3)', 'rgba(78, 146, 204, .3)');
   ctx.fillRect(b.l, b.t, b.r - b.l, b.b - b.t);
   if (s.an === 'bromine' && sim.made.an > 0) { ctx.fillStyle = `rgba(205, 110, 30, ${0.5 * (1 - Math.exp(-sim.made.an / 12))})`; ctx.beginPath(); ctx.ellipse(AN_X, b.t + 60, 46, 70, 0, 0, Math.PI * 2); ctx.fill(); }
-  ctx.strokeStyle = c.art; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.l - 6, 150); ctx.lineTo(b.l - 6, b.b + 6); ctx.lineTo(b.r + 6, b.b + 6); ctx.lineTo(b.r + 6, 150); ctx.stroke();
+  ctx.strokeStyle = FIG.made().glass; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.l - 6, 150); ctx.lineTo(b.l - 6, b.b + 6); ctx.lineTo(b.r + 6, b.b + 6); ctx.lineTo(b.r + 6, 150); ctx.stroke();
   // Test tubes over each electrode, collecting any gas
   // Test tubes over each electrode, full of solution at first. Gas collects at the top and pushes
   // the solution down.
@@ -380,7 +376,7 @@ function drawSolution(c) {
       ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 17, gasTo); ctx.lineTo(x + 17, gasTo); ctx.stroke();
       tag(c, 'gas', x, Math.min(gasTo - 10, top + 18), c.muted, 'center', 11, 700);
     }
-    ctx.strokeStyle = c.art; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 18, 258); ctx.lineTo(x - 18, 128); ctx.quadraticCurveTo(x, 108, x + 18, 128); ctx.lineTo(x + 18, 258); ctx.stroke();
+    ctx.strokeStyle = FIG.made().glass; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - 18, 258); ctx.lineTo(x - 18, 128); ctx.quadraticCurveTo(x, 108, x + 18, 128); ctx.lineTo(x + 18, 258); ctx.stroke();
   };
   // The tubes fill up and then stay full. Two H⁺ make one H₂, but four OH⁻ make one O₂, so oxygen
   // collects half as fast as hydrogen; chlorine partly dissolves, so less of it collects.
@@ -422,8 +418,8 @@ function drawAlu(c) {
   ctx.strokeStyle = c.text; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(280, 92); ctx.lineTo(280, 60); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(225, 43); ctx.lineTo(44, 43); ctx.lineTo(44, 250); ctx.lineTo(66, 250); ctx.stroke();
   drawFlow();
-  ctx.fillStyle = c.surface2; ctx.strokeStyle = c.art; ctx.beginPath(); ctx.roundRect(225, 26, 110, 34, 6); ctx.fill(); ctx.stroke();
-  tag(c, 'd.c. supply', 280, 43, c.text, 'center', 12);
+  FIG.paint(ctx, [FIG.fill(FIG.box(225, 26, 110, 34, 7), FIG.made().case)]);
+  FIG.words(ctx, 'd.c. supply', 280, 43, { col: '#ffffff', s: 12, halo: false });
   if ($('alu-ions').checked) drawIons(c, true);
   drawBubbles('rgba(240,240,240,.8)');
   tag(c, 'carbon anodes (+)', 280, 82, POS, 'center', 12);

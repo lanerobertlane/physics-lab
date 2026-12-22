@@ -229,14 +229,7 @@ function drawGlobe() {
     c.fillStyle = '#f2a33a'; c.beginPath(); c.arc(CX, CY, 70, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(CX, CY, 30, 0, Math.PI * 2); c.fill();
   } else {
-    const sea = c.createRadialGradient(CX - 34, CY - 44, 12, CX, CY, ER);
-    sea.addColorStop(0, '#62b0ee'); sea.addColorStop(1, '#1d5ba4');
-    c.fillStyle = sea; c.fillRect(CX - ER, CY - ER, ER * 2, ER * 2);
-    c.fillStyle = '#5aa35a';
-    for (const [x, y, rx, ry, a] of [[-38, -46, 44, 28, 0.4], [34, -62, 36, 18, -0.2], [52, -6, 22, 42, 0.3], [-52, 34, 26, 44, -0.25], [18, 72, 30, 14, 0.1], [-8, -14, 14, 20, 0.5]]) {
-      c.beginPath(); c.ellipse(CX + x, CY + y, rx, ry, a, 0, Math.PI * 2); c.fill();
-    }
-    c.fillStyle = '#eef4f8'; c.fillRect(CX - ER, CY - ER, ER * 2, 16); c.fillRect(CX - ER, CY + ER - 13, ER * 2, 13);
+    FIG.earth(c, CX, CY, ER);
     c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(CX - ER, CY); c.lineTo(CX + ER, CY); c.stroke(); c.setLineDash([]);
   }
   c.restore();

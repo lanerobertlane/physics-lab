@@ -262,9 +262,8 @@ function drawSeasons() {
   // Direction of travel round the orbit
   sctx.fillStyle = 'rgba(255,255,255,.5)';
   for (const day of [125, 310]) { const p = orbitPos(day), p2 = orbitPos(day + 6), ang = Math.atan2(p2.y - p.y, p2.x - p.x); sctx.save(); sctx.translate(p.x, p.y); sctx.rotate(ang); sctx.beginPath(); sctx.moveTo(8, 0); sctx.lineTo(-6, -6); sctx.lineTo(-6, 6); sctx.closePath(); sctx.fill(); sctx.restore(); }
-  const g = sctx.createRadialGradient(OX, OY, 4, OX, OY, 46); g.addColorStop(0, '#fff7c2'); g.addColorStop(0.5, '#ffd23f'); g.addColorStop(1, 'rgba(255,180,0,0)');
   const drawSun = () => {
-    sctx.fillStyle = g; sctx.beginPath(); sctx.arc(OX, OY, 46, 0, Math.PI * 2); sctx.fill();
+    FIG.sun(sctx, OX, OY, 25);
     sctx.fillStyle = '#5a3d00'; sctx.font = `800 13px ${font()}`; sctx.textAlign = 'center'; sctx.textBaseline = 'middle'; sctx.fillText('Sun', OX, OY);
   };
   // Earths further away (higher up the picture) are drawn first, then the Sun, then nearer ones
@@ -316,8 +315,7 @@ function drawSeasons() {
   sctx.fillRect(x1, GY - 3, spread, 8);
   const sunD = Math.min(200, (BX - 460) / Math.max(0.01, dx));
   const sunX = BX - dx * sunD, sunY = GY + dy * sunD;
-  const sg = sctx.createRadialGradient(sunX, sunY, 2, sunX, sunY, 26); sg.addColorStop(0, '#fff7c2'); sg.addColorStop(0.5, '#ffd23f'); sg.addColorStop(1, 'rgba(255,180,0,0)');
-  sctx.fillStyle = sg; sctx.beginPath(); sctx.arc(sunX, sunY, 26, 0, Math.PI * 2); sctx.fill();
+  FIG.sun(sctx, sunX, sunY, 14);
   sctx.restore();
   sctx.fillStyle = '#fff'; sctx.font = `700 13px ${font()}`;
   sctx.fillText(`Sun ${h.toFixed(0)}° above the horizon`, 605, 62);
@@ -371,7 +369,7 @@ function drawMoon() {
   // Top-down view: Earth in the middle, the Moon's orbit round it
   const EXm = 270, EYm = 200, R = 140;
   mctx.strokeStyle = 'rgba(255,255,255,.3)'; mctx.setLineDash([4, 6]); mctx.beginPath(); mctx.arc(EXm, EYm, R, 0, Math.PI * 2); mctx.stroke(); mctx.setLineDash([]);
-  mctx.fillStyle = '#2f7fd0'; mctx.beginPath(); mctx.arc(EXm, EYm, 26, 0, Math.PI * 2); mctx.fill();
+  FIG.earth(mctx, EXm, EYm, 26);
   mctx.fillStyle = 'rgba(0,0,0,.55)'; mctx.beginPath(); mctx.arc(EXm, EYm, 26, -Math.PI / 2, Math.PI / 2); mctx.closePath(); mctx.fill();
   mctx.fillStyle = '#fff'; mctx.font = `700 13px ${font()}`; mctx.textAlign = 'center'; mctx.fillText('Earth', EXm, EYm + 32);
   // The Moon: always half lit (the half facing the Sun)

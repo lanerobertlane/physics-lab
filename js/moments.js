@@ -50,17 +50,12 @@ function hookPos(h, a) {
 }
 
 const blockH = (w) => 24 + w * 5, blockW = (w) => 42 + w * 3;
-const blockFill = (w) => (w === 5 ? '#5d6470' : w === 2 ? '#7d8590' : '#a3abb6');
 
 function drawBlock(x, y, w, c, lifted) {
   const hgt = blockH(w), wid = blockW(w);
   if (lifted) { ctx.save(); ctx.shadowColor = 'rgba(0, 0, 0, .35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4; }
-  ctx.fillStyle = blockFill(w);
-  ctx.fillRect(x - wid / 2, y, wid, hgt);
+  FIG.load(ctx, x, y, wid, hgt, `${w} N`);
   if (lifted) ctx.restore();
-  ctx.strokeStyle = c.text; ctx.lineWidth = 1; ctx.strokeRect(x - wid / 2, y, wid, hgt);
-  ctx.fillStyle = '#fff'; ctx.font = `800 15px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(`${w} N`, x, y + hgt / 2 + 1);
 }
 
 function draw(dt) {
@@ -71,7 +66,7 @@ function draw(dt) {
 
   const k = canvas.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), art: PK.cssVar('--art'), accent: PK.cssVar('--accent'), font: PK.cssVar('--font-body') || 'sans-serif' };
+  const c = { surface: FIG.made().room, text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), art: PK.cssVar('--art'), accent: PK.cssVar('--accent'), font: PK.cssVar('--font-body') || 'sans-serif' };
   ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
 
   // Tray of weights to drag from

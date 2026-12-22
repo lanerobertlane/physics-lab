@@ -59,37 +59,29 @@ function draw() {
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
-  ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
-  const font = c.font;
+  const font = c.font, m = FIG.made();
+  ctx.fillStyle = m.room; ctx.fillRect(0, 0, W, H);
   // Bench and runway
-  ctx.fillStyle = '#c9a66b'; ctx.fillRect(20, BENCH_Y, 690, 16);
-  ctx.fillStyle = '#9a7a45'; ctx.fillRect(40, BENCH_Y + 16, 14, 100); ctx.fillRect(670, BENCH_Y + 16, 14, 100);
-  ctx.fillStyle = '#7a828e'; ctx.fillRect(30, BENCH_Y - 8, 670, 8);
-  // Pulley and string
-  const px = 712, py = BENCH_Y - 4;
-  ctx.fillStyle = '#5d6470'; ctx.beginPath(); ctx.arc(px, py, 12, 0, Math.PI * 2); ctx.fill();
-  const tx = X0 + state.x * PPM;
-  const hangY = 230 + state.x * PPM * 0.12;
-  ctx.strokeStyle = c.text; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(tx + 80, BENCH_Y - 26); ctx.lineTo(px, py - 12); ctx.moveTo(px + 12, py); ctx.lineTo(px + 12, Math.min(300, hangY)); ctx.stroke();
-  // Hanging masses
-  for (let i = 0; i < state.hang; i++) { ctx.fillStyle = i % 2 ? '#b08d57' : '#c9a66b'; ctx.fillRect(px - 4, Math.min(300, hangY) + i * 9, 32, 8); }
-  ctx.fillStyle = c.text; ctx.font = `700 13px ${font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillText(`${state.hang * 100} g`, px + 32, Math.min(300, hangY) + 8);
-  // Light gates
+  FIG.paint(ctx, [...[40, 670].map((x) => FIG.fill(FIG.box(x, BENCH_Y + 12, 14, 104), m.deep)), FIG.fill(FIG.box(20, BENCH_Y, 690, 16, 3), m.wood), FIG.fill(FIG.box(30, BENCH_Y - 8, 670, 8, 2), m.metal)]);
+  const px = 712, py = BENCH_Y - 4, tx = X0 + state.x * PPM, hangY = Math.min(300, 230 + state.x * PPM * 0.12);
+  // Light gates, behind the trolley
   for (const [gx, label] of [[GATE1, 'light gate 1'], [GATE2, 'light gate 2']]) {
-    const x = X0 + gx * PPM + 40;
-    ctx.fillStyle = '#39414d'; ctx.fillRect(x - 6, BENCH_Y - 90, 12, 82);
-    ctx.fillRect(x - 6, BENCH_Y - 96, 40, 10);
+    const x = X0 + gx * PPM + 40, from = tx + 34, card = x > from && x < from + CARD * PPM;
+    FIG.gate(ctx, x, BENCH_Y - 94, BENCH_Y - 8, { blocked: card, to: BENCH_Y - (card ? 66 : x > tx && x < tx + 80 ? 42 : 8) });
     ctx.fillStyle = c.muted; ctx.font = `600 13px ${font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     ctx.fillText(label, x, BENCH_Y - 100);
   }
-  // Trolley with card
-  ctx.fillStyle = '#1e88e5'; ctx.fillRect(tx, BENCH_Y - 34, 80, 22);
-  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(tx + 16, BENCH_Y - 10, 6, 0, Math.PI * 2); ctx.arc(tx + 64, BENCH_Y - 10, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.fillRect(tx + 34, BENCH_Y - 64, (CARD * PPM), 30);
-  ctx.strokeStyle = c.text; ctx.lineWidth = 1; ctx.strokeRect(tx + 34, BENCH_Y - 64, CARD * PPM, 30);
-  for (let i = 0; i < state.load; i++) { ctx.fillStyle = i % 2 ? '#b08d57' : '#c9a66b'; ctx.fillRect(tx + 6 + i * 9, BENCH_Y - 46, 8, 12); }
+  // String over the pulley, and the hanging masses
+  ctx.strokeStyle = c.text; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(tx + 80, BENCH_Y - 26); ctx.lineTo(px, py - 12); ctx.moveTo(px + 12, py); ctx.lineTo(px + 12, hangY); ctx.stroke();
+  FIG.pulley(ctx, px, py, 12);
+  for (let i = 0; i < state.hang; i++) FIG.mass(ctx, px + 12, hangY + i * 9, 32, 8, i);
+  ctx.fillStyle = c.text; ctx.font = `700 13px ${font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(`${state.hang * 100} g`, px + 32, hangY + 8);
+  // Trolley, with its card and masses on top
+  for (let i = 0; i < state.load; i++) FIG.mass(ctx, tx + 10 + i * 9, BENCH_Y - 53, 8, 14, i);
+  FIG.paint(ctx, [FIG.fill(FIG.box(tx + 34, BENCH_Y - 64, CARD * PPM, 30, 1), '#ffffff'), FIG.stroke(FIG.box(tx + 34, BENCH_Y - 64, CARD * PPM, 30, 1), '#5d6b76', 1.2)]);
+  FIG.trolley(ctx, tx + 40, BENCH_Y - 8, 40, 7.3);
 }
 
 // ---------- Panel, results, graph ----------

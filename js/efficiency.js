@@ -21,21 +21,21 @@ const pct = (e) => `${num(e * 100)}%`;
 // ---------- Devices ----------
 
 const DEVICES = [
-  { icon: '💡', name: 'filament lamp', short: 'light', power: 60, eff: 0.1, useful: 'light', wasted: 'heating the surroundings',
+  { id: 'filament', name: 'filament lamp', short: 'light', power: 60, eff: 0.1, useful: 'light', wasted: 'heating the surroundings',
     improve: 'Swapping to an LED lamp gives the same light for much less power.' },
-  { icon: '🔆', name: 'LED lamp', short: 'light', power: 8, eff: 0.4, useful: 'light', wasted: 'heating the surroundings',
+  { id: 'led', name: 'LED lamp', short: 'light', power: 8, eff: 0.4, useful: 'light', wasted: 'heating the surroundings',
     improve: 'LEDs waste far less energy heating their surroundings than filament lamps.' },
-  { icon: '🫖', name: 'kettle', short: 'heating the water', power: 2000, eff: 0.9, useful: 'the thermal energy store of the water', wasted: 'heating the kettle and the air, and sound',
+  { id: 'kettle', name: 'kettle', short: 'heating the water', power: 2000, eff: 0.9, useful: 'the thermal energy store of the water', wasted: 'heating the kettle and the air, and sound',
     improve: 'Thermal insulation around the kettle reduces the energy lost to the surroundings. Only boil the water you need.' },
-  { icon: '🔧', name: 'electric drill', short: 'kinetic energy', power: 600, eff: 0.7, useful: 'the kinetic energy store of the drill bit', wasted: 'heating (friction and resistance) and sound',
+  { id: 'drill', name: 'electric drill', short: 'kinetic energy', power: 600, eff: 0.7, useful: 'the kinetic energy store of the drill bit', wasted: 'heating (friction and resistance) and sound',
     improve: 'Lubricating the moving parts reduces friction, so less energy is wasted heating them.' },
-  { icon: '🚗', name: 'car engine', short: 'kinetic energy', power: 60000, eff: 0.3, useful: 'the kinetic energy store of the car', wasted: 'heating the engine, exhaust gases and surroundings, and sound',
+  { id: 'car', name: 'car engine', short: 'kinetic energy', power: 60000, eff: 0.3, useful: 'the kinetic energy store of the car', wasted: 'heating the engine, exhaust gases and surroundings, and sound',
     improve: 'Lubrication, streamlining the car to cut air resistance, and keeping the tyres pumped up all reduce wasted energy.' },
-  { icon: '🔌', name: 'phone charger', short: 'charging the battery', power: 10, eff: 0.8, useful: 'the chemical energy store of the battery', wasted: 'heating the charger and phone',
+  { id: 'phone', name: 'phone charger', short: 'charging the battery', power: 10, eff: 0.8, useful: 'the chemical energy store of the battery', wasted: 'heating the charger and phone',
     improve: 'A well-designed charger gets less hot, so it wastes less energy.' },
-  { icon: '☀', name: 'solar panel', short: 'electricity', power: 1000, eff: 0.2, useful: 'electrical work', wasted: 'heating the panel, and reflected light',
+  { id: 'solar', name: 'solar panel', short: 'electricity', power: 1000, eff: 0.2, useful: 'electrical work', wasted: 'heating the panel, and reflected light',
     improve: 'Keeping panels clean and angled towards the Sun helps them capture more of the light.' },
-  { icon: '🏭', name: 'gas power station', short: 'electricity', power: 500e6, eff: 0.5, useful: 'electrical work for the National Grid', wasted: 'heating the surroundings (cooling towers)',
+  { id: 'station', name: 'gas power station', short: 'electricity', power: 500e6, eff: 0.5, useful: 'electrical work for the National Grid', wasted: 'heating the surroundings (cooling towers)',
     improve: 'Some power stations use their waste heat to heat nearby homes, making better use of the fuel.' },
 ];
 const TIME = 10;   // seconds, for the energy version
@@ -178,7 +178,8 @@ PK.practiceGen = { make: () => buildQ(makeParams()), encode: (q) => q.p, decode:
 // ---------- Controls ----------
 
 function sizeCanvas(cv) { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (340 / 800) * dpr); }
-$('devices').innerHTML = DEVICES.map((d, i) => `<button class="btn" data-i="${i}">${d.icon} ${d.name.charAt(0).toUpperCase()}${d.name.slice(1)}</button>`).join('');
+const renderButtons = () => { $('devices').innerHTML = DEVICES.map((d, i) => `<button class="btn" data-i="${i}" aria-pressed="${i === state.dev}">${FIG.deviceSvg(d.id, 26)} ${d.name.charAt(0).toUpperCase()}${d.name.slice(1)}</button>`).join(''); };
+renderButtons();
 $('devices').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { state.dev = Number(b.dataset.i); renderDevice(); } });
 document.querySelectorAll('#units .chip').forEach((b) => b.addEventListener('click', () => {
   state.units = b.dataset.u;
@@ -191,7 +192,7 @@ $('d-answer').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkD
 
 const redraw = () => { if (!$('sankey').clientWidth) return; sizeCanvas($('sankey')); drawDevice(); };
 window.addEventListener('resize', redraw);
-window.addEventListener('pk-theme', redraw);
+window.addEventListener('pk-theme', () => { renderButtons(); redraw(); });
 window.addEventListener('pk-answers', renderDevice);
 
 sizeCanvas($('sankey'));

@@ -93,7 +93,7 @@ const ABS_STYLE = {
 function draw() {
   const k = canvas.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
+  const c = { surface: FIG.made().room, text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
   ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
 
   // Ruler along the bottom
@@ -106,12 +106,12 @@ function draw() {
   }
 
   // Source in a lead holder
-  ctx.fillStyle = '#4b525d'; ctx.fillRect(SRC_X - 50, CY - 40, 80, 80);
-  ctx.fillStyle = state.source === 'none' ? '#888' : '#ffd23f'; ctx.fillRect(SRC_X + 20, CY - 10, 10, 20);
+  const RAY = FIG.rays(), m = FIG.made();
+  FIG.paint(ctx, [FIG.fill(FIG.box(SRC_X - 50, CY - 40, 80, 80, 6), m.case), FIG.fill(FIG.box(SRC_X + 20, CY - 10, 10, 20, 2), state.source === 'none' ? '#8a96a0' : RAY[state.source])]);
   ctx.fillStyle = '#fff'; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const src = state.source === 'none' ? 'no' : state.source;
   ctx.fillText(src, SRC_X - 14, CY + 2); ctx.fillText('source', SRC_X - 14, CY + 19);
-  if (state.source !== 'none') { ctx.fillStyle = '#ffd23f'; ctx.font = `800 18px ${c.font}`; ctx.fillText('☢', SRC_X - 14, CY - 20); }
+  if (state.source !== 'none') FIG.trefoil(ctx, SRC_X - 14, CY - 21, 11);
 
   // Absorber
   const ab = ABS_STYLE[state.absorber];
@@ -125,10 +125,10 @@ function draw() {
   // Particles
   for (const q of particles) {
     ctx.globalAlpha = Math.max(0, Math.min(1, q.life));
-    if (q.type === 'alpha') { ctx.fillStyle = '#e2483d'; ctx.beginPath(); ctx.arc(q.x, q.y, 6, 0, Math.PI * 2); ctx.fill(); }
-    else if (q.type === 'beta') { ctx.fillStyle = '#2f7fe0'; ctx.beginPath(); ctx.arc(q.x, q.y, 3, 0, Math.PI * 2); ctx.fill(); }
+    if (q.type === 'alpha') { ctx.fillStyle = RAY.alpha; ctx.beginPath(); ctx.arc(q.x, q.y, 6, 0, Math.PI * 2); ctx.fill(); }
+    else if (q.type === 'beta') { ctx.fillStyle = RAY.beta; ctx.beginPath(); ctx.arc(q.x, q.y, 3, 0, Math.PI * 2); ctx.fill(); }
     else {
-      ctx.strokeStyle = '#d9a400'; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.strokeStyle = RAY.gamma; ctx.lineWidth = 2; ctx.beginPath();
       const ang = Math.atan2(q.vy, q.vx), ux = Math.cos(ang), uy = Math.sin(ang);
       for (let s = -18; s <= 0; s += 2) { const w = Math.sin((s + q.x) / 3) * 4; const x = q.x + ux * s - uy * w, y = q.y + uy * s + ux * w; s === -18 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
       ctx.stroke();
@@ -138,9 +138,7 @@ function draw() {
 
   // Geiger–Müller tube and counter
   const dx = detX();
-  ctx.fillStyle = '#9aa3ae'; ctx.strokeStyle = c.text; ctx.lineWidth = 2;
-  ctx.fillRect(dx, CY - 16, 90, 32); ctx.strokeRect(dx, CY - 16, 90, 32);
-  ctx.fillStyle = '#333'; ctx.fillRect(dx - 4, CY - 18, 6, 36);
+  FIG.paint(ctx, [FIG.fill(FIG.box(dx, CY - 16, 90, 32, 5), m.metal), FIG.fill(FIG.box(dx + 6, CY - 12, 78, 6, 3), 'rgba(255, 255, 255, .35)'), FIG.stroke(FIG.box(dx, CY - 16, 90, 32, 5), m.iron, 2), FIG.fill(FIG.box(dx - 4, CY - 18, 7, 36, 2), m.iron)]);
   const recent = clicks.length && t - clicks[clicks.length - 1] < 0.08;
   ctx.fillStyle = recent ? '#ff3b30' : '#555';
   ctx.beginPath(); ctx.arc(dx + 75, CY - 30, 7, 0, Math.PI * 2); ctx.fill();

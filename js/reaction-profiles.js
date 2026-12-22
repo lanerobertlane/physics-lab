@@ -127,11 +127,7 @@ function drawProfile(c) {
 
 function drawThermometer(c, x, temp, label) {
   const top = 70, bottom = 230, lo = 10, hi = 30, y = (t) => bottom - ((t - lo) / (hi - lo)) * (bottom - top);
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = c.art; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(x - 6, top - 8, 12, bottom - top + 12, 6); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x, bottom + 10, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(x, bottom + 10, 8, 0, Math.PI * 2); ctx.fill();
-  ctx.fillRect(x - 3, y(Math.max(lo, Math.min(hi, temp))), 6, bottom + 4 - y(Math.max(lo, Math.min(hi, temp))));
+  FIG.thermometer(ctx, x, top - 8, bottom + 11, y(Math.max(lo, Math.min(hi, temp))), 13);
   ctx.strokeStyle = c.text; ctx.lineWidth = 1;
   for (let t = lo; t <= hi; t += 10) { ctx.beginPath(); ctx.moveTo(x + 6, y(t)); ctx.lineTo(x + 11, y(t)); ctx.stroke(); tag(ctx, c, String(t), x + 13, y(t), c.muted, 'left', 10, 700); }
   tag(ctx, c, label, x, top - 36, c.muted, 'center', 10, 700);
@@ -187,17 +183,15 @@ function trAdd() {
 function drawTemp(c) {
   const r = T0(), last = tr.readings[tr.readings.length - 1];
   // A polystyrene cup in a beaker, with a lid and a thermometer
-  ctx.fillStyle = 'rgba(200,220,240,.35)'; ctx.strokeStyle = c.art; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(150, 140); ctx.lineTo(150, 330); ctx.lineTo(330, 330); ctx.lineTo(330, 140); ctx.stroke();
-  ctx.fillStyle = '#f7f4ec'; ctx.beginPath(); ctx.moveTo(175, 120); ctx.lineTo(305, 120); ctx.lineTo(290, 320); ctx.lineTo(190, 320); ctx.closePath(); ctx.fill(); ctx.stroke();
-  const level = 250 - (last.x / r.max) * 40;
-  ctx.fillStyle = 'rgba(120, 180, 230, .45)'; ctx.beginPath(); ctx.moveTo(180 + (level - 120) * 0.075, level); ctx.lineTo(300 - (level - 120) * 0.075, level); ctx.lineTo(290, 318); ctx.lineTo(190, 318); ctx.closePath(); ctx.fill();
-  if (tr.lid) { ctx.fillStyle = '#e8e2d2'; ctx.fillRect(168, 108, 144, 14); ctx.strokeRect(168, 108, 144, 14); }
+  const base = 330, m = FIG.made(), side = (y) => 65 - (y - 120) * 0.075, level = 250 - (last.x / r.max) * 40;
+  FIG.room(ctx, SW, SH, base);
+  FIG.beaker(ctx, 240, base, 180, 190, base);
+  const cup = FIG.poly([175, 120], [305, 120], [290, 322], [190, 322]);
+  FIG.paint(ctx, [FIG.fill(cup, FIG.tone('#fffdf6', '#e9e4d6')), FIG.fill(FIG.poly([240 - side(level), level], [240 + side(level), level], [240 + side(318), 318], [240 - side(318), 318]), 'rgba(86, 164, 226, .5)'), FIG.stroke(cup, FIG.tone('#c9c2ae', '#b5ad97'), 2.5)]);
+  if (tr.lid) FIG.paint(ctx, [FIG.fill(FIG.box(166, 108, 148, 14, 4), FIG.tone('#e3dcc8', '#cfc7b2')), FIG.stroke(FIG.box(166, 108, 148, 14, 4), FIG.tone('#c9c2ae', '#a79f89'), 2)]);
   // Thermometer probe and display
-  ctx.strokeStyle = '#5b6470'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(262, 60); ctx.lineTo(262, 300); ctx.stroke();
-  ctx.fillStyle = '#263238'; ctx.beginPath(); ctx.roundRect(212, 20, 110, 44, 8); ctx.fill();
-  ctx.fillStyle = '#7cfc9a'; ctx.font = `700 24px ui-monospace, Consolas, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(`${last.t.toFixed(1)} °C`, 267, 43);
+  FIG.probe(ctx, 'M262 56V300', 262, 300);
+  FIG.readout(ctx, 208, 18, 108, 44, `${last.t.toFixed(1)} °C`, 20);
   // What you add
   tag(ctx, c, `${fmt(last.x)} ${r.unit} of`, 445, 140, c.text, 'center', 14);
   tag(ctx, c, `${r.what} added`, 445, 160, c.text, 'center', 14);

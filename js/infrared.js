@@ -68,23 +68,21 @@ function drawEmit(c, t) {
   ctx.fillText(`hot water inside: ${state.water} °C`, 240, 330);
   const r = reading();
   waves(340, 210, 560, r / 250, t);
-  // Detector
-  ctx.fillStyle = '#39414d'; ctx.fillRect(570, 175, 70, 70);
-  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(570, 210, 16, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#0d1a0d'; ctx.fillRect(590, 100, 160, 48);
-  ctx.fillStyle = '#7CFC00'; ctx.font = '700 24px ui-monospace, Consolas, monospace'; ctx.textAlign = 'right';
-  ctx.fillText(`${Math.round(r * (1 + (Math.sin(t * 7) * 0.004)))}`, 740, 125);
+  // The detector on its stand, and its display
+  const m = FIG.made();
+  FIG.stand(ctx, 612, 300, 235, -46, 46);
+  FIG.paint(ctx, [FIG.stroke(FIG.line([612, 140], [612, 180]), m.iron, 6), FIG.fill(FIG.box(572, 175, 74, 70, 6), m.case), FIG.fill(FIG.circle(572, 210, 16), '#15191f'), FIG.stroke(FIG.circle(572, 210, 16), m.metal, 2)]);
+  FIG.readout(ctx, 590, 100, 160, 50, String(Math.round(r * (1 + (Math.sin(t * 7) * 0.004)))), 24);
   ctx.fillStyle = c.muted; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'center';
   ctx.fillText('infrared detector (W/m²)', 670, 90);
-  ctx.fillText('same distance for every face', 455, 290);
+  ctx.fillText('same distance for every face', 455, 330);
 }
 
 function drawAbsorb(c, t) {
   // Radiant heater in the middle, plates either side with a pin held on by wax
   const hx = 400;
-  ctx.fillStyle = '#5d6470'; ctx.fillRect(hx - 20, 110, 40, 180);
-  ctx.fillStyle = state.running ? '#ff5a1f' : '#9a4a2f'; ctx.fillRect(hx - 12, 120, 24, 160);
-  if (state.running) { waves(hx - 210, 200, hx - 26, 0.6, t); waves(hx + 26, 200, hx + 210, 0.6, -t); }
+  FIG.radiant(ctx, hx, 290, 62, 180, state.running);
+  if (state.running) { waves(hx - 210, 200, hx - 36, 0.6, t); waves(hx + 36, 200, hx + 210, 0.6, -t); }
   state.plates.forEach((si, i) => {
     const s = SURFACES[si], px = i === 0 ? 150 : 620;
     surfaceFill(s, px, 110, 30, 180);
@@ -93,11 +91,11 @@ function drawAbsorb(c, t) {
     const back = i === 0 ? px - 10 : px + 40;
     const down = state.pinDown[i] != null;
     ctx.fillStyle = '#f3e3a3'; ctx.beginPath(); ctx.arc(back, 200, down ? 4 : 9, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#333'; ctx.lineWidth = 3;
-    const py = down ? 320 : 200;
+    ctx.strokeStyle = FIG.made().lead; ctx.lineWidth = 3;
+    const py = down ? 288 : 200;
     ctx.beginPath(); ctx.moveTo(back - (i === 0 ? 18 : -18), py); ctx.lineTo(back, py); ctx.stroke();
     ctx.fillStyle = c.text; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.fillText(s.name, px + 15, 300);
+    ctx.fillText(s.name, px + 15, 304);
     ctx.fillText(`${state.plateT[i].toFixed(1)} °C`, px + 15, 92);
   });
   ctx.fillStyle = c.muted; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -178,7 +176,7 @@ function frame(now) {
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
-  ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
+  FIG.room(ctx, W, H, state.mode === 'emit' ? 300 : 290);
   if (state.mode === 'emit') drawEmit(c, t); else drawAbsorb(c, t);
   requestAnimationFrame(frame);
 }

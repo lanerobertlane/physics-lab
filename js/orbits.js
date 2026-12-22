@@ -75,12 +75,7 @@ function draw() {
   for (const st of STARS) { ctx.beginPath(); ctx.arc(st.x, st.y, st.s, 0, Math.PI * 2); ctx.fill(); }
 
   // Planet
-  const g = ctx.createRadialGradient(CX - 16, CY - 16, 6, CX, CY, PLANET_R);
-  g.addColorStop(0, '#6fb7ff'); g.addColorStop(0.6, '#2b6cc4'); g.addColorStop(1, '#173e7a');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, PLANET_R, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(80, 170, 90, .8)';
-  ctx.beginPath(); ctx.ellipse(CX - 12, CY - 8, 16, 10, 0.5, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(CX + 18, CY + 14, 12, 8, -0.3, 0, Math.PI * 2); ctx.fill();
+  FIG.earth(ctx, CX, CY, PLANET_R);
 
   // Launch point preview
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.setLineDash([4, 6]); ctx.lineWidth = 1.5;

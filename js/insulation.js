@@ -63,27 +63,23 @@ function drawBeakers() {
   const k = bc.width / W, label = W > 800 ? 15 : 13;
   bctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
-  bctx.fillStyle = c.surface; bctx.fillRect(0, 0, W, H);
+  FIG.room(bctx, W, H, 240);
   state.picks.forEach((p, i) => {
     const cx = W / 8 + (i * W) / 4, top = 90, bw = W > 800 ? 130 : 100, bh = 150;
     const m = MATERIALS[p];
     if (m.col) {
       const pad = 6 + state.layers * 5;
-      bctx.fillStyle = m.col; bctx.strokeStyle = '#aaa'; bctx.lineWidth = 1;
-      bctx.fillRect(cx - bw / 2 - pad, top + 10, bw + pad * 2, bh - 6); bctx.strokeRect(cx - bw / 2 - pad, top + 10, bw + pad * 2, bh - 6);
-      if (p === 'bubble') { bctx.strokeStyle = 'rgba(120, 170, 220, .8)'; for (let y = top + 20; y < top + bh; y += 14) for (let x = cx - bw / 2 - pad + 6; x < cx + bw / 2 + pad; x += 14) { bctx.beginPath(); bctx.arc(x, y, 4, 0, Math.PI * 2); bctx.stroke(); } }
+      FIG.paint(bctx, [FIG.fill(FIG.box(cx - bw / 2 - pad, top + 10, bw + pad * 2, bh - 10, 5), m.col), FIG.stroke(FIG.box(cx - bw / 2 - pad, top + 10, bw + pad * 2, bh - 10, 5), 'rgba(0, 0, 0, .25)', 1)]);
+      bctx.fillStyle = FIG.made().room; bctx.fillRect(cx - bw / 2, top + 10, bw, bh - 10);
+      if (p === 'bubble') { bctx.strokeStyle = 'rgba(120, 170, 220, .8)'; for (let y = top + 20; y < top + bh - 4; y += 14) for (let x = cx - bw / 2 - pad + 6; x < cx + bw / 2 + pad; x += 14) { bctx.beginPath(); bctx.arc(x, y, 4, 0, Math.PI * 2); bctx.stroke(); } }
     }
     // Water: colour shows how hot it is
     const f = (state.temps[i] - ROOM) / (START - ROOM);
-    bctx.fillStyle = `rgb(${Math.round(90 + 165 * f)}, ${Math.round(150 - 60 * f)}, ${Math.round(230 - 170 * f)})`;
-    bctx.fillRect(cx - bw / 2, top + 40, bw, bh - 40);
-    bctx.strokeStyle = c.text; bctx.lineWidth = 2;
-    bctx.beginPath(); bctx.moveTo(cx - bw / 2, top); bctx.lineTo(cx - bw / 2, top + bh); bctx.lineTo(cx + bw / 2, top + bh); bctx.lineTo(cx + bw / 2, top); bctx.stroke();
-    if (state.lid) { bctx.fillStyle = '#8d6e4f'; bctx.fillRect(cx - bw / 2 - 6, top - 10, bw + 12, 10); }
+    FIG.beaker(bctx, cx, top + bh, bw, bh, top + 40, `rgb(${Math.round(90 + 165 * f)}, ${Math.round(150 - 60 * f)}, ${Math.round(230 - 170 * f)})`);
+    if (state.lid) FIG.paint(bctx, [FIG.fill(FIG.box(cx - bw / 2 - 8, top - 10, bw + 16, 11, 4), FIG.made().wood)]);
     // Thermometer
-    bctx.fillStyle = '#fff'; bctx.fillRect(cx + 22, top - 50, 10, 160); bctx.strokeStyle = c.text; bctx.lineWidth = 1; bctx.strokeRect(cx + 22, top - 50, 10, 160);
-    bctx.fillStyle = '#e53935'; const h = (state.temps[i] / 100) * 150; bctx.fillRect(cx + 24, top + 108 - h, 6, h);
-    bctx.fillStyle = COLS[i]; bctx.font = `800 18px ${c.font}`; bctx.textAlign = 'center'; bctx.textBaseline = 'top';
+    FIG.thermometer(bctx, cx + 27, top - 50, top + 116, top + 106 - (state.temps[i] / 100) * 146, 11);
+    bctx.fillStyle = FIG.ink(COLS[i]); bctx.font = `800 18px ${c.font}`; bctx.textAlign = 'center'; bctx.textBaseline = 'top';
     bctx.fillText(`${state.temps[i].toFixed(1)} °C`, cx, top + bh + 12);
     bctx.fillStyle = c.text; bctx.font = `700 ${label}px ${c.font}`;
     bctx.fillText(`${'ABCD'[i]}: ${m.name}`, cx, 16);
@@ -109,9 +105,9 @@ function drawCurve() {
   cctx.save(); cctx.translate(14, T + ph / 2); cctx.rotate(-Math.PI / 2); cctx.textBaseline = 'middle'; cctx.fillText('temperature / °C', 0, 0); cctx.restore();
   const pts = [...state.log, { t: state.t, temps: state.temps }];
   for (let i = 0; i < 4; i++) {
-    cctx.strokeStyle = COLS[i]; cctx.lineWidth = 2.5;
+    cctx.strokeStyle = FIG.ink(COLS[i]); cctx.lineWidth = 2.5;
     cctx.beginPath(); pts.forEach((p, j) => (j ? cctx.lineTo(X(p.t), Y(p.temps[i])) : cctx.moveTo(X(p.t), Y(p.temps[i])))); cctx.stroke();
-    cctx.fillStyle = COLS[i]; cctx.font = `700 13px ${c.font}`; cctx.textAlign = 'left'; cctx.textBaseline = 'middle';
+    cctx.fillStyle = FIG.ink(COLS[i]); cctx.font = `700 13px ${c.font}`; cctx.textAlign = 'left'; cctx.textBaseline = 'middle';
     cctx.fillText(`${'ABCD'[i]}: ${MATERIALS[state.picks[i]].name}`, L + pw + 10, T + 14 + i * 20);
   }
 }
@@ -121,7 +117,7 @@ function drawCurve() {
 function render() {
   $('layers').textContent = state.layers;
   const rows = state.log;
-  $('table').innerHTML = `<table class="results"><thead><tr><th>Time (min)</th>${state.picks.map((p, i) => `<th style="color:${COLS[i]}">${'ABCD'[i]}</th>`).join('')}</tr></thead>
+  $('table').innerHTML = `<table class="results"><thead><tr><th>Time (min)</th>${state.picks.map((p, i) => `<th style="color:${FIG.ink(COLS[i])}">${'ABCD'[i]}</th>`).join('')}</tr></thead>
     <tbody>${rows.map((r) => `<tr><td>${r.t / 60}</td>${r.temps.map((T) => `<td class="n">${T.toFixed(1)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   if (state.t >= T_END) {
     const drops = state.temps.map((T) => START - T);

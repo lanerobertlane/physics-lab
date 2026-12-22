@@ -174,13 +174,7 @@ function washed() {
   walk.dots = []; walk.washed = true;
   $('c-text').innerHTML = '<b>Decontaminated.</b> With the powder washed off, the monitor reads background again (about 18 counts per minute). If any had been breathed in or swallowed, it would keep irradiating them from inside, which is much harder to fix.';
 }
-function trefoil(c, x, y, r) {
-  c.fillStyle = '#ffd600'; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
-  c.fillStyle = '#000';
-  for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 3; c.beginPath(); c.moveTo(x, y); c.arc(x, y, r * 0.85, a - 0.5, a + 0.5); c.closePath(); c.fill(); }
-  c.fillStyle = '#ffd600'; c.beginPath(); c.arc(x, y, r * 0.22, 0, Math.PI * 2); c.fill();
-  c.fillStyle = '#000'; c.beginPath(); c.arc(x, y, r * 0.14, 0, Math.PI * 2); c.fill();
-}
+const trefoil = FIG.trefoil;
 // The bench, with the source in its holder: the radiation comes from the small sealed disc in the middle.
 // With no source, the bench is empty
 const BENCH = 86, SOURCE_Y = FLOOR - BENCH - 34;
@@ -221,9 +215,9 @@ function drawMonitor(front) {
     return;
   }
   const cpm = readingCpm(), hot = cpm > 100;
-  F.paint(sctx, [F.fill(F.box(L - 4, top, 18, FLOOR - top, 4), '#607d8b'), F.fill(F.box(L - 8, top - 32, R - L + 16, 66, 8), '#37474f'), F.fill(F.box(L + 26, top - 25, R - L - 34, 33, 4), '#0b1a10'),
+  F.paint(sctx, [F.fill(F.box(L - 4, top, 18, FLOOR - top, 4), '#607d8b'), F.fill(F.box(L - 8, top - 32, R - L + 16, 66, 8), '#37474f'),
     F.fill(F.circle(L + 9, top - 9, 9), cpm === null ? '#78909c' : hot ? '#ff5252' : '#69f0ae')]);
-  text(sctx, cpm === null ? '---' : String(cpm), L + 26 + (R - L - 34) / 2, top - 8, { s: 24, w: 800, col: hot ? '#ff6e6e' : '#7CFF8A' });
+  F.display(sctx, L + 26, top - 25, R - L - 34, 33, cpm === null ? '---' : String(cpm), 24, 'center');
   text(sctx, 'counts per minute', MONITOR, top + 21, { s: 12, col: '#fff' });
 }
 function drawScene() {

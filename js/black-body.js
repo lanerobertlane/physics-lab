@@ -33,15 +33,11 @@ function colours() {
 function tag(c2, c, text, x, y, col, align = 'center', size = 13, weight = 800) {
   c2.font = `${weight} ${size}px ${c.font}`; c2.textAlign = align; c2.textBaseline = 'middle';
   c2.lineWidth = 4; c2.lineJoin = 'round'; c2.strokeStyle = c.surface; c2.strokeText(text, x, y);
-  c2.fillStyle = col; c2.fillText(text, x, y); c2.lineWidth = 1;
+  c2.fillStyle = FIG.ink(col, c.surface); c2.fillText(text, x, y); c2.lineWidth = 1;
 }
 function thermometer(c, x, top, bottom, lo, hi, t, label) {
   const y = (v) => bottom - ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (bottom - top);
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = c.art; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(x - 7, top - 8, 14, bottom - top + 12, 7); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x, bottom + 12, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(x, bottom + 12, 9, 0, Math.PI * 2); ctx.fill();
-  ctx.fillRect(x - 3, y(t), 6, bottom + 6 - y(t));
+  FIG.thermometer(ctx, x, top - 8, bottom + 12, y(t), 14);
   tag(ctx, c, `${t.toFixed(1)} °C`, x, top - 22, c.text, 'center', 13);
   if (label) tag(ctx, c, label, x, bottom + 34, c.muted, 'center', 11, 700);
 }
@@ -186,8 +182,7 @@ function stepBalance(dt) {
 function drawBalanceScene(c) {
   const P = LAMP[bal.lamp], E = emitted(bal.T);
   // Lamp
-  ctx.fillStyle = '#5b6470'; ctx.beginPath(); ctx.moveTo(70, 30); ctx.lineTo(150, 30); ctx.lineTo(130, 58); ctx.lineTo(90, 58); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = P > 0 ? '#ffeb3b' : '#cfd8dc'; ctx.beginPath(); ctx.arc(110, 64, 12, 0, Math.PI * 2); ctx.fill();
+  FIG.shadeLamp(ctx, 110, 30, P > 0);
   // Light pulses travelling to the block
   ctx.strokeStyle = '#ffb300'; ctx.lineWidth = 4; ctx.lineCap = 'round';
   for (const p of bal.light) {
@@ -320,9 +315,9 @@ function drawGreenhouse(c) {
   }
   // The Earth: sea and land, with more ice the more sunlight it reflects
   ctx.save(); ctx.beginPath(); ctx.arc(E.x, E.y, E.r, 0, Math.PI * 2); ctx.clip();
-  ctx.fillStyle = '#4aa3df'; ctx.fillRect(0, 0, SW, SH());
-  ctx.fillStyle = '#5aa64a'; ctx.beginPath(); ctx.ellipse(170, 345, 62, 24, -0.25, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(450, 335, 55, 22, 0.25, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f5f9fc'; [[60, 362], [520, 360], [300, 372]].slice(0, gh.alb + 1).forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 46, 14, 0, 0, Math.PI * 2); ctx.fill(); });
+  ctx.fillStyle = '#4a90d6'; ctx.fillRect(0, 0, SW, SH());
+  ctx.fillStyle = FIG.EARTH.land; ctx.beginPath(); ctx.ellipse(170, 345, 62, 24, -0.25, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(450, 335, 55, 22, 0.25, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = FIG.EARTH.ice; [[60, 362], [520, 360], [300, 372]].slice(0, gh.alb + 1).forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 46, 14, 0, 0, Math.PI * 2); ctx.fill(); });
   ctx.restore();
   // Clouds: more ice and cloud reflects more sunlight
   const cloud = (x, y) => {
@@ -332,8 +327,7 @@ function drawGreenhouse(c) {
   };
   [[456, 270], [146, 262], [528, 300]].slice(0, gh.alb + 1).forEach(([x, y]) => cloud(x, y));
   // The Sun
-  const sg = ctx.createRadialGradient(55, 55, 20, 55, 55, 70); sg.addColorStop(0, '#ffd54f'); sg.addColorStop(1, 'rgba(255, 213, 79, 0)');
-  ctx.fillStyle = sg; ctx.fillRect(0, 0, 130, 130); ctx.fillStyle = '#ffca28'; ctx.beginPath(); ctx.arc(55, 55, 30, 0, Math.PI * 2); ctx.fill();
+  FIG.sun(ctx, 55, 55, 33);
   // Sunlight in, and some reflected straight back out to space
   const S = { x: 215, y: groundY(215) }, SUN = '#ffb74d', IR = '#e53935';
   flowArrow([{ x: 82, y: 82 }, S], incoming * k, SUN, c);
@@ -447,8 +441,9 @@ function frame(now) {
   const c = colours();
   if (scene.clientWidth) {
     ctx.setTransform(scene.width / SW, 0, 0, scene.width / SW, 0, 0);
-    ctx.fillStyle = c.surface; ctx.fillRect(0, 0, SW, SH());
-    ({ spectrum: drawSpectrumScene, balance: drawBalanceScene, greenhouse: drawGreenhouse })[state.tab](c);
+    const lab = { ...c, surface: FIG.made().room };
+    ctx.fillStyle = lab.surface; ctx.fillRect(0, 0, SW, SH());
+    ({ spectrum: drawSpectrumScene, balance: drawBalanceScene, greenhouse: drawGreenhouse })[state.tab](lab);
   }
   if (state.tab !== 'greenhouse' && graph.clientWidth) {
     g.setTransform(graph.width / GW, 0, 0, graph.width / GW, 0, 0);

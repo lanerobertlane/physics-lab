@@ -94,15 +94,10 @@ const PILE = (() => {
 })();
 
 function stand(armY) {
-  c.fillStyle = '#3d434d'; c.beginPath(); c.roundRect(30, BY - 12, 160, 12, 3); c.fill();
-  const g = c.createLinearGradient(RX - 4, 0, RX + 4, 0); g.addColorStop(0, '#8a929d'); g.addColorStop(0.5, '#d5dae0'); g.addColorStop(1, '#8a929d');
-  c.fillStyle = g; c.fillRect(RX - 4, 22, 8, BY - 34);
-  // The clamp's arm, from the boss on the rod to the jaws round the nail
-  c.fillStyle = '#9aa2ad'; c.fillRect(RX + 10, armY - 3, MX - RX - 26, 6);
-  c.fillStyle = '#2f343c'; c.beginPath(); c.roundRect(RX - 12, armY - 15, 26, 30, 4); c.fill();
-  c.fillRect(RX - 24, armY - 2, 12, 4); c.beginPath(); c.arc(RX - 26, armY, 6, 0, Math.PI * 2); c.fill();
+  FIG.stand(c, RX, BY, 22, 30 - RX, 190 - RX, 1.3);
+  FIG.clamp(c, RX, armY, MX - 16, 1.2, 0);   // its arm, from the rod to the jaws round the nail
   for (const s of [-1, 1]) {
-    c.fillStyle = '#3a3f49'; c.fillRect(MX + s * 8 - (s < 0 ? 9 : 0), armY - 10, 9, 20);
+    c.fillStyle = FIG.made().iron; c.fillRect(MX + s * 8 - (s < 0 ? 9 : 0), armY - 10, 9, 20);
     c.fillStyle = '#c9a06a'; c.fillRect(MX + s * 6 - (s < 0 ? 2 : 0), armY - 10, 2, 20);   // the cork lining
   }
 }
@@ -146,16 +141,7 @@ function coilEnd(fromY, endY, col) {
   return croc(MX + 76, endY, col);
 }
 
-function meter(cx, cy, name, value, unit) {
-  const h = 78;
-  c.fillStyle = '#343a45'; c.beginPath(); c.roundRect(cx - MW / 2, cy - h / 2, MW, h, 9); c.fill();
-  c.fillStyle = '#cfe6c4'; c.fillRect(cx - 60, cy - 30, 120, 40);
-  c.fillStyle = '#17231a'; c.font = `800 26px ui-monospace, Consolas, monospace`; c.textAlign = 'right'; c.textBaseline = 'middle';
-  c.fillText(value, cx + 26, cy - 9);
-  c.font = `800 22px ${font()}`; c.textAlign = 'left'; c.fillText(unit, cx + 30, cy - 9);
-  label(name, cx, cy + 25, { s: 14, col: '#fff' });
-  for (const [x, col] of [[cx - MW / 2, BLACK], [cx + MW / 2, RED]]) { c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, cy, 6, 0, Math.PI * 2); c.fill(); c.stroke(); }
-}
+const meter = (cx, cy, name, value, unit) => FIG.meter(c, cx, cy, name, value, unit, MW);
 
 // A low-voltage d.c. power supply. Its knob turns with the current that's set.
 const TERM = { plus: { x: PX + 160, y: PY + 72 }, minus: { x: PX + 190, y: PY + 72 } };
@@ -167,15 +153,15 @@ function knobTo(p) {
   if (I !== amps()) { PK.setNum('amps', I); $('amps').dispatchEvent(new Event('input', { bubbles: true })); }
 }
 function powerSupply(on, I) {
-  c.fillStyle = '#d9dde3'; c.strokeStyle = '#8a929e'; c.lineWidth = 1.5;
+  c.fillStyle = '#39414d'; c.strokeStyle = '#69757f'; c.lineWidth = 1.5;
   c.beginPath(); c.roundRect(PX, PY, PW, BY - PY, 8); c.fill(); c.stroke();
-  c.fillStyle = '#3b4250'; c.beginPath(); c.roundRect(PX, PY, PW, 22, [8, 8, 0, 0]); c.fill();
+  c.fillStyle = '#2b323c'; c.beginPath(); c.roundRect(PX + 1, PY + 1, PW - 2, 21, [7, 7, 0, 0]); c.fill();
   label('Power supply (d.c.)', PX + PW / 2, PY + 11, { s: 13, w: 800, col: '#fff' });
   // The on/off switch, with its light
   const sx = PX + 34, sy = PY + 62;
   c.fillStyle = '#23272e'; c.beginPath(); c.roundRect(sx - 15, sy - 20, 30, 40, 5); c.fill();
   c.fillStyle = on ? '#e04a3a' : '#69707b'; c.beginPath(); c.roundRect(sx - 11, on ? sy - 17 : sy - 3, 22, 20, 3); c.fill();
-  label(on ? 'On' : 'Off', sx, sy + 32, { s: 13, w: 800 });
+  label(on ? 'On' : 'Off', sx, sy + 32, { s: 13, w: 800, col: '#fff' });
   if (on) {
     const g = c.createRadialGradient(sx, PY + 34, 1, sx, PY + 34, 12); g.addColorStop(0, 'rgba(80, 230, 110, 0.9)'); g.addColorStop(1, 'rgba(80, 230, 110, 0)');
     c.fillStyle = g; c.beginPath(); c.arc(sx, PY + 34, 12, 0, Math.PI * 2); c.fill();
@@ -183,16 +169,16 @@ function powerSupply(on, I) {
   c.fillStyle = on ? '#3be36a' : '#4b525d'; c.beginPath(); c.arc(sx, PY + 34, 4, 0, Math.PI * 2); c.fill();
   // The current knob, with a scale round it
   const kx = KNOB.x, ky = KNOB.y, ang = -2.36 + (I / 3) * 4.71;
-  c.strokeStyle = '#4b525d'; c.lineWidth = 1.5;
+  c.strokeStyle = '#c3ccd3'; c.lineWidth = 1.5;
   for (let i = 0; i <= 6; i++) { const a = -2.36 + i * 0.785; c.beginPath(); c.moveTo(kx + Math.sin(a) * 23, ky - Math.cos(a) * 23); c.lineTo(kx + Math.sin(a) * 27, ky - Math.cos(a) * 27); c.stroke(); }
-  c.fillStyle = '#2f343c'; c.beginPath(); c.arc(kx, ky, 18, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#1b2027'; c.beginPath(); c.arc(kx, ky, 18, 0, Math.PI * 2); c.fill();
   c.strokeStyle = '#fff'; c.lineWidth = 3; c.lineCap = 'round';
   c.beginPath(); c.moveTo(kx + Math.sin(ang) * 5, ky - Math.cos(ang) * 5); c.lineTo(kx + Math.sin(ang) * 14, ky - Math.cos(ang) * 14); c.stroke(); c.lineCap = 'butt';
-  label('Current', kx, ky + 36, { s: 12, w: 700 });
+  label('Current', kx, ky + 36, { s: 12, w: 700, col: '#fff' });
   for (const [t, col, s, side] of [[TERM.plus, RED, '+', -1], [TERM.minus, BLACK, '−', 1]]) {
     c.fillStyle = col; c.beginPath(); c.arc(t.x, t.y, 8, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#c9ced6'; c.beginPath(); c.arc(t.x, t.y, 3, 0, Math.PI * 2); c.fill();
-    label(s, t.x + side * 15, t.y - 1, { s: 18, w: 800 });   // beside it, clear of the leads
+    label(s, t.x + side * 15, t.y - 1, { s: 18, w: 800, col: '#fff' });   // beside it, clear of the leads
   }
 }
 
@@ -234,7 +220,7 @@ function drawBench() {
   lead(TERM.minus.x, TERM.minus.y, TERM.minus.x + 4, BY + 70, PX - 40, BY + 60, e2.x, e2.y, BLACK);   // down the front of the bench, below the power supply
 
   if (!on) { if (!state.moved) hint('Tap the switch on the power supply to turn it on', 560, 186); }
-  else if (!state.moved) hint('Drag the electromagnet down into the paperclips', 545, 40);
+  else if (!state.moved) hint('Drag the electromagnet down into the paperclips', 530, 40);
 }
 
 // ---------- Moving the electromagnet ----------

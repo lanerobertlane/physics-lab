@@ -47,26 +47,20 @@ const cv = $('lab'), ctx = cv.getContext('2d');
 const W = 800, H = 380;
 function sizeCanvas() { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (H / W) * dpr); }
 
-function balance(x, reading, c) {
-  ctx.fillStyle = '#39414d'; ctx.fillRect(x - 110, 300, 220, 50);
-  ctx.fillStyle = '#9aa3ae'; ctx.fillRect(x - 90, 288, 180, 12);
-  ctx.fillStyle = '#0d1a0d'; ctx.fillRect(x - 60, 310, 120, 30);
-  ctx.fillStyle = '#7CFC00'; ctx.font = '700 20px ui-monospace, Consolas, monospace'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-  ctx.fillText(`${reading.toFixed(1)} g`, x + 54, 326);
-}
+const BENCH = 338;   // the height of the top of the bench. The pan of a balance on it is at 288
+const balance = (x, reading) => FIG.balance(ctx, x, BENCH, 200, `${reading.toFixed(1)} g`, 1.4);
+const blob = (o, x, y) => { const rx = 18 + o[3] * 0.4, ry = 12 + o[3] * 0.3; ctx.save(); ctx.translate(x, y); ctx.rotate(0.3); FIG.paint(ctx, [FIG.fill(FIG.oval(0, 0, rx, ry), o[2]), FIG.fill(FIG.oval(-rx * 0.25, -ry * 0.3, rx * 0.5, ry * 0.35), 'rgba(255, 255, 255, .25)')]); ctx.restore(); };
 
-function cylinder(x, y0, vol, maxVol, colour, c, label = true) {
-  const w = 54, h = 220, top = y0;
-  if (vol > 0) { const fh = (vol / maxVol) * (h - 10); ctx.fillStyle = colour; ctx.fillRect(x - w / 2 + 2, top + h - fh, w - 4, fh); }
-  ctx.strokeStyle = c.text; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(x - w / 2, top); ctx.lineTo(x - w / 2, top + h); ctx.lineTo(x + w / 2, top + h); ctx.lineTo(x + w / 2, top); ctx.stroke();
-  ctx.fillRect(x - w / 2 - 10, top + h, w + 20, 6);
-  ctx.lineWidth = 1; ctx.fillStyle = c.text; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-  for (let v = 0; v <= maxVol; v += maxVol / 20) {
-    const yy = top + h - (v / maxVol) * (h - 10);
-    const major = Math.round(v) % (maxVol / 4) === 0;
+// A measuring cylinder standing on y, with a scale up to most cm³
+function cylinder(x, y, h, vol, most, colour, c) {
+  const w = 54, foot = y - 6, top = foot - h, level = (v) => foot - (v / most) * (h - 10), glass = FIG.made().glass;
+  if (vol > 0) { ctx.fillStyle = colour; ctx.fillRect(x - w / 2, level(vol), w, foot - level(vol)); }
+  FIG.paint(ctx, [FIG.stroke(`M${x - w / 2 - 5} ${top}L${x - w / 2} ${top + 5}V${foot}H${x + w / 2}V${top}`, glass, 3), FIG.fill(FIG.box(x - w / 2 - 12, foot, w + 24, 6, 3), glass)]);
+  ctx.strokeStyle = c.text; ctx.lineWidth = 1; ctx.fillStyle = c.text; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let v = 0; v <= most; v += most / 20) {
+    const major = Math.round(v) % (most / 4) === 0, yy = level(v);
     ctx.beginPath(); ctx.moveTo(x + w / 2, yy); ctx.lineTo(x + w / 2 - (major ? 14 : 7), yy); ctx.stroke();
-    if (major && label) ctx.fillText(Math.round(v), x + w / 2 - 16, yy);
+    if (major) ctx.fillText(Math.round(v), x + w / 2 - 16, yy);
   }
 }
 
@@ -74,11 +68,11 @@ function draw() {
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
-  ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
-  const m = measurement();
+  FIG.room(ctx, W, H, BENCH);
+  const m = measurement(), water = FIG.made().water;
 
   if (state.mode === 'regular') {
-    const [l, w, h] = state.dims, s = 34, bx = 260, by = 288;
+    const [l, w, h] = state.dims, s = 34, bx = 260, by = balance(260, m.m);
     const col = SOLIDS[state.solid][2];
     // Block in simple 3D
     ctx.fillStyle = col; ctx.strokeStyle = c.text; ctx.lineWidth = 2;
@@ -87,7 +81,6 @@ function draw() {
     ctx.beginPath(); ctx.moveTo(bx - (l * s) / 2, by - h * s); ctx.lineTo(bx - (l * s) / 2 + w * 14, by - h * s - w * 10); ctx.lineTo(bx + (l * s) / 2 + w * 14, by - h * s - w * 10); ctx.lineTo(bx + (l * s) / 2, by - h * s); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(bx + (l * s) / 2, by - h * s); ctx.lineTo(bx + (l * s) / 2 + w * 14, by - h * s - w * 10); ctx.lineTo(bx + (l * s) / 2 + w * 14, by - w * 10); ctx.lineTo(bx + (l * s) / 2, by); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.globalAlpha = 1;
-    balance(bx, m.m, c);
     // Measurement labels
     ctx.fillStyle = c.text; ctx.font = `700 14px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillText(`length ${l} cm`, bx, by - h * s - w * 10 - 30);
@@ -99,28 +92,26 @@ function draw() {
     ctx.fillText('Volume = length × width × height', 470, 145);
   } else if (state.mode === 'irregular') {
     const o = OBJECTS[state.object];
-    // Eureka can, spout and measuring cylinder
-    const ex = 230, ey = 120;
+    // Eureka can on a block, with its spout over the measuring cylinder
+    const ex = 230, ey = 104, sx = ex + 150, metal = FIG.made().metal, tall = 150;
     state.flow = state.dropped ? Math.min(1, state.flow + 0.02) : 0;
-    ctx.fillStyle = 'rgba(120, 180, 255, .55)'; ctx.fillRect(ex - 70, ey + 40, 140, 140);
-    ctx.strokeStyle = c.text; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(ex - 70, ey); ctx.lineTo(ex - 70, ey + 180); ctx.lineTo(ex + 70, ey + 180); ctx.lineTo(ex + 70, ey); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(ex + 70, ey + 40); ctx.lineTo(ex + 120, ey + 70); ctx.moveTo(ex + 70, ey + 48); ctx.lineTo(ex + 118, ey + 78); ctx.stroke();
-    if (state.dropped && state.flow < 1) { ctx.fillStyle = 'rgba(120, 180, 255, .8)'; ctx.fillRect(ex + 116, ey + 74, 4, 70); }
-    const objY = state.dropped ? ey + 150 : ey - 40;
-    ctx.fillStyle = o[2]; ctx.beginPath(); ctx.ellipse(ex - 10, objY, 18 + o[3] * 0.4, 12 + o[3] * 0.3, 0.3, 0, Math.PI * 2); ctx.fill();
-    cylinder(ex + 150, 80, o[3] * state.flow, 50, 'rgba(120, 180, 255, .7)', c);
+    const caught = o[3] * state.flow, foot = BENCH - 6;
+    FIG.paint(ctx, [FIG.fill(FIG.box(ex - 88, ey + 180, 176, BENCH - ey - 180, 3), FIG.made().wood)]);
+    ctx.fillStyle = water; ctx.fillRect(ex - 70, ey + 40, 140, 140); FIG.paint(ctx, [FIG.fill(FIG.poly([ex + 70, ey + 40], [ex + 136, ey + 62], [ex + 136, ey + 70], [ex + 70, ey + 48]), water)]);
+    if (state.dropped && state.flow < 1) { ctx.fillStyle = water; ctx.fillRect(ex + 136, ey + 64, 5, foot - (caught / 50) * (tall - 10) - ey - 64); }
+    blob(o, ex - 10, state.dropped ? ey + 158 : ey - 40);
+    FIG.paint(ctx, [FIG.stroke(FIG.line([ex + 70, ey + 48], [ex + 70, ey + 180], [ex - 70, ey + 180], [ex - 70, ey]), metal, 4), FIG.stroke(FIG.line([ex + 70, ey], [ex + 70, ey + 38], [ex + 136, ey + 60]), metal, 4), FIG.stroke(FIG.line([ex + 70, ey + 50], [ex + 136, ey + 72]), metal, 4)]);
+    cylinder(sx, BENCH, tall, caught, 50, water, c);
     ctx.fillStyle = c.text; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.fillText('eureka can', ex, ey + 186);
-    ctx.fillText('measuring cylinder (cm³)', ex + 150, 312);
-    balance(620, m.m, c);
-    ctx.fillStyle = o[2]; ctx.beginPath(); ctx.ellipse(620, 276, 22, 12, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = c.muted; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'center';
-    ctx.fillText(`mass of the ${o[0].toLowerCase()}`, 620, 360);
+    ctx.fillText('eureka can', ex, BENCH + 14);
+    ctx.fillText('measuring cylinder (cm³)', sx, BENCH + 14);
+    blob(o, 620, balance(620, m.m) - 10 - o[3] * 0.3);
+    ctx.fillStyle = c.text; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(`mass of the ${o[0].toLowerCase()}`, 620, BENCH + 14);
   } else {
     const L = LIQUIDS[state.liquid];
-    cylinder(400, 50, state.poured, 100, L[2], c);
-    balance(400, (state.tared ? 0 : CYL_MASS) + m.m, c);
+    const pan = balance(400, (state.tared ? 0 : CYL_MASS) + m.m);
+    cylinder(400, pan, 220, state.poured, 100, state.liquid === 'water' ? water : L[2], c);
     ctx.fillStyle = c.muted; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
     const note = state.tared ? ['Balance zeroed with the empty', 'cylinder on it, so it shows', 'the mass of liquid only.'] : ['Balance not zeroed: the reading', `includes the cylinder (${CYL_MASS} g).`, 'Subtract it, or press Zero.'];
     [...note, '', 'Read the volume at the', 'bottom of the meniscus.'].forEach((l, i) => ctx.fillText(l, 520, 104 + i * 19));
@@ -184,7 +175,7 @@ renderTable();
 requestAnimationFrame(frame);
 
 PK.dragOn(cv, W, H, {
-  hit: (p) => (state.mode === 'irregular' && Math.hypot(p.x - 220, p.y - (state.dropped ? 270 : 80)) < 50 ? 'object' : null),
+  hit: (p) => (state.mode === 'irregular' && Math.hypot(p.x - 220, p.y - (state.dropped ? 262 : 64)) < 50 ? 'object' : null),
   end: toggleObject,
   tap: toggleObject,
 });

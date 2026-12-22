@@ -168,11 +168,7 @@ function play() {
   $('replay').disabled = false;
 }
 
-function ball(x, y, r, proton) {
-  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
-  g.addColorStop(0, proton ? '#ff8a80' : '#e0e0e0'); g.addColorStop(1, proton ? '#c62828' : '#757575');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-}
+const ball = (x, y, r, proton) => FIG.particle(ctx, x, y, r, proton ? 'p' : 'n');
 
 function draw(dt) {
   const k = cv.width / W;
@@ -202,14 +198,14 @@ function draw(dt) {
   }
   if (anim && anim.kind === 'beta' && t >= 0.4) {
     const u = anim.picks[0], ex = NX + u.x + ease * (600 - NX - u.x), ey = NY + u.y * (1 - ease);
-    ctx.fillStyle = '#1e63c6'; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = FIG.PARTICLE.e; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.font = `800 8px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('−', ex, ey);
     if (go > 0.3) label(ex, ey + 24, 'beta particle: a fast electron', ink);
-    if (t < 2.4) label(NX + u.x, NY + u.y - L.b - 12, 'neutron → proton + electron', '#c62828');
+    if (t < 2.4) label(NX + u.x, NY + u.y - L.b - 12, 'neutron → proton + electron', FIG.PARTICLE.p);
   }
   if (anim && anim.kind === 'gamma' && t >= 0.4) {
     const x0 = NX + 95, x1 = x0 + ease * 380;
-    ctx.strokeStyle = '#8e24aa'; ctx.lineWidth = 3; ctx.beginPath();
+    ctx.strokeStyle = FIG.rays().gamma; ctx.lineWidth = 3; ctx.beginPath();
     for (let x = x0; x <= x1; x += 2) { const y = NY + Math.sin((x - x0) / 7) * 10; if (x === x0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
     ctx.stroke();
     if (go > 0.3) label((x0 + x1) / 2, NY + 34, 'gamma ray: an electromagnetic wave', ink);
@@ -220,7 +216,7 @@ function draw(dt) {
   ctx.fillStyle = ink; ctx.font = `800 15px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.fillText(`${cap(isotopeName(nowZ))}-${nowA}`, NX, H - 52);
   ctx.font = `700 13px ${font()}`;
-  ctx.fillStyle = '#c62828'; ctx.fillText(`${nowZ} protons`, NX - 55, H - 30);
+  ctx.fillStyle = FIG.PARTICLE.p; ctx.fillText(`${nowZ} protons`, NX - 55, H - 30);
   ctx.fillStyle = PK.cssVar('--muted'); ctx.fillText(`${nowA - nowZ} neutrons`, NX + 55, H - 30);
   // Key
   ball(W - 120, 22, 7, true); ball(W - 120, 44, 7, false);

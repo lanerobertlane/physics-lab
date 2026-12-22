@@ -122,7 +122,7 @@ function draw(dt) {
   t += dt;
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  ctx.fillStyle = PK.cssVar('--surface'); ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = FIG.made().room; ctx.fillRect(0, 0, W, H);
   const c = calc();
   const phase = state.ac ? t * Math.PI * 2 * 0.8 : 0;          // slowed right down so you can see it
   const flux = state.ac ? Math.sin(phase) : 1;
@@ -130,7 +130,7 @@ function draw(dt) {
   const ci = Math.abs(flux);
   ctx.fillStyle = `rgb(${120 + 60 * ci}, ${125 + 20 * ci}, ${135 - 30 * ci})`;
   ctx.fillRect(260, 60, 280, 40); ctx.fillRect(260, 300, 280, 40); ctx.fillRect(260, 60, 40, 280); ctx.fillRect(500, 60, 40, 280);
-  ctx.fillStyle = PK.cssVar('--surface'); ctx.fillRect(300, 100, 200, 200);
+  ctx.fillStyle = FIG.made().room; ctx.fillRect(300, 100, 200, 200);
   label('iron core', 400, 200, { col: PK.cssVar('--muted') });
   // Field arrows round the core
   ctx.fillStyle = 'rgba(124, 58, 237, .85)';
@@ -139,16 +139,16 @@ function draw(dt) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang + (dir < 0 ? Math.PI : 0)); ctx.scale(0.6 + ci * 0.6, 0.6 + ci * 0.6);
     ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-8, -8); ctx.lineTo(-8, 8); ctx.closePath(); ctx.fill(); ctx.restore();
   }
-  label(state.ac ? 'changing magnetic field' : 'steady magnetic field', 400, 50, { s: 12, col: '#7c3aed' });
+  label(state.ac ? 'changing magnetic field' : 'steady magnetic field', 400, 50, { s: 12, col: FIG.ink('#7c3aed') });
   // Coils
-  const [p1, p2] = coil(280, 110, 290, state.np, phase, 1, '#c77845');
-  const [s1, s2] = coil(520, 110, 290, state.ns, phase, 1, '#c77845');
+  const [p1, p2] = coil(280, 110, 290, state.np, phase, 1, '#c87533');
+  const [s1, s2] = coil(520, 110, 290, state.ns, phase, 1, '#c87533');
   label(`primary: ${state.np} turns`, 230, 360, { s: 14 });
   label(`secondary: ${state.ns} turns`, 570, 360, { s: 14 });
   label('Drag a coil up or down to change its turns', 400, 385, { s: 14 });
   // Supply and wires
   wire([[246, p1], [246, 115], [140, 115], [140, 285], [246, 285], [246, p2]], state.ac ? c.ip * 3 : 0.5, phase);
-  ctx.fillStyle = PK.cssVar('--surface'); ctx.strokeStyle = PK.cssVar('--text'); ctx.lineWidth = 2;
+  ctx.fillStyle = FIG.made().room; ctx.strokeStyle = PK.cssVar('--text'); ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(140, 200, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   if (state.ac) { ctx.beginPath(); for (let x = -14; x <= 14; x++) { const y = -Math.sin((x / 14) * Math.PI) * 8; if (x === -14) ctx.moveTo(140 + x, 200 + y); else ctx.lineTo(140 + x, 200 + y); } ctx.stroke(); }
   else { ctx.beginPath(); ctx.moveTo(130, 188); ctx.lineTo(130, 212); ctx.moveTo(146, 194); ctx.lineTo(146, 206); ctx.stroke(); }

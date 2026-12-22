@@ -28,7 +28,7 @@ const SOURCES = {
   tc: { name: 'Technetium-99m', type: 'gamma', hl: 6 * HOUR, hlText: '6 hours' },
 };
 const LETTER = { alpha: 'α', beta: 'β', gamma: 'γ' };
-const COLOUR = { alpha: '#e53935', beta: '#1e88e5', gamma: '#8e24aa' };
+const COLOUR = { get alpha() { return FIG.rays().alpha; }, get beta() { return FIG.rays().beta; }, get gamma() { return FIG.rays().gamma; } };
 const SPEED = { alpha: 170, beta: 300, gamma: 480 };
 const left = (src, hours) => 0.5 ** (hours / src.hl);
 const pct = (f) => (f > 0.995 ? 'almost 100%' : f < 0.001 ? 'almost none' : f < 0.1 ? `${(f * 100).toFixed(1)}%` : `${Math.round(f * 100)}%`);
@@ -211,10 +211,10 @@ function smokeDraw() {
   ctx.strokeStyle = '#90a4ae'; ctx.lineWidth = 3; ctx.strokeRect(130, 70, 540, 240);
   text('Inside a smoke alarm (cut away)', 400, 52, { s: 13, w: 800 });
   ctx.fillStyle = '#b0bec5'; ctx.fillRect(280, 90, 340, 10); ctx.fillRect(280, 280, 340, 10);
-  text('+', 270, 95, { s: 18, w: 800, col: '#c62828' }); text('−', 270, 285, { s: 18, w: 800, col: '#1e63c6' });
+  text('+', 270, 95, { s: 18, w: 800, col: FIG.ink('#c62828') }); text('−', 270, 285, { s: 18, w: 800, col: FIG.ink('#1e63c6') });
   sourceBox(150, 172, 44, 36);
   if (state.smoke) for (const b of SMOKE_BLOBS) { ctx.fillStyle = 'rgba(120,120,120,.2)'; ctx.beginPath(); ctx.arc(b.x + Math.sin(state.t + b.ph) * 6, b.y + Math.cos(state.t * 0.7 + b.ph) * 4, b.r, 0, Math.PI * 2); ctx.fill(); }
-  for (const e of extras) text(e.s > 0 ? '+' : '−', e.x, e.y, { s: 13, w: 800, col: e.s > 0 ? '#c62828' : '#1e63c6' });
+  for (const e of extras) text(e.s > 0 ? '+' : '−', e.x, e.y, { s: 13, w: 800, col: FIG.ink(e.s > 0 ? '#c62828' : '#1e63c6') });
   parts.forEach(drawParticle);
   // Current meter and alarm
   const I = BASE[type] * (state.smoke ? THROUGH_SMOKE[type] : 1) * a, rel = I / BASE[type];
@@ -328,7 +328,7 @@ function tracerDraw() {
   const a = activity();
   text(`Time since injection: ${Math.floor(state.t)} hours`, 20, 30, { s: 13, a: 'left', w: 800 });
   text(`Radioactive tracer left: ${state.t > 0 || state.running ? pct(a) : '–'}`, 20, 52, { s: 13, a: 'left' });
-  if (extras.length > 20) text('Red: cells damaged inside the body', 20, 345, { s: 13, a: 'left', col: '#c62828' });
+  if (extras.length > 20) text('Red: cells damaged inside the body', 20, 345, { s: 13, a: 'left', col: FIG.ink('#c62828') });
   if (!state.running && state.t === 0) text('Press “Inject the tracer” to start.', 370, 170, { s: 13 });
 }
 
@@ -374,7 +374,7 @@ function therapyDraw() {
   text(`${Math.round(Math.min(100, (dose / 400) * 100))}% destroyed`, 710, 104, { s: 15, w: 800 });
   text('Source strength', 710, 140, { s: 13, w: 800 });
   text(pct(a), 710, 164, { s: 15, w: 800 });
-  if (extras.length > 20) text('Red: skin and healthy tissue damaged', 20, 355, { s: 13, a: 'left', col: '#c62828' });
+  if (extras.length > 20) text('Red: skin and healthy tissue damaged', 20, 355, { s: 13, a: 'left', col: FIG.ink('#c62828') });
   if (!state.running && state.t === 0) text('Press “Start treatment”.', BX, BY + 85, { s: 13, col: '#3b2a20' });
 }
 
@@ -385,7 +385,7 @@ const DRAW = { smoke: smokeDraw, gauge: gaugeDraw, tracer: tracerDraw, therapy: 
 function draw() {
   const k = cv.width / W;
   ctx.setTransform(k, 0, 0, k, 0, 0);
-  ctx.fillStyle = PK.cssVar('--surface'); ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = FIG.made().room; ctx.fillRect(0, 0, W, H);
   DRAW[state.job]();
 }
 let last = performance.now();

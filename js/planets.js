@@ -48,11 +48,7 @@ function ball(x, y, r, col) {
   g.addColorStop(0, col); g.addColorStop(1, darker(col, 0.45));
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
 }
-function sun(x, y, r) {
-  const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2);
-  g.addColorStop(0, '#fffde7'); g.addColorStop(0.45, '#ffd54f'); g.addColorStop(0.5, 'rgba(255, 179, 0, .45)'); g.addColorStop(1, 'rgba(255, 152, 0, 0)');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2, 0, TAU); ctx.fill();
-}
+const sun = (x, y, r) => FIG.sun(ctx, x, y, r);
 function ring(x, y, r, col = PICK) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r + 4, 0, TAU); ctx.stroke(); ctx.lineWidth = 1; }
 function orbitPath(x, y, rx, ry, col, w = 1, dash = null) {
   ctx.strokeStyle = col; ctx.lineWidth = w; if (dash) ctx.setLineDash(dash);
@@ -320,9 +316,9 @@ function drawSats() {
   for (const p of L.sats) if (p.z < 0) drawSat(p);
   // The Earth, turning
   const g = ctx.createRadialGradient(CX - R * 0.35, CY - R * 0.4, R * 0.1, CX, CY, R);
-  g.addColorStop(0, '#4f8fe0'); g.addColorStop(1, '#173a78');
+  FIG.EARTH.sea.forEach((col, i) => g.addColorStop(i, col));
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, R, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#5d9e4a';
+  ctx.fillStyle = FIG.EARTH.land;
   const dot = R * 0.036 + 0.5;
   for (const [lat, lon] of LAND) { const p = surface(lat, lon, R, CX, CY); if (p.z > 0) { ctx.globalAlpha = 0.35 + 0.65 * (p.z / R); ctx.beginPath(); ctx.arc(p.x, p.y, dot, 0, TAU); ctx.fill(); } }
   ctx.globalAlpha = 1;

@@ -52,7 +52,7 @@ function drawFilters(c) {
   const f1 = SETS[$('f1').value], f2 = SETS[$('f2').value], after1 = ALL & f1, after2 = after1 & f2;
   ctx.fillStyle = '#11161b'; ctx.beginPath(); ctx.roundRect(0, 0, W, H, 10); ctx.fill();
   // Ray box
-  ctx.fillStyle = '#546e7a'; ctx.fillRect(24, 180, 74, 60); label(c, 'ray box', 61, 258, '#b0bec5', 'center', 12, 700);
+  ctx.fillStyle = '#3a4252'; ctx.strokeStyle = '#9aa3b5'; ctx.lineWidth = 2; ctx.fillRect(24, 180, 74, 60); ctx.strokeRect(24, 180, 74, 60); ctx.lineWidth = 1; label(c, 'ray box', 61, 258, '#b0bec5', 'center', 12, 700);
   const beam = (x1, x2, set) => { if (!set) return; ctx.strokeStyle = SHOW[set]; ctx.lineWidth = 8; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(x1, 210); ctx.lineTo(x2, 210); ctx.stroke(); ctx.globalAlpha = 1; ctx.lineWidth = 1; };
   beam(98, 160, ALL); beam(168, 236, after1); beam(244, 364, after2);
   const filter = (x, v) => {
@@ -93,7 +93,7 @@ function drawObjects(c) {
   const light = SETS[pressed('light')];
   ctx.fillStyle = '#0d1014'; ctx.beginPath(); ctx.roundRect(0, 0, W, H, 10); ctx.fill();
   // The lamp, and its light falling on everything
-  ctx.fillStyle = '#546e7a'; ctx.beginPath(); ctx.moveTo(26, 20); ctx.lineTo(80, 20); ctx.lineTo(96, 58); ctx.lineTo(10, 58); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#7b8894'; ctx.beginPath(); ctx.moveTo(26, 20); ctx.lineTo(80, 20); ctx.lineTo(96, 58); ctx.lineTo(10, 58); ctx.closePath(); ctx.fill();
   const g = ctx.createLinearGradient(50, 58, 500, 420); g.addColorStop(0, SHOW[light]); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.globalAlpha = 0.12; ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(14, 58); ctx.lineTo(92, 58); ctx.lineTo(800, 420); ctx.lineTo(0, 420); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
   label(c, `${NAME[light]} light`, 53, 74, SHOW[light], 'center', 12, 800);
