@@ -665,6 +665,47 @@ a.tool-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
   .tool-layout > .main-col > .panel + .panel { margin-top: 0; }
 }
 
+/* Tools with a live graph (class "wide"): the interactive goes right across the page, with the graph
+   (.gpanel) and the readings (.side1) side by side straight under it. On a wide screen the heights
+   come from the height of the screen, so the interactive and the graph can be seen together. */
+.tool-layout.wide {
+  --room: calc(100vh - 200px);
+  --stage-h: min(420px, 31vw, max(210px, calc(var(--room) * .55)));
+  --graph-h: min(340px, max(190px, calc(var(--room) * .45)));
+  grid-template-rows: auto auto auto auto 1fr;
+}
+@supports (height: 1svh) { .tool-layout.wide { --room: calc(100svh - 200px); } }
+.tool-layout.wide > .main-col { display: contents; }
+.tool-layout.wide > .main-col > .panel { grid-column: 1; margin: 0; }
+.tool-layout.wide > .main-col > .stage { grid-column: 1 / -1; grid-row: 1; }
+.tool-layout.wide > .main-col > .gpanel { grid-row: 2; }
+.tool-layout.wide > aside { grid-column: 2; grid-row: 2 / 6; display: flex; flex-direction: column; gap: 12px; }
+.tool-layout.wide > aside > .panel { margin: 0; }
+.tool-layout.wide > aside > .side1 { order: -1; }
+.tool-layout.wide .gpanel canvas { display: block; width: 100%; height: var(--graph-h); }
+.tool-layout.wide .side1 .readout dd { white-space: nowrap; }
+@media (min-width: 921px) {
+  .tool-layout.wide .stage canvas { height: var(--stage-h); aspect-ratio: auto; }
+  /* A long, low interactive with a taller graph, and a taller interactive with a lower graph */
+  .tool-layout.wide.short { --stage-h: min(200px, max(125px, calc(var(--room) * .3))); --graph-h: min(460px, max(250px, calc(var(--room) * .7))); }
+  .tool-layout.wide.tall { --stage-h: min(470px, 40vw, max(230px, calc(var(--room) * .62))); --graph-h: min(300px, max(165px, calc(var(--room) * .38))); }
+}
+@media (max-width: 920px) {
+  .tool-layout.wide { --graph-h: 290px; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: none; }
+  .tool-layout.wide > aside { display: contents; }
+  .tool-layout.wide > .main-col > .panel { grid-column: 1 / -1; order: 2; }
+  .tool-layout.wide > .main-col > .stage { order: 0; }
+  .tool-layout.wide > .main-col > .gpanel { grid-column: 1; order: 0; }
+  .tool-layout.wide > aside > .panel { grid-column: 1 / -1; order: 3; }
+  .tool-layout.wide > aside > .side1 { grid-column: 2; grid-row: 2; order: 1; }
+  .tool-layout.wide .gpanel, .tool-layout.wide .side1 { padding: 14px; }
+  .tool-layout.wide .side1 .readout { font-size: .88rem; column-gap: 8px; }
+}
+@media (max-width: 640px) {
+  .tool-layout.wide { --graph-h: 240px; grid-template-columns: minmax(0, 1fr); }
+  .tool-layout.wide > .main-col > .gpanel, .tool-layout.wide > aside > .side1 { grid-column: 1; grid-row: auto; }
+}
+
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);

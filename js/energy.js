@@ -14,7 +14,15 @@ PK.header({
 
 const $ = (id) => document.getElementById(id);
 const G = 9.8;
-const W = 800, H = 460;
+// Sizes to draw at, and where things go: PLACES[1] is the wide, short version for wide screens
+let W = 800, H = 460, GW = 440, GH = 262;
+const PLACES = [
+  { ball: { ground: 430, ppm: 37 }, ramp: { ground: 420, tall: 360 }, pend: { y: 40, ppm: 70 } },
+  { ball: { ground: 272, ppm: 24 }, ramp: { ground: 266, tall: 234 }, pend: { y: 24, ppm: 47 } },
+];
+let place = PLACES[0];
+const rampPpm = () => Math.min(60, place.ramp.tall / state.h0);
+const rampHx = () => Math.min(110, (W / 2 - 80) / RAMP_L);   // pixels for each metre along
 const RAMP_L = 5, PEND_L = 5;
 
 const SCENES = {
@@ -105,12 +113,10 @@ const canvas = $('scene');
 const ctx = canvas.getContext('2d');
 
 function sizeCanvases() {
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = Math.round(canvas.clientWidth * dpr);
-  canvas.height = Math.round(canvas.clientWidth * (H / W) * dpr);
-  const g = $('graph');
-  g.width = Math.round(g.clientWidth * dpr);
-  g.height = Math.round(g.clientWidth * (220 / 800) * dpr);
+  if (!canvas.clientWidth) return;
+  [W, H] = PK.fitScene(canvas, [800, 460], 300);
+  place = PLACES[PK.isWide() ? 1 : 0];
+  if (state.showGraph) [GW, GH] = PK.fitGraph($('graph'));
 }
 
 function colours() {
@@ -145,20 +151,20 @@ function drawScene() {
   ctx.fillRect(0, 0, W, H);
 
   if (state.scene === 'ball') {
-    const ground = 430, ppm = 37;
+    const { ground, ppm } = place.ball;
     ctx.fillStyle = c.surface2;
     ctx.fillRect(0, ground, W, H - ground);
     ctx.strokeStyle = c.art; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(W, ground); ctx.stroke();
     ruler(c, 90, ground, ppm, 10);
-    dashedLine(c, 100, ground - state.h0 * ppm, 700, ground - state.h0 * ppm, 'start height');
+    dashedLine(c, 100, ground - state.h0 * ppm, W - 100, ground - state.h0 * ppm, 'start height');
     const by = ground - sim.y * ppm - 16;
     ctx.fillStyle = 'rgba(0,0,0,.12)';
-    ctx.beginPath(); ctx.ellipse(400, ground + 4, 18 - Math.min(10, sim.y), 4, 0, 0, Math.PI * 2); ctx.fill();
-    ball(400, by, 16, c);
+    ctx.beginPath(); ctx.ellipse(W / 2, ground + 4, 18 - Math.min(10, sim.y), 4, 0, 0, Math.PI * 2); ctx.fill();
+    ball(W / 2, by, 16, c);
   } else if (state.scene === 'ramp') {
     // Fixed width; the height scale shrinks for tall ramps so they still fit.
-    const ground = 420, ppm = Math.min(60, 360 / state.h0), hx = 64, cx = 400;
+    const ground = place.ramp.ground, ppm = rampPpm(), hx = rampHx(), cx = W / 2;
     const X = (x) => cx + x * hx;
     const Y = (h) => ground - h * ppm;
     ctx.fillStyle = c.surface2;
@@ -171,8 +177,8 @@ function drawScene() {
     ctx.beginPath();
     for (let x = -RAMP_L; x <= RAMP_L + 1e-9; x += 0.1) (x === -RAMP_L ? ctx.moveTo(X(x), Y(rampH(x))) : ctx.lineTo(X(x), Y(rampH(x))));
     ctx.stroke();
-    ruler(c, 40, ground, ppm, Math.floor(state.h0));
-    dashedLine(c, 50, Y(state.h0), 760, Y(state.h0), 'start height', cx);   // in the middle, clear of the ball at the ends
+    ruler(c, X(-RAMP_L) - 40, ground, ppm, Math.floor(state.h0));
+    dashedLine(c, X(-RAMP_L) - 30, Y(state.h0), X(RAMP_L) + 40, Y(state.h0), 'start height', cx);   // in the middle, clear of the ball at the ends
     // Skater: a ball sitting on the track, offset along the surface normal.
     const slope = (2 * state.h0 * sim.x) / RAMP_L ** 2;
     const sx = X(sim.x), sy = Y(rampH(sim.x));
@@ -180,13 +186,13 @@ function drawScene() {
     const nl = Math.hypot(nx, ny);
     ball(sx + (nx / nl) * 16, sy + (ny / nl) * 16, 15, c);
   } else {
-    const px = 400, py = 40, ppm = 70;
+    const px = W / 2, py = place.pend.y, ppm = place.pend.ppm;
     const bx = px + Math.sin(sim.th) * PEND_L * ppm, by = py + Math.cos(sim.th) * PEND_L * ppm;
     const lowest = py + PEND_L * ppm;
     ctx.fillStyle = c.art;
     ctx.fillRect(px - 60, py - 10, 120, 10);
-    dashedLine(c, 150, lowest, 650, lowest, 'lowest point');
-    dashedLine(c, 150, lowest - state.h0 * ppm, 650, lowest - state.h0 * ppm, 'start height');
+    dashedLine(c, px - 250, lowest, px + 250, lowest, 'lowest point');
+    dashedLine(c, px - 250, lowest - state.h0 * ppm, px + 250, lowest - state.h0 * ppm, 'start height');
     ctx.strokeStyle = c.text; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
     ball(bx, by, 18, c);
@@ -208,9 +214,10 @@ function drawScene() {
 
 // Where the object is drawn, and how many pixels make a metre when it is dragged
 function objectAt() {
-  if (state.scene === 'ball') return { x: 400, y: 430 - sim.y * 37 - 16, ppm: 37 };
-  if (state.scene === 'ramp') { const ppm = Math.min(60, 360 / state.h0); return { x: 400 + sim.x * 64, y: 420 - rampH(sim.x) * ppm - 16, ppm: 40 }; }
-  return { x: 400 + Math.sin(sim.th) * PEND_L * 70, y: 40 + Math.cos(sim.th) * PEND_L * 70, ppm: 70 };
+  if (state.scene === 'ball') { const { ground, ppm } = place.ball; return { x: W / 2, y: ground - sim.y * ppm - 16, ppm }; }
+  if (state.scene === 'ramp') return { x: W / 2 + sim.x * rampHx(), y: place.ramp.ground - rampH(sim.x) * rampPpm() - 16, ppm: 40 };
+  const { y, ppm } = place.pend;
+  return { x: W / 2 + Math.sin(sim.th) * PEND_L * ppm, y: y + Math.cos(sim.th) * PEND_L * ppm, ppm };
 }
 
 function ball(x, y, r, c) {
@@ -300,14 +307,13 @@ function drawGraph() {
   if (!state.showGraph) return;
   const cv = $('graph');
   const g = cv.getContext('2d');
-  const GW = 800, GH = 220;
   const k = cv.width / GW;
   g.setTransform(k, 0, 0, k, 0, 0);
   const c = colours();
   g.fillStyle = c.surface;
   g.fillRect(0, 0, GW, GH);
 
-  const L = 56, R = 120, T = 10, B = 34;
+  const L = 52, R = GW > 500 ? 146 : 12, T = GW > 500 ? 10 : 34, B = 38;
   const pw = GW - L - R, ph = GH - T - B;
   const e0 = state.m * G * state.h0;
   const tEnd = Math.max(10, sim.t), tStart = tEnd - 10;
@@ -355,12 +361,15 @@ function drawGraph() {
   g.setLineDash([]);
   g.textAlign = 'left'; g.textBaseline = 'middle';
   g.font = `700 13px ${c.font}`;
+  let keyX = L;
   series.forEach((s, i) => {
-    const y = T + 12 + i * 20;
+    // The key goes beside the graph, or in a row along the top when there's no room there
+    const beside = GW > 500, x = beside ? L + pw + 12 : keyX, y = beside ? T + 12 + i * 20 : 14;
     g.strokeStyle = s.col; g.lineWidth = 3; g.setLineDash(s.dash ? [6, 5] : []);
-    g.beginPath(); g.moveTo(L + pw + 12, y); g.lineTo(L + pw + 30, y); g.stroke();
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + 18, y); g.stroke();
     g.setLineDash([]);
-    g.fillStyle = c.text; g.fillText(s.name, L + pw + 36, y);
+    g.fillStyle = c.text; g.fillText(s.name, x + 24, y);
+    keyX += g.measureText(s.name).width + 40;
   });
 }
 
@@ -397,7 +406,7 @@ $('play').addEventListener('click', () => setRunning(!state.running));
 $('reset').addEventListener('click', () => { setRunning(false); reset(); });
 PK.chips('speed', (v) => { state.speed = v; });
 $('friction').addEventListener('change', (e) => { state.friction = e.target.checked; setRunning(false); reset(); saveHash(); });
-$('show-graph').addEventListener('change', (e) => { state.showGraph = e.target.checked; $('graph-panel').hidden = !state.showGraph; });
+$('show-graph').addEventListener('change', (e) => { state.showGraph = e.target.checked; $('graph-panel').hidden = !state.showGraph; sizeCanvases(); });
 
 function syncSliders() {
   const hs = $('height');
@@ -408,7 +417,7 @@ function syncSliders() {
 }
 
 $('mass').addEventListener('input', () => { state.m = PK.num('mass'); setRunning(false); reset(); saveHash(); });
-PK.dragOn(canvas, W, H, {
+PK.dragOn(canvas, () => W, () => H, {
   hit: (p) => { if (state.running) return null; const o = objectAt(); return Math.hypot(p.x - o.x, p.y - o.y) < 48 ? { h: state.h0, ppm: o.ppm } : null; },
   move: (d, p, s) => {
     const h = Math.max(1, Math.min(Number($('height').max), Math.round((d.h + (s.y - p.y) / d.ppm) * 2) / 2));
@@ -432,6 +441,7 @@ function setScene(id) {
   setRunning(false);
   reset();
   saveHash();
+  window.dispatchEvent(new Event('resize'));   // moves the Copy button
 }
 
 function saveHash() {

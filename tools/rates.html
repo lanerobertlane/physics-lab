@@ -35,7 +35,11 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #scene { display: block; width: 100%; aspect-ratio: 560 / 300; }
-    #graph { display: block; width: 100%; aspect-ratio: 560 / 380; }
+    #readings .results th, #readings .results td { padding: 1px 6px; }   /* up to 19 readings */
+    @media (max-width: 920px) { .tool-layout.wide { --graph-h: 340px; } .tool-layout.wide.cross { grid-template-columns: minmax(0, 1fr) 330px; } .cross .side1 .results { font-size: .8rem; } .cross .side1 .results th, .cross .side1 .results td { padding: 3px; } }
+    @media (min-width: 641px) and (max-width: 920px) { .tool-layout.wide.collide > aside > [data-for="collide"]:not(.side1) { grid-column: 1; grid-row: 2; } }   /* no graph, so the set-up goes in its place */
+    @media (max-width: 640px) { .tool-layout.wide.cross { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 921px) { .tool-layout.wide.collide { --stage-h: min(500px, 42vw, max(260px, calc(var(--room) * .7))); } }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
     .results th, .results td { border: 1px solid var(--border-strong); padding: 4px 6px; text-align: center; }
@@ -61,7 +65,7 @@
       <button class="chip" data-t="collide" aria-pressed="false">Collisions</button>
     </div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="scene" aria-label="The apparatus for the reaction"></canvas>
@@ -76,7 +80,7 @@
             </div>
           </div>
         </div>
-        <div class="panel after-aside" id="graph-panel">
+        <div class="panel gpanel after-aside" id="graph-panel">
           <h2 id="graph-title">Volume of gas against time</h2>
           <canvas id="graph" data-copy-at="br" class="drag" aria-label="Graph of the results"></canvas>
           <div class="key" id="key"></div>
@@ -121,7 +125,7 @@
             </div></div>
           <div class="btn-row" style="margin-top:12px"><button class="btn" id="clear-runs">Clear the graph</button></div>
         </div>
-        <div class="panel" data-for="gas">
+        <div class="panel side1" data-for="gas">
           <h2>Readings</h2>
           <div id="readings"></div>
         </div>
@@ -145,7 +149,7 @@
               <button class="chip" data-v="50" aria-pressed="false">50 °C</button>
             </div></div>
         </div>
-        <div class="panel" data-for="cross" hidden>
+        <div class="panel side1" data-for="cross" hidden>
           <h2>Results</h2>
           <div id="cross-results"></div>
           <div class="btn-row" style="margin-top:8px"><button class="btn" id="clear-cross">Clear the results</button></div>
@@ -173,7 +177,7 @@
             </div></div>
           <label class="toggle" style="margin-bottom:0"><input type="checkbox" id="ncat"> Add a catalyst</label>
         </div>
-        <div class="panel" data-for="collide" hidden>
+        <div class="panel side1" data-for="collide" hidden>
           <h2>Collisions</h2>
           <dl class="readout" id="counts"></dl>
         </div>

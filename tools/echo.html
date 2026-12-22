@@ -35,7 +35,8 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #scene { aspect-ratio: 800 / 420; }
-    #trace { width: 100%; aspect-ratio: 800 / 200; display: block; border-radius: var(--radius-sm); cursor: pointer; }
+    #trace { border-radius: var(--radius-sm); cursor: pointer; }
+    @media (max-width: 920px) { .tool-layout.wide { --graph-h: 225px; } }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .results { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: .9rem; }
     .results th, .results td { border: 1px solid var(--border-strong); padding: 4px 6px; text-align: center; }
@@ -57,7 +58,7 @@
       <button class="chip" data-t="metal" aria-pressed="false">Cracks in metal</button>
     </div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="scene" class="drag" aria-label="A pulse of sound travelling down and its echoes coming back"></canvas>
@@ -69,7 +70,7 @@
             <label class="toggle"><input type="checkbox" id="hide"> Hide what’s underneath</label>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel gpanel">
           <h2>What the receiver picks up</h2>
           <canvas id="trace" aria-label="The pulse and its echoes against time. Tap an echo to work out how far away it came from."></canvas>
           <p class="note" id="trace-note"></p>
@@ -80,7 +81,7 @@
         </div>
       </div>
       <aside>
-        <div class="panel">
+        <div class="panel side1">
           <h2>Working out the distance</h2>
           <div class="working" id="work" style="margin-top:0"></div>
           <div class="btn-row" style="margin-top:10px">

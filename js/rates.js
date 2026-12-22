@@ -19,8 +19,8 @@ PK.header({
 
 const $ = (id) => document.getElementById(id);
 const scene = $('scene'), ctx = scene.getContext('2d'), graph = $('graph'), g = graph.getContext('2d');
-const SW = 560, GW = 560;
-const SIZE = { gas: { SH: 300, GH: 380 }, cross: { SH: 300, GH: 340 }, collide: { SH: 340, GH: 340 } };
+let SW = 560, sh = 300, GW = 440, gh = 340, wide = false;   // sizes to draw at
+const HIGH = { gas: 246, cross: 300, collide: 340 };          // how tall each interactive is drawn on a wide screen
 const fmt = (x, dp = 1) => String(parseFloat(x.toFixed(dp)));
 const f1 = (x) => x.toFixed(1);
 const RUN_COLOURS = ['#1e88e5', '#e53935', '#2e9e4f', '#f57c00'];
@@ -28,8 +28,8 @@ const TRI = '#f57c00';
 const real = () => PK.cssVar('--resultant');
 
 const state = { tab: 'gas', warp: 1 };
-const SH = () => SIZE[state.tab].SH;
-const GH = () => SIZE[state.tab].GH;
+const SH = () => sh;
+const GH = () => gh;
 
 // ---------- Helpers ----------
 
@@ -67,13 +67,18 @@ function axes(c, xA, yA, xLabel, yLabel, minor, dp = 2) {
   }
   g.lineWidth = minor ? 1.4 : 1; g.font = `600 13px ${c.font}`;
   g.textAlign = 'right'; g.textBaseline = 'middle';
-  for (let i = 0; i <= yA.n; i++) { const y = i * yA.step; g.strokeStyle = minor ? c.art : c.grid; g.globalAlpha = minor ? 0.45 : 1; g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.globalAlpha = 1; g.fillStyle = c.muted; g.fillText(fmt(y, dp), L - 6, Y(y)); }
+  const every = ph / yA.n < 17 ? 2 : 1;   // on a low graph, only every other line has room for its number
+  for (let i = 0; i <= yA.n; i++) { const y = i * yA.step; g.strokeStyle = minor ? c.art : c.grid; g.globalAlpha = minor ? 0.45 : 1; g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.globalAlpha = 1; g.fillStyle = c.muted; if (i % every === 0) g.fillText(fmt(y, dp), L - 6, Y(y)); }
   g.textAlign = 'center'; g.textBaseline = 'top';
   for (let i = 0; i <= xA.n; i++) { const x = i * xA.step; g.strokeStyle = minor ? c.art : c.grid; g.globalAlpha = minor ? 0.45 : 1; g.beginPath(); g.moveTo(X(x), Tm); g.lineTo(X(x), Tm + ph); g.stroke(); g.globalAlpha = 1; g.fillStyle = c.muted; g.fillText(fmt(x, 2), X(x), Tm + ph + 5); }
   g.strokeStyle = c.text; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, Tm); g.lineTo(L, Tm + ph); g.lineTo(L + pw, Tm + ph); g.stroke();
-  g.fillStyle = c.text; g.font = `700 14px ${c.font}`;
-  g.fillText(xLabel, L + pw / 2, h - 20);
-  g.save(); g.translate(16, Tm + ph / 2); g.rotate(-Math.PI / 2); g.textBaseline = 'middle'; g.fillText(yLabel, 0, 0); g.restore();
+  g.fillStyle = c.text;
+  // The axis titles shrink a little if there isn't room for them
+  const title = (text, room) => { for (let s = 14; s >= 10; s--) { g.font = `700 ${s}px ${c.font}`; if (g.measureText(text).width <= room) break; } };
+  title(xLabel, GW - 8);
+  g.fillText(xLabel, Math.min(L + pw / 2, GW - 4 - g.measureText(xLabel).width / 2), h - 20);
+  title(yLabel, h - 4);
+  g.save(); g.translate(16, Math.max(Tm + ph / 2, g.measureText(yLabel).width / 2 + 2)); g.rotate(-Math.PI / 2); g.textBaseline = 'middle'; g.fillText(yLabel, 0, 0); g.restore();
   return { X, Y };
 }
 
@@ -133,6 +138,9 @@ function moveBubbles(dt) {
 function drawGas(c) {
   const run = current(), active = run && run.reaction === gas.reaction, t = active ? gas.t : 0;
   const V = active ? vol(run, t) : 0, left = active ? 1 - V / run.vmax : 1;
+  // On a wide screen everything moves up a bit, and the syringe is longer
+  const up = wide ? 32 : 0, k = wide ? Math.min(4, (SW - 380) / 100) : 2, big = wide ? 4 : 0;
+  ctx.save(); ctx.translate(0, -up);
   // Bench
   ctx.fillStyle = c.surface2; ctx.fillRect(0, 270, SW, 30);
   ctx.strokeStyle = c.art; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 270); ctx.lineTo(SW, 270); ctx.stroke();
@@ -163,25 +171,26 @@ function drawGas(c) {
   ctx.fillStyle = '#5d4037'; ctx.fillRect(128, 100, 44, 16);
   ctx.strokeStyle = c.art; ctx.lineWidth = 4; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(150, 100); ctx.lineTo(150, 70); ctx.lineTo(300, 70); ctx.stroke();
-  // The gas syringe: 0 to 100 cm³, 2 px for each cm³
-  const x0 = 320, k = 2;
-  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(300, 55, 240, 30);
+  // The gas syringe: 0 to 100 cm³, k px for each cm³
+  const x0 = 320, mx = x0 + 50 * k + (wide ? 0 : 10);
+  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(300, 55, 100 * k + 40, 30);
   ctx.fillStyle = 'rgba(160, 205, 240, .5)'; ctx.fillRect(x0, 57, V * k, 26);
-  ctx.strokeStyle = c.art; ctx.lineWidth = 2; ctx.strokeRect(300, 55, 240, 30);
+  ctx.strokeStyle = c.art; ctx.lineWidth = 2; ctx.strokeRect(300, 55, 100 * k + 40, 30);
   ctx.fillStyle = '#5f6770'; ctx.fillRect(x0 + V * k - 3, 55, 6, 30);
-  ctx.fillRect(x0 + V * k, 66, Math.max(0, 548 - x0 - V * k + 30), 8);
+  ctx.fillRect(x0 + V * k, 66, Math.max(0, 100 * k + 58 - V * k), 8);
   ctx.strokeStyle = c.text; ctx.lineWidth = 1;
   for (let v = 0; v <= 100; v += 5) {
     const x = x0 + v * k, long = v % 10 === 0;
     ctx.beginPath(); ctx.moveTo(x, 55); ctx.lineTo(x, 55 + (long ? 9 : 5)); ctx.stroke();
     if (v % 20 === 0) tag(ctx, c, String(v), x, 44, c.text, 'center', 12, 700);
   }
-  tag(ctx, c, 'gas syringe (cm³)', 430, 102, c.muted, 'center', 12, 700);
+  tag(ctx, c, 'gas syringe (cm³)', mx, 102, c.muted, 'center', 12 + big / 2, 700);
   // Stopwatch and conditions
-  tag(ctx, c, `Time: ${Math.floor(t)} s`, 12, 18, c.text, 'left', 16);
+  tag(ctx, c, `Time: ${Math.floor(t)} s`, 12, 18 + up, c.text, 'left', 16);
   tag(ctx, c, `${gas.T} °C`, 228, 238, c.muted, 'left', 12, 700);
-  if (active) tag(ctx, c, `${Math.round(V)} cm³ of ${R().gas}`, 430, 128, run.colour, 'center', 14);
-  else tag(ctx, c, `Press Start to add the ${gas.reaction === 'mg' ? 'magnesium' : (gas.cat ? 'catalyst' : 'hydrogen peroxide')}`, 380, 160, c.muted, 'center', 13, 700);
+  if (active) tag(ctx, c, `${Math.round(V)} cm³ of ${R().gas}`, mx, 128 + big, run.colour, 'center', 14 + big);
+  else tag(ctx, c, `Press Start to add the ${gas.reaction === 'mg' ? 'magnesium' : (gas.cat ? 'catalyst' : 'hydrogen peroxide')}`, wide ? mx : 380, 160, c.muted, 'center', 13 + big / 2, 700);
+  ctx.restore();
 }
 
 // The rate at an instant (Higher): a dot on the latest curve and a straight edge you turn
@@ -248,7 +257,7 @@ function drawGasGraph(c) {
   }
   g.fillStyle = c.text; g.beginPath(); g.arc(X(P.t), Y(P.v), 7, 0, Math.PI * 2); g.fill();
   g.fillStyle = c.surface; g.strokeStyle = c.text; g.lineWidth = 3; g.beginPath(); g.arc(H.x, H.y, 9, 0, Math.PI * 2); g.fill(); g.stroke();
-  tag(g, c, 'Higher: drag the dot along the curve, and the white circle to turn the line into a tangent', L + 8, Tm + 14, c.muted, 'left', 11, 700);
+  tag(g, c, pw > 480 ? 'Higher: drag the dot along the curve, and the white circle to turn the line into a tangent' : 'Higher: drag the dot, then turn the line with the white circle', L + 8, Tm + 14, c.muted, 'left', 11, 700);
 }
 
 function renderReadings() {
@@ -315,6 +324,7 @@ function crossStep(dt) {
 function drawCross(c) {
   const k = cross.running || cross.results.length ? Math.min(1, cross.t / Math.max(cross.tStar, 1e-6)) : 0;
   const cloud = cross.running || cross.t > 0 ? 0.93 * k ** 1.2 : 0;
+  ctx.save(); ctx.translate((SW - 560) / 2, 0);   // in the middle of a wide screen
   // Looking down through the flask at a cross on paper
   ctx.fillStyle = '#fbfaf6'; ctx.fillRect(40, 30, 250, 250);
   ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.strokeRect(40, 30, 250, 250);
@@ -326,17 +336,19 @@ function drawCross(c) {
   ctx.fillStyle = `rgba(242, 236, 200, ${cloud})`; ctx.beginPath(); ctx.arc(165, 155, 108, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = c.art; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(165, 155, 108, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.arc(165, 155, 30, 0, Math.PI * 2); ctx.stroke();
-  tag(ctx, c, 'looking down through the flask', 165, 18, c.muted, 'center', 12, 700);
+  const up = wide ? 2 : 0;   // there's room for bigger words beside it on a wide screen
+  tag(ctx, c, 'looking down through the flask', 165, 18, c.muted, 'center', 12 + up, 700);
   // Clock and what's in the flask
-  tag(ctx, c, `Time: ${f1(cross.t)} s`, 320, 60, c.text, 'left', 20);
-  tag(ctx, c, `${cross.thio} cm³ sodium thiosulfate`, 320, 100, c.text, 'left', 13, 700);
-  tag(ctx, c, `+ ${50 - cross.thio} cm³ water`, 320, 120, c.text, 'left', 13, 700);
-  tag(ctx, c, '+ 10 cm³ hydrochloric acid', 320, 140, c.text, 'left', 13, 700);
-  tag(ctx, c, `${cross.T} °C`, 320, 160, c.muted, 'left', 13, 700);
+  tag(ctx, c, `Time: ${f1(cross.t)} s`, 320, 60, c.text, 'left', 20 + up);
+  tag(ctx, c, `${cross.thio} cm³ sodium thiosulfate`, 320, 100, c.text, 'left', 13 + up, 700);
+  tag(ctx, c, `+ ${50 - cross.thio} cm³ water`, 320, 120, c.text, 'left', 13 + up, 700);
+  tag(ctx, c, '+ 10 cm³ hydrochloric acid', 320, 140, c.text, 'left', 13 + up, 700);
+  tag(ctx, c, `${cross.T} °C`, 320, 160, c.muted, 'left', 13 + up, 700);
   const msg = cross.running ? ['Press “The cross has gone!”', 'when you can’t see it']
     : cross.results.length ? (cross.auto ? ['Stopped automatically:', 'the cross had long gone'] : ['Recorded. Change the mixture', 'and go again'])
       : ['Press Start to add the acid', 'and start the clock'];
-  msg.forEach((m, i) => tag(ctx, c, m, 320, 204 + i * 18, c.muted, 'left', 12, 700));
+  msg.forEach((m, i) => tag(ctx, c, m, 320, 204 + i * (18 + up), c.muted, 'left', 12 + up, 700));
+  ctx.restore();
 }
 function drawCrossGraph(c) {
   const pts = cross.results.map((r) => ({ x: concOf(r.thio), y: 1 / r.time, T: r.T }));
@@ -388,9 +400,21 @@ function buildSolid() {
   }
   col.events = []; col.hits = [];
 }
+// The box gets longer or shorter when the screen changes shape. What's left of the solid stays.
+function fitBox(right) {
+  if (right === BOX.right) return;
+  const was = BOX.right - BOX.left, alive = col.cells.map((cell) => cell.alive), { events, hits } = col;
+  BOX.right = right;
+  buildSolid();
+  col.cells.forEach((cell, i) => { cell.alive = alive[i] !== false; });
+  Object.assign(col, { events, hits, flashes: [] });
+  col.parts.forEach((p) => { p.x = BOX.left + ((p.x - BOX.left) * (right - BOX.left)) / was; });
+  setParticles();
+}
 function setParticles() {
-  while (col.parts.length < col.n) col.parts.push(newParticle());
-  col.parts.length = col.n;
+  const n = Math.round((col.n * (BOX.right - BOX.left)) / 540);   // a longer box needs more, to keep the concentration the same
+  while (col.parts.length < n) col.parts.push(newParticle());
+  col.parts.length = n;
 }
 function collideStep(dt) {
   const now = performance.now() / 1000, v0 = threshold();
@@ -498,6 +522,8 @@ function showTab(t) {
   document.querySelectorAll('[data-for]').forEach((el) => { el.hidden = el.dataset.for !== t; });
   $('intro').textContent = INTRO[t];
   $('graph-panel').hidden = t === 'collide';
+  for (const x of ['cross', 'collide']) document.querySelector('.tool-layout').classList.toggle(x, t === x);
+  scene.dataset.copyAt = t === 'gas' ? 'br' : 'tr';   // the syringe reaches the top right corner
   $('graph-title').textContent = t === 'gas' ? 'Volume of gas against time' : 'Rate against concentration';
   $('go').hidden = t === 'collide'; $('warp').hidden = t === 'collide'; $('stop').hidden = !(t === 'cross' && cross.running);
   // The disappearing cross only goes up to 2×, so there's still time to judge when the cross goes
@@ -511,7 +537,7 @@ function showTab(t) {
   scene.setAttribute('aria-label', { gas: 'A conical flask connected to a gas syringe', cross: 'Looking down through a flask at a cross on paper', collide: 'Acid particles colliding with a solid' }[t]);
   if (location.hash !== '#practice') history.replaceState(null, '', t === 'gas' ? location.pathname + location.search : `#${t}`);
   lastPanel = '';
-  size();
+  window.dispatchEvent(new Event('resize'));   // the canvases change shape between tabs
   renderPanel();
 }
 
@@ -560,18 +586,17 @@ document.querySelectorAll('#warp .chip').forEach((b) => b.addEventListener('clic
 window.addEventListener('pk-answers', () => { lastPanel = ''; renderPanel(); });
 window.addEventListener('pk-theme', () => { lastPanel = ''; renderPanel(); });
 
-// Dragging the dot and the tangent on the gas graph. The graph changes height between tabs, so it
-// reports y as if it were square and we scale it here.
-PK.dragOn(graph, GW, GW, {
-  hit: (p0) => {
+// Dragging the dot and the tangent on the gas graph
+PK.dragOn(graph, () => GW, GH, {
+  hit: (p) => {
     if (state.tab !== 'gas' || !reached()) return null;
-    const p = { x: p0.x, y: p0.y * GH() / GW }, geo = tangentGeom();
+    const geo = tangentGeom();
     if (Math.hypot(p.x - geo.H.x, p.y - geo.H.y) < 24) return 'H';
     if (Math.hypot(p.x - geo.X(geo.P.t), p.y - geo.Y(geo.P.v)) < 22) return 'P';
     return null;
   },
-  move: (h, p0) => {
-    const p = { x: p0.x, y: p0.y * GH() / GW }, geo = tangentGeom();
+  move: (h, p) => {
+    const geo = tangentGeom();
     if (h === 'P') {
       const t = Math.round(((p.x - geo.L) / geo.pw) * geo.xA.top / 5) * 5;
       gas.tp = Math.max(5, Math.min(Math.min(R().tmax, gas.t), t));
@@ -587,10 +612,14 @@ PK.dragOn(graph, GW, GW, {
 });
 
 function size() {
-  const dpr = window.devicePixelRatio || 1, z = SIZE[state.tab];
-  scene.style.aspectRatio = `${SW} / ${z.SH}`; graph.style.aspectRatio = `${GW} / ${z.GH}`;
-  scene.width = Math.round(scene.clientWidth * dpr); scene.height = Math.round(scene.clientWidth * (z.SH / SW) * dpr);
-  graph.width = Math.round(graph.clientWidth * dpr); graph.height = Math.round(graph.clientWidth * (z.GH / GW) * dpr);
+  if (!scene.clientWidth) return;
+  const narrow = [560, state.tab === 'collide' ? 340 : 300];
+  scene.style.aspectRatio = narrow.join(' / ');
+  wide = PK.isWide();
+  [SW, sh] = PK.fitScene(scene, narrow, HIGH[state.tab]);
+  if (graph.clientWidth) [GW, gh] = PK.fitGraph(graph);
+  if (state.tab === 'collide') fitBox(SW - 10);
+  graph.dataset.copyAt = state.tab === 'cross' && !wide ? 'tr' : 'br';   // clear of the title along the bottom
 }
 window.addEventListener('resize', size);
 

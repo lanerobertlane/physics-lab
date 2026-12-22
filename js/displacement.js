@@ -19,8 +19,7 @@ PK.header({
 const $ = (id) => document.getElementById(id);
 const scene = $('scene'), ctx = scene.getContext('2d'), graph = $('graph'), g = graph.getContext('2d');
 const RAD = Math.PI / 180;
-const SW = 560, GW = 560;
-const SIZE = { journey: { SH: 320, GH: 330 }, tangent: { SH: 150, GH: 400 } };
+let SW = 560, sh = 320, GW = 440, gh = 290;   // sizes to draw at
 const fmt = (x, dp = 1) => String(parseFloat(x.toFixed(dp)));
 const f1 = (x) => x.toFixed(1);
 const DIST = '#1e88e5', VEL = '#2e9e4f', TRI = '#f57c00';
@@ -54,10 +53,10 @@ function along(path, s) {
 
 const R = 100 / Math.PI;   // a 400 m track: two 100 m straights and two 100 m bends
 const ROUTES = [
-  { id: 'shop', who: '🚶', v: 1.5, start: [0, 0], steps: [{ to: [40, 0] }, { to: [40, 60] }, { to: [80, 60] }], box: [-10, 90, -10, 70],
-    labels: [['Home', 0, 0, 'below'], ['Shop', 80, 60, 'right']],
-    note: 'Walk 40 m east, 60 m north, then 40 m east to the shop, at 1.5 m/s.',
-    work: 'Altogether you went 80 m east and 60 m north. Pythagoras: √(80² + 60²) = 100 m.' },
+  { id: 'shop', who: '🚶', v: 1.5, start: [0, 0], steps: [{ to: [60, 0] }, { to: [60, 35] }, { to: [120, 35] }], box: [-10, 140, -8, 42],
+    labels: [['Home', 0, 0, 'below'], ['Shop', 120, 35, 'right']],
+    note: 'Walk 60 m east, 35 m north, then 60 m east to the shop, at 1.5 m/s.',
+    work: 'Altogether you went 120 m east and 35 m north. Pythagoras: √(120² + 35²) = 125 m.' },
   { id: 'track', who: '🏃', v: 5, start: [0, 0], steps: [{ to: [100, 0] }, { arc: [100, R, R, -90, 90] }, { to: [0, 2 * R] }, { arc: [0, R, R, 90, 270] }],
     box: [-R - 8, 100 + R + 8, -9, 2 * R + 9], labels: [['Start and finish', 0, 0, 'below']], track: true,
     note: 'Run one 400 m lap of a running track at 5 m/s. Where do you finish?',
@@ -66,11 +65,12 @@ const ROUTES = [
     labels: [['Start', 0, 0, 'below']],
     note: 'A dog runs 50 m east to fetch a ball, then 30 m back west, at 4 m/s.',
     work: 'It went 50 m east, then 30 m back west: 50 − 30 = 20 m east of the start.' },
-  { id: 'round', who: 'car', v: 10, start: [0, -20], steps: [{ arc: [0, 0, 20, -90, -450] }], box: [-30, 30, -30, 30], roundabout: true,
+  { id: 'round', who: 'car', v: 10, start: [0, -20], steps: [{ arc: [0, 0, 20, -90, -450] }], box: [-26, 26, -25, 25], roundabout: true,
     labels: [['Start', 0, -20, 'below']],
     note: 'A car goes once round a roundabout at a steady 10 m/s. Higher: its speed never changes, but its velocity keeps changing, because its direction does.',
     work: 'The car finishes where it started, so the displacement is 0.' },
-  { id: 'own', who: '🚶', v: 1.5, box: [-5, 105, -5, 65], own: true,
+  // The map starts 110 m across, and gets longer if you put a corner further out
+  { id: 'own', who: '🚶', v: 1.5, get box() { const far = Math.max(55, ...state.own.map(([x]) => Math.abs(x - 50) + 5)); return [50 - far, 50 + far, -5, 65]; }, own: true,
     note: 'Tap the map to add corners to your route (up to 8). You walk it at 1.5 m/s.' },
 ];
 
@@ -96,8 +96,8 @@ const state = {
 
 const route = () => ROUTES[state.route];
 const tj = () => TJ[state.tj];
-const SH = () => SIZE[state.tab].SH;
-const GH = () => SIZE[state.tab].GH;
+const SH = () => sh;
+const GH = () => gh;
 
 function buildPath() {
   const r = route();
@@ -253,16 +253,23 @@ function drawMap(c) {
     // Displacement: a straight arrow from the start to where you are now
     if (Math.hypot(here.x - st.x, here.y - st.y) > 0.5) {
       arrow(ctx, X(st.x), Y(st.y), X(here.x), Y(here.y), disp(), 5);
-      const mx = (X(st.x) + X(here.x)) / 2, my = (Y(st.y) + Y(here.y)) / 2;
+      // Half way along the arrow, or nearer home on the walk to the shop, clear of the road north
+      const f = r.id === 'shop' ? 0.3 : 0.5;
+      const mx = X(st.x) + (X(here.x) - X(st.x)) * f, my = Y(st.y) + (Y(here.y) - Y(st.y)) * f;
       const ddx = here.x - st.x, ddy = here.y - st.y, L = Math.hypot(ddx, ddy);
       const nx = -ddy / L, ny = -ddx / L;    // to the left of the arrow, on the screen
-      const off = r.id === 'back' ? 16 : 14;
-      tag(ctx, c, PK.answersShown() ? `displacement ${fmt(L)} m` : 'displacement', mx + nx * off, my + ny * off + (r.id === 'back' ? 4 : 0), disp(), 'center', 13);
+      // Named once the arrow is long enough to leave the traveller clear, and far enough to the side
+      // that none of the words lie on the arrow
+      const name = PK.answersShown() ? `displacement ${fmt(L)} m` : 'displacement';
+      ctx.font = `800 13px ${c.font}`;
+      const half = ctx.measureText(name).width / 2, off = 12 * Math.abs(ny) + (half + 6) * Math.abs(nx);
+      if (L * k > 110) tag(ctx, c, name, Math.max(half + 6, Math.min(SW - half - 6, mx + nx * off)), my + ny * off, disp(), 'center', 13);
     }
     // Velocity: which way you're heading right now
     const moving = s > 0 && s < path.L;
     if (moving || (s === 0 && path.L > 0)) arrow(ctx, X(here.x), Y(here.y), X(here.x) + here.dx * 46, Y(here.y) - here.dy * 46, VEL, 4);
-    if (moving) tag(ctx, c, 'velocity', X(here.x) + here.dx * 46 + (here.dx >= 0 ? 6 : -6), Y(here.y) - here.dy * 46 - 12, VEL, here.dx >= 0 ? 'left' : 'right', 12);
+    const under = r.id === 'back' && here.dx < 0;   // on the way back, below the line, clear of the displacement
+    if (moving) tag(ctx, c, 'velocity', X(here.x) + here.dx * 46 + (here.dx >= 0 ? 6 : -6), Y(here.y) - here.dy * 46 + (under ? 14 : -12), VEL, here.dx >= 0 ? 'left' : 'right', 12);
 
     if (r.ball) {
       const atBall = s >= 50;
@@ -276,7 +283,8 @@ function drawMap(c) {
     }
   }
   // Clock, and what you can drag
-  tag(ctx, c, `Time: ${state.t.toFixed(1)} s`, SW / 2, 16, c.text, 'center', 16);
+  // On a wide map the routes come up to the top in the middle, so the time goes next to the scale
+  tag(ctx, c, `Time: ${state.t.toFixed(1)} s`, PK.isWide() ? SW - 276 : SW / 2, 16, c.text, 'center', 16);
   if (!state.running) {
     const help = r.own && state.own.length < 8 ? 'Tap the map to add a corner' : path.L > 0 ? `Drag the ${r.who === 'car' ? 'car' : r.id === 'back' ? 'dog' : 'walker'} along the route` : '';
     if (help) tag(ctx, c, help, 12, 16, c.muted, 'left', 13, 700);
@@ -437,7 +445,7 @@ function drawTangentGraph(c) {
   // The dot (drag it along the curve) and the handle (drag it to turn the line)
   g.fillStyle = c.text; g.beginPath(); g.arc(X(P.t), Y(P.d), 7, 0, Math.PI * 2); g.fill();
   g.fillStyle = c.surface; g.strokeStyle = c.text; g.lineWidth = 3; g.beginPath(); g.arc(H.x, H.y, 9, 0, Math.PI * 2); g.fill(); g.stroke();
-  tag(g, c, 'Drag the dot along the curve. Drag the white circle to turn the line.', L + 8, Tm + 14, c.muted, 'left', 12, 700);
+  tag(g, c, pw > 450 ? 'Drag the dot along the curve. Drag the white circle to turn the line.' : 'Drag the dot, then turn the line with the white circle.', L + 8, Tm + 14, c.muted, 'left', 12, 700);
 }
 
 function drawGraph() {
@@ -456,9 +464,11 @@ function renderNow() {
   const path = state.path, r = route(), s = sNow();
   const st = path.pts[0] || { x: 0, y: 0 }, here = along(path, s);
   const moving = s > 0 && s < path.L && path.L > 0;
+  // The displacement always takes two lines, so the panel keeps the same height as you go
+  const dispTxt = vecText(here.x - st.x, here.y - st.y, 'm'), twoLines = dispTxt.includes(' m ') ? dispTxt.replace(' m ', ' m<br>') : `${dispTxt}<br>&nbsp;`;
   const html = `<dt>Time</dt><dd>${f1(state.t)} s</dd>
     <dt>Distance travelled</dt><dd>${fmt(s)} m</dd>
-    <dt>Displacement</dt><dd>${PK.ans(vecText(here.x - st.x, here.y - st.y, 'm'))}</dd>
+    <dt>Displacement</dt><dd>${PK.ans(twoLines)}</dd>
     <dt>Speed</dt><dd>${moving ? fmt(r.v) : 0} m/s</dd>
     <dt>Velocity</dt><dd>${moving ? `${fmt(r.v)} m/s <small>${dirText(here.dx, here.dy)}</small>` : '0 m/s'}</dd>`;
   if (html !== lastNow) { $('now').innerHTML = html; lastNow = html; }
@@ -540,6 +550,7 @@ function showTab(t) {
   for (const id of ['p-journey', 'p-now', 'p-whole']) $(id).hidden = tan;
   for (const id of ['p-tangent', 'p-gradient']) $(id).hidden = !tan;
   $('key').hidden = tan;
+  document.querySelector('.tool-layout').classList.toggle('short', tan);   // the road is lower than the map
   $('intro').innerHTML = INTRO[t];
   $('graph-title').textContent = tan ? 'Distance–time graph: the speed at an instant' : 'Distance–time graph';
   scene.setAttribute('aria-label', tan ? 'The journey along a straight road' : 'A map of the journey');
@@ -547,7 +558,7 @@ function showTab(t) {
   state.running = false; $('go').textContent = '▶ Go';
   state.t = tan ? tj().T : 0;
   if (tan) $('graph-note').textContent = 'Make your line just touch the curve at the dot, so it is exactly as steep as the curve there. Then use the triangle to work out its gradient.';
-  size();
+  window.dispatchEvent(new Event('resize'));   // the canvases change shape between tabs
   renderPanel();
 }
 
@@ -579,23 +590,22 @@ $('check').addEventListener('click', () => { state.checked = !state.checked; ren
 window.addEventListener('pk-answers', () => { lastNow = ''; renderPanel(); });
 window.addEventListener('pk-theme', () => { lastNow = ''; renderPanel(); });
 
-// Dragging. The canvases change height between tabs, so they report y as if they were square
-// (0 to the width) and we scale it to the real height here.
+// Dragging
 let downAt = null;   // a tap only tells us what was hit, so remember where
-PK.dragOn(scene, SW, SW, {
-  hit: (p0) => {
-    downAt = p0;
+PK.dragOn(scene, () => SW, SH, {
+  hit: (p) => {
+    downAt = p;
     if (state.tab !== 'journey' || state.running) return null;
-    const p = { x: p0.x, y: p0.y * SH() / SW }, m = mapScale(), path = state.path;
+    const m = mapScale(), path = state.path;
     if (path.L > 0) {
       const here = along(path, sNow());
       if (Math.hypot(p.x - m.X(here.x), p.y - (m.Y(here.y) - 8)) < 30) return 'who';
     }
     return route().own ? 'map' : null;
   },
-  move: (h, p0) => {
+  move: (h, p) => {
     if (h !== 'who') return;
-    const p = { x: p0.x, y: p0.y * SH() / SW }, m = mapScale(), path = state.path;
+    const m = mapScale(), path = state.path;
     // The nearest point on the route to your finger
     let best = 0, bestD = Infinity;
     for (let i = 0; i < path.pts.length - 1; i++) {
@@ -612,8 +622,8 @@ PK.dragOn(scene, SW, SW, {
   tap: (h) => {
     const p0 = downAt;
     if (h !== 'map' || !p0 || state.own.length >= 8) return;
-    const m = mapScale(), x = Math.round(m.x(p0.x) / 10) * 10, y = Math.round(m.y(p0.y * SH() / SW) / 10) * 10;
-    if (x < 0 || x > 100 || y < 0 || y > 60) return;
+    const m = mapScale(), x = Math.round(m.x(p0.x) / 10) * 10, y = Math.round(m.y(p0.y) / 10) * 10;
+    if (Math.abs(x - 50) > (SW - 40) / 2 / m.k - 5 || y < 0 || y > 60) return;   // off the edge of the map
     const last = state.own[state.own.length - 1];
     if (last && last[0] === x && last[1] === y) return;
     state.own.push([x, y]);
@@ -621,16 +631,16 @@ PK.dragOn(scene, SW, SW, {
   },
 });
 
-PK.dragOn(graph, GW, GW, {
-  hit: (p0) => {
+PK.dragOn(graph, () => GW, GH, {
+  hit: (p) => {
     if (state.tab !== 'tangent' || state.t < state.tp) return null;
-    const p = { x: p0.x, y: p0.y * GH() / GW }, geo = tangentGeom();
+    const geo = tangentGeom();
     if (Math.hypot(p.x - geo.H.x, p.y - geo.H.y) < 24) return 'H';
     if (Math.hypot(p.x - geo.X(geo.P.t), p.y - geo.Y(geo.P.d)) < 22) return 'P';
     return null;
   },
-  move: (h, p0) => {
-    const p = { x: p0.x, y: p0.y * GH() / GW }, geo = tangentGeom();
+  move: (h, p) => {
+    const geo = tangentGeom();
     if (h === 'P') {
       const t = Math.round((((p.x - geo.L) / geo.pw) * geo.tA.top) * 2) / 2;
       state.tp = Math.max(0.5, Math.min(Math.min(geo.j.T, state.t), t));
@@ -648,10 +658,11 @@ PK.dragOn(graph, GW, GW, {
 });
 
 function size() {
-  const dpr = window.devicePixelRatio || 1, z = SIZE[state.tab];
-  scene.style.aspectRatio = `${SW} / ${z.SH}`; graph.style.aspectRatio = `${GW} / ${z.GH}`;
-  scene.width = Math.round(scene.clientWidth * dpr); scene.height = Math.round(scene.clientWidth * (z.SH / SW) * dpr);
-  graph.width = Math.round(graph.clientWidth * dpr); graph.height = Math.round(graph.clientWidth * (z.GH / GW) * dpr);
+  if (!scene.clientWidth) return;
+  const tan = state.tab === 'tangent', narrow = [560, tan ? 150 : 320];
+  scene.style.aspectRatio = narrow.join(' / ');
+  [SW, sh] = PK.fitScene(scene, narrow, tan ? 150 : 238);
+  [GW, gh] = PK.fitGraph(graph);
 }
 window.addEventListener('resize', size);
 

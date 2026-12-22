@@ -41,30 +41,33 @@ function step(dt) {
   if (left() === 0) { state.running = false; $('play').textContent = '▶ Start'; }
 }
 
+let GW = 440, GH = 265;   // the size to draw the graph at
 function sizeCanvases() {
-  const dpr = window.devicePixelRatio || 1;
-  grid.width = Math.round(grid.clientWidth * dpr); grid.height = grid.width;
-  curve.width = Math.round(curve.clientWidth * dpr); curve.height = Math.round(curve.clientWidth * (300 / 800) * dpr);
+  if (!grid.clientWidth) return;
+  PK.fitScene(grid);   // drawn straight in the canvas's own pixels
+  [GW, GH] = PK.fitGraph(curve);
 }
 
 function drawGrid() {
-  const S = 420, k = grid.width / S;
-  gctx.setTransform(k, 0, 0, k, 0, 0);
-  gctx.fillStyle = PK.cssVar('--surface'); gctx.fillRect(0, 0, S, S);
-  const side = Math.ceil(Math.sqrt(state.n0)), cell = S / side, r = cell * 0.38;
+  const W = grid.width, H = grid.height, n = state.n0;
+  gctx.fillStyle = PK.cssVar('--surface'); gctx.fillRect(0, 0, W, H);
+  // The number of columns that lets the nuclei be drawn biggest, whatever the shape of the box
+  let cols = 1, cell = 0;
+  for (let c = 1; c <= n; c++) { const s = Math.min(W / c, H / Math.ceil(n / c)); if (s > cell) { cell = s; cols = c; } }
+  const r = cell * 0.38, x0 = (W - cols * cell) / 2, y0 = (H - Math.ceil(n / cols) * cell) / 2;
   state.nuclei.forEach((q, i) => {
-    const x = (i % side + 0.5) * cell, y = (Math.floor(i / side) + 0.5) * cell;
+    const x = x0 + (i % cols + 0.5) * cell, y = y0 + (Math.floor(i / cols) + 0.5) * cell;
     gctx.fillStyle = q.decayed ? (q.flash > 0 ? '#ffd23f' : '#c4c9d0') : '#7b3fe4';
     gctx.beginPath(); gctx.arc(x, y, q.flash > 0 ? r * (1 + q.flash * 0.6) : r, 0, Math.PI * 2); gctx.fill();
   });
 }
 
 function drawCurve() {
-  const GW = 800, GH = 300, k = curve.width / GW;
+  const k = curve.width / GW;
   cctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), grid: PK.cssVar('--grid'), line: '#7b3fe4', mark: PK.cssVar('--f2'), font: PK.cssVar('--font-body') || 'sans-serif' };
   cctx.fillStyle = c.surface; cctx.fillRect(0, 0, GW, GH);
-  const L = 60, R = 16, T = 12, B = 40, pw = GW - L - R, ph = GH - T - B;
+  const L = 56, R = 16, T = 12, B = 40, pw = GW - L - R, ph = GH - T - B;
   const tMax = state.mystery ? 90 : state.half * 6;   // a fixed axis, so its numbers don't give the mystery away
   const X = (t) => L + (t / tMax) * pw, Y = (n) => T + ph - (n / state.n0) * ph;
 
@@ -89,8 +92,9 @@ function drawCurve() {
     for (let k2 = 1; k2 <= 3; k2++) {
       const n = state.n0 / 2 ** k2, x = X(state.half * k2);
       cctx.beginPath(); cctx.moveTo(L, Y(n)); cctx.lineTo(x, Y(n)); cctx.lineTo(x, T + ph); cctx.stroke();
+      // Named above the curve, where there's room however low the graph is
       cctx.fillStyle = c.mark; cctx.font = `700 13px ${c.font}`; cctx.textAlign = 'left'; cctx.textBaseline = 'bottom';
-      cctx.fillText(`${k2} half-li${k2 > 1 ? 'ves' : 'fe'}`, x + 4, T + ph - 4);
+      cctx.fillText(`${k2} half-li${k2 > 1 ? 'ves' : 'fe'}`, x + 8, Y(n) - 5);
     }
     cctx.setLineDash([]);
   }

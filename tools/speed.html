@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #scene { aspect-ratio: 560 / 220; }
-    #dt { width: 100%; aspect-ratio: 560 / 330; display: block; }
+    
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
     .results th, .results td { border: 1px solid var(--border-strong); padding: 4px 6px; text-align: center; }
@@ -60,7 +60,7 @@
       <button class="chip" data-t="pass" aria-pressed="false">Passing cars</button>
     </div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="scene" aria-label="The objects moving along a track"></canvas>
@@ -74,7 +74,7 @@
             </div>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel gpanel">
           <h2 id="graph-title">Distance–time graph</h2>
           <canvas id="dt" aria-label="Distance against time graph"></canvas>
           <p class="note" id="graph-note"></p>
@@ -120,7 +120,7 @@
           <div class="num-row"><label for="vb">Car B speed</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: speed of car B">−</button><input type="number" id="vb" min="5" max="30" step="any" data-inc="1" value="15" inputmode="decimal"><span class="unit">m/s</span><button data-step="1" aria-label="More: speed of car B">+</button></div></div>
           <label class="toggle"><input type="checkbox" id="ride"> Ride in car A</label>
         </div>
-        <div class="panel">
+        <div class="panel side1">
           <h2 id="results-title">Results</h2>
           <div id="results"></div>
           <div class="working" id="working" style="margin-top:10px"></div>

@@ -23,7 +23,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&
 
 const MODES = {
   sea: {
-    v: 1500, medium: 'sea water', perSq: 1, tUnit: 's', tFactor: 1, rate: 2, min: 30, max: 770, speed: 170,
+    v: 1500, medium: 'sea water', perSq: 1, tUnit: 's', tFactor: 1, rate: 2, min: 30, max: 770, speed: 170,   // max changes with the width of the picture
+   
     sweep: 'Sail and map', wipe: 'Clear the map', fresh: 'New sea bed', posUnit: 'km', posOf: (x) => sig(x / 40, 3),
     distLabel: 'Depth', hint: 'Drag the ship along, then send a pulse.',
   },
@@ -63,6 +64,9 @@ function buildSea() {
     shoal: { x: 120 + r() * 240, w: 34, d: 650 + r() * 500 },
     wreck: { x: 470 + r() * 260, w: 22 },
   };
+  // More sea bed to the right of that, for wide screens. (Added after the rest, so the sea bed in
+  // a link shared from another screen starts off the same.)
+  for (let i = 6; i < 14; i++) sea.bumps.push({ x: (i + 0.2 + r() * 0.6) * (800 / 6), w: 55 + r() * 80, h: (r() < 0.5 ? -1 : 1) * (500 + r() * 1400) });
 }
 const seaDepth = (x) => clamp(sea.bumps.reduce((d, b) => d + b.h * Math.exp(-(((x - b.x) / b.w) ** 2)), sea.base), 450, 4700);
 function echoesSea(x) {
@@ -184,16 +188,20 @@ function finishPing() {
 // ---------- Drawing the scene ----------
 
 const scene = $('scene'), c = scene.getContext('2d');
-const W = 800, H = 420;
+let W = 800, H = 420, textSize = 1;   // sizes to draw at
+// The scans have two halves: the probe on the body or the steel, and the scanner's picture. Each
+// picture is PIC_W wide: OX and RX are where they start, in the middle of their halves on a wide
+// screen. LEFT is where the first half ends, RIGHT where the second begins.
+let OX = 0, RX = 408, LEFT = PIC_W, RIGHT = 408;
 
 function label(text, x, y, opts = {}) {
-  c.font = `${opts.w || 700} ${opts.s || 15}px ${font()}`; c.textAlign = opts.a || 'left'; c.textBaseline = opts.b || 'alphabetic';
+  c.font = `${opts.w || 700} ${(opts.s || 15) * textSize}px ${font()}`; c.textAlign = opts.a || 'left'; c.textBaseline = opts.b || 'alphabetic';
   if (opts.halo) { c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = opts.halo; c.strokeText(text, x, y); }
   c.fillStyle = opts.col || '#fff'; c.fillText(text, x, y);
 }
 
 // ----- Sea -----
-const SEA_TOP = 70, SEA_PX = (H - SEA_TOP - 12) / 5000;
+let SEA_TOP = 70, SEA_PX = (H - SEA_TOP - 12) / 5000;
 const seaY = (d) => SEA_TOP + d * SEA_PX;
 function drawShip(x) {
   const y = SEA_TOP;
@@ -217,7 +225,7 @@ function drawSea() {
 
   if (state.hide) {
     c.fillStyle = 'rgba(6, 22, 48, .94)'; c.fillRect(0, SEA_TOP, W, H - SEA_TOP);
-    if (!state.map.length) label('What’s down there? Send pulses to find out.', W / 2, 250, { a: 'center', s: 18, col: '#b9d4ee' });
+    if (!state.map.length) label('What’s down there? Send pulses to find out.', W / 2, H * 0.6, { a: 'center', s: 18, col: '#b9d4ee' });
   } else {
     c.fillStyle = '#a58a58';
     c.beginPath(); c.moveTo(0, H);
@@ -286,37 +294,40 @@ function drawBeam(x) {
   for (const e of p.list) if (gone > e.d && gone < 2 * e.d) { c.fillStyle = '#ff8f4d'; c.fillRect(x - 9, Y0 + (2 * e.d - gone) * m.pxPerM - 2, 18, 2 + e.a * 4); }
 }
 function drawScreen(tab) {
-  const X = 408, m = MODES[tab], p = pics[tab];
-  c.fillStyle = '#05070a'; c.fillRect(X, 0, W - X, H);
-  label('What the scanner shows', X + 12, 36, { col: '#dfe7ef', s: 18, w: 800 });
-  c.drawImage(p.cv, X, Y0);
-  if (!p.done.some(Boolean)) label('The picture appears as you scan', X + 196, 220, { a: 'center', col: '#7e8a99', s: 16 });
+  const m = MODES[tab], p = pics[tab], end = Math.min(W, RX + PIC_W + 66);   // end: where the depth scale goes
+  c.fillStyle = '#05070a'; c.fillRect(RIGHT, 0, W - RIGHT, H);
+  label('What the scanner shows', RX + 12, 36, { col: '#dfe7ef', s: 18, w: 800 });
+  c.drawImage(p.cv, RX, Y0);
+  if (!p.done.some(Boolean)) label('The picture appears as you scan', RX + 196, 220, { a: 'center', col: '#7e8a99', s: 16 });
   const step = tab === 'body' ? 5 : 5, maxCm = PIC_H / (m.pxPerM / 100);
   for (let d = 0; d <= maxCm + 0.01; d += step) {
     const y = Y0 + (d / 100) * m.pxPerM;
-    c.strokeStyle = 'rgba(255, 255, 255, .5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(W - 10, y); c.lineTo(W, y); c.stroke();
-    if (d) label(`${d} cm`, W - 14, y + 5, { a: 'right', s: 14, col: '#dfe7ef' });
+    c.strokeStyle = 'rgba(255, 255, 255, .5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(end - 10, y); c.lineTo(end, y); c.stroke();
+    if (d) label(`${d} cm`, end - 14, y + 5, { a: 'right', s: 14, col: '#dfe7ef' });
   }
-  const bx = X + pos();
+  const bx = RX + pos();
   c.strokeStyle = 'rgba(255, 224, 102, .55)'; c.lineWidth = 1.5; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(bx, Y0); c.lineTo(bx, Y0 + PIC_H); c.stroke(); c.setLineDash([]);
 }
 
 // ----- Body -----
 function fillBetween(top, bottom, colour) {
-  c.fillStyle = colour; c.beginPath(); c.moveTo(0, Y0 + top(0) * CM);
-  for (let px = 0; px <= PIC_W; px += 4) c.lineTo(px, Y0 + top(px / CM) * CM);
-  for (let px = PIC_W; px >= 0; px -= 4) c.lineTo(px, Y0 + bottom(px / CM) * CM);
+  const from = -OX, to = LEFT - OX;   // all the way across the first half
+  c.fillStyle = colour; c.beginPath(); c.moveTo(from, Y0 + top(from / CM) * CM);
+  for (let px = from; px <= to; px += 4) c.lineTo(px, Y0 + top(px / CM) * CM);
+  c.lineTo(to, Y0 + top(to / CM) * CM); c.lineTo(to, Y0 + bottom(to / CM) * CM);
+  for (let px = to; px >= from; px -= 4) c.lineTo(px, Y0 + bottom(px / CM) * CM);
   c.closePath(); c.fill();
 }
 const ell = (e, colour, stroke) => { c.fillStyle = colour; c.beginPath(); c.ellipse(e.cx * CM, Y0 + e.cy * CM, e.a * CM, e.b * CM, 0, 0, Math.PI * 2); c.fill(); if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); } };
 function drawBody() {
-  c.fillStyle = PK.cssVar('--surface-2'); c.fillRect(0, 0, PIC_W, Y0);
+  c.save(); c.translate(OX, 0);
+  c.fillStyle = PK.cssVar('--surface-2'); c.fillRect(-OX, 0, LEFT, Y0);
   if (state.hide) {
-    c.fillStyle = '#d8a58c'; c.fillRect(0, Y0, PIC_W, H - Y0);
+    c.fillStyle = '#d8a58c'; c.fillRect(-OX, Y0, LEFT, H - Y0);
     label('?', PIC_W / 2, 250, { a: 'center', s: 90, w: 800, col: 'rgba(90, 50, 35, .5)' });
     label('Scan to see inside', PIC_W / 2, 300, { a: 'center', s: 18, col: 'rgba(70, 40, 28, .85)' });
   } else {
-    c.save(); c.beginPath(); c.rect(0, Y0, PIC_W, H - Y0); c.clip();
+    c.save(); c.beginPath(); c.rect(-OX, Y0, LEFT, H - Y0); c.clip();
     fillBetween(() => 0, fatEnd, '#f3d990');
     fillBetween(fatEnd, muscleEnd, '#b65a50');
     fillBetween(muscleEnd, () => 18, '#8c4a48');
@@ -329,22 +340,24 @@ function drawBody() {
     c.beginPath(); c.moveTo(13.6 * CM, Y0 + 11 * CM); c.quadraticCurveTo(15.3 * CM, Y0 + 9 * CM, 13 * CM, Y0 + 12.3 * CM); c.stroke();
     c.lineCap = 'butt';
     c.restore();
-    label('Fat', 6, Y0 + 21, { s: 14, col: '#5f4a12' });
-    label('Muscle', 6, Y0 + 52, { s: 14 });
+    label('Fat', 6 - OX, Y0 + 21, { s: 14, col: '#5f4a12' });
+    label('Muscle', 6 - OX, Y0 + 52, { s: 14 });
     label('Fluid', 26, Y0 + 9.2 * CM, { s: 14, col: '#cfe4f7' });
     label('Baby', 5.5 * CM, Y0 + 8.8 * CM, { s: 15, a: 'center', col: '#6a3a29' });
   }
-  c.fillStyle = '#e7a78a'; c.fillRect(0, Y0 - 3, PIC_W, 4);
+  c.fillStyle = '#e7a78a'; c.fillRect(-OX, Y0 - 3, LEFT, 4);
   drawBeam(pos());
   drawProbe(pos());
   if (!state.moved.body) label('Drag the probe', clamp(pos() + 34, 0, 280), 34, { col: PK.cssVar('--text'), s: 16, w: 800 });
+  c.restore();
   drawScreen('body');
 }
 
 // ----- Steel -----
 function drawMetal() {
   const m = MODES.metal, bottom = Y0 + THICK * m.pxPerM;
-  c.fillStyle = PK.cssVar('--surface-2'); c.fillRect(0, 0, PIC_W, H);
+  c.save(); c.translate(OX, 0);
+  c.fillStyle = PK.cssVar('--surface-2'); c.fillRect(-OX, 0, LEFT, H);
   const steel = c.createLinearGradient(0, Y0, 0, bottom);
   steel.addColorStop(0, '#aab3bf'); steel.addColorStop(1, '#7d8794');
   c.fillStyle = steel; c.fillRect(0, Y0, PIC_W, bottom - Y0);
@@ -363,6 +376,7 @@ function drawMetal() {
   drawBeam(pos());
   drawProbe(pos());
   if (!state.moved.metal) label('Drag the probe', clamp(pos() + 34, 0, 280), 34, { col: PK.cssVar('--text'), s: 16, w: 800 });
+  c.restore();
   drawScreen('metal');
 }
 
@@ -374,7 +388,7 @@ function drawScene() {
   if (state.ping) {
     const m = mode(), text = `${fmtTime(state.ping.t / m.tFactor, m)} ${m.tUnit}`;
     c.font = `800 20px ${font()}`;
-    const tw = c.measureText(text).width + 22, tx = state.tab === 'sea' ? 12 : PIC_W - tw - 8, ty = state.tab === 'sea' ? 12 : 8;
+    const tw = c.measureText(text).width + 22, tx = state.tab === 'sea' ? 12 : LEFT - tw - 8, ty = state.tab === 'sea' ? 12 : 8;
     c.fillStyle = 'rgba(10, 16, 24, .85)'; c.beginPath(); c.roundRect(tx, ty, tw, 34, 6); c.fill();
     c.fillStyle = '#ffe066'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(text, tx + 11, ty + 18);
   }
@@ -383,7 +397,16 @@ function drawScene() {
 // ---------- The receiver's trace ----------
 
 const trace = $('trace'), tc = trace.getContext('2d');
-const TW = 800, TH = 200, TGEO = { L: 40, T: 12, sq: 72, nx: 10, ny: 2 };
+let TW = 440, TH = 225, TGEO = { L: 40, T: 12, sq: 36, nx: 10, ny: 4 };
+// The biggest screen of ten squares across that fits: two, three or four squares high
+function fitTrace() {
+  [TW, TH] = PK.fitGraph(trace);
+  let best = 0;
+  for (const ny of [2, 3, 4]) {
+    const sq = Math.min((TW - 56) / 10, (TH - 56) / ny);
+    if (sq * sq * ny > best) { best = sq * sq * ny; TGEO = { L: (TW - 10 * sq) / 2, T: 12, sq, nx: 10, ny }; }
+  }
+}
 const spike = (dx) => (dx < 0 || dx > 30 ? 0 : Math.exp(-dx / 9) * (0.55 + 0.45 * Math.cos(dx * 1.1)));
 
 function drawTrace() {
@@ -410,13 +433,13 @@ function drawTrace() {
   Scope.end(tc);
 
   // Which echo is which
-  const pick = pickIndex(list);
+  const pick = pickIndex(list), rows = sq < 45 ? 3 : 2;   // names take turns on separate lines, so they don't overlap
   tc.textBaseline = 'alphabetic';
   live.forEach((s) => {
     const x = xOf(s.t), mine = s.i === pick && !state.ping;
     tc.font = `${mine ? 800 : 600} 14px ${font()}`; tc.textAlign = x > L + wide - 150 ? 'right' : 'left';
     tc.fillStyle = mine ? Scope.AMBER : Scope.LABEL;
-    tc.fillText(state.hide ? `Echo ${s.i + 1}` : s.e.tag || s.e.name, x + (tc.textAlign === 'right' ? -3 : 6), T + 18 + (s.i % 2) * 18);
+    tc.fillText(state.hide ? `Echo ${s.i + 1}` : s.e.tag || s.e.name, x + (tc.textAlign === 'right' ? -3 : 6), T + 18 + (s.i % rows) * 17);
   });
   if (state.ping) { tc.strokeStyle = Scope.AMBER; tc.lineWidth = 2; const x = xOf(limit); tc.beginPath(); tc.moveTo(x, T); tc.lineTo(x, T + h); tc.stroke(); }
 
@@ -481,6 +504,8 @@ function showTab(t) {
   $('fresh').hidden = !m.fresh; if (m.fresh) $('fresh').textContent = m.fresh;
   $('trace-note').textContent = t === 'sea' ? 'Each spike is an echo. Tap one to work out how far away it came from.' : 'Each spike is an echo from a boundary. Tap one to work out how deep it is.';
   $('explain').innerHTML = EXPLAIN[t];
+  document.querySelector('.tool-layout').classList.toggle('tall', t !== 'sea');
+  window.dispatchEvent(new Event('resize'));   // the canvases change shape between tabs
   renderWork(); renderTable();
 }
 
@@ -515,10 +540,10 @@ $('record').addEventListener('click', () => {
 $('clear').addEventListener('click', () => { state.rows[state.tab] = []; renderTable(); });
 $('table').addEventListener('click', (e) => { const b = e.target.closest('.del'); if (b) { state.rows[state.tab].splice(Number(b.dataset.row), 1); renderTable(); } });
 
-PK.dragOn(scene, W, H, {
+PK.dragOn(scene, () => W, () => H, {
   hit: (p) => {
     if (state.tab === 'sea') return Math.abs(p.x - pos()) < 62 && p.y < SEA_TOP + 34 ? { dx: pos() - p.x } : null;
-    return Math.abs(p.x - pos()) < 44 && p.x < PIC_W + 12 && p.y < Y0 + 34 ? { dx: pos() - p.x } : null;
+    return Math.abs(p.x - OX - pos()) < 44 && p.x < LEFT + 12 && p.y < Y0 + 34 ? { dx: pos() - p.x } : null;
   },
   move: (d, p) => { state.ping = null; stopSweep(); state.moved[state.tab] = true; moveTo(p.x + d.dx); },
 });
@@ -526,9 +551,18 @@ PK.dragOn(scene, W, H, {
 // ---------- Start ----------
 
 function sizeAll() {
-  const dpr = window.devicePixelRatio || 1;
-  scene.width = Math.round(scene.clientWidth * dpr); scene.height = Math.round(scene.clientWidth * (H / W) * dpr);
-  trace.width = Math.round(trace.clientWidth * dpr); trace.height = Math.round(trace.clientWidth * (TH / TW) * dpr);
+  if (!scene.clientWidth) return;
+  const wide = PK.isWide(), isSea = state.tab === 'sea';
+  [W, H] = PK.fitScene(scene, [800, 420], isSea ? 300 : 398);
+  textSize = wide && !isSea ? 1.25 : 1;
+  [LEFT, RIGHT] = wide ? [W / 2 - 8, W / 2 + 8] : [PIC_W, 408];
+  OX = (LEFT - PIC_W) / 2; RX = wide ? RIGHT + (W - RIGHT - PIC_W) / 2 : 408;
+  if (isSea) {
+    SEA_TOP = wide ? 62 : 70; SEA_PX = (H - SEA_TOP - 12) / 5000;
+    MODES.sea.max = W - 30;
+    if (state.pos.sea > MODES.sea.max) { state.pos.sea = MODES.sea.max; state.sounded = null; }
+  }
+  fitTrace();
 }
 let last = performance.now();
 function frame(now) {
@@ -565,7 +599,7 @@ PK.shareState = {
     if (o.a) { state.seaSeed = Number(o.a) || 1; buildSea(); }
     if (o.b) { state.metalSeed = Number(o.b) || 1; buildMetal(); }
     if (Array.isArray(o.m)) state.map = o.m.map(Number);
-    state.sounded = o.s == null ? null : Number(o.s);
+    state.sounded = o.s == null || Math.abs(Number(o.s) - state.pos.sea) > 1 ? null : Number(o.s);   // the ship may not fit where it was on a narrower screen
     if (o.c) for (const k of ['body', 'metal']) for (const [a, b] of o.c[k] || []) for (let x = Number(a); x <= Number(b) && x < PIC_W; x++) paintLine(k, x);
     if (o.r) for (const k of Object.keys(MODES)) if (Array.isArray(o.r[k])) state.rows[k] = o.r[k].map((r) => ({ p: Number(r.p), n: String(r.n), t: Number(r.t), d: Number(r.d) }));
     for (const k of Object.keys(MODES)) state.moved[k] = true;

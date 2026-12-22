@@ -49,6 +49,7 @@ function scriptedAccel(t) {
 function step(dt) {
   const v0 = state.v;
   state.a = scriptedAccel(state.t);
+  if (state.a === 0 && v0 < 0.1) state.v = 0;   // a stop is a full stop, whatever the frame rate
   state.v = Math.max(0, Math.min(V_MAX, state.v + state.a * dt));
   if ((state.v === 0 && state.a < 0) || (state.v === V_MAX && state.a > 0)) state.a = 0;
   if (state.a !== state.from.a) {
@@ -87,18 +88,24 @@ const road = $('road'), rctx = road.getContext('2d');
 const dtc = $('dt'), dctx = dtc.getContext('2d');
 const vtc = $('vt'), vctx = vtc.getContext('2d');
 
-function size(cv, w, h) { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (h / w) * dpr); }
-function sizeAll() { size(road, 800, 150); size(dtc, 400, 260); size(vtc, 400, 260); }
+let W = 800, GW = 440, GH = 215;   // sizes to draw at; the road is always drawn 150 high
+const H = 150;
+function sizeAll() {
+  if (!road.clientWidth) return;
+  [W] = PK.fitScene(road, [800, H], H);
+  [GW, GH] = PK.fitGraph(dtc);
+  PK.fitGraph(vtc);
+}
 
 function drawRoad() {
-  const W = 800, H = 150, k = road.width / W;
+  const k = road.width / W;
   rctx.setTransform(k, 0, 0, k, 0, 0);
   const font = PK.cssVar('--font-body') || 'sans-serif';
   rctx.fillStyle = '#9ccc65'; rctx.fillRect(0, 0, W, H);
   rctx.fillStyle = '#4a4f57'; rctx.fillRect(0, 70, W, 60);
   // Distance markers scroll past (1 m = 8 px); the car stays near the middle
   const ppm = 8, carX = 260;
-  rctx.fillStyle = '#fff'; rctx.font = `700 12px ${font}`; rctx.textAlign = 'center'; rctx.textBaseline = 'top';
+  rctx.fillStyle = '#fff'; rctx.font = `700 14px ${font}`; rctx.textAlign = 'center'; rctx.textBaseline = 'top';
   const first = Math.floor((state.d - carX / ppm) / 10) * 10;
   for (let m = first; m < state.d + (W - carX) / ppm + 10; m += 10) {
     const x = carX + (m - state.d) * ppm;
@@ -117,12 +124,11 @@ function drawRoad() {
 }
 
 function axes(g, title, yLabel, yMax, yStep) {
-  const GW = 400, GH = 260;
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), grid: PK.cssVar('--grid'), font: PK.cssVar('--font-body') || 'sans-serif' };
   g.fillStyle = c.surface; g.fillRect(0, 0, GW, GH);
   const L = 48, R = 10, T = 26, B = 36, pw = GW - L - R, ph = GH - T - B;
   const X = (t) => L + (t / T_MAX) * pw, Y = (y) => T + ph - (y / yMax) * ph;
-  g.strokeStyle = c.grid; g.lineWidth = 1; g.fillStyle = c.muted; g.font = `600 10px ${c.font}`;
+  g.strokeStyle = c.grid; g.lineWidth = 1; g.fillStyle = c.muted; g.font = `600 12px ${c.font}`;
   g.textAlign = 'right'; g.textBaseline = 'middle';
   for (let y = 0; y <= yMax + 1e-9; y += yStep) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillText(y, L - 4, Y(y)); }
   g.textAlign = 'center'; g.textBaseline = 'top';
@@ -130,7 +136,7 @@ function axes(g, title, yLabel, yMax, yStep) {
   g.strokeStyle = c.text; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
   g.fillStyle = c.text; g.font = `700 12px ${c.font}`; g.fillText('time / s', L + pw / 2, GH - 16);
   g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(title, L, 6);
-  g.save(); g.translate(12, T + ph / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 11px ${c.font}`; g.fillText(yLabel, 0, 0); g.restore();
+  g.save(); g.translate(12, T + ph / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 12px ${c.font}`; g.fillText(yLabel, 0, 0); g.restore();
   return { X, Y, T, ph };
 }
 
@@ -140,7 +146,7 @@ function drawGraphs() {
     [dtc, dctx, 'd', 'Distance–time graph', 'distance / m', dMax, dMax / 5, PK.cssVar('--f1')],
     [vtc, vctx, 'v', 'Velocity–time graph', 'velocity / m/s', V_MAX, 5, PK.cssVar('--f2')],
   ]) {
-    const k = cv.width / 400;
+    const k = cv.width / GW;
     g.setTransform(k, 0, 0, k, 0, 0);
     const ax = axes(g, title, yl, yMax, yStep);
     if (key === 'v' && state.area && state.log.length > 1) {
@@ -149,7 +155,7 @@ function drawGraphs() {
       for (const p of state.log) g.lineTo(ax.X(p.t), ax.Y(p.v));
       g.lineTo(ax.X(state.log[state.log.length - 1].t), ax.Y(0)); g.closePath(); g.fill();
       g.fillStyle = PK.cssVar('--text'); g.font = `700 12px ${PK.cssVar('--font-body') || 'sans-serif'}`; g.textAlign = 'right'; g.textBaseline = 'top';
-      g.fillText(`area = ${PK.ansText(state.d.toFixed(0))} m`, 390, 30);
+      g.fillText(`area = ${PK.ansText(state.d.toFixed(0))} m`, GW - 10, 30);
     }
     g.strokeStyle = col; g.lineWidth = 2.5;
     g.beginPath(); state.log.forEach((p, i) => (i ? g.lineTo(ax.X(p.t), ax.Y(p[key])) : g.moveTo(ax.X(p.t), ax.Y(p[key])))); g.stroke();

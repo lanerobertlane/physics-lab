@@ -43,7 +43,11 @@
     .bar-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 6px 4px 0; text-align: center; font-size: .82rem; font-weight: 700; line-height: 1.2; }
     .bar-labels .val { display: block; font-variant-numeric: tabular-nums; color: var(--answer, var(--text)); font-size: .92rem; }
     .transfer { margin: 12px 0 0; padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); font-weight: 700; min-height: 2.6em; }
-    #graph { width: 100%; aspect-ratio: 800 / 220; display: block; }
+    @media (max-width: 920px) { .bars { gap: 6px; height: 170px; padding: 0; } .bar-labels { gap: 4px; padding: 6px 0 0; font-size: .7rem; } .bar-labels .val { font-size: .8rem; } }
+    @media (min-width: 921px) { .bars { height: calc(var(--graph-h) - 128px); } .bar-labels { font-size: .78rem; } .transfer { padding: 8px 10px; font-size: .92rem; line-height: 1.35; } }
+    /* With the graph switched off, the other panels spread out in its place */
+    @media (min-width: 921px) { .tool-layout:has(#graph-panel[hidden]) > aside { grid-column: 1 / -1; flex-direction: row; } .tool-layout:has(#graph-panel[hidden]) > aside > .panel { flex: 1; } }
+    @media (max-width: 920px) { .tool-layout:has(#graph-panel[hidden]) > aside > .side1 { grid-column: 1 / -1 !important; } }
   </style>
 </head>
 <body>
@@ -55,7 +59,7 @@
 
     <div class="scene-picker btn-row" id="scenes" style="margin-bottom:12px"></div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="scene" class="drag" aria-label="Energy simulation"></canvas>
@@ -68,14 +72,14 @@
           </div>
         </div>
 
-        <div class="panel after-aside" id="graph-panel">
+        <div class="panel gpanel after-aside" id="graph-panel">
           <h2>Energy–time graph</h2>
           <canvas id="graph" data-copy-at="br" aria-label="Energy against time"></canvas>
         </div>
       </div>
 
       <aside>
-        <div class="panel">
+        <div class="panel side1">
           <h2>Energy stores</h2>
           <div class="bars" id="bars"></div>
           <div class="bar-labels" id="bar-labels"></div>

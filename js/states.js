@@ -40,23 +40,25 @@ let curve = [];
 
 // ---------- Particles ----------
 
-const W = 800, H = 460;
-const BOX = { x0: 60, y0: 30, x1: 520, y1: 430 };
-const R = 11, N = 64;
-const COLS = 8;
+let W = 800, H = 460, GW = 440, GH = 290;   // sizes to draw at
+let BOX = { x0: 60, y0: 30, x1: 520, y1: 430 };
+let N = 64, COLS = 8;         // how many particles, and how many across in the solid
+let R = 11, JOSTLE = 9000;   // on a wide screen the particles are bigger and the liquid spreads out faster, to fill the longer box
 
 // Lattice sites packed at the bottom of the box; index 0 is bottom-left.
-const sites = [];
-for (let i = 0; i < N; i++) {
-  const row = Math.floor(i / COLS), col = i % COLS;
-  const sp = 2 * R + 2;
-  const width = COLS * sp;
-  sites.push({
-    x: (BOX.x0 + BOX.x1) / 2 - width / 2 + sp / 2 + col * sp + (row % 2 ? sp / 2 - sp / 4 : -sp / 4),
-    y: BOX.y1 - R - 2 - row * sp * 0.88,
+let sites = [];
+function placeSites() {
+  const sp = 2 * R + 2, width = COLS * sp;
+  sites = Array.from({ length: N }, (_, i) => {
+    const row = Math.floor(i / COLS), col = i % COLS;
+    return {
+      x: (BOX.x0 + BOX.x1) / 2 - width / 2 + sp / 2 + col * sp + (row % 2 ? sp / 2 - sp / 4 : -sp / 4),
+      y: BOX.y1 - R - 2 - row * sp * 0.88,
+    };
   });
 }
-const parts = sites.map((s) => ({ x: s.x, y: s.y, vx: 0, vy: 0 }));
+placeSites();
+let parts = sites.map((s) => ({ x: s.x, y: s.y, vx: 0, vy: 0 }));
 
 function phases() {
   const st = stateOf(sim.E);
@@ -93,7 +95,7 @@ function stepParticles(dt) {
       p.vy += ((s.y - p.y) * 120 - p.vy * 8) * dt + rnd() * 900 * jiggle * dt;
     } else if (ph[i] === 'liquid') {
       p.vy += 900 * dt;                                   // gravity keeps the liquid at the bottom
-      p.vx += rnd() * 9000 * jiggle * dt;                 // strong jostling: particles slide past each other
+      p.vx += rnd() * JOSTLE * jiggle * dt;                // strong jostling: particles slide past each other
       p.vy += rnd() * 6000 * jiggle * dt;
       p.vx *= 1 - 4 * dt; p.vy *= 1 - 4 * dt;
     } else {
@@ -123,9 +125,32 @@ const box = $('box'), bctx = box.getContext('2d');
 const cv = $('curve'), cctx = cv.getContext('2d');
 
 function sizeCanvases() {
-  const dpr = window.devicePixelRatio || 1;
-  box.width = Math.round(box.clientWidth * dpr); box.height = Math.round(box.clientWidth * (H / W) * dpr);
-  cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (260 / 800) * dpr);
+  if (!box.clientWidth) return;
+  [W, H] = PK.fitScene(box, [800, 460], 300);
+  [GW, GH] = PK.fitGraph(cv);
+  const next = PK.isWide() ? { x0: 40, y0: 20, x1: W - 300, y1: 262 } : { x0: 60, y0: 30, x1: 520, y1: 430 };
+  if (next.x1 === BOX.x1 && next.y1 === BOX.y1) return;
+  // The box has changed shape (the iPad was turned round): the gas spreads through the new box, and
+  // the solid and liquid stay together at the bottom of it
+  const was = BOX;
+  let ph = phases();
+  BOX = next;
+  R = PK.isWide() ? 13 : 11; JOSTLE = PK.isWide() ? 18000 : 9000;
+  // A long box has a long, low block of ice in it, so the water it melts into reaches both ends
+  const before = N;
+  if (PK.isWide()) { COLS = Math.max(12, Math.round((0.55 * (BOX.x1 - BOX.x0)) / (2 * R + 2))); N = COLS * 4; } else { COLS = 8; N = 64; }
+  placeSites();
+  if (N !== before) {
+    parts = sites.map((_, i) => { const p = parts[Math.floor((i * before) / N)]; return { x: p.x + rnd() * R, y: p.y + rnd() * R, vx: p.vx, vy: p.vy }; });
+    const all = ph; ph = parts.map((_, i) => all[Math.floor((i * before) / N)]);
+  }
+  const mid = (b) => (b.x0 + b.x1) / 2, fx = (BOX.x1 - BOX.x0) / (was.x1 - was.x0), fy = (BOX.y1 - BOX.y0) / (was.y1 - was.y0);
+  parts.forEach((p, i) => {
+    if (ph[i] === 'solid') { p.x = sites[i].x; p.y = sites[i].y; return; }
+    const gas = ph[i] === 'gas';
+    p.x = mid(BOX) + (p.x - mid(was)) * fx;
+    p.y = BOX.y1 - (was.y1 - p.y) * (gas ? fy : 1);
+  });
 }
 
 const PCOL = { solid: '#4a90d9', liquid: '#2bb3c0', gas: '#e8833a' };
@@ -160,18 +185,19 @@ function drawBox() {
   });
 
   // Key and thermometer
+  const wide = PK.isWide(), KX = wide ? W - 268 : 570;
   const st = stateOf(sim.E);
   bctx.font = `700 15px ${font}`;
   bctx.textBaseline = 'middle';
   [['solid', 'Solid (ice)'], ['liquid', 'Liquid (water)'], ['gas', 'Gas (steam)']].forEach(([k2, label], i) => {
     const y = 60 + i * 30;
     bctx.fillStyle = PCOL[k2];
-    bctx.beginPath(); bctx.arc(570, y, 9, 0, Math.PI * 2); bctx.fill();
+    bctx.beginPath(); bctx.arc(KX, y, 9, 0, Math.PI * 2); bctx.fill();
     bctx.fillStyle = c.text; bctx.textAlign = 'left';
-    bctx.fillText(label, 588, y);
+    bctx.fillText(label, KX + 18, y);
   });
   // Thermometer
-  const tx = 720, ty0 = 170, ty1 = 400;
+  const [tx, ty0, ty1] = wide ? [W - 40, 56, 250] : [720, 170, 400];
   const frac = (st.T - T_MIN) / (T_MAX - T_MIN);
   bctx.fillStyle = c.surface; bctx.strokeStyle = c.text; bctx.lineWidth = 2;
   bctx.beginPath(); bctx.roundRect ? bctx.roundRect(tx - 9, ty0, 18, ty1 - ty0, 9) : bctx.rect(tx - 9, ty0, 18, ty1 - ty0); bctx.fill(); bctx.stroke();
@@ -186,7 +212,6 @@ function drawBox() {
 }
 
 function drawCurve() {
-  const GW = 800, GH = 260;
   const k = cv.width / GW;
   cctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), grid: PK.cssVar('--grid'), line: PK.cssVar('--f4') };
@@ -222,8 +247,9 @@ function drawCurve() {
   }
   // Label the flat sections
   cctx.fillStyle = c.muted; cctx.font = `700 13px ${font}`; cctx.textAlign = 'left'; cctx.textBaseline = 'bottom';
-  cctx.fillText('melting / freezing point (0 °C)', L + 6, Y(0) - 3);
   cctx.fillText('boiling point (100 °C)', L + 6, Y(100) - 3);
+  cctx.textAlign = 'right';   // clear of the line, which climbs away from 0 °C at the left
+  cctx.fillText('melting / freezing point (0 °C)', L + pw - 4, Y(0) - 3);
 }
 
 // ---------- Panel ----------

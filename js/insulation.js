@@ -51,15 +51,21 @@ function step(dt) {
 const bc = $('beakers'), bctx = bc.getContext('2d');
 const cc = $('curve'), cctx = cc.getContext('2d');
 const COLS = ['#e53935', '#1e88e5', '#43a047', '#8e24aa'];
-function size(cv, w, h) { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (h / w) * dpr); }
+let W = 800, GW = 440, GH = 290;   // sizes to draw at; the beakers are always drawn 300 high
+const H = 300;
+function sizeAll() {
+  if (!bc.clientWidth) return;
+  [W] = PK.fitScene(bc, [800, H], H);
+  [GW, GH] = PK.fitGraph(cc);
+}
 
 function drawBeakers() {
-  const W = 800, H = 300, k = bc.width / W;
+  const k = bc.width / W, label = W > 800 ? 15 : 13;
   bctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
   bctx.fillStyle = c.surface; bctx.fillRect(0, 0, W, H);
   state.picks.forEach((p, i) => {
-    const cx = 100 + i * 200, top = 90, bw = 100, bh = 150;
+    const cx = W / 8 + (i * W) / 4, top = 90, bw = W > 800 ? 130 : 100, bh = 150;
     const m = MATERIALS[p];
     if (m.col) {
       const pad = 6 + state.layers * 5;
@@ -79,25 +85,25 @@ function drawBeakers() {
     bctx.fillStyle = '#e53935'; const h = (state.temps[i] / 100) * 150; bctx.fillRect(cx + 24, top + 108 - h, 6, h);
     bctx.fillStyle = COLS[i]; bctx.font = `800 18px ${c.font}`; bctx.textAlign = 'center'; bctx.textBaseline = 'top';
     bctx.fillText(`${state.temps[i].toFixed(1)} °C`, cx, top + bh + 12);
-    bctx.fillStyle = c.text; bctx.font = `700 13px ${c.font}`;
+    bctx.fillStyle = c.text; bctx.font = `700 ${label}px ${c.font}`;
     bctx.fillText(`${'ABCD'[i]}: ${m.name}`, cx, 16);
   });
-  bctx.fillStyle = c.muted; bctx.font = `600 13px ${c.font}`; bctx.textAlign = 'right'; bctx.textBaseline = 'top';
+  bctx.fillStyle = c.muted; bctx.font = `600 ${label}px ${c.font}`; bctx.textAlign = 'right'; bctx.textBaseline = 'top';
   bctx.fillText(`stopwatch: ${Math.floor(state.t / 60)} min ${String(Math.floor(state.t % 60)).padStart(2, '0')} s`, W - 10, H - 22);
 }
 
 function drawCurve() {
-  const GW = 800, GH = 300, k = cc.width / GW;
+  const k = cc.width / GW;
   cctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), grid: PK.cssVar('--grid'), font: PK.cssVar('--font-body') || 'sans-serif' };
   cctx.fillStyle = c.surface; cctx.fillRect(0, 0, GW, GH);
-  const L = 56, R = 150, T = 12, B = 40, pw = GW - L - R, ph = GH - T - B;
+  const L = 52, R = 136, T = 12, B = 42, pw = GW - L - R, ph = GH - T - B;
   const X = (t) => L + (t / T_END) * pw, Y = (v) => T + ph - ((v - 20) / 65) * ph;
   cctx.strokeStyle = c.grid; cctx.fillStyle = c.muted; cctx.font = `600 13px ${c.font}`; cctx.lineWidth = 1;
   cctx.textAlign = 'right'; cctx.textBaseline = 'middle';
   for (let v = 20; v <= 80; v += 10) { cctx.beginPath(); cctx.moveTo(L, Y(v)); cctx.lineTo(L + pw, Y(v)); cctx.stroke(); cctx.fillText(v, L - 6, Y(v)); }
   cctx.textAlign = 'center'; cctx.textBaseline = 'top';
-  for (let m = 0; m <= 20; m += 2) { cctx.beginPath(); cctx.moveTo(X(m * 60), T); cctx.lineTo(X(m * 60), T + ph); cctx.stroke(); cctx.fillText(m, X(m * 60), T + ph + 4); }
+  for (let m = 0; m <= 20; m += pw < 300 ? 4 : 2) { cctx.beginPath(); cctx.moveTo(X(m * 60), T); cctx.lineTo(X(m * 60), T + ph); cctx.stroke(); cctx.fillText(m, X(m * 60), T + ph + 4); }
   cctx.strokeStyle = c.text; cctx.lineWidth = 1.5; cctx.beginPath(); cctx.moveTo(L, T); cctx.lineTo(L, T + ph); cctx.lineTo(L + pw, T + ph); cctx.stroke();
   cctx.fillStyle = c.text; cctx.font = `700 13px ${c.font}`; cctx.fillText('time / minutes', L + pw / 2, GH - 16);
   cctx.save(); cctx.translate(14, T + ph / 2); cctx.rotate(-Math.PI / 2); cctx.textBaseline = 'middle'; cctx.fillText('temperature / °C', 0, 0); cctx.restore();
@@ -150,8 +156,8 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-window.addEventListener('resize', () => { size(bc, 800, 300); size(cc, 800, 300); });
-size(bc, 800, 300); size(cc, 800, 300);
+window.addEventListener('resize', sizeAll);
+sizeAll();
 renderPicks();
 reset();
 requestAnimationFrame(frame);

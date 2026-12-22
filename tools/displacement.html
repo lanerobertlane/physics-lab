@@ -35,7 +35,8 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #scene { display: block; width: 100%; aspect-ratio: 560 / 320; }
-    #graph { display: block; width: 100%; aspect-ratio: 560 / 330; }
+    @media (max-width: 920px) { .tool-layout.wide.short { --graph-h: 400px; } }
+    #p-now .readout dd { white-space: normal; }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9rem; }
     .results th, .results td { border: 1px solid var(--border-strong); padding: 5px 6px; text-align: center; }
@@ -60,7 +61,7 @@
       <button class="chip" data-t="tangent" aria-pressed="false">Tangents (Higher)</button>
     </div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="scene" class="drag" aria-label="A map of the journey"></canvas>
@@ -75,7 +76,7 @@
             </div>
           </div>
         </div>
-        <div class="panel after-aside">
+        <div class="panel gpanel after-aside">
           <h2 id="graph-title">Distance–time graph</h2>
           <canvas id="graph" data-copy-at="br" class="drag" aria-label="Distance against time graph"></canvas>
           <div class="key" id="key"></div>
@@ -98,7 +99,7 @@
           </div>
           <p class="note" id="route-note" style="margin-bottom:0"></p>
         </div>
-        <div class="panel" id="p-now">
+        <div class="panel side1" id="p-now">
           <h2>Right now</h2>
           <dl class="readout" id="now"></dl>
         </div>
@@ -118,7 +119,7 @@
           <div class="num-row" style="margin-top:12px"><label for="tp">Tangent at time</label><div class="stepper" data-num><button data-step="-1" aria-label="Earlier: tangent time">−</button><input type="number" id="tp" min="0.5" max="10" step="any" data-inc="0.5" value="5" inputmode="decimal"><span class="unit">s</span><button data-step="1" aria-label="Later: tangent time">+</button></div></div>
           <p class="note" id="tj-note" style="margin:0"></p>
         </div>
-        <div class="panel" id="p-gradient" hidden>
+        <div class="panel side1" id="p-gradient" hidden>
           <h2>Your tangent</h2>
           <div id="mine"></div>
           <div class="btn-row" style="margin-top:10px">

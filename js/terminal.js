@@ -61,9 +61,15 @@ function step(dt) {
 
 const scene = $('scene'), ctx = scene.getContext('2d');
 const graph = $('graph'), gctx = graph.getContext('2d');
-const W = 800, H = 420, GW = 800, GH = 260;
-function size(cv, w, h) { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (h / w) * dpr); }
-function sizeAll() { size(scene, W, H); size(graph, GW, GH); }
+// Sizes to draw at. SKY is how much of the width the sky takes; the height and speed go beside it.
+let W = 800, H = 420, SKY = 560, GW = 440, GH = 290, wide = false;
+function sizeAll() {
+  if (!scene.clientWidth) return;
+  wide = PK.isWide();
+  [W, H] = PK.fitScene(scene, [800, 420], 300);
+  SKY = wide ? W - 345 : 560;
+  [GW, GH] = PK.fitGraph(graph);
+}
 
 function arrow(c, x, y1, y2, col, label, side) {
   const dir = Math.sign(y2 - y1) || 1;
@@ -87,21 +93,21 @@ function drawScene() {
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   // Clouds drift upwards as the skydiver falls (a sense of speed)
   ctx.fillStyle = 'rgba(255,255,255,.85)';
-  for (let i = 0; i < 7; i++) {
-    const cx = (i * 137 + 60) % 560;
+  for (let i = 0; i < Math.round(SKY / 80); i++) {
+    const cx = (i * 137 + 60) % SKY;
     const cy = ((i * 173 - sim.cloudY * 4) % (H + 120) + H + 120) % (H + 120) - 60;
     ctx.beginPath(); ctx.ellipse(cx, cy, 46, 16, 0, 0, Math.PI * 2); ctx.ellipse(cx + 30, cy - 8, 30, 14, 0, 0, Math.PI * 2); ctx.fill();
   }
   // Ground comes into view for the last 250 m
-  const CY = 200;
+  const CY = wide ? 165 : 200;
   if (sim.h < 250) {
     const gy = CY + 60 + sim.h * 1.2;
-    ctx.fillStyle = '#6aa84f'; ctx.fillRect(0, gy, 560, H - gy + 1);
-    ctx.fillStyle = '#4e8a37'; for (let x = 10; x < 560; x += 40) ctx.fillRect(x, gy, 18, 4);
+    ctx.fillStyle = '#6aa84f'; ctx.fillRect(0, gy, SKY, H - gy + 1);
+    ctx.fillStyle = '#4e8a37'; for (let x = 10; x < SKY; x += 40) ctx.fillRect(x, gy, 18, 4);
   }
 
   // Skydiver (and parachute)
-  const X = 280, f = sim.chute;
+  const X = SKY / 2, f = sim.chute;
   if (f > 0) {
     const cw = 40 + 120 * f, ch = 20 + 50 * f, top = CY - 50 - 90 * f;
     ctx.fillStyle = '#e53935';
@@ -129,28 +135,30 @@ function drawScene() {
 
   // Force arrows (length in proportion to the force; very large forces are capped)
   const scale = 110 / weight();
-  const wLen = weight() * scale, dRaw = drag() * scale, dLen = Math.min(dRaw, 190);
+  const wLen = weight() * scale, dRaw = drag() * scale, longest = wide ? 165 : 190, dLen = Math.min(dRaw, longest);
   if (sim.phase !== 'landed') {
-    arrow(ctx, X - 120, CY + 10, CY + 10 + wLen, '#1e63c6', 'weight', -1);
-    if (drag() > 1) arrow(ctx, X + 120, CY + 10, CY + 10 - dLen, '#ea6a00', dRaw > 190 ? 'air resistance (off the scale)' : 'air resistance', 1);
+    const off = wide ? 190 : 120;   // on a wide screen, clear of the parachute
+    arrow(ctx, X - off, CY + 10, CY + 10 + wLen, '#1e63c6', 'weight', -1);
+    if (drag() > 1) arrow(ctx, X + off, CY + 10, CY + 10 - dLen, '#ea6a00', dRaw > longest ? 'air resistance (off the scale)' : 'air resistance', 1);
   }
 
-  // Altimeter and status on the right
-  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(560, 0, 240, H);
+  // Altimeter and status on the right: the bar goes under the numbers, or beside them on a wide screen
+  const PX = SKY + 20, BX = wide ? SKY + 250 : PX, B0 = wide ? 48 : 150, BH = wide ? 230 : 240;
+  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(SKY, 0, W - SKY, H);
   ctx.fillStyle = '#1b1f2a'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  ctx.font = `700 13px ${font}`; ctx.fillText('Height', 580, 20);
-  ctx.font = `800 28px ${font}`; ctx.fillText(`${Math.round(sim.h)} m`, 580, 38);
-  ctx.font = `700 13px ${font}`; ctx.fillText('Speed', 580, 84);
-  ctx.font = `800 28px ${font}`; ctx.fillText(`${sim.v.toFixed(1)} m/s`, 580, 102);
+  ctx.font = `700 13px ${font}`; ctx.fillText('Height', PX, 20);
+  ctx.font = `800 28px ${font}`; ctx.fillText(`${Math.round(sim.h)} m`, PX, 38);
+  ctx.font = `700 13px ${font}`; ctx.fillText('Speed', PX, 84);
+  ctx.font = `800 28px ${font}`; ctx.fillText(`${sim.v.toFixed(1)} m/s`, PX, 102);
   // Height bar
-  ctx.fillStyle = '#dfe6ee'; ctx.fillRect(580, 150, 24, 240);
-  ctx.fillStyle = '#6aa84f'; ctx.fillRect(580, 386, 24, 4);
-  const hy = 150 + 236 * (1 - sim.h / H0);
-  ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(592, hy, 7, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#1b1f2a'; ctx.font = `600 13px ${font}`; ctx.fillText(`${H0} m`, 612, 146); ctx.fillText('ground', 612, 382);
+  ctx.fillStyle = '#dfe6ee'; ctx.fillRect(BX, B0, 24, BH);
+  ctx.fillStyle = '#6aa84f'; ctx.fillRect(BX, B0 + BH - 4, 24, 4);
+  const hy = B0 + (BH - 4) * (1 - sim.h / H0);
+  ctx.fillStyle = '#e53935'; ctx.beginPath(); ctx.arc(BX + 12, hy, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1b1f2a'; ctx.font = `600 13px ${font}`; ctx.fillText(`${H0} m`, BX + 32, B0 - 4); ctx.fillText('ground', BX + 32, B0 + BH - 8);
   // What is happening
-  ctx.font = `700 13px ${font}`;
-  wrap(ctx, phaseText(), 612, 200, 175, 17);
+  ctx.font = `700 ${wide ? 15 : 13}px ${font}`;
+  if (wide) wrap(ctx, phaseText(), PX, 160, 210, 20); else wrap(ctx, phaseText(), 612, 200, 175, 17);
 }
 
 function wrap(c, text, x, y, maxW, lh) {

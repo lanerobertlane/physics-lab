@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #scene { aspect-ratio: 800 / 420; }
-    #graph { width: 100%; aspect-ratio: 800 / 260; display: block; }
+    
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
   </style>
 </head>
@@ -46,7 +46,7 @@
       <p>A skydiver jumps from 3000 m. Watch the weight and air resistance arrows as they fall. When the two forces are equal, the skydiver falls at a steady speed: their terminal velocity. Open the parachute to slow down to a safe landing speed.</p>
     </div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="scene" aria-label="Skydiver falling, with weight and air resistance arrows"></canvas>
@@ -60,7 +60,7 @@
             </div>
           </div>
         </div>
-        <div class="panel after-aside">
+        <div class="panel gpanel after-aside">
           <h2>Velocity–time graph</h2>
           <canvas id="graph" aria-label="Velocity against time for the skydiver"></canvas>
           <label class="toggle"><input type="checkbox" id="show-vt" checked> Show the terminal velocities</label>
@@ -68,7 +68,7 @@
         </div>
       </div>
       <aside>
-        <div class="panel">
+        <div class="panel side1">
           <h2>Forces</h2>
           <dl class="readout" id="readout"></dl>
           <p class="note">Air resistance gets bigger as the speed goes up. The resultant force is the weight minus the air resistance.</p>

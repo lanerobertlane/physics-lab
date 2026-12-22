@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #box { aspect-ratio: 800 / 460; }
-    #curve { width: 100%; aspect-ratio: 800 / 260; display: block; }
+    
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .stage-bar .spacer { flex: 1; }
     .temp { font-family: var(--font-head); font-size: 2.2rem; font-weight: 700; color: var(--answer, var(--text)); line-height: 1.1; }
@@ -56,7 +56,7 @@
       <p>Heat or cool 1 g of water and watch what the particles do. The heating curve shows how the temperature changes, and why it stays the same while the state is changing.</p>
     </div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="box" aria-label="Particles in a container"></canvas>
@@ -70,14 +70,14 @@
           </div>
         </div>
 
-        <div class="panel after-aside">
+        <div class="panel gpanel after-aside">
           <h2>Heating curve</h2>
           <canvas id="curve" aria-label="Temperature against time"></canvas>
         </div>
       </div>
 
       <aside>
-        <div class="panel">
+        <div class="panel side1">
           <div class="temp" id="temp"></div>
           <div class="phase" id="phase"></div>
           <p class="note" id="explain"></p>

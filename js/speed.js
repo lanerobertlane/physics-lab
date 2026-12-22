@@ -16,7 +16,7 @@ const $ = (id) => document.getElementById(id);
 const fmt = (x, dp = 1) => String(parseFloat(x.toFixed(dp)));
 const val = PK.num;
 const scene = $('scene'), ctx = scene.getContext('2d'), dt_ = $('dt'), g = dt_.getContext('2d');
-const SW = 560, SH = 220, GW = 560, GH = 330;
+let SW = 560, SH = 220, GW = 440, GH = 290;   // sizes to draw at
 const COLOURS = ['#1e88e5', '#e53935', '#2e9e4f'];
 const STAGE_COLOURS = ['#1e88e5', '#f57c00', '#2e9e4f'];
 const GAP = 100;   // how far ahead car B starts when both go the same way (m)
@@ -179,8 +179,8 @@ function drawLanes(c) {
   for (const r of m.movers) {
     const y = top + (r.lane + 0.5) * laneH - (state.tab === 'journey' ? 16 : 0), px = x(r.pos(state.t));
     if (m.lanes > 1) {
-      ctx.fillStyle = r.colour; ctx.font = `800 12px ${c.font}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      ctx.fillText(`${r.lane + 1}`, X0 - 6, y);
+      ctx.fillStyle = r.colour; ctx.font = `800 14px ${c.font}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(`${r.lane + 1}`, X0 - 20, y);   // clear of the racer on the start line
     }
     drawIcon(r.icon, px, y, true, Math.min(30, laneH * 0.75));
   }
@@ -401,9 +401,9 @@ $('reset').addEventListener('click', reset);
 window.addEventListener('pk-answers', renderPanel);
 
 function size() {
-  const dpr = window.devicePixelRatio || 1;
-  scene.width = Math.round(scene.clientWidth * dpr); scene.height = Math.round(scene.clientWidth * (SH / SW) * dpr);
-  dt_.width = Math.round(dt_.clientWidth * dpr); dt_.height = Math.round(dt_.clientWidth * (GH / GW) * dpr);
+  if (!scene.clientWidth) return;
+  [SW, SH] = PK.fitScene(scene, [560, 220], 238);
+  [GW, GH] = PK.fitGraph(dt_);
 }
 window.addEventListener('resize', size);
 

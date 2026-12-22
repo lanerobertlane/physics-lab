@@ -35,7 +35,9 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #beakers { aspect-ratio: 800 / 300; }
-    #curve { width: 100%; aspect-ratio: 800 / 300; display: block; }
+    .tool-layout.wide { --room: calc(100vh - 262px); --stage-h: min(400px, 30vw, max(200px, calc(var(--room) * .55))); --graph-h: min(330px, max(170px, calc(var(--room) * .45))); }
+    @supports (height: 1svh) { .tool-layout.wide { --room: calc(100svh - 262px); } }
+    @media (max-width: 920px) { .tool-layout.wide { --graph-h: 290px; } }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
     @media (max-width: 600px) { .picks { grid-template-columns: 1fr 1fr; } }
@@ -54,7 +56,7 @@
       <p>Four beakers of hot water, each wrapped in a different material. Measure how quickly each one cools down. The best insulator keeps the water hot for longest.</p>
     </div>
 
-    <div class="tool-layout">
+    <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="beakers" data-copy-at="bar" aria-label="Four beakers of hot water with different insulation"></canvas>
@@ -65,7 +67,7 @@
             <div class="chip-group" id="speed" aria-label="Speed"><button class="chip" data-v="10" aria-pressed="false">10×</button><button class="chip" data-v="30" aria-pressed="true">30×</button><button class="chip" data-v="60" aria-pressed="false">60×</button></div>
           </div>
         </div>
-        <div class="panel after-aside">
+        <div class="panel gpanel after-aside">
           <h2>Cooling curves</h2>
           <canvas id="curve" data-copy-at="br" aria-label="Temperature against time for each beaker"></canvas>
         </div>
@@ -77,7 +79,7 @@
           <label class="toggle"><input type="checkbox" id="lid"> Lids on the beakers</label>
           <p class="note">Keep these the same for every beaker: the volume of water (200 cm³), the starting temperature (80 °C) and the thickness of insulation. Only change the material.</p>
         </div>
-        <div class="panel">
+        <div class="panel side1">
           <h2>Results (temperature in °C)</h2>
           <div id="table"></div>
           <p class="note" id="verdict"></p>

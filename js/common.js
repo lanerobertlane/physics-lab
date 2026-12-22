@@ -4,7 +4,7 @@
 const SITE = {
   name: "Mr Lane's Physics Lab",
   byline: 'KS3 & AQA GCSE Physics · Beta', // shown under the name in the header
-  version: 87,   // shown in the footer; keep it the same as VERSION in sw.js
+  version: 88,   // shown in the footer; keep it the same as VERSION in sw.js
   bugEmail: 'bug@lanerobertlane.space',
 };
 
@@ -300,8 +300,10 @@ const PK = (() => {
 
   // Dragging on a canvas drawn in W × H units. hit(p) returns what is under the finger (or null);
   // move(what, p, start) follows the drag; end(what) runs after a drag and tap(what) after a tap.
+  // W and H can be functions, for a picture whose drawing size changes with the screen.
+  const now = (v) => (typeof v === 'function' ? v() : v);
   function dragOn(cv, W, H, { hit, move, end, tap }) {
-    const at = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; };
+    const at = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * now(W), y: ((e.clientY - r.top) / r.height) * now(H) }; };
     let held = null, start = null, moved = false, over = false;
     cv.addEventListener('pointerdown', (e) => {
       const p = at(e), h = hit(p);
@@ -326,6 +328,26 @@ const PK = (() => {
     };
     cv.addEventListener('pointerup', stop);
     cv.addEventListener('pointercancel', stop);
+  }
+
+  // Tools with .tool-layout.wide: the style sheet gives each canvas its box, and the drawing fits
+  // itself to that box. Each function sets the canvas's pixels and gives back the size to draw at.
+  // The interactive: always `narrow` ([width, height]) on an upright iPad; on a wider screen `high`
+  // units tall, and as many wide as there is room for.
+  const isWide = () => window.matchMedia('(min-width: 921px)').matches;
+  function setPixels(cv) {
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
+  }
+  function fitScene(cv, narrow = [cv.clientWidth, cv.clientHeight], high = cv.clientHeight) {
+    setPixels(cv);
+    return isWide() ? [(high * cv.clientWidth) / cv.clientHeight, high] : narrow;
+  }
+  // The graph: drawn at its real size, and a little bigger on a big screen, so its labels stay readable
+  function fitGraph(cv) {
+    setPixels(cv);
+    const z = cv.clientWidth > 700 ? 1.12 : 1;
+    return [cv.clientWidth / z, cv.clientHeight / z];
   }
 
   // Number boxes: <div class="stepper" data-num> holding an <input type="number" data-inc="…">
@@ -416,5 +438,5 @@ const PK = (() => {
   extras.src = `${root}js/extras.js`;
   document.head.appendChild(extras);
 
-  return { root, store, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn };
+  return { root, store, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn, isWide, fitScene, fitGraph };
 })();
