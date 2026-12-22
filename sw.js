@@ -4,7 +4,7 @@
 // copy is saved when it does arrive.
 // Bump VERSION when anything changes, and keep it the same as SITE.version in js/common.js.
 
-const VERSION = 'physkit-v89';
+const VERSION = 'physkit-v90';
 // Written by scripts/build-quiz-bank.js: the pages that have quiz questions for their Practice tab
 const QUIZ_PAGES = ['acceleration', 'atom', 'atom-history', 'background', 'black-body', 'bonding', 'brownian', 'circuits', 'colour', 'conductors', 'density', 'displacement', 'earth-field', 'echo', 'efficiency', 'electricity-cost', 'electrolysis', 'electromagnet', 'electromagnetism', 'em-spectrum', 'energy', 'first-law', 'fission', 'fluid-pressure', 'gas', 'generators', 'graph-plotter', 'grid', 'half-life', 'heat', 'infrared', 'insulation', 'ldr', 'levers', 'light-box', 'magnets', 'mains', 'moments', 'momentum', 'motion-graphs', 'nuclear', 'orbits', 'periodic-table', 'pinhole', 'planets', 'power', 'radiation', 'rates', 'reaction', 'reaction-profiles', 'redshift', 'resources', 'resultant-forces', 'ripple-tank', 'seismic', 'shc', 'sky', 'solid-pressure', 'solid-waves', 'sound', 'speed', 'speed-of-sound', 'springs', 'star-life', 'stars', 'states', 'static', 'stopping', 'terminal', 'third-law', 'transformers', 'uncertainty', 'units', 'uses', 'waves', 'weight', 'wire-resistance', 'work'];
 const PRECACHE = [
@@ -41,6 +41,8 @@ const PRECACHE = [
   'js/waves.js',
   'tools/waves.html',
   'js/electromagnetism.js',
+  'js/scene3d.js',
+  'js/hand3d.js',
   'tools/electromagnetism.html',
   'js/atom.js',
   'tools/atom.html',

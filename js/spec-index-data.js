@@ -494,7 +494,7 @@ window.SPEC_INDEX = [
  },
  {
   "page": "electromagnetism",
-  "title": "Electromagnetism",
+  "title": "Electromagnets & the motor effect",
   "course": "physics",
   "spec": [
    {

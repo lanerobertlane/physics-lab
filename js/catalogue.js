@@ -104,7 +104,7 @@ const TOOLS = [
     desc: 'Use a compass to find the Earth’s field, and see why it is evidence for a magnetic core.' },
   // 4.7.2 The motor effect
   { topic: 'magnetism', icon: 'motor', name: 'Electromagnets & the motor effect', href: 'tools/electromagnetism.html', gcse: true, ks3: true, ht: true,
-    desc: "Explore the fields around wires and solenoids, make an electromagnet, and use F = BIl and Fleming's left-hand rule to see how a DC motor turns." },
+    desc: "See the fields around wires and solenoids in 3D, make an electromagnet, and use F = BIl and Fleming's left-hand rule to see how a DC motor turns." },
   { topic: 'magnetism', icon: 'electromagnet', name: 'Electromagnet strength', href: 'tools/electromagnet.html', gcse: true, ks3: true,
     desc: 'Wind a coil on an iron nail, lower it into a dish of paperclips and see how the number of turns and the current change how many it picks up.' },
   // 4.7.3 Induced potential

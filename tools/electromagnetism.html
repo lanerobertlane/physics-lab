@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Electromagnetism · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
+  <title>Electromagnets &amp; the motor effect · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
   <!-- About this page, for search engines and school web filters -->
-  <meta name="description" content="Fields around wires and solenoids, electromagnets, F = BIl with Fleming&#x27;s left-hand rule, and the DC motor.">
+  <meta name="description" content="3D pictures of the fields around wires and solenoids, electromagnets, F = BIl with Fleming&#x27;s left-hand rule, and the DC motor.">
   <meta name="rating" content="general">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Robert Lane">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mr Lane’s Physics Lab">
   <meta property="og:title" content="Electromagnets &amp; the motor effect">
-  <meta property="og:description" content="Fields around wires and solenoids, electromagnets, F = BIl with Fleming&#x27;s left-hand rule, and the DC motor.">
+  <meta property="og:description" content="3D pictures of the fields around wires and solenoids, electromagnets, F = BIl with Fleming&#x27;s left-hand rule, and the DC motor.">
   <meta property="og:url" content="https://lanerobertlane.space/tools/electromagnetism.html">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Electromagnets & the motor effect", "description": "Fields around wires and solenoids, electromagnets, F = BIl with Fleming's left-hand rule, and the DC motor.", "url": "https://lanerobertlane.space/tools/electromagnetism.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Electromagnets & the motor effect", "description": "3D pictures of the fields around wires and solenoids, electromagnets, F = BIl with Fleming's left-hand rule, and the DC motor.", "url": "https://lanerobertlane.space/tools/electromagnetism.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
   <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Physics Lab">
@@ -34,38 +34,108 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    #em { aspect-ratio: 800 / 480; }
+    #em { width: 100%; height: clamp(400px, 47vh, 620px); }
+    @media (min-width: 921px) { #em { height: clamp(380px, calc(100vh - 400px), 640px); } }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
-    .ctl { margin-bottom: 12px; }
-    .ctl label { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 700; color: var(--muted); }
-    .ctl label b { color: var(--text); }
+    .stage-bar .spacer { flex: 1; }
+    #info p, #explain p { margin: 0 0 8px; line-height: 1.5; }
+    #info p:last-child, #explain p:last-child { margin-bottom: 0; }
+    #explain ul { margin: 0; padding-left: 20px; }
+    #explain li { margin-bottom: 5px; }
+    .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+    .setup .chip-group { margin-bottom: 12px; }
+    .setup .btn-row { margin-top: 4px; }
+    .setup .toggle { margin-top: 8px; }
+    .k-field { color: var(--t-magnetism); } .k-current { color: var(--f2); } .k-force { color: var(--f3); }
   </style>
 </head>
 <body>
   <main class="tool-page">
     <div class="tool-intro">
-      <h1>Electromagnetism</h1>
+      <h1>Electromagnets &amp; the motor effect</h1>
       <p id="intro"></p>
     </div>
 
-    <div class="btn-row" id="modes" style="margin-bottom:12px"></div>
+    <div class="chip-group" id="modes" style="margin-bottom:12px" aria-label="Show">
+      <button class="chip" data-mode="wire" aria-pressed="true">Wire</button>
+      <button class="chip" data-mode="solenoid" aria-pressed="false">Solenoid &amp; electromagnet</button>
+      <button class="chip" data-mode="motor" aria-pressed="false">Motor effect</button>
+      <button class="chip" data-mode="dcmotor" aria-pressed="false">DC motor</button>
+      <button class="chip" data-mode="induction" aria-pressed="false">Induction (generator)</button>
+    </div>
 
     <div class="tool-layout">
       <div class="main-col">
         <div class="panel stage">
-          <canvas id="em" class="drag" aria-label="Electromagnetism simulation"></canvas>
-          <div class="stage-bar" id="bar"></div>
+          <canvas id="em" class="drag"></canvas>
+          <div class="stage-bar">
+            <button class="btn primary" id="switch" data-for="wire solenoid">Switch off</button>
+            <button class="btn primary" id="hold" data-for="dcmotor" hidden>⏸ Hold the coil</button>
+            <button class="btn" id="step" data-for="dcmotor" hidden>Next quarter turn ▸</button>
+            <span class="spacer"></span>
+            <button class="btn" id="view-flat">From above</button>
+            <button class="btn" id="view-3d">3D view</button>
+          </div>
+        </div>
+        <div class="panel after-aside">
+          <h2>How it works</h2>
+          <div id="explain"></div>
         </div>
       </div>
 
       <aside>
-        <div class="panel" id="controls"></div>
+        <div class="panel setup" data-for="wire">
+          <h2>Set up</h2>
+          <div class="num-row"><label for="w-i">Current</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: current">−</button><input type="number" id="w-i" min="0.5" max="5" step="any" data-inc="0.5" value="3" inputmode="decimal"><span class="unit">A</span><button data-step="1" aria-label="More: current">+</button></div></div>
+          <div class="btn-row"><button class="btn" id="w-dir">⇄ Reverse the current</button><button class="btn" id="w-add">＋ Compass</button></div>
+        </div>
+        <div class="panel setup" data-for="solenoid" hidden>
+          <h2>Set up</h2>
+          <div class="chip-group" id="s-kind" aria-label="Coil or bar magnet"><button class="chip" data-v="coil" aria-pressed="true">Coil of wire</button><button class="chip" data-v="bar" aria-pressed="false">Compare: bar magnet</button></div>
+          <div id="s-coil">
+            <div class="num-row"><label for="s-i">Current</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: current">−</button><input type="number" id="s-i" min="0.5" max="5" step="any" data-inc="0.5" value="3" inputmode="decimal"><span class="unit">A</span><button data-step="1" aria-label="More: current">+</button></div></div>
+            <div class="num-row"><label for="s-n">Number of turns</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: number of turns">−</button><input type="number" id="s-n" min="4" max="16" step="any" data-inc="1" value="10" inputmode="numeric" data-whole><span class="unit">turns</span><button data-step="1" aria-label="More: number of turns">+</button></div></div>
+            <label class="toggle"><input type="checkbox" id="s-core"> Iron core</label>
+          </div>
+          <div class="btn-row" style="margin-top:10px"><button class="btn" id="s-dir">⇄ Reverse the current</button><button class="btn" id="s-add">＋ Compass</button></div>
+        </div>
+        <div class="panel setup" data-for="motor" hidden>
+          <h2>Set up</h2>
+          <div class="num-row"><label for="m-b">Magnetic flux density (B)</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: magnetic flux density">−</button><input type="number" id="m-b" min="0.1" max="1" step="any" data-inc="0.05" value="0.5" inputmode="decimal"><span class="unit">T</span><button data-step="1" aria-label="More: magnetic flux density">+</button></div></div>
+          <div class="num-row"><label for="m-i">Current (I)</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: current">−</button><input type="number" id="m-i" min="0" max="5" step="any" data-inc="0.5" value="3" inputmode="decimal"><span class="unit">A</span><button data-step="1" aria-label="More: current">+</button></div></div>
+          <div class="num-row"><label for="m-l">Length of wire in the field (l)</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: length of wire">−</button><input type="number" id="m-l" min="0.05" max="0.25" step="any" data-inc="0.01" value="0.1" inputmode="decimal"><span class="unit">m</span><button data-step="1" aria-label="More: length of wire">+</button></div></div>
+          <div class="btn-row"><button class="btn" id="m-fi">⇄ Reverse the current</button><button class="btn" id="m-fb">⇄ Swap the magnets</button></div>
+          <label class="toggle"><input type="checkbox" id="m-comb"> Show the combined field</label>
+        </div>
+        <div class="panel setup" data-for="dcmotor" hidden>
+          <h2>Set up</h2>
+          <div class="num-row"><label for="d-i">Current</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: current">−</button><input type="number" id="d-i" min="0" max="5" step="any" data-inc="0.5" value="3" inputmode="decimal"><span class="unit">A</span><button data-step="1" aria-label="More: current">+</button></div></div>
+          <div class="num-row"><label for="d-n">Turns on the coil</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: turns on the coil">−</button><input type="number" id="d-n" min="1" max="5" step="any" data-inc="1" value="2" inputmode="numeric" data-whole><span class="unit"></span><button data-step="1" aria-label="More: turns on the coil">+</button></div></div>
+          <p class="set-label">Magnets</p>
+          <div class="chip-group" id="d-mag" aria-label="Magnets"><button class="chip" data-v="1" aria-pressed="true">Normal</button><button class="chip" data-v="2" aria-pressed="false">Stronger</button></div>
+          <p class="set-label">Coil connected with</p>
+          <div class="chip-group" id="d-ring" aria-label="Coil connected with"><button class="chip" data-v="split" aria-pressed="true">Split-ring commutator</button><button class="chip" data-v="slip" aria-pressed="false">Two whole rings</button></div>
+          <p class="set-label">Left hand shows</p>
+          <div class="chip-group" id="d-hand" aria-label="Left hand shows"><button class="chip" data-v="left" aria-pressed="true">Left side</button><button class="chip" data-v="right" aria-pressed="false">Right side</button><button class="chip" data-v="off" aria-pressed="false">Hide it</button></div>
+          <div class="btn-row"><button class="btn" id="d-dir">⇄ Reverse the current</button><button class="btn" id="d-fb">⇄ Swap the magnets</button></div>
+        </div>
+        <div class="panel setup" data-for="induction" hidden>
+          <h2>Set up</h2>
+          <div class="num-row"><label for="i-n">Turns on the coil</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: turns on the coil">−</button><input type="number" id="i-n" min="4" max="16" step="any" data-inc="1" value="10" inputmode="numeric" data-whole><span class="unit">turns</span><button data-step="1" aria-label="More: turns on the coil">+</button></div></div>
+          <p class="set-label">Magnet</p>
+          <div class="chip-group" id="i-mag" aria-label="Magnet"><button class="chip" data-v="1" aria-pressed="true">Normal</button><button class="chip" data-v="2" aria-pressed="false">Stronger</button></div>
+          <div class="btn-row"><button class="btn" id="i-flip">⇄ Turn the magnet round</button></div>
+          <label class="toggle"><input type="checkbox" id="i-auto"> Move it in and out for me</label>
+          <div id="i-speed" style="margin-top:10px" hidden><div class="num-row"><label for="i-f">In and out, each second</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: speed">−</button><input type="number" id="i-f" min="0.2" max="2" step="any" data-inc="0.1" value="0.5" inputmode="decimal"><span class="unit">times</span><button data-step="1" aria-label="More: speed">+</button></div></div></div>
+        </div>
         <div class="panel" id="info"></div>
       </aside>
     </div>
   </main>
 
   <script src="../js/common.js"></script>
+  <script src="../js/scene3d.js"></script>
+  <script src="../js/hand3d.js"></script>
   <script src="../js/electromagnetism.js"></script>
   <script src="../js/equations-data.js"></script>
   <script src="../js/practice-core.js"></script>
