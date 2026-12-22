@@ -25,7 +25,8 @@ const sim = { phase: 'ready', t: 0, h: H0, v: 0, chute: 0, opening: false, log: 
 const kNow = () => K[state.body] + (K.chute - K[state.body]) * sim.chute;
 const weight = () => state.m * G;
 const drag = () => kNow() * sim.v * sim.v;
-const accel = () => (sim.phase === 'falling' ? (weight() - drag()) / state.m : 0);
+const inAir = () => sim.phase === 'falling' || sim.phase === 'paused';   // paused: the forces still show
+const accel = () => (inAir() ? (weight() - drag()) / state.m : 0);
 const terminal = (k) => Math.sqrt(weight() / k);
 
 function reset() {
@@ -79,8 +80,8 @@ function arrow(c, x, y1, y2, col, label, side) {
   c.font = `800 15px ${PK.cssVar('--font-body') || 'sans-serif'}`; c.textBaseline = 'middle';
   c.textAlign = side < 0 ? 'right' : 'left';
   c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.85)';
-  const lx = x + side * 20, ly = (y1 + y2) / 2;
-  c.strokeText(label, lx, ly); c.fillText(label, lx, ly);
+  const lx = x + side * 17, ly = (y1 + y2) / 2;
+  c.lineJoin = 'round'; c.strokeText(label, lx, ly); c.fillText(label, lx, ly);
 }
 
 function drawScene() {
@@ -92,12 +93,14 @@ function drawScene() {
   sky.addColorStop(0, '#5aa9e6'); sky.addColorStop(1, '#bfe3ff');
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   // Clouds drift upwards as the skydiver falls (a sense of speed)
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, SKY, H); ctx.clip();
   ctx.fillStyle = 'rgba(255,255,255,.85)';
   for (let i = 0; i < Math.round(SKY / 80); i++) {
     const cx = (i * 137 + 60) % SKY;
     const cy = ((i * 173 - sim.cloudY * 4) % (H + 120) + H + 120) % (H + 120) - 60;
     ctx.beginPath(); ctx.ellipse(cx, cy, 46, 16, 0, 0, Math.PI * 2); ctx.ellipse(cx + 30, cy - 8, 30, 14, 0, 0, Math.PI * 2); ctx.fill();
   }
+  ctx.restore();
   // Ground comes into view for the last 250 m
   const CY = wide ? 165 : 200;
   if (sim.h < 250) {
@@ -137,7 +140,7 @@ function drawScene() {
   const scale = 110 / weight();
   const wLen = weight() * scale, dRaw = drag() * scale, longest = wide ? 165 : 190, dLen = Math.min(dRaw, longest);
   if (sim.phase !== 'landed') {
-    const off = wide ? 190 : 120;   // on a wide screen, clear of the parachute
+    const off = wide ? Math.max(174, Math.min(190, SKY / 2 - 120)) : 120;   // on a wide screen, clear of the parachute
     arrow(ctx, X - off, CY + 10, CY + 10 + wLen, '#1e63c6', 'weight', -1);
     if (drag() > 1) arrow(ctx, X + off, CY + 10, CY + 10 - dLen, '#ea6a00', dRaw > longest ? 'air resistance (off the scale)' : 'air resistance', 1);
   }
@@ -219,12 +222,12 @@ function drawGraph() {
 // ---------- Panel ----------
 
 function renderPanel() {
-  const D = drag(), Wt = weight(), F = sim.phase === 'falling' ? Wt - D : 0;
+  const D = drag(), Wt = weight(), F = inAir() ? Wt - D : 0;
   $('readout').innerHTML = `
     <dt>Weight (W = m g)</dt><dd>${PK.ans(`${Wt.toFixed(0)} N`)}</dd>
     <dt>Air resistance</dt><dd>${D.toFixed(0)} N</dd>
     <dt>Resultant force</dt><dd>${PK.ans(`${Math.abs(F).toFixed(0)} N ${Math.abs(F) < 1 ? '' : F > 0 ? 'down' : 'up'}`)}</dd>
-    <dt>Acceleration (a = F ÷ m)</dt><dd>${PK.ans(`${(sim.phase === 'falling' && Math.abs(accel()) >= 0.005 ? accel() : 0).toFixed(2)} m/s²`)}</dd>`;
+    <dt>Acceleration (a = F ÷ m)</dt><dd>${PK.ans(`${(Math.abs(accel()) >= 0.005 ? accel() : 0).toFixed(2)} m/s²`)}</dd>`;
 }
 
 // ---------- Controls ----------

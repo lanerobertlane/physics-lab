@@ -4,7 +4,7 @@
 const SITE = {
   name: "Mr Lane's Physics Lab",
   byline: 'KS3 & AQA GCSE Physics · Beta', // shown under the name in the header
-  version: 90,   // shown in the footer; keep it the same as VERSION in sw.js
+  version: 91,   // shown in the footer; keep it the same as VERSION in sw.js
   bugEmail: 'bug@lanerobertlane.space',
 };
 
@@ -350,6 +350,32 @@ const PK = (() => {
     const z = cv.clientWidth > 700 ? 1.12 : 1;
     return [cv.clientWidth / z, cv.clientHeight / z];
   }
+
+  // How much height is left on the screen for the interactive and the graph together, once the title,
+  // the buttons and the headings have had theirs. The style sheet shares it out between the two.
+  // On an upright iPad the interactive keeps its shape, so it's what is left for the graph alone.
+  let room = 0;
+  function fitRoom() {
+    const seen = (sel, el) => [...el.querySelectorAll(sel)].find((e) => e.offsetHeight);
+    const layout = document.querySelector('.tool-layout.wide');
+    if (!layout || !layout.offsetHeight) return false;
+    const stage = seen('.stage', layout), scene = stage && seen('canvas', stage), panel = seen('.gpanel', layout), graph = panel && seen('canvas', panel);
+    if (!scene || !graph) return false;
+    const box = (e) => e.getBoundingClientRect();
+    const used = isWide()
+      ? box(layout).top + (stage.offsetHeight - scene.offsetHeight) + 16 + (box(graph).top - box(panel).top)
+      : box(graph).top;
+    const left = Math.round(window.innerHeight - used - window.scrollY - 12);
+    if (left === room) return false;
+    room = left;
+    layout.style.setProperty('--room', `${room}px`);
+    return true;
+  }
+  window.addEventListener('resize', fitRoom);   // before the tool's own resize, which reads the new heights
+  document.addEventListener('DOMContentLoaded', () => {
+    const main = document.querySelector('main');
+    if (main && main.querySelector('.tool-layout.wide')) new ResizeObserver(() => { if (fitRoom()) window.dispatchEvent(new Event('resize')); }).observe(main);
+  });
 
   // Number boxes: <div class="stepper" data-num> holding an <input type="number" data-inc="…">
   // between − and + buttons (data-step="-1" and "1"). Type a value, tap, or hold to keep going.

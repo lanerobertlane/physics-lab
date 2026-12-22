@@ -346,7 +346,7 @@
   const intro = document.querySelector('.tool-intro');
   const TEXT = {
     resultant: { h: intro.querySelector('h1').textContent, p: intro.querySelector('p').innerHTML },
-    resolve: { h: 'Resolving forces', p: 'A single force can be split into two <b>components</b> at right angles. Together, the two components have the same effect as the single force. Drag the blue arrow, then count squares on the scale drawing to find each component.' },
+    resolve: { h: 'Resolving forces', p: 'Split a single force into two <b>components</b> at right angles. Drag the blue arrow, then count squares to find each component.' },
   };
   function showTab(t) {
     rs.on = t === 'resolve';

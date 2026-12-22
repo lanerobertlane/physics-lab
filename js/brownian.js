@@ -390,8 +390,8 @@ function drawGraph(c) {
 // ---------- Words ----------
 
 const INTRO = {
-  brownian: 'In a smoke cell, a bright light shines on smoke trapped in a tiny glass box, and you look through a microscope. Each smoke particle looks like a speck of light that jiggles about at random. This is Brownian motion, and it’s evidence that air is made of tiny particles that are always moving.',
-  diffusion: 'Lift the divider and watch the coloured particles spread out until they are evenly mixed. This is diffusion. Compare a gas with a liquid, and try different temperatures.',
+  brownian: 'Look at smoke through a microscope. The specks jiggle about at random: evidence that air is made of tiny, moving particles.',
+  diffusion: 'Lift the divider and watch the coloured particles spread out until they’re evenly mixed. Try a liquid, or a different temperature.',
 };
 const WHY = {
   brownian: `<p>Air is made of tiny particles that move very fast in random directions. They’re far too small to see, even with a microscope. A smoke particle is much bigger, so you can see it as a speck of light.</p>

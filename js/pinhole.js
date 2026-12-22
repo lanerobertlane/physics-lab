@@ -167,8 +167,8 @@ function drawEye(c) {
 // ---------- Words ----------
 
 const INTRO = {
-  camera: 'A pinhole camera is a box with a tiny hole in the front and tracing paper at the back. Light from the candle travels in straight lines through the hole and makes an image on the tracing paper.',
-  eye: 'Your eye works like a camera. The cornea and lens focus the light to make an image on the retina, which sends signals to your brain.',
+  camera: 'Light from the candle travels in straight lines through a tiny hole, and makes an image on the tracing paper at the back.',
+  eye: 'The cornea and lens focus the light to make an image on the retina, which sends signals to your brain.',
 };
 const EXPLAIN = {
   camera: `<ul>

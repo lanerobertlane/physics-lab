@@ -44,8 +44,10 @@
     table.spec td.code { white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; width: 1%; }
     table.spec td.text { width: 55%; }
     table.spec td.text p { margin: 0 0 4px; }
-    table.spec td.links a { display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 700; font-size: .88rem; }
-    table.spec td.links a:hover { border-color: var(--accent); }
+    /* The same labels as on the home page, with a taller invisible area to tap */
+    table.spec td.links .tag { position: relative; display: inline-block; margin: 2px 6px 9px 0; text-decoration: none; white-space: normal; }
+    table.spec td.links .tag::after { content: ''; position: absolute; inset: -6px -3px; }
+    table.spec td.links .tag:hover { border-color: var(--accent); color: var(--accent); }
     .count { color: var(--muted); font-size: .9rem; }
   </style>
 </head>
@@ -53,7 +55,7 @@
   <main class="tool-page spec-tools">
     <div class="tool-intro">
       <h1>Spec index</h1>
-      <p>Every specification point covered on this site, with the tools that cover it. Use it to plan lessons or to find the right tool for revision.</p>
+      <p>Every specification point covered on this site, with the tools that cover it.</p>
     </div>
     <div class="panel">
       <div class="filters">

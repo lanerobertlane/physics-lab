@@ -43,7 +43,7 @@ function section(course, title, list) {
     const prefix = course === 'physics' ? 'AQA ' : course === 'chemistry' ? 'AQA Chem ' : '';
     html += `<tr><td class="code">${prefix}${r.code}</td>
       <td class="text">${[...r.texts].map((t) => `<p>${t}</p>`).join('')}${r.ht ? ' <span class="tag ht">Higher</span>' : ''}${r.po ? ' <span class="tag po">Physics only</span>' : ''}</td>
-      <td class="links">${[...r.tools].map(([p, n]) => `<a href="${p}.html">${n}</a>`).join('')}</td></tr>`;
+      <td class="links">${[...r.tools].map(([p, n]) => `<a class="tag" href="${p}.html">${n}</a>`).join('')}</td></tr>`;
   }
   return `${html}</tbody></table></section>`;
 }

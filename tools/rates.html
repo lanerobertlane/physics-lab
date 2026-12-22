@@ -36,7 +36,7 @@
   <style>
     #scene { display: block; width: 100%; aspect-ratio: 560 / 300; }
     #readings .results th, #readings .results td { padding: 1px 6px; }   /* up to 19 readings */
-    @media (max-width: 920px) { .tool-layout.wide { --graph-h: 340px; } .tool-layout.wide.cross { grid-template-columns: minmax(0, 1fr) 330px; } .cross .side1 .results { font-size: .8rem; } .cross .side1 .results th, .cross .side1 .results td { padding: 3px; } }
+    @media (max-width: 920px) { .tool-layout.wide { --graph-h: min(340px, max(230px, var(--room))); } .tool-layout.wide.cross { grid-template-columns: minmax(0, 1fr) 330px; } .cross .side1 .results { font-size: .8rem; } .cross .side1 .results th, .cross .side1 .results td { padding: 3px; } }
     @media (min-width: 641px) and (max-width: 920px) { .tool-layout.wide.collide > aside > [data-for="collide"]:not(.side1) { grid-column: 1; grid-row: 2; } }   /* no graph, so the set-up goes in its place */
     @media (max-width: 640px) { .tool-layout.wide.cross { grid-template-columns: minmax(0, 1fr); } }
     @media (min-width: 921px) { .tool-layout.wide.collide { --stage-h: min(500px, 42vw, max(260px, calc(var(--room) * .7))); } }

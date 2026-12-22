@@ -325,9 +325,9 @@ function startTone() {
 // ---------- Words ----------
 
 const INTRO = {
-  gen: 'A coil turns between the poles of a magnet. As its sides cut across the magnetic field, a potential difference is induced: the generator effect. Compare the output from slip rings (an alternator) and a split-ring commutator (a dynamo).',
-  speaker: 'An alternating current in a coil makes it vibrate in a magnet’s field, and the cone pushes the air to make sound. This uses the motor effect.',
-  mic: 'A microphone works the other way round: sound waves make a coil vibrate in a magnet’s field, which induces a p.d. that varies just like the sound. This uses the generator effect.',
+  gen: 'Turning a coil in a magnetic field induces a p.d.: the generator effect. Compare slip rings (an alternator) with a commutator (a dynamo).',
+  speaker: 'An alternating current makes the coil vibrate in the magnet’s field, and the cone pushes the air. This uses the motor effect.',
+  mic: 'Sound waves make a coil vibrate in a magnet’s field, which induces a p.d. that varies like the sound: the generator effect.',
 };
 const EXPLAIN = {
   gen: `<ul>

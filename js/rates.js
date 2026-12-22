@@ -501,9 +501,9 @@ const WHY = {
     <p><b>A catalyst</b> gives a different way for the reaction to happen, with a lower activation energy, so more collisions succeed. It isn’t used up.</p>`,
 };
 const INTRO = {
-  gas: 'Collect the gas from a reaction in a gas syringe and plot it against time. Change one thing at a time and compare the lines: the steeper the line, the faster the reaction.',
-  cross: 'The required practical with a change in turbidity: time how long it takes for a cross under the flask to disappear, for different concentrations of sodium thiosulfate.',
-  collide: 'Zoom in to the particles. A reaction happens only when particles collide with enough energy. See what concentration, temperature, surface area and a catalyst do to the collisions.',
+  gas: 'Collect the gas and plot it against time. Change one thing at a time: the steeper the line, the faster the reaction.',
+  cross: 'The required practical: time how long a cross takes to disappear, for different concentrations of sodium thiosulfate.',
+  collide: 'Particles react only when they collide with enough energy. See what concentration, temperature, surface area and a catalyst do.',
 };
 
 let lastPanel = '';

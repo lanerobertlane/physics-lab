@@ -645,9 +645,29 @@ a.tool-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
 
 .tool-intro { margin-bottom: 14px; }
 .tool-intro h1 { font-size: clamp(1.45rem, 3vw, 1.9rem); }
-.tool-intro p { margin: 4px 0 0; color: var(--muted); max-width: 78ch; }
+.tool-intro p { margin: 4px 0 0; color: var(--muted); }
+.tool-intro .pq-switch { margin-top: 12px; }   /* Explore / Practice questions (js/practice-tab.js) */
 
 .spec-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+/* A tab's address (#rub) can match the id of its picture. This stops the browser scrolling down to it. */
+.pq-toolpane :target:not(#spec) { scroll-margin-top: 3000px; }
+/* On a wide screen the title, the spec points and the switch share one line, to leave room for the tool */
+@media (min-width: 921px) {
+  .tool-page { padding-top: 12px; }
+  .tool-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 12px; }
+  .tool-intro .spec-line { order: 1; flex: 1 1 260px; margin: 0; }
+  .tool-intro .pq-switch { order: 2; margin: 0; }
+  .tool-intro p { order: 3; flex: 1 1 100%; margin: 0; }
+}
+/* With a long title on an iPad on its side, the switch drops down and the introduction goes beside it */
+@media (min-width: 921px) and (max-width: 1180px) { .tool-intro:has(.pq-switch) p { flex-basis: 480px; } }
+/* On an upright iPad the switch and the spec points share a line under the introduction */
+@media (min-width: 641px) and (max-width: 920px) {
+  .tool-intro:has(.pq-switch) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .tool-intro:has(.pq-switch) > :is(h1, p) { flex-basis: 100%; margin: 0; }
+  .tool-intro:has(.pq-switch) .pq-switch { margin: 6px 0 0; }
+  .tool-intro:has(.pq-switch) .spec-line { order: 1; flex: 1 1 260px; margin: 6px 0 0; }
+}
 
 .tool-layout {
   display: grid;
@@ -667,14 +687,14 @@ a.tool-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
 
 /* Tools with a live graph (class "wide"): the interactive goes right across the page, with the graph
    (.gpanel) and the readings (.side1) side by side straight under it. On a wide screen the heights
-   come from the height of the screen, so the interactive and the graph can be seen together. */
+   come from the height of the screen, so the interactive and the graph can be seen together:
+   --room is what's left for the two of them, worked out in js/common.js (fitRoom). */
 .tool-layout.wide {
-  --room: calc(100vh - 200px);
+  --room: calc(100vh - 330px);
   --stage-h: min(420px, 31vw, max(210px, calc(var(--room) * .55)));
   --graph-h: min(340px, max(190px, calc(var(--room) * .45)));
   grid-template-rows: auto auto auto auto 1fr;
 }
-@supports (height: 1svh) { .tool-layout.wide { --room: calc(100svh - 200px); } }
 .tool-layout.wide > .main-col { display: contents; }
 .tool-layout.wide > .main-col > .panel { grid-column: 1; margin: 0; }
 .tool-layout.wide > .main-col > .stage { grid-column: 1 / -1; grid-row: 1; }
@@ -691,7 +711,7 @@ a.tool-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2p
   .tool-layout.wide.tall { --stage-h: min(470px, 40vw, max(230px, calc(var(--room) * .62))); --graph-h: min(300px, max(165px, calc(var(--room) * .38))); }
 }
 @media (max-width: 920px) {
-  .tool-layout.wide { --graph-h: 290px; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: none; }
+  .tool-layout.wide { --graph-h: min(290px, max(230px, var(--room))); grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: none; }
   .tool-layout.wide > aside { display: contents; }
   .tool-layout.wide > .main-col > .panel { grid-column: 1 / -1; order: 2; }
   .tool-layout.wide > .main-col > .stage { order: 0; }

@@ -190,8 +190,8 @@ function drawCost(c) {
 // ---------- Words ----------
 
 const INTRO = {
-  power: 'Power is how fast an appliance transfers energy: 1 watt (W) is 1 joule (J) every second. Switch on some appliances, and watch the meter count up the energy and the cost.',
-  cost: 'How much energy an appliance transfers depends on its power and how long it’s on for: energy = power × time. Electricity is paid for in kilowatt-hours (kWh), sometimes called “units”.',
+  power: '1 watt (W) is 1 joule (J) every second. Switch on some appliances, and watch the meter count up the energy and the cost.',
+  cost: 'Energy = power × time. Electricity is paid for in kilowatt-hours (kWh), sometimes called “units”.',
 };
 const WHY_POWER = `<p><b>Power</b> is the rate at which energy is transferred: the energy transferred every second. An energy transfer of 1 joule per second is a power of 1 watt (W), and 1 kilowatt (kW) is 1000 W.</p>
   <p>Switch two appliances on together and compare their bars: a 3000 W kettle transfers 3000 J every second, so its bar grows 300 times faster than a 10 W LED lamp’s.</p>

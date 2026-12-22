@@ -69,10 +69,13 @@
     .ck-code { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
     .ck-can { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
     .ck-row ul { margin: 2px 0 8px; padding-left: 1.2em; display: grid; gap: 3px; line-height: 1.4; }
-    .ck-links { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ck-links a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 700; font-size: .88rem; }
-    .ck-links a:hover { border-color: var(--accent); }
-    .ck-links a.quiz { background: var(--accent-soft); border-color: var(--accent); }
+    /* The same labels as on the home page, with a taller invisible area to tap */
+    .ck-links { display: flex; flex-wrap: wrap; gap: 12px 6px; padding: 4px 0; }
+    .ck-links .tag { position: relative; text-decoration: none; }
+    .ck-links .tag::after { content: ''; position: absolute; inset: -7px -3px; }
+    .ck-links .tag:hover { border-color: var(--accent); color: var(--accent); }
+    .ck-links .tag.quiz { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+    .ck-links .tag.quiz:hover { background: var(--accent); color: var(--accent-ink); }
     .ck-none { color: var(--muted); text-align: center; padding: 24px 0; margin: 0; border-top: 1px solid var(--border); }
     .ck-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; }
     .ck-foot .note { margin: 0; }
@@ -89,7 +92,7 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Revision checklist</h1>
-      <p>Every point on the AQA GCSE Physics spec. Mark how sure you are of each one, then use the tools and quizzes to fill your gaps. Your marks are saved on this device only.</p>
+      <p>Mark how sure you are of each point on the AQA GCSE Physics spec, then fill your gaps. Your marks are saved on this device only.</p>
     </div>
 
     <div class="panel ck-bar" aria-label="Your course">

@@ -221,8 +221,8 @@ function drawTypes(c) {
 // ---------- Words ----------
 
 const INTRO = {
-  earth: 'An earthquake sends seismic waves through the Earth. Seismometers all round the world record when P waves and S waves arrive. Where they don’t arrive tells us about the inside of the Earth.',
-  types: 'There are two kinds of seismic wave that travel through the Earth: P waves and S waves. Compare how the particles move, and what happens when the waves reach a liquid.',
+  earth: 'Seismometers round the world record P waves and S waves. Where they don’t arrive tells us about the inside of the Earth.',
+  types: 'P waves and S waves both travel through the Earth. Compare how the particles move, and what happens at a liquid.',
 };
 const EXPLAIN = {
   earth: `<ul>

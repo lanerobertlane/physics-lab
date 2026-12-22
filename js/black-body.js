@@ -385,9 +385,9 @@ const WHY = {
     <p><b>The balance.</b> The Earth warms up until the energy escaping to space equals the sunlight it absorbs. More greenhouse gases, or less ice and cloud, mean it settles at a higher temperature. Without any greenhouse gases it would be about −18 °C.</p>`,
 };
 const INTRO = {
-  spectrum: 'Change the temperature of a glowing object, or drag the peak of its curve. See how much radiation it gives out, and at which wavelengths.',
-  balance: 'A black block under a lamp absorbs light and gives out infrared. Watch it warm up until it gives out energy as fast as it takes it in.',
-  greenhouse: 'Why the Earth is warm enough for life: sunlight comes in, infrared goes out, and greenhouse gases send some of it back down.',
+  spectrum: 'Change the temperature of a glowing object, or drag the peak of its curve, and see what radiation it gives out.',
+  balance: 'A black block under a lamp absorbs light and gives out infrared. Watch it warm up until the two are balanced.',
+  greenhouse: 'Sunlight comes in, infrared goes out, and greenhouse gases send some of it back. That keeps the Earth warm enough for life.',
 };
 function renderPanel() {
   if (state.tab === 'spectrum') renderSpectrum();

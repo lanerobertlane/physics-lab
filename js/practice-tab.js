@@ -4,7 +4,7 @@
 // practice-core.js and, for bank questions, quiz-images.js, quiz-core.js and the page's
 // question file. List the equations, if the tool has any:
 //   <script src="../js/practice-tab.js" data-eqs="hooke epe"></script>
-// It adds an Explore / Practice questions switch under the introduction.
+// It adds an Explore / Practice questions switch to the introduction.
 // A tool can also make its own questions, new every time, in the question bank's format:
 //   PK.practiceGen = { make: () => question, encode: (q) => small object, decode: (o) => question or null, share: 0.75 }
 // They're mixed in with the bank's questions (share is roughly how often one comes up).
@@ -23,7 +23,6 @@
   // ---------- Styles (kept with the widget, like Calculation practice) ----------
   const css = document.createElement('style');
   css.textContent = `
-    .pq-switch { margin: 0 0 14px; }
     .pq .q-panel { font-size: 1.15rem; }
     .pq .tags { gap: 4px; margin-bottom: 8px; display: flex; flex-wrap: wrap; }
     .pq .ctx { margin: 0 0 10px; }
@@ -154,8 +153,8 @@
       <button class="btn fs-btn" id="pq-p-fs">Full screen</button>
       <button class="btn" id="pq-p-close">✕ Exit presentation view</button>
     </div>`;
-  intro.after(sw);
-  sw.after(toolPane);
+  intro.appendChild(sw);
+  intro.after(toolPane);
   toolPane.after(pane);
   document.body.appendChild(present);
   const tools = PQ.presentTools(present, present.querySelector('.p-bar'));

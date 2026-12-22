@@ -539,8 +539,8 @@ function renderPanel() {
 // ---------- Controls ----------
 
 const INTRO = {
-  journey: '<b>Distance</b> is how far you travel along the route. <b>Displacement</b> is how far you end up from the start, in a straight line, and in which direction. Speed goes with distance, and velocity goes with displacement. Pick a journey and press Go.',
-  tangent: 'When something speeds up or slows down, its distance–time graph is curved. To find its speed at one instant, draw a <b>tangent</b>: a straight line that just touches the curve there. The gradient of the tangent is the speed.',
+  journey: '<b>Distance</b> is how far you travel. <b>Displacement</b> is how far you end up from the start in a straight line, and the direction.',
+  tangent: 'To find the speed at one instant on a curved graph, draw a <b>tangent</b> there. Its gradient is the speed.',
 };
 
 function showTab(t) {

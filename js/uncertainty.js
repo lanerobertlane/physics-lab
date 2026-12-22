@@ -383,7 +383,7 @@ const WHY = {
 };
 const INTRO = {
   scales: 'Read the scale on each instrument, using the magnifier. Type your reading and check it.',
-  means: 'Find the mean and the uncertainty of a set of repeat readings. Cross out anything anomalous and check it. Press “New random readings” for another set, or type in your own.',
+  means: 'Find the mean and the uncertainty of some repeat readings. Cross out any anomalies, or type in readings of your own.',
   accuracy: 'Take five readings of a rod that is really 20.0 cm long, with small or large random errors, and with or without a zero error.',
 };
 function renderPanel() {

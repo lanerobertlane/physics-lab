@@ -35,8 +35,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #beakers { aspect-ratio: 800 / 300; }
-    .tool-layout.wide { --room: calc(100vh - 262px); --stage-h: min(400px, 30vw, max(200px, calc(var(--room) * .55))); --graph-h: min(330px, max(170px, calc(var(--room) * .45))); }
-    @supports (height: 1svh) { .tool-layout.wide { --room: calc(100svh - 262px); } }
+    .tool-layout.wide { --stage-h: min(400px, 30vw, max(200px, calc(var(--room) * .55))); --graph-h: min(330px, max(170px, calc(var(--room) * .45))); }
     @media (max-width: 920px) { .tool-layout.wide { --graph-h: 290px; } }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
@@ -53,7 +52,7 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Thermal insulation</h1>
-      <p>Four beakers of hot water, each wrapped in a different material. Measure how quickly each one cools down. The best insulator keeps the water hot for longest.</p>
+      <p>Four beakers of hot water, each wrapped in a different material. The best insulator keeps the water hot for longest.</p>
     </div>
 
     <div class="tool-layout wide">

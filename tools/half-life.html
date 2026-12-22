@@ -35,9 +35,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #grid { aspect-ratio: 25 / 16; }
-    .tool-layout.wide { --room: calc(100vh - 228px); }   /* the padding round the nuclei */
-    @supports (height: 1svh) { .tool-layout.wide { --room: calc(100svh - 228px); } }
-    @media (max-width: 920px) { .tool-layout.wide { --graph-h: 265px; } }
+    @media (max-width: 920px) { .tool-layout.wide { --graph-h: min(265px, max(210px, var(--room))); } }
     .stage-wrap { padding: 14px; }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
   </style>
@@ -46,7 +44,7 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Half-life</h1>
-      <p>Radioactive decay is random: you can't predict which nucleus will decay next. But with lots of nuclei, the number left halves in the same time, again and again. That time is the <b>half-life</b>.</p>
+      <p>You can’t predict which nucleus will decay next, but the number left halves in the same time, again and again: the <b>half-life</b>.</p>
     </div>
 
     <div class="tool-layout wide">

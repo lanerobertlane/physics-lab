@@ -133,14 +133,14 @@ function draw() {
 function renderControls() {
   const el = $('controls'), bar = $('bar');
   if (state.mode === 'regular') {
-    $('intro').textContent = 'Measure the block’s length, width and height with a ruler, and its mass on a balance. Volume = length × width × height.';
+    $('intro').textContent = 'Measure the block with a ruler to work out its volume (length × width × height), and find its mass on a balance.';
     el.innerHTML = `<h2>Block</h2><div class="field"><label for="solid">Material</label><select class="select" id="solid">${Object.entries(SOLIDS).map(([id, s]) => `<option value="${id}">${s[0]}</option>`).join('')}</select></div>`;
     $('solid').value = state.solid;
     $('solid').addEventListener('change', (e) => { state.solid = e.target.value; });
     bar.innerHTML = '<button class="btn" id="newblock">🎲 A different-sized block</button>';
     $('newblock').addEventListener('click', () => { const r = () => (2 + Math.round(Math.random() * 8) / 2); state.dims = [r() + 1, r(), r() - 0.5]; });
   } else if (state.mode === 'irregular') {
-    $('intro').textContent = 'Fill a eureka can to the spout. Lower the object in: the water it pushes out (displaces) flows into the measuring cylinder. That volume equals the object’s volume. Tap or drag the object to lower it in.';
+    $('intro').textContent = 'Tap or drag the object to lower it into the full eureka can. The volume of water it pushes out equals the object’s volume.';
     el.innerHTML = `<h2>Object</h2><div class="field"><label for="obj">Object</label><select class="select" id="obj">${Object.entries(OBJECTS).map(([id, o]) => `<option value="${id}">${o[0]}</option>`).join('')}</select></div>`;
     $('obj').value = state.object;
     $('obj').addEventListener('change', (e) => { state.object = e.target.value; state.dropped = false; });
@@ -148,7 +148,7 @@ function renderControls() {
     $('drop').addEventListener('click', () => { state.dropped = true; });
     $('out').addEventListener('click', () => { state.dropped = false; });
   } else {
-    $('intro').textContent = 'Put an empty measuring cylinder on the balance and zero it. Pour in some liquid, then read the volume from the cylinder and the mass from the balance.';
+    $('intro').textContent = 'Put an empty measuring cylinder on the balance and zero it. Pour in some liquid, then read the volume and the mass.';
     el.innerHTML = `<h2>Liquid</h2><div class="field"><label for="liq">Liquid</label><select class="select" id="liq">${Object.entries(LIQUIDS).map(([id, l]) => `<option value="${id}">${l[0]}</option>`).join('')}</select></div>
       <div class="num-row"><label for="vol">Volume poured</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: volume poured">−</button><input type="number" id="vol" min="10" max="100" step="any" data-inc="5" value="${state.poured}" inputmode="decimal"><span class="unit">cm³</span><button data-step="1" aria-label="More: volume poured">+</button></div></div>`;
     $('liq').value = state.liquid;

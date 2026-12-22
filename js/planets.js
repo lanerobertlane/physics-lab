@@ -351,7 +351,7 @@ function drawSats() {
 // ---------- Words ----------
 
 const INTRO = {
-  solar: 'Our solar system: one star, the Sun, with eight planets and some dwarf planets orbiting it. Watch how long each one takes to go round.',
+  solar: 'One star, the Sun, with eight planets and some dwarf planets orbiting it. Watch how long each one takes to go round.',
   moons: 'Moons are natural satellites: they orbit planets. Pick a planet to see its biggest moons going round it.',
   sats: 'Artificial satellites are made by people and launched into orbit round the Earth. Different jobs need different orbits.',
 };

@@ -100,7 +100,7 @@ const sgn = (x) => (Math.abs(x) < 0.005 ? '0.00' : (x > 0 ? '+' : '−') + Math.
 const ke = (m, v) => 0.5 * m * v * v;
 
 function render() {
-  $('dir-note').textContent = state.tab === 'safety' ? `The crash itself is shown ${SLOW} times slower than real life.` : state.tab === 'collide' ? 'Velocities to the right are positive. Drag the round handles to change them.' : 'Velocities to the right are positive.';
+  $('dir-note').textContent = state.tab === 'safety' ? `The crash itself is shown ${SLOW} times slower than real life.` : state.tab === 'collide' ? 'Momentum has a direction: to the right is positive. Drag the round handles to change the velocities.' : 'Momentum has a direction: to the right is positive.';
   if (state.tab === 'safety') return renderSafety();
   renderGliders();
 }

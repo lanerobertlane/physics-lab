@@ -192,7 +192,7 @@ function drawHand(c, rect, view, B, I, dt, side) {
 
 // ---------- 1. Field around a wire ----------
 const wireMode = {
-  intro: 'A current in a wire makes a magnetic field around it: circles, with the wire in the middle. The wire goes straight through a card. Drag the compasses, and switch the current off and on.',
+  intro: 'A current in a wire makes a magnetic field around it: circles, with the wire in the middle. Drag the compasses around it.',
   flat: ['From above', 0, Math.PI / 2], start: [0.32, 0.5],
   label: 'A wire passing up through a card, with compasses on the card showing the circular magnetic field around it',
   cam: (view) => V.camera({ ...view, half: [4.85, 3.35], rect: { x: 0, y: 0, w: W, h: H } }),
@@ -281,7 +281,7 @@ function solLines(n, dir, count) {
 const strength = () => solI() * PK.num('s-n') * ($('s-core').checked ? 20 : 1);
 const lineCount = () => 3 + 2 * Math.round(1.8 * Math.log10(Math.max(1, strength() / 2)));
 const solenoidMode = {
-  intro: 'Wind the wire into a coil (a solenoid) and the field gets much stronger. Compare it with a bar magnet, then add an iron core to make an electromagnet.',
+  intro: 'Wind the wire into a coil (a solenoid) and the field gets much stronger. Add an iron core to make an electromagnet.',
   flat: ['From above', 0, Math.PI / 2], start: [0.2, 0.72],
   label: 'A coil of wire lying through a card, with its magnetic field shown on the card',
   cam: (view) => V.camera({ ...view, at: [0, 0.1, 0], half: [6.1, 3.95], rect: { x: 0, y: 0, w: W, h: H } }),
@@ -353,7 +353,7 @@ const solenoidMode = {
 // ---------- 3. The motor effect ----------
 const GAP = 1.35;   // from the middle to each magnet
 const motorMode = {
-  intro: 'A wire carrying a current in a magnetic field feels a force: the motor effect. Your left hand shows which way, and F = B I l gives its size.',
+  intro: 'A wire carrying a current in a magnetic field feels a force. Your left hand shows which way, and F = B I l gives its size.',
   flat: ['From the front', 0, 0], start: [0.42, 0.34],
   label: 'A wire between the poles of two magnets, with a left hand showing the directions of the field, the current and the force',
   split: () => W * (W > 900 ? 0.64 : 0.6),
@@ -445,7 +445,7 @@ function combined(bx, iz, B, I, y) {
 const COIL_R = 1.45, COIL_Z = 1.55, RING_Z = 2.35;   // half the coil's width and depth, and where the commutator starts
 const GAP_ANGLE = 0.14;   // the brushes are over the gaps within this angle of upright
 const dcMode = {
-  intro: 'A coil carrying a current between two magnets. One side is pushed up and the other is pushed down, so it turns. Hold it still, or step through a quarter turn at a time, to see why.',
+  intro: 'One side of the coil is pushed up and the other is pushed down, so it turns. Hold it still, or step it round, to see why.',
   flat: ['From the front', 0, 0], start: [0.34, 0.46],
   label: 'A DC motor: a coil on an axle between two magnets, joined to a battery by brushes and a commutator, with a left hand',
   split: () => (pressed('d-hand') === 'off' ? W : W * (W > 900 ? 0.66 : 0.62)),
@@ -590,7 +590,7 @@ function dcButtons() { $('hold').textContent = S.dc.held ? '▶ Let it turn' : '
 // ---------- 5. Induction ----------
 const IND_X = 2.35, IND_L = 2.3, IND_R = 1.05, MAG = 2.7, TRACE_H = 84;
 const inductionMode = {
-  intro: 'Drag the magnet into and out of the coil. While it’s moving, a potential difference is induced across the coil, and a current flows. This is the generator effect.',
+  intro: 'Drag the magnet into and out of the coil. While it’s moving, a p.d. is induced and a current flows: the generator effect.',
   flat: ['From the front', 0, 0], start: [0.24, 0.26],
   label: 'A bar magnet being moved in and out of a coil that is joined to a meter, with a graph of the induced current',
   cam: (view) => V.camera({ ...view, half: [5.55, 2.85], at: [-0.35, 0.98, 0], rect: { x: 0, y: 0, w: W, h: H - TRACE_H * Z } }),

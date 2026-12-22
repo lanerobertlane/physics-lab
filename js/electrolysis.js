@@ -558,8 +558,8 @@ const WHY = {
     <p>The aluminium sinks to the bottom and is tapped off. More aluminium oxide is added as it’s used up, so a cell runs day and night. The carbon anodes slowly burn away and have to be replaced regularly.</p>`,
 };
 const INTRO = {
-  molten: 'Pass a current through a molten ionic compound. The ions move to the electrodes and are discharged: the metal at the cathode and the non-metal at the anode.',
-  solution: 'The required practical: electrolyse solutions with inert electrodes. Predict what forms at each electrode, switch on, then test the products.',
+  molten: 'Pass a current through a molten ionic compound: the metal forms at the cathode and the non-metal at the anode.',
+  solution: 'The required practical: predict what forms at each electrode, switch on, then test the products.',
   alu: 'How aluminium is extracted from aluminium oxide by electrolysis, using cryolite and carbon anodes.',
 };
 function reset() {

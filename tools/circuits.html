@@ -46,6 +46,8 @@
     .tool-btn canvas { width: 60px; height: 34px; }
     .tool-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
     #board { aspect-ratio: 800 / 560; cursor: crosshair; }
+    /* On a wide screen, no taller than the space left under the toolbar */
+    @media (min-width: 921px) { #board { max-width: max(600px, calc((100vh - 313px) * 800 / 560)); margin: 0 auto; } }
     .hint-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
     .hint-bar .spacer { flex: 1; }
     .warn { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bad-soft); color: var(--bad); font-weight: 700; margin-bottom: 10px; }
@@ -71,7 +73,7 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Circuit builder</h1>
-      <p>Pick a component, then tap the gap between two dots to place it. Drag with the wire tool to draw wires quickly. Tap a component to see its readings or change it.</p>
+      <p>Pick a component, then tap the gap between two dots to place it. Drag with the wire tool to draw wires. Tap a component to change it.</p>
     </div>
 
     <div class="tool-layout">

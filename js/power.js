@@ -137,8 +137,8 @@ function drawGraph(c) {
 // ---------- Words ----------
 
 const INTRO = {
-  same: 'Two motors lift the same load through the same height, so they transfer the same amount of energy. Press Go and time them. The one that does the job in less time has the greater power.',
-  different: 'Now each motor has a different job. The motor that takes longer isn’t always the less powerful one: you need the energy each one transfers every second.',
+  same: 'Two motors lift the same load through the same height. The one that does it in less time has the greater power.',
+  different: 'Now each motor has a different job. To compare them, you need the energy each one transfers every second.',
 };
 function render() {
   const A = job('A'), B = job('B'), done = !state.running && state.t > 0;

@@ -206,8 +206,8 @@ function drawRod(c) {
 // ---------- Words ----------
 
 const INTRO = {
-  string: 'A vibration generator shakes one end of a stretched string. At certain frequencies the string forms still loops: a standing wave. Count the loops and measure the string to find the wavelength, then work out the wave speed.',
-  rod: 'Tap a metal rod and it rings with a high note. Measure the frequency with a phone app, and the length of the rod, then work out the speed of sound in the metal.',
+  string: 'Shake a string until it forms still loops: a standing wave. Measure the wavelength, then work out the wave speed.',
+  rod: 'Tap a metal rod, measure its frequency with a phone app, then work out the speed of sound in the metal.',
 };
 const METHOD = {
   string: `<ol>

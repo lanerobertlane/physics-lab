@@ -59,7 +59,7 @@ function row(p) {
         <h4>${esc(p.t)} <span class="ck-code">${p.c}</span>${tags(p)}</h4>
         <p class="ck-can">I can…</p>
         <ul>${PKCheck.lines(p).map((l) => `<li>${esc(l.text)}${tags({ ...l, po: l.po && !p.po, ht: l.ht && !p.ht })}</li>`).join('')}</ul>
-        <div class="ck-links"><a class="quiz" href="quiz.html?play=point&amp;c=${p.c}">Quiz me on this</a>${tools.map(([pg, name]) => `<a href="${pg}.html?fromquiz=checklist">${esc(name)}</a>`).join('')}</div>
+        <div class="ck-links"><a class="tag quiz" href="quiz.html?play=point&amp;c=${p.c}">Quiz me on this</a>${tools.map(([pg, name]) => `<a class="tag" href="${pg}.html?fromquiz=checklist">${esc(name)}</a>`).join('')}</div>
       </div>
       ${PKCheck.buttons(p.c)}
     </article>`;

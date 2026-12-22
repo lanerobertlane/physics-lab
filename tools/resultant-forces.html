@@ -43,6 +43,7 @@
     .sim-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .sim-bar .stats { margin-left: auto; display: flex; gap: 16px; font-variant-numeric: tabular-nums; font-weight: 650; color: var(--muted); }
     .sim-bar .stats b { color: var(--text); }
+    @media (min-width: 921px) { #arena { max-width: max(560px, calc((100vh - 280px) * 4 / 3)); margin: 0 auto; } }   /* no taller than the screen */
     #arena .handle { cursor: grab; }
     #arena .handle:active { cursor: grabbing; }
     .reveal-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -54,7 +55,7 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Resultant forces</h1>
-      <p>Drag the arrow heads (or use + and −) to put forces on the object. The thick purple arrow is the resultant force. Press <b>Play</b> to see what happens.</p>
+      <p>Drag the arrow heads (or use + and −) to put forces on the object. The thick purple arrow is the resultant. Then press <b>Play</b>.</p>
     </div>
 
     <div class="chip-group" id="rf-tabs" style="margin-bottom:12px" aria-label="Show">

@@ -559,8 +559,8 @@ $('bout').addEventListener('input', () => { bl.pout = PK.num('bout'); blRender()
 // ---------- Tabs ----------
 
 const INTRO = {
-  cylinder: 'Gas particles move randomly and hit the walls of the container. Each collision pushes on the wall, which is what causes the pressure. Drag the piston to change the volume, or change the temperature.',
-  balloon: 'Pump air into a balloon. The particles inside hit the rubber, exerting a force outwards, while the air outside exerts a force inwards. Change the temperature, or the air pressure outside, and watch the balloon.',
+  cylinder: 'Gas particles hitting the walls of the container cause the pressure. Drag the piston to change the volume, or change the temperature.',
+  balloon: 'The air inside pushes out and the air outside pushes in. Pump it up, or change the temperature or the pressure outside.',
 };
 function showTab(t) {
   state.tab = t;

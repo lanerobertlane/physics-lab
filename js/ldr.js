@@ -246,7 +246,7 @@ const TEXT = {
   pond: {
     head: 'Pondweed and light intensity',
     h1: 'Pondweed and light intensity',
-    intro: 'How does light intensity affect the rate of photosynthesis? Move the pondweed closer to the lamp or further away, and count the bubbles of oxygen it gives off in 1 minute. This is a Biology required practical (AQA Biology 4.4.1.2), hidden in the LDR tool.',
+    intro: 'How does light intensity affect the rate of photosynthesis? Count the pondweed’s bubbles. (AQA Biology 4.4.1.2, hidden in the LDR tool.)',
     rec: REC_POND,
     bench: 'A lamp shining along a ruler onto a boiling tube of water with a piece of pondweed in it. Bubbles of oxygen rise from the cut end of its stem. Drag the boiling tube along the ruler to change its distance from the lamp, and tap the lamp to switch it on or off.',
     graph: 'Graph of the number of bubbles the pondweed gives off in 1 minute against its distance from the lamp',

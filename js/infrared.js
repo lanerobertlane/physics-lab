@@ -125,7 +125,7 @@ function stepAbsorb(dt) {
 function renderControls() {
   const el = $('controls');
   if (state.mode === 'emit') {
-    $('intro').textContent = 'A Leslie cube is filled with hot water. Each face has a different surface. Point the infrared detector at each face in turn, from the same distance, and record the reading.';
+    $('intro').textContent = 'Each face of a Leslie cube has a different surface. Point the detector at each one from the same distance, and record the reading.';
     el.innerHTML = `<h2>Leslie cube</h2>
       <div class="btn-row" style="margin-bottom:10px">${SURFACES.map((s, i) => `<button class="btn" data-face="${i}" aria-pressed="${i === state.face}">${s.name}</button>`).join('')}</div>
       <div class="num-row"><label for="water">Water temperature</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: water temperature">−</button><input type="number" id="water" min="40" max="90" step="any" data-inc="5" value="${state.water}" inputmode="decimal"><span class="unit">°C</span><button data-step="1" aria-label="More: water temperature">+</button></div></div>
@@ -136,7 +136,7 @@ function renderControls() {
     $('clear').addEventListener('click', () => { state.rows = []; renderTable(); });
     $('bar').innerHTML = '<span class="note" style="margin:0">Tip: keep the water temperature the same for every face (a fair test).</span>';
   } else {
-    $('intro').textContent = 'Two metal plates face a radiant heater. A drawing pin is stuck to the back of each plate with wax. The plate that absorbs infrared best heats up fastest, so its wax melts and its pin drops first.';
+    $('intro').textContent = 'Two plates face a heater, each with a pin stuck on with wax. The plate that absorbs infrared best drops its pin first.';
     const opts = (sel) => SURFACES.map((s, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${s.name}</option>`).join('');
     el.innerHTML = `<h2>Plates</h2>
       <div class="field"><label for="pl">Left plate</label><select class="select" id="pl">${opts(state.plates[0])}</select></div>

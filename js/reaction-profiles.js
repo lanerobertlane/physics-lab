@@ -322,9 +322,9 @@ const WHY = {
     <p>If more energy is given out than taken in, the answer is negative and the reaction is exothermic. If more is taken in, it’s positive and the reaction is endothermic.</p>`,
 };
 const INTRO = {
-  profile: 'A reaction profile shows the energy of the reactants and products, and the activation energy needed to get the reaction started. Drag it, pick an example, and run the reaction to see what happens to the temperature of the surroundings.',
+  profile: 'See the energy of the reactants and products, and the activation energy. Drag it, or run it to see the surroundings warm or cool.',
   temp: 'The required practical: measure the temperature change in a polystyrene cup as you add one reactant a little at a time.',
-  bonds: 'Higher: work out the overall energy change of a reaction from the energy needed to break the bonds and the energy given out making new ones.',
+  bonds: 'Higher: compare the energy needed to break the bonds with the energy given out making new ones.',
 };
 
 function renderPanel() {

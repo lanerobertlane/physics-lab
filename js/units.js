@@ -357,7 +357,7 @@ const WHY = {
     <p><b>Practise</b> on the Practice questions tab: there’s a new conversion question every time.</p>`,
 };
 const INTRO = {
-  prefixes: 'Prefixes such as kilo and milli make a unit bigger or smaller by powers of ten. Choose a value, then tap a step on the ladder to convert it.',
+  prefixes: 'Prefixes such as kilo and milli change a unit by powers of ten. Choose a value, then tap a step on the ladder to convert it.',
   sform: 'Write very big and very small numbers in standard form, by counting how many places the decimal point moves.',
 };
 function showTab(t) {

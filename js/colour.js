@@ -179,8 +179,8 @@ function drawSurfaces(c) {
 // ---------- Words ----------
 
 const INTRO = {
-  filters: 'White light is a mixture of colours. A prism spreads them out into a spectrum. Put colour filters in the beam and see which colours get through.',
-  objects: 'The colour of an object depends on which colours of light it reflects. Change the colour of the light, or look through a filter, and see how the objects change.',
+  filters: 'White light is a mixture of colours. Put colour filters in the beam and see which colours get through.',
+  objects: 'An object’s colour depends on which colours of light it reflects. Change the light, or look through a filter.',
   surfaces: 'Compare what happens when light hits a smooth surface, a rough one, and materials that let light through.',
 };
 const EXPLAIN = {

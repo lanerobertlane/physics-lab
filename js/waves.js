@@ -411,7 +411,7 @@ function fitCanvas() {
 const intro = document.querySelector('.tool-intro p');
 const INTRO = {
   false: intro.textContent,
-  true: "Watch the red particles: each one only moves back and forth around one place. The wave moves along, carrying energy, but the particles don't travel with it.",
+  true: 'Watch the red particles: each one only moves back and forth around one place, while the wave moves along, carrying energy.',
 };
 
 function setParticles(on) {
