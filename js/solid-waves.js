@@ -124,8 +124,8 @@ function drawString(c) {
   ctx.fillStyle = c.surface2; ctx.strokeStyle = c.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(10, 206, 92, 94, 6); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1;
   ctx.fillStyle = '#10161c'; ctx.fillRect(18, 216, 76, 30);
   tag(c, `${f.toFixed(1)} Hz`, 56, 231, '#8fd9a8', 'center', 16, 800, null);
-  ctx.fillStyle = c.muted; ctx.beginPath(); ctx.arc(40, 272, 10, 0, Math.PI * 2); ctx.fill();
-  tag(c, 'signal', 74, 266, c.text, 'center', 10, 700, null); tag(c, 'generator', 74, 279, c.text, 'center', 10, 700, null);
+  ctx.fillStyle = c.muted; ctx.beginPath(); ctx.arc(28, 264, 8, 0, Math.PI * 2); ctx.fill();
+  tag(c, 'signal', 68, 265, c.text, 'center', 10, 700, null); tag(c, 'generator', 56, 284, c.text, 'center', 10, 700, null);
   // The length of string that vibrates
   dimension(c, sx, PULLEY_X, 140, `L = ${PK.num('len').toFixed(2)} m`);
 }

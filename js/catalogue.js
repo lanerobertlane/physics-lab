@@ -28,6 +28,8 @@ const TOOLS = [
     desc: 'Hang masses on a newtonmeter on the Moon, Mars or Jupiter and plot weight against mass. Find g for a mystery planet from the gradient.' },
   { topic: 'forces', icon: 'resultant', name: 'Resultant forces', href: 'tools/resultant-forces.html', ks3: true, gcse: true, ht: true,
     desc: 'Put forces on an object, find the resultant and watch it accelerate. Includes scale drawings.' },
+  { topic: 'forces', icon: 'freebody', name: 'Free body diagrams', href: 'tools/free-body.html', gcse: true, ht: true,
+    desc: 'See the forces on a car, a lift, a skydiver, a football and a sledge. Drag the arrows and watch the motion change.' },
   { topic: 'forces', icon: 'resultant', name: 'Resolving forces', href: 'tools/resultant-forces.html#t=resolve', gcse: true, ht: true,
     desc: 'Split a force into two components at right angles with a scale drawing: any force, a sledge pulled by a rope, and a box on a slope.' },
   // 4.5.2 Work done
@@ -150,7 +152,9 @@ const TOOLS = [
   // Energy
   // 4.1.1 Energy stores, changes and power
   { topic: 'energy', icon: 'stores', name: 'Energy stores', href: 'tools/energy.html', gcse: true, ks3: true,
-    desc: 'Follow the kinetic and gravitational stores of a bouncing ball, skate ramp or pendulum, with friction on or off.' },
+    desc: 'Follow energy between stores: a ball thrown upwards, a car braking, a kettle boiling, a skate ramp and a pendulum.' },
+  { topic: 'energy', icon: 'launcher', name: 'Elastic energy launcher', href: 'tools/launcher.html', gcse: true,
+    desc: 'Stretch a spring to launch a trolley, measure its speed and height, and see why doubling the extension stores four times the energy.' },
   { topic: 'energy', icon: 'heat', name: 'Specific heat capacity', href: 'tools/shc.html', gcse: true, rp: true,
     desc: 'Heat a 1 kg block, record energy and temperature, and find c from the gradient.' },
   { topic: 'energy', icon: 'stores', name: 'Power: comparing two motors', href: 'tools/power.html', gcse: true, ks3: true,
@@ -172,6 +176,8 @@ const TOOLS = [
     desc: 'Measure mass and volume of regular and irregular objects (a eureka can) and liquids, and calculate density.' },
   { topic: 'particles', icon: 'particles', name: 'States of matter', href: 'tools/states.html', gcse: true, ks3: true,
     desc: 'Heat or cool water and watch the particles. Heating curve, latent heat and internal energy.' },
+  { topic: 'particles', icon: 'latent', name: 'Specific latent heat', href: 'tools/latent-heat.html', gcse: true,
+    desc: 'Heat ice and see the temperature stay the same as it melts and boils. Then measure the specific latent heat of fusion and of vaporisation.' },
   // 4.3.3 Particle model and pressure
   { topic: 'particles', icon: 'particles', name: 'Brownian motion & diffusion', href: 'tools/brownian.html', ks3: true,
     desc: 'Watch a smoke particle jiggle as air particles hit it, and watch a gas and a liquid spread out by diffusion.' },
@@ -190,7 +196,7 @@ const TOOLS = [
   { topic: 'atomic', icon: 'equation', name: 'Nuclear equations', href: 'tools/nuclear.html', gcse: true,
     desc: 'Complete alpha, beta and gamma decay equations for real isotopes, then watch the nucleus decay.' },
   { topic: 'atomic', icon: 'halflife', name: 'Half-life', href: 'tools/half-life.html', gcse: true, ht: true,
-    desc: 'Watch nuclei decay at random and see the half-life graph build as it runs.' },
+    desc: 'Watch nuclei decay at random, or throw dice as a model of decay, and find the half-life from the graph.' },
   { topic: 'atomic', icon: 'radiation', name: 'Contamination, irradiation & background', href: 'tools/background.html', gcse: true,
     desc: 'Learn the difference between contamination and irradiation, and where background radiation comes from.' },
   // 4.4.3 Hazards and uses of radiation
@@ -253,10 +259,13 @@ const TOOLS = [
 
 const TOOL_ICONS = {
   resultant: '<path d="M12 12h8M12 12V4M12 12l6-6"/><path d="M18 3l2 1-1 2M18 10l2 2-2 2M10 6l2-2 2 2"/>',
+  freebody: '<circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V3M12 14.2V21M14.2 12H20.500M9.800 12H5"/><path d="M10 5l2-2 2 2M10 19l2 2 2-2M18.500 10l2 2-2 2"/>',
   pairs: '<path d="M3 12h7M21 12h-7"/><path d="M7 9l3 3-3 3M17 9l-3 3 3 3"/>',
   inertia: '<rect x="11" y="9" width="9" height="8" rx="1"/><path d="M3 11h5M5 15h3M2 20h20"/>',
   graph: '<path d="M4 20V4M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/>',
   car: '<path d="M3 16v-3l2-5h11l3 5h2v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  launcher: '<path d="M2 19h20M21 8v11M21 13l-2-2-2 4-2-4-2 4-2-4"/><rect x="3" y="10" width="7" height="5" rx="1"/><circle cx="5" cy="17" r="1.500"/><circle cx="9" cy="17" r="1.500"/>',
+  latent: '<path d="M4 3h16l-6 8v3h-4v-3z"/><path d="M12 16v2M6 17v5h12v-5"/>',
   spring: '<path d="M12 2v3l-5 2 10 2-10 2 10 2-10 2 5 2v3"/><rect x="9" y="20" width="6" height="2"/>',
   lever: '<path d="M2 10l20 -2"/><path d="M12 9l-3 9h6z"/>',
   circuit: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 3v4M14 4v2" /><circle cx="12" cy="19" r="2.5"/>',

@@ -78,14 +78,15 @@ function render() {
 const canSetPush = () => state.tab === 'push' && !state.running && state.x === 0;
 const pushTip = () => 120 + 60 - 90 - 6 + 20 + state.F * 0.6;   // where the end of the push arrow is, with the box at the start
 
-function person(x, y, push, lifting) {
-  ctx.strokeStyle = PK.cssVar('--text'); ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(x, y - 112, 13, 0, Math.PI * 2); ctx.stroke();
-  const lean = push ? 14 : 0;
-  ctx.beginPath(); ctx.moveTo(x, y - 99); ctx.lineTo(x - lean, y - 50);
-  ctx.moveTo(x - lean, y - 50); ctx.lineTo(x - lean - 18, y); ctx.moveTo(x - lean, y - 50); ctx.lineTo(x - lean + 12, y);
-  if (lifting === null) { ctx.moveTo(x, y - 88); ctx.lineTo(x + 34, y - 72); ctx.moveTo(x, y - 84); ctx.lineTo(x + 34, y - 62); }
-  ctx.stroke();
+const TALL = 142;   // px
+// Leaning into the box, walking along behind it. x: the edge of the box
+function pusher(x, y) {
+  const moved = state.x * 52, legs = state.running ? FIG.POSE.walk((moved / (FIG.STEP * TALL)) * Math.PI).legs : [[-0.38, 0.08], [0.34, 0.5]];
+  FIG.paint(ctx, FIG.person(x - 54, y, TALL, { pose: { lean: 0.36, legs, arms: [{ to: [x - 3, y - 74] }, { to: [x - 3, y - 62] }] } }).shapes);
+}
+// Hauling on the rope, hand over hand
+function hauler(x, y, hands) {
+  FIG.paint(ctx, FIG.person(x, y, TALL, { pose: { lean: -0.14, legs: [[0.32, 0.12], [-0.12, 0.1]], arms: hands.map((to) => ({ to })) } }).shapes);
 }
 function arrow(x0, y0, x1, y1, col, label) {
   const a = Math.atan2(y1 - y0, x1 - x0);
@@ -117,7 +118,7 @@ function draw() {
     ctx.fillStyle = '#fff'; ctx.font = `800 14px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${BOX_M} kg`, bx - bw / 2, floorY - 27);
     // Heat shimmer from friction
     if (hot > 0.05) { ctx.strokeStyle = `rgba(239, 83, 80, ${hot})`; ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { const x = bx - bw + 15 + i * 22, t = performance.now() / 300 + i; ctx.beginPath(); ctx.moveTo(x, floorY - 2); ctx.quadraticCurveTo(x + Math.sin(t) * 6, floorY - 10, x, floorY - 18); ctx.stroke(); } }
-    person(bx - bw - 40, floorY, true, null);
+    pusher(bx - bw, floorY);
     // Forces
     const f = friction();
     arrow(bx - bw - 6, floorY - 50, bx - bw - 6 + 20 + state.F * 0.6, floorY - 50, '#1e63c6', '');
@@ -140,11 +141,12 @@ function draw() {
     ctx.fillStyle = '#90a4ae'; ctx.fillRect(390, 20, 220, 10);
     ctx.strokeStyle = '#607d8b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(560, 40, 14, 0, Math.PI * 2); ctx.stroke();
     const top = groundY - 60 - h;
-    ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(574, 40); ctx.lineTo(574, top); ctx.moveTo(546, 40); ctx.lineTo(470, groundY - 90); ctx.stroke();
+    ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(574, 40); ctx.lineTo(574, top); ctx.moveTo(546, 40); ctx.lineTo(462, groundY - 74); ctx.quadraticCurveTo(452, groundY - 30, 472, groundY - 4); ctx.stroke();
+    const grip = (k) => { const s = (h * 0.6 + k * 30) % 60, y = groundY - 118 + s * 0.75; return [462 + (groundY - 74 - y) * (84 / 206), y]; };   // each hand slides down the rope, then reaches up again
     const side = 30 + Math.sqrt(state.m) * 5;
     ctx.fillStyle = '#78909c'; ctx.fillRect(574 - side / 2, top, side, 60);
     ctx.fillStyle = '#fff'; ctx.font = `800 13px ${font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${state.m} kg`, 574, top + 30);
-    person(450, groundY, false, true);
+    hauler(430, groundY, [grip(0), grip(1)]);
     // Height scale
     ctx.strokeStyle = PK.cssVar('--muted'); ctx.fillStyle = PK.cssVar('--muted'); ctx.lineWidth = 1; ctx.font = `600 13px ${font()}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (let m = 0; m <= 10; m++) { const y = groundY - m * scale; ctx.beginPath(); ctx.moveTo(670, y); ctx.lineTo(680, y); ctx.stroke(); ctx.fillText(`${m} m`, 664, y); }

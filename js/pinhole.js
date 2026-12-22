@@ -129,7 +129,7 @@ function drawEye(c) {
     src = () => [bxp, AX - 50];
   } else {
     ctx.fillStyle = '#6d4c41'; ctx.fillRect(36, AX - 6, 6, 24); ctx.fillStyle = '#43a047'; ctx.beginPath(); ctx.arc(39, AX - 16, 14, 0, Math.PI * 2); ctx.fill();
-    tag(c, 'tree, far away', 40, AX + 34, c.text, 'center', 13);
+    tag(c, 'tree, far away', 10, AX + 34, c.text, 'left', 13);
     src = (hy) => [70, hy - 0.08 * (LENS - 70)];
   }
   // Each ray goes through the pupil, is focused by the cornea and lens, and goes on to the retina
@@ -148,7 +148,7 @@ function drawEye(c) {
   tag(c, 'retina', EC + 92, AX - 104, '#e57373', 'center', 12);
   tag(c, 'optic nerve', 730, AX + 32, c.text, 'center', 12);
   // What lands on the retina
-  const bx = 640, by = 300, bw = 150, bh = 100;
+  const bx = 640, by = 292, bw = 150, bh = 100;
   ctx.fillStyle = '#1b1d20'; ctx.fillRect(bx, by, bw, bh); ctx.strokeStyle = c.border; ctx.strokeRect(bx, by, bw, bh);
   tag(c, 'The image on the retina', bx + bw / 2, by - 12, c.text, 'center', 12, 800);
   ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();

@@ -405,17 +405,9 @@ function applianceTop(working) {   // what makes each appliance look like itself
   }
 }
 function person(shock) {
-  const x = 748, skin = '#c98d62', top = shock ? '#7a4a4a' : '#4c6fa8';
+  const x = 750;
   if (shock) glow(sc, x, 250, 120, '255, 80, 60', 0.45);
-  sc.lineCap = 'round'; sc.lineJoin = 'round';
-  sc.strokeStyle = '#39424f'; sc.lineWidth = 17; trail(sc, [[x - 8, 300], [x - 10, YG - 8]]); sc.stroke(); trail(sc, [[x + 9, 300], [x + 11, YG - 8]]); sc.stroke();
-  box(sc, x - 20, 184, 40, 122, 14, top);
-  sc.fillStyle = skin; sc.beginPath(); sc.arc(x, 160, 20, 0, Math.PI * 2); sc.fill();
-  sc.fillStyle = '#4a3524'; sc.beginPath(); sc.arc(x, 156, 20, Math.PI, 0); sc.fill();
-  const arm = state.touch ? [[x - 14, 200], [CX1 + 5, 206]] : [[x - 16, 202], [x - 24, 278]];
-  sc.strokeStyle = top; sc.lineWidth = 14; trail(sc, arm); sc.stroke();
-  sc.fillStyle = skin; sc.beginPath(); sc.arc(arm[1][0], arm[1][1], 8.5, 0, Math.PI * 2); sc.fill();
-  sc.strokeStyle = top; sc.lineWidth = 14; trail(sc, [[x + 16, 202], [x + 24, 278]]); sc.stroke();
+  FIG.paint(sc, FIG.person(x, YG, 286, { face: -1, look: shock ? { top: '#8a4a4a' } : {}, pose: { ...FIG.POSE.stand, arms: [state.touch ? { to: [CX1 + 5, 206] } : [-0.06, 0.25], [0.1, 0.25]] } }).shapes);
 }
 function drawSafe() {
   sc.setTransform(safeCv.width / W, 0, 0, safeCv.width / W, 0, 0);

@@ -118,23 +118,14 @@ function drawScene() {
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.ellipse(X, top + ch, cw * 0.33, ch, 0, Math.PI, 0); ctx.fill();
     ctx.strokeStyle = '#333'; ctx.lineWidth = 1;
-    for (const sx of [-1, -0.5, 0.5, 1]) { ctx.beginPath(); ctx.moveTo(X + sx * cw, top + ch); ctx.lineTo(X, CY - 12); ctx.stroke(); }
+    for (const sx of [-1, -0.5, 0.5, 1]) { ctx.beginPath(); ctx.moveTo(X + sx * cw, top + ch); ctx.lineTo(X, CY - 26); ctx.stroke(); }
   }
-  ctx.fillStyle = '#263238'; ctx.strokeStyle = '#263238'; ctx.lineCap = 'round';
-  if (state.body === 'dive' && f === 0) {
-    // Head-down dive: streamlined
-    ctx.beginPath(); ctx.arc(X, CY + 34, 11, 0, Math.PI * 2); ctx.fill();
-    ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(X, CY + 22); ctx.lineTo(X, CY - 20); ctx.stroke();
-    ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(X - 4, CY - 20); ctx.lineTo(X - 8, CY - 52); ctx.moveTo(X + 4, CY - 20); ctx.lineTo(X + 8, CY - 52); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(X - 6, CY + 16); ctx.lineTo(X - 6, CY + 44); ctx.moveTo(X + 6, CY + 16); ctx.lineTo(X + 6, CY + 44); ctx.stroke();
-  } else {
-    // Spread out (belly to the ground), or hanging under the canopy
-    ctx.beginPath(); ctx.arc(X, CY - 22, 11, 0, Math.PI * 2); ctx.fill();
-    ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(X, CY - 10); ctx.lineTo(X, CY + 22); ctx.stroke();
-    ctx.lineWidth = 6;
-    if (f > 0.3) { ctx.beginPath(); ctx.moveTo(X - 5, CY - 6); ctx.lineTo(X - 14, CY - 30); ctx.moveTo(X + 5, CY - 6); ctx.lineTo(X + 14, CY - 30); ctx.moveTo(X - 4, CY + 22); ctx.lineTo(X - 8, CY + 50); ctx.moveTo(X + 4, CY + 22); ctx.lineTo(X + 8, CY + 50); ctx.stroke(); }
-    else { ctx.beginPath(); ctx.moveTo(X - 5, CY - 4); ctx.lineTo(X - 36, CY - 20); ctx.moveTo(X + 5, CY - 4); ctx.lineTo(X + 36, CY - 20); ctx.moveTo(X - 4, CY + 22); ctx.lineTo(X - 30, CY + 40); ctx.moveTo(X + 4, CY + 22); ctx.lineTo(X + 30, CY + 40); ctx.stroke(); }
-  }
+  // Falling flat or head first, then hanging from the parachute, then standing on the ground
+  const down = sim.phase === 'landed', TALL = 130;
+  if (down) FIG.paint(ctx, FIG.person(X, CY + 60, TALL).shapes);
+  else if (f > 0.3) FIG.paint(ctx, FIG.person(X, CY, TALL, { pose: FIG.POSE.hang }).shapes);
+  else if (state.body === 'dive') FIG.paint(ctx, FIG.person(X, CY, TALL, { pose: FIG.POSE.dive }).shapes);
+  else FIG.paint(ctx, FIG.person(X - 10, CY + 12, TALL, { pose: FIG.POSE.skydive }).shapes);
 
   // Force arrows (length in proportion to the force; very large forces are capped)
   const scale = 110 / weight();

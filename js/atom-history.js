@@ -44,7 +44,8 @@ function electron(x, y, r = 8) {
 
 function label(text, x, y, c) {
   ctx.fillStyle = c.muted; ctx.font = `700 14px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, x, y);
+  const lines = text.split('\n');
+  lines.forEach((l, i) => ctx.fillText(l, x, y + (i - (lines.length - 1) / 2) * 20));
 }
 
 function drawModel(id, c) {
@@ -78,7 +79,7 @@ function drawModel(id, c) {
       [[2, 80], [8, 135], [2, 190]].forEach(([n, r], s) => {
         for (let i = 0; i < n; i++) { const a = t * (0.5 - s * 0.12) + (i / n) * Math.PI * 2; electron(CX + Math.cos(a) * r, CY + Math.sin(a) * r, 7); }
       });
-      label(id === 'bohr' ? 'electrons at fixed distances (energy levels)' : 'protons (red) and neutrons (grey) in the nucleus', CX + 205, CY - 150, c);
+      label(id === 'bohr' ? 'electrons at\nfixed distances\n(energy levels)' : 'protons (red)\nand neutrons (grey)\nin the nucleus', CX + 215, CY - 150, c);
     } else {
       // Rutherford: electrons somewhere in the mostly empty space around the nucleus
       for (let i = 0; i < 6; i++) { const a = t * 0.4 + i * 1.05, r = 120 + 40 * Math.sin(i * 2.1); electron(CX + Math.cos(a) * r, CY + Math.sin(a) * r, 7); }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Energy stores · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
   <!-- About this page, for search engines and school web filters -->
-  <meta name="description" content="Kinetic and gravitational stores for a bouncing ball, skate ramp or pendulum, with friction on or off.">
+  <meta name="description" content="Follow energy between stores for a ball thrown upwards, a car braking, a kettle boiling, a bouncing ball, a skate ramp and a pendulum.">
   <meta name="rating" content="general">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Robert Lane">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mr Lane’s Physics Lab">
   <meta property="og:title" content="Energy stores">
-  <meta property="og:description" content="Kinetic and gravitational stores for a bouncing ball, skate ramp or pendulum, with friction on or off.">
+  <meta property="og:description" content="Follow energy between stores for a ball thrown upwards, a car braking, a kettle boiling, a bouncing ball, a skate ramp and a pendulum.">
   <meta property="og:url" content="https://lanerobertlane.space/tools/energy.html">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Energy stores", "description": "Kinetic and gravitational stores for a bouncing ball, skate ramp or pendulum, with friction on or off.", "url": "https://lanerobertlane.space/tools/energy.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Energy stores", "description": "Follow energy between stores for a ball thrown upwards, a car braking, a kettle boiling, a bouncing ball, a skate ramp and a pendulum.", "url": "https://lanerobertlane.space/tools/energy.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
   <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Physics Lab">
@@ -52,7 +52,7 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Energy stores</h1>
-      <p>Watch energy move between the kinetic, gravitational potential and thermal stores. The total always stays the same.</p>
+      <p>Watch energy move from one store to another when something changes. Energy is never created or destroyed.</p>
     </div>
 
     <div class="scene-picker btn-row" id="scenes" style="margin-bottom:12px"></div>
@@ -65,8 +65,9 @@
             <button class="btn primary" id="play">▶ Play</button>
             <button class="btn" id="reset">↺ Reset</button>
             <div class="chip-group" id="speed" aria-label="Speed"><button class="chip" data-v="1" aria-pressed="true">Normal</button><button class="chip" data-v="0.5" aria-pressed="false">Slow</button><button class="chip" data-v="0.2" aria-pressed="false">Very slow</button></div>
+            <div class="chip-group" id="car-mode" data-for="car" aria-label="What the car does" hidden><button class="chip" data-v="up" aria-pressed="false">Speeding up</button><button class="chip" data-v="brake" aria-pressed="true">Braking</button><button class="chip" data-v="crash" aria-pressed="false">Hitting a wall</button></div>
             <span class="spacer"></span>
-            <label class="toggle"><input type="checkbox" id="friction"> Friction &amp; air resistance</label>
+            <label class="toggle" data-for="ball ramp pendulum throw car-up kettle"><input type="checkbox" id="friction"> <span id="friction-word">Friction &amp; air resistance</span></label>
           </div>
         </div>
 
@@ -91,16 +92,27 @@
 
         <div class="panel">
           <h2>Settings</h2>
-          <div class="num-row"><label for="mass">Mass</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: mass">−</button><input type="number" id="mass" min="0.5" max="5" step="any" data-inc="0.5" value="2" inputmode="decimal"><span class="unit">kg</span><button data-step="1" aria-label="More: mass">+</button></div></div>
-          <div class="num-row"><label for="height">Starting height</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: starting height">−</button><input type="number" id="height" min="1" max="10" step="any" data-inc="0.5" value="5" inputmode="decimal"><span class="unit">m</span><button data-step="1" aria-label="More: starting height">+</button></div></div>
+          <div class="num-row" data-for="ball ramp pendulum throw"><label for="mass">Mass</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: mass">−</button><input type="number" id="mass" min="0.5" max="5" step="any" data-inc="0.5" value="2" inputmode="decimal"><span class="unit">kg</span><button data-step="1" aria-label="More: mass">+</button></div></div>
+          <div class="num-row" data-for="ball ramp pendulum"><label for="height">Starting height</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: starting height">−</button><input type="number" id="height" min="1" max="10" step="any" data-inc="0.5" value="5" inputmode="decimal"><span class="unit">m</span><button data-step="1" aria-label="More: starting height">+</button></div></div>
+          <div class="num-row" data-for="throw" hidden><label for="up">Speed when thrown</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: speed when thrown">−</button><input type="number" id="up" min="2" max="9" step="any" data-inc="1" value="8" inputmode="decimal"><span class="unit">m/s</span><button data-step="1" aria-label="More: speed when thrown">+</button></div></div>
+          <div class="num-row" data-for="car" hidden><label for="car-mass">Mass of the car</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: mass of the car">−</button><input type="number" id="car-mass" min="800" max="2000" step="any" data-inc="100" value="1200" inputmode="decimal"><span class="unit">kg</span><button data-step="1" aria-label="More: mass of the car">+</button></div></div>
+          <div class="num-row" data-for="car" hidden><label for="car-speed"><span id="car-speed-word">Speed</span></label><div class="stepper" data-num><button data-step="-1" aria-label="Less: speed">−</button><input type="number" id="car-speed" min="5" max="30" step="any" data-inc="1" value="20" inputmode="decimal"><span class="unit">m/s</span><button data-step="1" aria-label="More: speed">+</button></div></div>
+          <div class="num-row" data-for="car-up car-brake" hidden><label for="car-force"><span id="car-force-word">Braking force</span></label><div class="stepper" data-num><button data-step="-1" aria-label="Less: force">−</button><input type="number" id="car-force" min="2000" max="10000" step="any" data-inc="500" value="6000" inputmode="decimal"><span class="unit">N</span><button data-step="1" aria-label="More: force">+</button></div></div>
+          <div class="num-row" data-for="kettle" hidden><label for="water">Mass of water</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: mass of water">−</button><input type="number" id="water" min="0.5" max="1.7" step="any" data-inc="0.1" value="1" inputmode="decimal"><span class="unit">kg</span><button data-step="1" aria-label="More: mass of water">+</button></div></div>
+          <div class="num-row" data-for="kettle" hidden><label for="power">Power of the kettle</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: power of the kettle">−</button><input type="number" id="power" min="1000" max="3000" step="any" data-inc="100" value="2400" inputmode="decimal"><span class="unit">W</span><button data-step="1" aria-label="More: power of the kettle">+</button></div></div>
           <label class="toggle"><input type="checkbox" id="show-graph" checked> Show energy–time graph</label>
-          <p class="note">Gravitational field strength g = 9.8 N/kg.</p>
+          <p class="note" data-for="ball ramp pendulum throw">Gravitational field strength g = 9.8 N/kg.</p>
+          <p class="note" data-for="car-up" hidden>The fuel bar only shows the energy the driving force uses. A real engine also wastes a lot of the fuel’s energy by heating the surroundings.</p>
+          <p class="note" data-for="car-brake" hidden>The braking force stays the same all the way to the stop.</p>
+          <p class="note" data-for="car-crash" hidden>The front of the car crumples by 0.6 m.</p>
+          <p class="note" data-for="kettle" hidden>Specific heat capacity of water: 4200 J/kg °C. The kettle runs 20 times faster than real life.</p>
         </div>
       </aside>
     </div>
   </main>
 
   <script src="../js/common.js"></script>
+  <script src="../js/figures.js"></script>
   <script src="../js/energy.js"></script>
   <script src="../js/equations-data.js"></script>
   <script src="../js/practice-core.js"></script>

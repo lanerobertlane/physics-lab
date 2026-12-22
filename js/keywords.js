@@ -84,13 +84,14 @@ function renderList() {
 
 // ---------- Flashcards ----------
 const fc = { order: [], i: 0, flipped: false };
-function newDeck(shuffle) {
+// The cards are always shuffled, so each visit starts on a random one
+function newDeck() {
   fc.order = WORDS.filter(inTopic).map((w) => WORDS.indexOf(w));
-  if (shuffle) for (let j = fc.order.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [fc.order[j], fc.order[k]] = [fc.order[k], fc.order[j]]; }
+  for (let j = fc.order.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [fc.order[j], fc.order[k]] = [fc.order[k], fc.order[j]]; }
   fc.i = 0; fc.flipped = false;
 }
 function renderCard() {
-  if (!fc.order.length) newDeck(false);
+  if (!fc.order.length) newDeck();
   if (!fc.order.length) {
     $('fc-front').innerHTML = '<span class="fc-def">No key words for this topic at this level.</span>';
     $('fc-back').innerHTML = '';
@@ -125,7 +126,7 @@ const INTRO = {
   list: 'The key words for KS3 and AQA GCSE Physics, with what they mean. Choose a topic, or search for a word.',
 };
 const INFO = {
-  cards: '<p>Say the meaning out loud, or write it down, then tap the card to turn it over and check.</p><p>Choose <b>Meaning first</b> to see the meaning and name the key word instead. <b>Shuffle</b> mixes up the cards.</p><p class="note">On a keyboard: Space turns the card over, and the arrow keys go back and forward.</p>',
+  cards: '<p>Say the meaning out loud, or write it down, then tap the card to turn it over and check.</p><p>Choose <b>Meaning first</b> to see the meaning and name the key word instead. The cards are in a random order each time, and <b>Shuffle</b> mixes them up again.</p><p class="note">On a keyboard: Space turns the card over, and the arrow keys go back and forward.</p>',
   list: '<p>The meanings use the AQA specification’s wording where it gives one. <b>KS3</b> shows the words you meet in Years 7 to 9. <b>GCSE</b> shows all of them: the KS3 words as well as the ones for AQA GCSE Physics and Combined Science.</p><p>Search finds words in the meanings too: try <b>energy</b> or <b>current</b>.</p>',
 };
 
@@ -141,7 +142,7 @@ function showTab(t) {
 }
 document.querySelectorAll('#tabs .chip').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.t)));
 $('kwtopic').innerHTML = `<option value="all">All topics</option>${Object.keys(SECTIONS).map((id) => `<option value="${id}">${esc(nameOf(id))}</option>`).join('')}`;
-$('kwtopic').addEventListener('change', () => { newDeck(false); if (state.tab === 'list') renderList(); else renderCard(); });
+$('kwtopic').addEventListener('change', () => { newDeck(); if (state.tab === 'list') renderList(); else renderCard(); });
 // The level is remembered on this device
 const savedLevel = PK.store.get('keywords.level', 'gcse') === 'ks3' ? 'ks3' : 'gcse';
 document.querySelectorAll('#kwlevel .chip').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === savedLevel)));
@@ -149,7 +150,7 @@ for (const id of ['kwlevel', 'front']) {
   document.querySelectorAll(`#${id} .chip`).forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll(`#${id} .chip`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     if (id === 'kwlevel') PK.store.set('keywords.level', b.dataset.v);
-    if (id !== 'front') newDeck(false);
+    if (id !== 'front') newDeck();
     fc.flipped = false;
     if (state.tab === 'list') renderList(); else renderCard();
   }));
@@ -159,7 +160,7 @@ $('fc-card').addEventListener('click', flip);
 $('fc-turn').addEventListener('click', flip);
 $('fc-prev').addEventListener('click', () => move(-1));
 $('fc-next').addEventListener('click', () => move(1));
-$('fc-shuffle').addEventListener('click', () => { newDeck(true); renderCard(); PK.toast('Cards shuffled'); });
+$('fc-shuffle').addEventListener('click', () => { newDeck(); renderCard(); PK.toast('Cards shuffled'); });
 document.addEventListener('keydown', (e) => {
   if (state.tab !== 'cards' || e.target.closest('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === ' ' || e.key === 'Enter') { if (e.target.closest('button') && e.target.id !== 'fc-card') return; e.preventDefault(); flip(); }
@@ -167,11 +168,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
 });
 
-// Which card you're on goes in a shared link (the level, topic, search and "show first" go in by themselves)
-PK.shareState = {
-  get: () => ({ i: fc.i }),
-  set: (o) => { newDeck(false); if (Number.isInteger(o.i) && o.i >= 0 && o.i < fc.order.length) fc.i = o.i; if (state.tab === 'list') renderList(); else renderCard(); },
-};
-
-newDeck(false);
+// A shared link keeps the level, the topic and which side is first, but not the card, so opening a link or
+// refreshing the page also starts on a random one.
+newDeck();
 showTab(PK.initialHash === '#list' ? 'list' : 'cards');

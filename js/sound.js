@@ -248,7 +248,7 @@ function drawRange() {
   HEARING.forEach(([icon, name, lo, hi], i) => {
     const y = R_T + rowH * (i + 0.5), human = name === 'Humans';
     rc.fillStyle = text; rc.font = `${human ? 800 : 600} 16px ${font()}`; rc.textAlign = 'left'; rc.textBaseline = 'middle';
-    rc.fillText(`${icon} ${name}`, 4, y);
+    if (human) { FIG.face(rc, 14, y, 9); rc.fillText(name, 4 + rc.measureText('🐘 ').width, y); } else rc.fillText(`${icon} ${name}`, 4, y);
     rc.fillStyle = human ? accent : PK.cssVar('--art'); rc.globalAlpha = human ? 1 : 0.65;
     rc.fillRect(fx(lo), y - 9, fx(hi) - fx(lo), 18);
     rc.globalAlpha = 1;

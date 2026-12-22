@@ -79,8 +79,9 @@ function drawFilters(c) {
   }
   label(c, 'screen', 707, 108, '#b0bec5', 'center', 12, 700);
   // Wavelengths along the screen
-  for (const [nm, name, col] of [[696, 'red  700 nm', '#ef5350'], [610, 'orange', '#ffa726'], [580, 'yellow', '#ffee58'], [530, 'green', '#66bb6a'], [470, 'blue', '#42a5f5'], [432, 'indigo', '#9fa8da'], [404, 'violet  400 nm', '#ce93d8']]) {
+  for (const [nm, name, col] of [[696, 'red', '#ef5350'], [610, 'orange', '#ffa726'], [580, 'yellow', '#ffee58'], [530, 'green', '#66bb6a'], [470, 'blue', '#42a5f5'], [432, 'indigo', '#9fa8da'], [404, 'violet', '#ce93d8']]) {
     label(c, name, 722, sy(nm), col, 'left', 12, 800);
+    if (nm > 690 || nm < 410) label(c, nm > 690 ? '700 nm' : '400 nm', 722, sy(nm) + 17, col, 'left', 12, 700);
   }
   if (!any) label(c, 'No light gets through: the screen is dark', 560, 380, '#ffcc80', 'center', 14);
 }
@@ -105,20 +106,20 @@ function drawObjects(c) {
   });
   label(c, 'Colour in white light:', 140, 96, '#90a4ae', 'left', 11, 700);
   // A strawberry: red with green leaves
-  const sx = 250, sy = 320;
+  const sx = 250, sy = 312;
   ctx.fillStyle = SHOW[seen(R)]; ctx.beginPath(); ctx.moveTo(sx - 38, sy - 20); ctx.quadraticCurveTo(sx, sy - 40, sx + 38, sy - 20); ctx.quadraticCurveTo(sx + 30, sy + 40, sx, sy + 60); ctx.quadraticCurveTo(sx - 30, sy + 40, sx - 38, sy - 20); ctx.fill();
   ctx.fillStyle = SHOW[seen(G)]; for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.ellipse(sx + k * 14, sy - 28, 10, 5, k * 0.4, 0, Math.PI * 2); ctx.fill(); }
   ctx.strokeStyle = '#455a64'; ctx.lineWidth = 1;
-  label(c, 'strawberry', sx, 396, '#cfd8dc', 'center', 12, 800);
-  label(c, `body looks ${NAME[seen(R)]}, leaves look ${NAME[seen(G)]}`, sx, 412, '#90a4ae', 'center', 11, 700);
+  label(c, 'strawberry', sx, 387, '#cfd8dc', 'center', 12, 800);
+  label(c, `body looks ${NAME[seen(R)]}, leaves look ${NAME[seen(G)]}`, sx, 405, '#90a4ae', 'center', 11, 700);
   // A flag: white with a red cross and blue corners
-  const fx = 470, fy = 280, fw = 180, fh = 100;
+  const fx = 470, fy = 272, fw = 180, fh = 100;
   ctx.fillStyle = SHOW[seen(B)]; ctx.fillRect(fx, fy, fw, fh);
   ctx.fillStyle = SHOW[seen(ALL)]; ctx.fillRect(fx + fw / 2 - 22, fy, 44, fh); ctx.fillRect(fx, fy + fh / 2 - 22, fw, 44);
   ctx.fillStyle = SHOW[seen(R)]; ctx.fillRect(fx + fw / 2 - 12, fy, 24, fh); ctx.fillRect(fx, fy + fh / 2 - 12, fw, 24);
   ctx.strokeStyle = '#455a64'; ctx.lineWidth = 2; ctx.strokeRect(fx, fy, fw, fh); ctx.lineWidth = 1;
-  label(c, 'flag: red, white and blue', fx + fw / 2, 396, '#cfd8dc', 'center', 12, 800);
-  label(c, `looks ${NAME[seen(R)]}, ${NAME[seen(ALL)]} and ${NAME[seen(B)]}`, fx + fw / 2, 412, '#90a4ae', 'center', 11, 700);
+  label(c, 'flag: red, white and blue', fx + fw / 2, 387, '#cfd8dc', 'center', 12, 800);
+  label(c, `looks ${NAME[seen(R)]}, ${NAME[seen(ALL)]} and ${NAME[seen(B)]}`, fx + fw / 2, 405, '#90a4ae', 'center', 11, 700);
   const ef = $('eyef').value;
   if (ef !== 'none') label(c, `seen through a ${ef} filter`, 790, 20, SHOW[SETS[ef]], 'right', 13, 800);
 }

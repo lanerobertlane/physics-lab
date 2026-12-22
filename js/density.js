@@ -122,9 +122,8 @@ function draw() {
     cylinder(400, 50, state.poured, 100, L[2], c);
     balance(400, (state.tared ? 0 : CYL_MASS) + m.m, c);
     ctx.fillStyle = c.muted; ctx.font = `600 13px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText(state.tared ? 'Balance zeroed with the empty cylinder on it,' : 'Balance not zeroed: the reading includes', 520, 120);
-    ctx.fillText(state.tared ? 'so it shows the mass of liquid only.' : `the cylinder (${CYL_MASS} g). Subtract it, or press Zero.`, 520, 140);
-    ctx.fillText('Read the volume at the bottom of the meniscus.', 520, 170);
+    const note = state.tared ? ['Balance zeroed with the empty', 'cylinder on it, so it shows', 'the mass of liquid only.'] : ['Balance not zeroed: the reading', `includes the cylinder (${CYL_MASS} g).`, 'Subtract it, or press Zero.'];
+    [...note, '', 'Read the volume at the', 'bottom of the meniscus.'].forEach((l, i) => ctx.fillText(l, 520, 104 + i * 19));
   }
 }
 

@@ -286,8 +286,10 @@ function gaugeDraw() {
 // ---------- Medical tracer ----------
 
 let image = [];
-const KIDNEYS = [[330, 252], [410, 256]];
-function inBody(x, y) { return (x > 150 && x < 600 && y > 210 && y < 300) || Math.hypot(x - 110, y - 255) < 36; }
+// Someone lying on their back. The kidneys are inside the lower part of the body.
+const PATIENT = FIG.person(400, 262, 520, { look: { top: '#a8d0dc', legs: '#a8d0dc', shoes: '#d99a6c' }, pose: { hip: 0, lean: -Math.PI / 2, head: -Math.PI / 2, legs: [[Math.PI / 2, 0, 1.4], [Math.PI / 2 - 0.02, 0, 1.4]], arms: [[Math.PI / 2 - 0.2, 0.12], [Math.PI / 2, 0]] } });
+const KIDNEYS = [[312, 246], [364, 248]];
+function inBody(x, y) { return (x > 230 && x < 630 && y > 224 && y < 300) || Math.hypot(x - PATIENT.at.head[0], y - PATIENT.at.head[1]) < 38; }
 function tracerStep(dt) {
   if (!state.running) return;
   const type = SOURCES[state.src].type;
@@ -301,27 +303,26 @@ function tracerStep(dt) {
     parts[parts.length - 1].ox = x; parts[parts.length - 1].oy = y;
   });
   moveParts(dt, (p) => {
-    if (p.type === 'gamma' && p.y <= 130 && p.x > 250 && p.x < 490 && !p.hit) { p.hit = true; p.dead = true; if (Math.abs(p.vx) < Math.abs(p.vy) * 0.8) image.push([p.ox, p.oy]); }
+    if (p.type === 'gamma' && p.y <= 130 && p.x > 218 && p.x < 458 && !p.hit) { p.hit = true; p.dead = true; if (Math.abs(p.vx) < Math.abs(p.vy) * 0.8) image.push([p.ox, p.oy]); }
   });
   for (const p of parts) if (p.d + 6 > p.max && p.type !== 'gamma' && inBody(p.x, p.y) && Math.random() < 0.3) extras.push({ x: p.x, y: p.y });
   if (extras.length > 400) extras.splice(0, extras.length - 400);
 }
 function tracerDraw() {
   // Patient lying on a bed
-  ctx.fillStyle = '#90a4ae'; ctx.fillRect(60, 300, 560, 12);
-  ctx.fillStyle = '#f2c9a0'; ctx.beginPath(); ctx.roundRect(150, 210, 450, 90, 30); ctx.fill();
-  ctx.beginPath(); ctx.arc(110, 255, 36, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#90a4ae'; ctx.fillRect(110, 303, 560, 12); ctx.fillStyle = '#eceff1'; ctx.beginPath(); ctx.roundRect(118, 288, 80, 15, 6); ctx.fill();
+  FIG.paint(ctx, PATIENT.shapes);
   for (const [kx, ky] of KIDNEYS) { ctx.fillStyle = '#a1443a'; ctx.beginPath(); ctx.ellipse(kx, ky, 18, 9, 0, 0, Math.PI * 2); ctx.fill(); }
-  text('kidneys', 370, 284, { s: 13 });
+  text('kidneys', 338, 271, { s: 13, col: '#263238' });
   for (const e of extras) { ctx.fillStyle = 'rgba(229, 57, 53, .35)'; ctx.beginPath(); ctx.arc(e.x, e.y, 3, 0, Math.PI * 2); ctx.fill(); }
   // Gamma camera
-  ctx.fillStyle = '#546e7a'; ctx.fillRect(250, 100, 240, 30); text('gamma camera', 370, 115, { s: 13, col: '#fff' });
-  ctx.strokeStyle = '#546e7a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(370, 100); ctx.lineTo(370, 60); ctx.lineTo(615, 60); ctx.stroke();
+  ctx.fillStyle = '#546e7a'; ctx.fillRect(218, 100, 240, 30); text('gamma camera', 338, 115, { s: 13, col: '#fff' });
+  ctx.strokeStyle = '#546e7a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(338, 100); ctx.lineTo(338, 60); ctx.lineTo(615, 60); ctx.stroke();
   parts.forEach(drawParticle);
   // Image from the camera
   ctx.fillStyle = '#000'; ctx.fillRect(620, 40, 165, 140);
   text('Camera image', 702, 30, { s: 13, w: 800 });
-  for (const [x, y] of image) { ctx.fillStyle = 'rgba(120, 255, 160, .5)'; ctx.fillRect(620 + ((x - 290) / 160) * 165 - 2, 40 + ((y - 230) / 50) * 140 - 2, 4, 4); }
+  for (const [x, y] of image) { ctx.fillStyle = 'rgba(120, 255, 160, .5)'; ctx.fillRect(620 + ((x - 258) / 160) * 165 - 2, 40 + ((y - 230) / 50) * 140 - 2, 4, 4); }
   if (!image.length) text(state.t > 0 ? 'nothing detected' : '', 702, 110, { s: 13, col: '#bbb' });
   // Clock and activity
   const a = activity();
@@ -359,7 +360,7 @@ function therapyDraw() {
   ctx.strokeStyle = '#c99a6e'; ctx.lineWidth = 2; ctx.stroke();
   text('Cross-section through the patient', 20, 20, { s: 13, w: 800, a: 'left' });   // clear of the sources as they go round
   const r = Math.max(0, 22 * (1 - dose / 400));
-  if (r > 0) { ctx.fillStyle = '#6d4c41'; ctx.beginPath(); ctx.arc(TX, TY, r, 0, Math.PI * 2); ctx.fill(); text('tumour', TX, TY + 34, { s: 13 }); }
+  if (r > 0) { ctx.fillStyle = '#6d4c41'; ctx.beginPath(); ctx.arc(TX, TY, r, 0, Math.PI * 2); ctx.fill(); text('tumour', TX, TY + 34, { s: 13, col: '#3b2a20' }); }
   else text('Tumour destroyed ✓', TX, TY, { s: 13, w: 800, col: '#2e7d32' });
   for (const e of extras) { ctx.fillStyle = 'rgba(229, 57, 53, .4)'; ctx.beginPath(); ctx.arc(e.x, e.y, 3, 0, Math.PI * 2); ctx.fill(); }
   for (let k = 0; k < 3; k++) {
@@ -374,7 +375,7 @@ function therapyDraw() {
   text('Source strength', 710, 140, { s: 13, w: 800 });
   text(pct(a), 710, 164, { s: 15, w: 800 });
   if (extras.length > 20) text('Red: skin and healthy tissue damaged', 20, 355, { s: 13, a: 'left', col: '#c62828' });
-  if (!state.running && state.t === 0) text('Press “Start treatment”.', BX, BY + 85, { s: 13 });
+  if (!state.running && state.t === 0) text('Press “Start treatment”.', BX, BY + 85, { s: 13, col: '#3b2a20' });
 }
 
 // ---------- Loop ----------

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elastic energy launcher · GCSE Physics · Mr Lane's Physics Lab</title>
+  <!-- About this page, for search engines and school web filters -->
+  <meta name="description" content="Stretch a spring to launch a trolley, measure its speed and height, and see why doubling the extension stores four times the energy: Ee = ½ k e².">
+  <meta name="rating" content="general">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Robert Lane">
+  <meta name="keywords" content="physics, energy, education, school, GCSE, AQA, science, simulation, revision, teacher">
+  <link rel="canonical" href="https://lanerobertlane.space/tools/launcher.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr Lane’s Physics Lab">
+  <meta property="og:title" content="Elastic energy launcher">
+  <meta property="og:description" content="Stretch a spring to launch a trolley, measure its speed and height, and see why doubling the extension stores four times the energy: Ee = ½ k e².">
+  <meta property="og:url" content="https://lanerobertlane.space/tools/launcher.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Elastic energy launcher", "description": "Stretch a spring to launch a trolley, measure its speed and height, and see why doubling the extension stores four times the energy: Ee = ½ k e².", "url": "https://lanerobertlane.space/tools/launcher.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Physics Lab">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #scene { aspect-ratio: 800 / 460; }
+    .stage-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .stage-bar .num-row { display: flex; gap: 8px; margin: 0; }
+    .stage-bar .toggle { margin: 0; }
+    .stage-bar .stepper[data-num] input { width: 48px; }
+    .graph-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
+    .graph-head h2 { margin: 0; }
+    #trend, #others { margin: 8px 0 0; }
+    #table { max-height: calc(var(--graph-h) - 20px); overflow-y: auto; margin-top: 10px; }
+    .results { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .results th, .results td { border: 1px solid var(--border-strong); padding: 3px 6px; text-align: center; }
+    .results th { background: var(--surface-2); position: sticky; top: -30px; }
+    .results .set td { background: var(--surface-2); font-weight: 700; font-size: .82rem; }
+    #working p, #info { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <main class="tool-page">
+    <div class="tool-intro">
+      <h1>Elastic energy launcher</h1>
+      <p>Stretch the spring and let go. How do the trolley’s speed and height depend on how far you stretched it?</p>
+    </div>
+
+    <div class="tool-layout wide tall">
+      <div class="main-col">
+        <div class="panel stage">
+          <canvas id="scene" class="drag" aria-label="A trolley on a track, held back by a stretched spring. When it is let go, the spring pulls it through a light gate, which measures its speed, and up a curved ramp beside a ruler. Drag the trolley to stretch the spring."></canvas>
+          <div class="stage-bar">
+            <button class="btn primary" id="launch">▶ Launch</button>
+            <div class="chip-group" id="rate" aria-label="Speed of the animation"><button class="chip" data-v="0.15" aria-pressed="true">Slow motion</button><button class="chip" data-v="1" aria-pressed="false">Real time</button></div>
+            <div class="num-row"><label for="ext">Extension</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: extension">−</button><input type="number" id="ext" min="2" max="15" step="any" data-inc="1" data-whole value="10" inputmode="decimal"><span class="unit">cm</span><button data-step="1" aria-label="More: extension">+</button></div></div>
+            <div class="num-row"><label for="k">Spring constant</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: spring constant">−</button><input type="number" id="k" min="50" max="200" step="any" data-inc="50" value="200" inputmode="decimal"><span class="unit">N/m</span><button data-step="1" aria-label="More: spring constant">+</button></div></div>
+            <div class="num-row"><label for="mass">Mass</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: mass">−</button><input type="number" id="mass" min="0.5" max="2" step="any" data-inc="0.25" value="0.5" inputmode="decimal"><span class="unit">kg</span><button data-step="1" aria-label="More: mass">+</button></div></div>
+            <label class="toggle"><input type="checkbox" id="friction"> Friction</label>
+          </div>
+        </div>
+
+        <div class="panel gpanel after-aside">
+          <div class="graph-head">
+            <h2>Graph</h2>
+            <div class="chip-group" id="gy" aria-label="Plot"><button class="chip" data-v="v" aria-pressed="true">Speed</button><button class="chip" data-v="h" aria-pressed="false">Height</button><button class="chip" data-v="h2" aria-pressed="false">Height against extension²</button></div>
+          </div>
+          <canvas id="graph" aria-label="Graph of the recorded speeds or heights against the extension of the spring"></canvas>
+          <p class="note" id="trend"></p>
+          <p class="note" id="others" hidden>Grey crosses are for a different spring, mass or friction setting.</p>
+        </div>
+
+        <div class="panel after-aside">
+          <h2>What to find out</h2>
+          <ol style="margin:0; padding-left:20px; font-size:.94rem">
+            <li>Keep the spring constant and the mass the same. Launch from at least 5 different extensions and record each one.</li>
+            <li>Compare 5 cm with 10 cm. What happens to the energy stored, the speed and the height when the extension doubles?</li>
+            <li>Now keep the extension the same and change the mass, or the spring constant. What changes, and what doesn’t?</li>
+          </ol>
+        </div>
+      </div>
+      <aside>
+        <div class="panel side1">
+          <h2>Results</h2>
+          <div class="btn-row">
+            <button class="btn primary" id="record">＋ Record reading</button>
+            <button class="btn" id="clear">Clear</button>
+          </div>
+          <div id="table"></div>
+        </div>
+        <div class="panel">
+          <h2>What’s happening</h2>
+          <p id="info"></p>
+        </div>
+        <div class="panel">
+          <h2>Working</h2>
+          <div class="working" id="working" style="margin:0"></div>
+          <p class="note">E<sub>e</sub> = ½ k e² only works up to the spring’s limit of proportionality, so this spring stops at 15 cm. The extension must be in metres: 10 cm = 0.10 m.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/figures.js"></script>
+  <script src="../js/launcher.js"></script>
+  <script src="../js/equations-data.js"></script>
+  <script src="../js/practice-core.js"></script>
+  <script src="../js/circuit-symbols.js"></script>
+  <script src="../js/quiz-images.js"></script>
+  <script src="../js/quiz-core.js"></script>
+  <script src="../js/quiz-pages/launcher.js"></script>
+  <script src="../js/practice-tab.js" data-eqs="epe ke gpe"></script>
+</body>
+</html>

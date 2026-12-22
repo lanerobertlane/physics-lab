@@ -112,13 +112,7 @@ function drawRoad() {
     rctx.fillRect(x - 12, 98, 24, 4);
     if (m >= 0 && m % 50 === 0) { rctx.fillStyle = '#222'; rctx.fillText(`${m} m`, x, 132); rctx.fillStyle = '#fff'; }
   }
-  // Car
-  const y = 76;
-  rctx.fillStyle = '#e53935';
-  rctx.beginPath(); rctx.moveTo(carX - 40, y + 36); rctx.lineTo(carX - 40, y + 18); rctx.lineTo(carX - 24, y + 14); rctx.lineTo(carX - 14, y + 2); rctx.lineTo(carX + 18, y + 2); rctx.lineTo(carX + 30, y + 14); rctx.lineTo(carX + 42, y + 18); rctx.lineTo(carX + 42, y + 36); rctx.closePath(); rctx.fill();
-  rctx.fillStyle = '#bfe3ff'; rctx.fillRect(carX - 10, y + 6, 12, 9); rctx.fillRect(carX + 5, y + 6, 12, 9);
-  rctx.fillStyle = '#111'; rctx.beginPath(); rctx.arc(carX - 22, y + 37, 8, 0, Math.PI * 2); rctx.arc(carX + 24, y + 37, 8, 0, Math.PI * 2); rctx.fill();
-  if (state.a < 0) { rctx.fillStyle = '#ff1744'; rctx.fillRect(carX - 42, y + 20, 5, 7); }
+  FIG.car(rctx, carX, 124, { k: 0.44, spin: (state.d * ppm) / (21 * 0.44), brake: state.a < 0, dark: PK.isDark() });
   rctx.fillStyle = '#1b1f2a'; rctx.font = `700 16px ${font}`; rctx.textAlign = 'left'; rctx.textBaseline = 'top';
   rctx.fillText(`t = ${state.t.toFixed(1)} s    distance = ${state.d.toFixed(1)} m    speed = ${PK.ansText(state.v.toFixed(1))} m/s`, 12, 10);
 }

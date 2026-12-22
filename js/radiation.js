@@ -109,8 +109,9 @@ function draw() {
   ctx.fillStyle = '#4b525d'; ctx.fillRect(SRC_X - 50, CY - 40, 80, 80);
   ctx.fillStyle = state.source === 'none' ? '#888' : '#ffd23f'; ctx.fillRect(SRC_X + 20, CY - 10, 10, 20);
   ctx.fillStyle = '#fff'; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(state.source === 'none' ? 'no source' : `${state.source} source`, SRC_X - 10, CY + 54 > 0 ? CY : CY);
-  if (state.source !== 'none') { ctx.fillStyle = '#ffd23f'; ctx.font = `800 18px ${c.font}`; ctx.fillText('☢', SRC_X - 10, CY - 22); }
+  const src = state.source === 'none' ? 'no' : state.source;
+  ctx.fillText(src, SRC_X - 14, CY + 2); ctx.fillText('source', SRC_X - 14, CY + 19);
+  if (state.source !== 'none') { ctx.fillStyle = '#ffd23f'; ctx.font = `800 18px ${c.font}`; ctx.fillText('☢', SRC_X - 14, CY - 20); }
 
   // Absorber
   const ab = ABS_STYLE[state.absorber];

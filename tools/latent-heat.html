@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Specific latent heat · GCSE Physics · Mr Lane's Physics Lab</title>
+  <!-- About this page, for search engines and school web filters -->
+  <meta name="description" content="Heat ice until it boils away and see the temperature stay the same during each change of state, then measure the specific latent heat of fusion and of vaporisation: E = m L.">
+  <meta name="rating" content="general">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Robert Lane">
+  <meta name="keywords" content="physics, particles, education, school, GCSE, AQA, science, simulation, revision, teacher">
+  <link rel="canonical" href="https://lanerobertlane.space/tools/latent-heat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr Lane’s Physics Lab">
+  <meta property="og:title" content="Specific latent heat">
+  <meta property="og:description" content="Heat ice until it boils away and see the temperature stay the same during each change of state, then measure the specific latent heat of fusion and of vaporisation: E = m L.">
+  <meta property="og:url" content="https://lanerobertlane.space/tools/latent-heat.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Specific latent heat", "description": "Heat ice until it boils away and see the temperature stay the same during each change of state, then measure the specific latent heat of fusion and of vaporisation: E = m L.", "url": "https://lanerobertlane.space/tools/latent-heat.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Physics Lab">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #scene { aspect-ratio: 800 / 430; }
+    .stage-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .stage-bar .num-row { display: flex; gap: 8px; margin: 0; }
+    .stage-bar .num-row[hidden] { display: none; }
+    .stage-bar .toggle { margin: 0; }
+    .stage-bar .toggle[hidden] { display: none; }
+    #heat { min-width: 98px; }
+    #trend { margin: 8px 0 0; }
+    #table { max-height: calc(var(--graph-h) - 20px); overflow-y: auto; margin-top: 10px; }
+    .results { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .results th, .results td { border: 1px solid var(--border-strong); padding: 3px 6px; text-align: center; }
+    .results th { background: var(--surface-2); position: sticky; top: -30px; }
+    #working p, #info { margin: 0 0 8px; }
+    #how ol { margin: 0; padding-left: 20px; font-size: .94rem; }
+  </style>
+</head>
+<body>
+  <main class="tool-page">
+    <div class="tool-intro">
+      <h1>Specific latent heat</h1>
+      <p>How much energy does it take to change the state of 1 kg of a substance, without changing its temperature?</p>
+    </div>
+
+    <div class="chip-group" id="tabs" style="margin-bottom:12px" aria-label="Experiment">
+      <button class="chip" data-t="curve" aria-pressed="true">Heating graph</button>
+      <button class="chip" data-t="melt" aria-pressed="false">Melting ice</button>
+      <button class="chip" data-t="boil" aria-pressed="false">Boiling water</button>
+    </div>
+
+    <div class="tool-layout wide">
+      <div class="main-col">
+        <div class="panel stage">
+          <canvas id="scene" aria-label="The experiment. For the heating graph: a beaker of ice on a heater, with a thermometer and a joulemeter. For melting: two funnels of crushed ice over beakers on balances, one with a heater joined to a joulemeter. For boiling: a heater in a beaker of water on a balance."></canvas>
+          <div class="stage-bar">
+            <button class="btn primary" id="heat">🔥 Heat</button>
+            <button class="btn" id="again">↺ Start again</button>
+            <div class="num-row" data-for="curve"><label for="pcurve">Power</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: heater power">−</button><input type="number" id="pcurve" min="100" max="500" step="any" data-inc="50" value="300" inputmode="decimal"><span class="unit">W</span><button data-step="1" aria-label="More: heater power">+</button></div></div>
+            <div class="num-row" data-for="melt" hidden><label for="pmelt">Power</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: heater power">−</button><input type="number" id="pmelt" min="20" max="100" step="any" data-inc="10" value="50" inputmode="decimal"><span class="unit">W</span><button data-step="1" aria-label="More: heater power">+</button></div></div>
+            <div class="num-row" data-for="boil" hidden><label for="pboil">Power</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: heater power">−</button><input type="number" id="pboil" min="100" max="500" step="any" data-inc="50" value="300" inputmode="decimal"><span class="unit">W</span><button data-step="1" aria-label="More: heater power">+</button></div></div>
+            <label class="toggle" data-for="boil" hidden><input type="checkbox" id="insulate" checked> Insulate the beaker</label>
+            <div class="chip-group" id="rate" aria-label="How much time is speeded up"><button class="chip" data-v="10" aria-pressed="false">10× faster</button><button class="chip" data-v="30" aria-pressed="true">30×</button><button class="chip" data-v="100" aria-pressed="false">100×</button></div>
+          </div>
+        </div>
+
+        <div class="panel gpanel after-aside">
+          <h2>Graph</h2>
+          <canvas id="graph" aria-label="For the heating graph: temperature against energy supplied, which is flat while the ice melts and while the water boils. For the other experiments: energy supplied against the mass that has changed state."></canvas>
+          <p class="note" id="trend"></p>
+        </div>
+
+        <div class="panel after-aside" id="how">
+          <h2 id="how-title">Method</h2>
+          <ol data-for="curve">
+            <li><b>Sloping parts:</b> the temperature is rising. The energy needed depends on the specific heat capacity: ΔE = m c Δθ.</li>
+            <li><b>Flat parts:</b> the state is changing and the temperature stays the same. The energy needed depends on the specific latent heat: E = m L.</li>
+            <li>The flat part for boiling is much longer than the one for melting, because vaporisation takes more energy than fusion.</li>
+          </ol>
+          <p class="note" data-for="curve">This leaves out the energy lost to the room.</p>
+          <ol data-for="melt" hidden>
+            <li>Put the same mass of crushed ice at 0 °C in each funnel. Put a heater in one of them only.</li>
+            <li>Switch the heater on. Record the energy supplied and the mass of water in each beaker.</li>
+            <li>Take away the mass melted in the control. What is left was melted by the heater, not by the warm room.</li>
+            <li>Plot energy against mass. The gradient is the specific latent heat of fusion.</li>
+          </ol>
+          <ol data-for="boil" hidden>
+            <li>Bring the water to the boil, then set the joulemeter to zero and record the balance reading.</li>
+            <li>Record the energy supplied and the balance reading as the water boils away.</li>
+            <li>Work out the mass that has boiled away: the first balance reading minus the one now.</li>
+            <li>Plot energy against mass. The gradient is the specific latent heat of vaporisation.</li>
+          </ol>
+        </div>
+      </div>
+      <aside>
+        <div class="panel side1" data-for="melt boil" hidden>
+          <h2>Results</h2>
+          <div class="btn-row">
+            <button class="btn primary" id="record">＋ Record reading</button>
+            <button class="btn" id="clear">Clear</button>
+          </div>
+          <div id="table"></div>
+        </div>
+        <div class="panel">
+          <h2>What’s happening</h2>
+          <p id="info"></p>
+        </div>
+        <div class="panel">
+          <h2>Working</h2>
+          <div class="working" id="working" style="margin:0"></div>
+        </div>
+        <div class="panel">
+          <h2>Two kinds of latent heat</h2>
+          <p style="margin:0"><b>Fusion</b> is melting: solid to liquid. <b>Vaporisation</b> is boiling: liquid to gas. For water, vaporisation takes nearly 7 times as much energy for each kilogram, because the particles have to be separated completely.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/figures.js"></script>
+  <script src="../js/latent-heat.js"></script>
+  <script src="../js/equations-data.js"></script>
+  <script src="../js/practice-core.js"></script>
+  <script src="../js/circuit-symbols.js"></script>
+  <script src="../js/quiz-images.js"></script>
+  <script src="../js/quiz-core.js"></script>
+  <script src="../js/quiz-pages/latent-heat.js"></script>
+  <script src="../js/practice-tab.js" data-eqs="latent"></script>
+</body>
+</html>

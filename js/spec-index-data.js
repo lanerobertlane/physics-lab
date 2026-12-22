@@ -572,7 +572,7 @@ window.SPEC_INDEX = [
   "spec": [
    {
     "code": "4.1.1.1",
-    "text": "Energy stores and systems: energy transfers when a ball is dropped, when a moving object slows down, etc."
+    "text": "Energy stores and systems: an object projected upwards, hitting an obstacle, accelerated by a constant force, a vehicle slowing down, and boiling water in an electric kettle"
    },
    {
     "code": "4.1.1.2",
@@ -693,6 +693,23 @@ window.SPEC_INDEX = [
    {
     "code": "KS3",
     "text": "Atmospheric pressure, decreasing with height above the ground"
+   }
+  ]
+ },
+ {
+  "page": "free-body",
+  "title": "Free body diagrams",
+  "course": "physics",
+  "spec": [
+   {
+    "code": "4.5.1.4",
+    "text": "Describing the forces acting on an isolated object or system",
+    "ht": 1
+   },
+   {
+    "code": "4.5.1.4",
+    "text": "Free body diagrams where several forces lead to a resultant force, including balanced forces when the resultant force is zero",
+    "ht": 1
    }
   ]
  },
@@ -889,6 +906,56 @@ window.SPEC_INDEX = [
    {
     "code": "WS 4.1",
     "text": "Use scientific vocabulary, terminology and definitions"
+   }
+  ]
+ },
+ {
+  "page": "latent-heat",
+  "title": "Specific latent heat",
+  "course": "physics",
+  "spec": [
+   {
+    "code": "4.3.2.3",
+    "text": "Changes of state and specific latent heat: E = m L; latent heat of fusion and of vaporisation"
+   },
+   {
+    "code": "4.3.2.3",
+    "text": "Heating graphs that include changes of state: the temperature stays the same while the state changes"
+   },
+   {
+    "code": "4.3.2.3",
+    "text": "The difference between specific heat capacity and specific latent heat"
+   },
+   {
+    "code": "4.3.1.2",
+    "text": "Changes of state: melting and boiling, with mass conserved"
+   },
+   {
+    "code": "4.3.2.1",
+    "text": "Internal energy: energy supplied during a change of state raises the internal energy but not the temperature"
+   }
+  ]
+ },
+ {
+  "page": "launcher",
+  "title": "Elastic energy launcher",
+  "course": "physics",
+  "spec": [
+   {
+    "code": "4.1.1.1",
+    "text": "Energy stores and systems: energy moves from an elastic potential store to a kinetic store and a gravitational potential store"
+   },
+   {
+    "code": "4.1.1.2",
+    "text": "Changes in energy: elastic potential energy Ee = ½ k e² (up to the limit of proportionality)"
+   },
+   {
+    "code": "4.1.2.1",
+    "text": "Energy transfers in a system: energy is conserved, and some is dissipated by friction"
+   },
+   {
+    "code": "4.5.3",
+    "text": "Forces and elasticity: the work done stretching a spring is stored as elastic potential energy"
    }
   ]
  },

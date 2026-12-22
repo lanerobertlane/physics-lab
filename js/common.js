@@ -4,7 +4,7 @@
 const SITE = {
   name: "Mr Lane's Physics Lab",
   byline: 'KS3 & AQA GCSE Physics · Beta', // shown under the name in the header
-  version: 93,   // shown in the footer; keep it the same as VERSION in sw.js
+  version: 94,   // shown in the footer; keep it the same as VERSION in sw.js
   bugEmail: 'bug@lanerobertlane.space',
 };
 
@@ -329,6 +329,34 @@ const PK = (() => {
     };
     cv.addEventListener('pointerup', stop);
     cv.addEventListener('pointercancel', stop);
+  }
+
+  // Labels on a picture stay big enough to read. When a picture is shrunk to fit the screen (an iPad
+  // on its side), its labels would shrink too, so text is never set smaller than 12 pixels on the
+  // screen. A drawing can choose its own limit with ctx.labelMin, such as for a sign inside an ion.
+  const LABEL_MIN = 12, canvasText = CanvasRenderingContext2D.prototype, plainFont = Object.getOwnPropertyDescriptor(canvasText, 'font');
+  const onScreen = new WeakMap();
+  // Screen pixels for each of the canvas's own pixels, checked a few times a second as it can be resized
+  function screenScale(cv) {
+    const old = onScreen.get(cv), t = performance.now();
+    if (old && old.h === cv.height && t - old.t < 250) return old.k;
+    const k = cv.isConnected && cv.height ? cv.clientHeight / cv.height : 0;
+    onScreen.set(cv, { k, t, h: cv.height });
+    return k;
+  }
+  if (plainFont && plainFont.set) {
+    canvasText.labelMin = LABEL_MIN;
+    Object.defineProperty(canvasText, 'font', {
+      ...plainFont,
+      set(f) {
+        const px = parseFloat((/([\d.]+)px/.exec(f) || [])[1]);
+        if (px && this.labelMin && !f.includes('Emoji')) {
+          const m = this.getTransform(), k = Math.hypot(m.b, m.d) * screenScale(this.canvas);
+          if (k && px * k < this.labelMin) f = f.replace(/[\d.]+px/, `${Math.round((this.labelMin / k) * 100) / 100}px`);
+        }
+        plainFont.set.call(this, f);
+      },
+    });
   }
 
   // Tools with .tool-layout.wide: the style sheet gives each canvas its box, and the drawing fits

@@ -95,6 +95,7 @@ function coil(x, y0, y1, n, phase, amp, col) {
     const y = y0 + gap * (i + 0.5);
     ctx.beginPath(); ctx.ellipse(x, y, 34, Math.min(7, gap * 0.45), 0, 0, Math.PI * 2); ctx.stroke();
   }
+  return [y0 + gap * 0.5, y1 - gap * 0.5];   // the heights of its first and last turns, where the wires join
 }
 function wire(points, current, phase) {
   ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 3; ctx.beginPath();
@@ -140,20 +141,20 @@ function draw(dt) {
   }
   label(state.ac ? 'changing magnetic field' : 'steady magnetic field', 400, 50, { s: 12, col: '#7c3aed' });
   // Coils
-  coil(280, 110, 290, state.np, phase, 1, '#c77845');
-  coil(520, 110, 290, state.ns, phase, 1, '#c77845');
+  const [p1, p2] = coil(280, 110, 290, state.np, phase, 1, '#c77845');
+  const [s1, s2] = coil(520, 110, 290, state.ns, phase, 1, '#c77845');
   label(`primary: ${state.np} turns`, 230, 360, { s: 14 });
   label(`secondary: ${state.ns} turns`, 570, 360, { s: 14 });
   label('Drag a coil up or down to change its turns', 400, 385, { s: 14 });
   // Supply and wires
-  wire([[246, 115], [140, 115], [140, 285], [246, 285]], state.ac ? c.ip * 3 : 0.5, phase);
+  wire([[246, p1], [246, 115], [140, 115], [140, 285], [246, 285], [246, p2]], state.ac ? c.ip * 3 : 0.5, phase);
   ctx.fillStyle = PK.cssVar('--surface'); ctx.strokeStyle = PK.cssVar('--text'); ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(140, 200, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   if (state.ac) { ctx.beginPath(); for (let x = -14; x <= 14; x++) { const y = -Math.sin((x / 14) * Math.PI) * 8; if (x === -14) ctx.moveTo(140 + x, 200 + y); else ctx.lineTo(140 + x, 200 + y); } ctx.stroke(); }
   else { ctx.beginPath(); ctx.moveTo(130, 188); ctx.lineTo(130, 212); ctx.moveTo(146, 194); ctx.lineTo(146, 206); ctx.stroke(); }
   label(`${state.vp} V ${state.ac ? 'a.c.' : 'd.c.'}`, 70, 200, { s: 14, w: 800 });
-  wire([[554, 115], [690, 115], [690, 175]], c.is / 2, phase);
-  wire([[690, 225], [690, 285], [554, 285]], c.is / 2, phase);
+  wire([[554, s1], [554, 115], [690, 115], [690, 175]], c.is / 2, phase);
+  wire([[690, 225], [690, 285], [554, 285], [554, s2]], c.is / 2, phase);
   // Lamp
   const bright = state.blown ? 0 : Math.min(1.3, c.vs / load().v) * (state.ac ? Math.abs(Math.sin(phase)) * 0.25 + 0.75 : 0);
   if (bright > 0.05) { const g = ctx.createRadialGradient(690, 200, 4, 690, 200, 70); g.addColorStop(0, `rgba(255, 230, 120, ${Math.min(0.9, bright)})`); g.addColorStop(1, 'rgba(255, 230, 120, 0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(690, 200, 70, 0, Math.PI * 2); ctx.fill(); }
@@ -161,9 +162,10 @@ function draw(dt) {
   ctx.strokeStyle = PK.cssVar('--text'); ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(690, 200, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(673, 183); ctx.lineTo(707, 217); ctx.moveTo(707, 183); ctx.lineTo(673, 217); ctx.stroke();
-  label(state.blown ? 'BURNT OUT!' : load().label, 690, 245, { s: 12, w: 800, col: state.blown ? '#c62828' : undefined });
+  label(state.blown ? 'BURNT OUT!' : load().label, 690, 304, { s: 12, w: 800, col: state.blown ? '#c62828' : undefined });
   label(`${PK.ansText(fmt(c.vs))} V`, 750, 200, { s: 14, w: 800 });
-  label(c.vs > 0 && !state.blown ? (state.ns > state.np ? 'step-up' : state.ns < state.np ? 'step-down' : '') : state.ac ? '' : 'no output', 690, 150, { s: 12, col: PK.cssVar('--muted') });
+  label(c.vs > 0 && !state.blown ? (state.ns > state.np ? 'step-up' : state.ns < state.np ? 'step-down' : '') : '', 400, 176, { s: 13, w: 800 });
+  if (!(c.vs > 0) && !state.blown && !state.ac) label('no output', 690, 98, { s: 12, col: PK.cssVar('--muted') });
 }
 
 // ---------- Controls ----------

@@ -27,7 +27,7 @@ function step(dt) {
   const input = state.on ? P : 0;
   state.temp += ((input - k * (state.temp - ROOM)) / (M * MATS[state.mat].c)) * dt;
   state.E += input * dt;
-  state.t += dt;
+  if (state.on || state.t > 0) state.t += dt;   // the timer starts with the heater, then runs until the reset
 }
 
 // ---------- Drawing ----------

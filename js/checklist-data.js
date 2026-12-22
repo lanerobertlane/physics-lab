@@ -208,7 +208,7 @@ window.CHECKLIST = [
   ] },
   { c: '4.5.1.4', t: 'Resultant forces', s: [
     'calculate the resultant of two forces in a straight line',
-    'draw and read free body diagrams',
+    '[H] draw and read free body diagrams',
     '[H] resolve a force into two components at right angles',
     '[H] find the resultant of two forces with a scale drawing',
   ] },

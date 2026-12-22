@@ -3633,7 +3633,7 @@ window.QUIZ_BANK = {
   {
    "type": "num",
    "topic": "particles",
-   "tool": "States of matter",
+   "tool": "Specific latent heat",
    "q": "How much energy is needed to melt 0.50 kg of ice at 0 °C? The specific latent heat of fusion of water is 334 000 J/kg.",
    "lv": "ks4",
    "sp": "4.3.2.3",
@@ -3641,7 +3641,7 @@ window.QUIZ_BANK = {
    "unit": "J",
    "exp": "E = m L = 0.50 × 334 000 = 167 000 J.",
    "id": "pary9jd4",
-   "pg": "states"
+   "pg": "latent-heat"
   },
   {
    "type": "mc",
@@ -3666,7 +3666,7 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "particles",
-   "tool": "States of matter",
+   "tool": "Specific latent heat",
    "q": "What does the specific latent heat of vaporisation tell you?",
    "lv": "ks4",
    "sp": "4.3.2.3",
@@ -3681,7 +3681,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "Fusion is solid to liquid. Vaporisation is liquid to vapour.",
    "id": "par1tkzw",
-   "pg": "states"
+   "pg": "latent-heat"
   },
   {
    "type": "tf",
@@ -3875,10 +3875,10 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Free body diagrams",
    "q": "What is a free body diagram?",
    "lv": "ks4",
-   "sp": "4.5.1.4",
+   "sp": "4.5.1.4h",
    "opts": [
     "A diagram showing all the forces acting on one object",
     "A diagram showing the forces an object puts on everything around it",
@@ -3890,7 +3890,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "The arrows show the size and direction of every force on that one object.",
    "id": "for1ofog",
-   "pg": "resultant-forces"
+   "pg": "free-body"
   },
   {
    "type": "num",
@@ -5057,6 +5057,13372 @@ window.QUIZ_BANK = {
    "model": "Wind insulated wire round an iron nail, for example 10 turns. Connect it to a low-voltage d.c. power supply with an ammeter in series, and keep the current the same each time. Lower the nail into a dish of paperclips, lift it out and count how many it holds. Repeat three times and work out the mean. Then change the number of turns (20, 30, 40, 50) and repeat. Plot the mean number of paperclips against the number of turns.",
    "id": "mag1hhky",
    "pg": "electromagnet"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A ball is thrown straight up. What happens to the energy as the ball rises? Ignore air resistance.",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "opts": [
+    "Its kinetic store empties as its gravitational potential store fills",
+    "Its gravitational potential store empties as its kinetic store fills",
+    "Both stores fill",
+    "Both stores empty"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The ball slows down as it gets higher. At the top, all the energy is in the gravitational potential store.",
+   "id": "enezmeji",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A car brakes and stops. Where does most of the energy in its kinetic store go?",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "opts": [
+    "The thermal store of the brakes",
+    "The chemical store of the fuel",
+    "The gravitational potential store of the car",
+    "The elastic potential store of the tyres"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The brakes do work on the wheels by friction, so the brakes get hot.",
+   "id": "enest8v1",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "How is energy transferred to an electric kettle from the mains supply?",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "opts": [
+    "Electrically, by a current",
+    "Mechanically, by a force",
+    "By heating",
+    "By radiation"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The current in the heating element transfers energy electrically. The hot element then transfers energy to the water by heating.",
+   "id": "enepy0og",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A 0.20 kg ball is thrown upwards at 10 m/s. How much energy is in its kinetic store as it leaves the hand?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 10,
+   "unit": "J",
+   "exp": "Ek = ½ m v² = ½ × 0.20 × 10² = 10 J.",
+   "id": "ene14stw",
+   "pg": "energy"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A moving car hits a wall and stops. Describe what happens to the energy in the car's kinetic store.",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "model": "The kinetic store of the car empties. The force between the car and the wall does work, so energy is transferred mechanically to the thermal store of the car, the wall and the air around them. Some of it is carried away by sound.",
+   "id": "ene3umcb",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A spring is stretched by 4 cm, then by 8 cm. It hasn't reached its limit of proportionality. How does the energy it stores change?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "opts": [
+    "It is 4 times as much",
+    "It is twice as much",
+    "It is 8 times as much",
+    "It stays the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Ee = ½ k e². Doubling e makes e² four times as big.",
+   "id": "enezx1hp",
+   "pg": "launcher"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A spring with a spring constant of 200 N/m is stretched by 0.10 m. How much energy does it store?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 1,
+   "unit": "J",
+   "exp": "Ee = ½ k e² = ½ × 200 × 0.10² = 1.0 J.",
+   "id": "ene6bg2k",
+   "pg": "launcher"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A spring with a spring constant of 80 N/m is stretched by 5.0 cm. How much energy does it store?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 0.1,
+   "unit": "J",
+   "exp": "5.0 cm = 0.050 m. Ee = ½ k e² = ½ × 80 × 0.050² = 0.10 J.",
+   "id": "ene4evrs",
+   "pg": "launcher"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A stretched spring stores 0.90 J. It launches a trolley of mass 0.20 kg. What is the trolley's top speed? Ignore friction.",
+   "lv": "ks4",
+   "sp": "4.1.1.2 4.1.2.1",
+   "num": 3,
+   "unit": "m/s",
+   "exp": "All the energy goes to the kinetic store: 0.90 = ½ × 0.20 × v². So v² = 9.0 and v = 3.0 m/s.",
+   "id": "enehlttj",
+   "pg": "launcher"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A spring launches a trolley along a flat track and up a ramp. Which list shows the energy stores in the order they are filled?",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "opts": [
+    "Elastic potential, kinetic, gravitational potential",
+    "Kinetic, elastic potential, gravitational potential",
+    "Gravitational potential, kinetic, elastic potential",
+    "Elastic potential, gravitational potential, kinetic"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The spring pulls the trolley, so it speeds up. It then slows down as it climbs the ramp.",
+   "id": "enehvhsn",
+   "pg": "launcher"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A trolley is launched by the same spring, stretched by the same amount, but its mass is doubled. What happens to the energy transferred to the trolley? Ignore friction.",
+   "lv": "ks4",
+   "sp": "4.1.1.2 4.1.2.1",
+   "opts": [
+    "It stays the same",
+    "It doubles",
+    "It halves",
+    "It is 4 times as much"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The energy stored depends only on the spring constant and the extension. The heavier trolley has the same energy, so it moves more slowly.",
+   "id": "ene1yv90",
+   "pg": "launcher"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "Ee = ½ k e² can still be used after a spring has been stretched past its limit of proportionality.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "ans": false,
+   "exp": "The equation only works up to the limit of proportionality.",
+   "id": "ene1dd0d",
+   "pg": "launcher"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A trolley launched by a spring doesn't go as high up a ramp as the calculation predicts. Explain why.",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "model": "Friction and air resistance act on the trolley. Some of the energy is dissipated to the thermal store of the track, the wheels and the air. Less energy is transferred to the gravitational potential store, so the trolley doesn't rise as high.",
+   "id": "ene1j7pj",
+   "pg": "launcher"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "A heater transfers 16 700 J to ice at 0 °C. This melts 0.050 kg of the ice. What value does this give for the specific latent heat of fusion?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "num": 334000,
+   "unit": "J/kg",
+   "exp": "L = E ÷ m = 16 700 ÷ 0.050 = 334 000 J/kg.",
+   "id": "par16d5l",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "How much energy is needed to boil away 0.20 kg of water that is already at 100 °C? The specific latent heat of vaporisation of water is 2 260 000 J/kg.",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "num": 452000,
+   "unit": "J",
+   "exp": "E = m L = 0.20 × 2 260 000 = 452 000 J.",
+   "id": "parnbkrd",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "In an experiment, 60 g of ice melts in a funnel with a heater in it. In the same time, 8 g melts in a funnel with no heater. What mass of ice was melted by the heater?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "num": 52,
+   "unit": "g",
+   "exp": "The warm room melted 8 g, so the heater melted 60 − 8 = 52 g.",
+   "id": "parnebnu",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "Why is a second funnel of ice, with no heater, used when measuring the specific latent heat of fusion?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "opts": [
+    "To find how much ice is melted by energy from the room",
+    "To make the ice melt faster",
+    "To keep the first funnel cold",
+    "To find the melting point of ice"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Taking this mass away leaves only the ice melted by the heater.",
+   "id": "par1iamj",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "What happens to the particles while a liquid is boiling?",
+   "lv": "ks4",
+   "sp": "4.3.2.1 4.3.2.3",
+   "opts": [
+    "Their potential energy goes up, but their mean kinetic energy stays the same",
+    "Their mean kinetic energy goes up, but their potential energy stays the same",
+    "Both go up",
+    "Both stay the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The temperature doesn't change, so the mean kinetic energy doesn't change. The energy is used to separate the particles.",
+   "id": "par1n8nb",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "Water boils in a beaker with no insulation. Its specific latent heat of vaporisation is worked out from the energy supplied and the mass lost. Why is the answer too high?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "opts": [
+    "Some of the energy heats the surroundings instead of boiling the water",
+    "Some of the water turns back into ice",
+    "The temperature of the water keeps rising",
+    "The balance reading goes up as the water boils"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "More energy is supplied than is used to boil the water, so E ÷ m is too big.",
+   "id": "par1uf7b",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "The mass of the water vapour made is the same as the mass of the water that boiled away.",
+   "lv": "ks4",
+   "sp": "4.3.1.2",
+   "ans": true,
+   "exp": "Mass is conserved in a change of state. The particles are the same, but further apart.",
+   "id": "par130q4",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "multi",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "Which quantities do you need to measure to find the specific latent heat of vaporisation of water? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "opts": [
+    "The energy supplied while the water boils",
+    "The mass of water that boils away",
+    "The change in temperature",
+    "The volume of the beaker"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "L = E ÷ m. The temperature stays at 100 °C.",
+   "id": "par3ywbq",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "Explain the difference between specific heat capacity and specific latent heat.",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "model": "Specific heat capacity is the energy needed to raise the temperature of 1 kg of a substance by 1 °C. Specific latent heat is the energy needed to change the state of 1 kg of a substance, with no change in temperature.",
+   "id": "pariet5n",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "A door handle is 0.80 m from the hinges. It is pushed at right angles with a force of 12 N. Calculate the moment of the force.",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "num": 9.6,
+   "unit": "N m",
+   "exp": "M = F d = 12 × 0.80 = 9.6 N m.",
+   "id": "form1efv",
+   "pg": "moments"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "A force of 60 N makes a moment of 24 N m. How far is it from the pivot?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "num": 0.4,
+   "unit": "m",
+   "exp": "d = M ÷ F = 24 ÷ 60 = 0.40 m.",
+   "id": "for1x9bu",
+   "pg": "moments"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "A beam is on a pivot. A 20 N weight hangs 0.3 m to the left and a 10 N weight hangs 0.5 m to the right. What happens to the beam?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "opts": [
+    "The left side goes down",
+    "The right side goes down",
+    "It stays balanced",
+    "It moves straight up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The moments are 20 × 0.3 = 6 N m on the left and 10 × 0.5 = 5 N m on the right. The left is bigger.",
+   "id": "for1lfom",
+   "pg": "moments"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "What do we call the turning effect of a force?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "accept": [
+    "moment",
+    "a moment",
+    "the moment",
+    "moments"
+   ],
+   "exp": "Moment = force × perpendicular distance from the pivot.",
+   "id": "for169q3",
+   "pg": "moments"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "A wheelbarrow has long handles. Explain why this makes a heavy load easier to lift.",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "model": "The wheel is the pivot. Long handles mean that the lifting force acts a long way from the pivot, so a smaller force gives the same moment. The load is close to the pivot, so its moment is quite small.",
+   "id": "for1hnqw",
+   "pg": "moments"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Levers & gears",
+   "q": "A gear with 40 teeth drives a gear with 10 teeth. How does the small gear turn?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "opts": [
+    "4 times as fast, in the opposite direction",
+    "4 times as fast, in the same direction",
+    "4 times as slowly, in the opposite direction",
+    "At the same speed, in the opposite direction"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It has a quarter of the teeth, so it goes round 4 times for each turn of the big gear. Gears that touch turn in opposite directions.",
+   "id": "for1atx6",
+   "pg": "levers"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Levers & gears",
+   "q": "A gear with 10 teeth drives a gear with 20 teeth. The first gear turns 6 times. How many times does the second gear turn?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "num": 3,
+   "unit": "",
+   "exp": "6 turns move 60 teeth past. 60 ÷ 20 = 3 turns.",
+   "id": "for2l7te",
+   "pg": "levers"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Levers & gears",
+   "q": "A screwdriver is used as a lever to open a tin of paint. Where is the pivot?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "opts": [
+    "The rim of the tin",
+    "The end of the handle",
+    "The middle of the lid",
+    "The bottom of the tin"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The screwdriver turns about the rim, and its tip pushes up on the lid.",
+   "id": "forg5etf",
+   "pg": "levers"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Levers & gears",
+   "q": "An effort of 50 N acts 0.30 m from the pivot of a lever. The load is 0.10 m from the pivot. What load can the effort balance?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "num": 150,
+   "unit": "N",
+   "exp": "The moments are equal: 50 × 0.30 = F × 0.10. F = 15 ÷ 0.10 = 150 N.",
+   "id": "for1vs87",
+   "pg": "levers"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure on solids",
+   "q": "A brick weighs 24 N. It stands on a face with an area of 0.0060 m². Calculate the pressure on the ground.",
+   "lv": "both",
+   "sp": "4.5.5.1.1",
+   "num": 4000,
+   "unit": "Pa",
+   "exp": "p = F ÷ A = 24 ÷ 0.0060 = 4000 Pa.",
+   "id": "for5zmvj",
+   "pg": "solid-pressure"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Pressure on solids",
+   "q": "A brick is turned from its largest face on to its smallest face. What happens?",
+   "lv": "both",
+   "sp": "4.5.5.1.1",
+   "opts": [
+    "Its weight is the same and the pressure goes up",
+    "Its weight goes up and the pressure is the same",
+    "Its weight and the pressure both go up",
+    "Its weight is the same and the pressure goes down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The same force acts on a smaller area, so the pressure is bigger.",
+   "id": "for4n6rh",
+   "pg": "solid-pressure"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Pressure on solids",
+   "q": "Explain why football boots have studs.",
+   "lv": "both",
+   "sp": "4.5.5.1.1",
+   "model": "The studs have a small area, so the player's weight makes a high pressure on the ground. The studs sink into the grass, which gives a better grip and stops the player from slipping.",
+   "id": "for12zg0",
+   "pg": "solid-pressure"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "What is the atmosphere?",
+   "lv": "ks4",
+   "sp": "4.5.5.2",
+   "opts": [
+    "A thin layer of air around the Earth",
+    "A thick layer of cloud above the Earth",
+    "The empty space between the Earth and the Moon",
+    "The layer of rock at the Earth's surface"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It is thin compared with the size of the Earth, and it gets less dense higher up.",
+   "id": "for1n2gj",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "Where is atmospheric pressure lowest?",
+   "lv": "ks4",
+   "sp": "4.5.5.2",
+   "opts": [
+    "At the top of a high mountain",
+    "On a beach at sea level",
+    "In a city in a valley",
+    "At the bottom of a deep mine"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "There is less air above the top of a mountain, so less weight of air pushes down.",
+   "id": "for33xc4",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "A rubber sucker is pressed on to a window and the air is squeezed out from under it. What holds it on the window?",
+   "lv": "ks4",
+   "sp": "4.5.5.2",
+   "opts": [
+    "The atmosphere pushing on the outside of it",
+    "The air trapped inside it pulling it in",
+    "The weight of the rubber sucker",
+    "A magnetic force between it and the glass"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The pressure outside is much bigger than the pressure under the sucker.",
+   "id": "for10hqk",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "A force of 150 N pushes the plunger of a sealed syringe. The plunger has an area of 0.00050 m². What pressure does this force make in the liquid?",
+   "lv": "ks4",
+   "sp": "4.5.5.1.1",
+   "num": 300000,
+   "unit": "Pa",
+   "exp": "p = F ÷ A = 150 ÷ 0.00050 = 300 000 Pa.",
+   "id": "forb7lrw",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "A fluid can be a liquid or a gas.",
+   "lv": "ks4",
+   "sp": "4.5.5.1.1",
+   "ans": true,
+   "exp": "Both can flow, and both push on the surfaces that they touch.",
+   "id": "for1bihw",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "In which direction does the force from the water act on the side of a swimming pool?",
+   "lv": "ks4",
+   "sp": "4.5.5.1.1",
+   "opts": [
+    "At right angles to the side",
+    "Along the side, downwards",
+    "Along the side, upwards",
+    "Away from the side"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The pressure in a fluid makes a force at right angles (normal) to any surface.",
+   "id": "for11kg9",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "A steel ball is dropped into a tall tube of oil. How does it move?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "It speeds up at first, then falls at a steady speed",
+    "It falls at a steady speed all the way down",
+    "It speeds up all the way to the bottom",
+    "It slows down at first, then speeds up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The drag gets bigger as it speeds up, until it balances the other forces.",
+   "id": "forem3ah",
+   "pg": "terminal"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "A skydiver weighs 700 N. The air resistance on them is 450 N. What is the size of the resultant force?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 250,
+   "unit": "N",
+   "exp": "700 − 450 = 250 N downwards, so they are still accelerating.",
+   "id": "fora42ao",
+   "pg": "terminal"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "Two parachutists have the same weight. One has a bigger parachute. How does this affect their terminal velocity?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "The one with the bigger parachute has a lower terminal velocity",
+    "The one with the bigger parachute has a higher terminal velocity",
+    "They have the same terminal velocity",
+    "The one with the bigger parachute never reaches a terminal velocity"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A bigger parachute has more air resistance at the same speed, so it balances the weight at a lower speed.",
+   "id": "forjtvgy",
+   "pg": "terminal"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "A skydiver is falling at terminal velocity. Which force is the same size as their weight?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "accept": [
+    "air resistance",
+    "drag",
+    "the air resistance",
+    "air resistance force",
+    "the drag"
+   ],
+   "exp": "The two forces are balanced, so the resultant force is zero.",
+   "id": "for1ht5c",
+   "pg": "terminal"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "Which describes the forces on a skydiver just after they jump from a plane?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "Their weight is much bigger than the air resistance",
+    "Their weight is the same size as the air resistance",
+    "Their weight is smaller than the air resistance",
+    "There are no forces on them yet"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They aren't falling quickly yet, so there is very little air resistance.",
+   "id": "for155db",
+   "pg": "terminal"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "Explain why a skydiver slows down when their parachute opens.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "model": "The open parachute has a large area, so the air resistance suddenly gets much bigger. It is now bigger than their weight, so the resultant force is upwards. This is opposite to the way they are moving, so they slow down until the forces balance again.",
+   "id": "for1ho5z",
+   "pg": "terminal"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A boat moves at a steady speed. Its engine pushes it forwards with a force of 2000 N. What is the size of the total resistive force on it?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "num": 2000,
+   "unit": "N",
+   "exp": "The speed is steady, so the resultant force is zero and the forces are the same size.",
+   "id": "forafzv5",
+   "pg": "first-law"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "If the resultant force on an object is zero, the object must be stationary.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "ans": false,
+   "exp": "It could be stationary or moving at a constant velocity.",
+   "id": "for105jo",
+   "pg": "first-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A car is moving at 20 m/s. The driving force and the resistive forces on it are both 500 N. How fast is it moving 10 s later?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "opts": [
+    "20 m/s",
+    "0 m/s",
+    "25 m/s",
+    "200 m/s"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The resultant force is zero, so the velocity doesn't change.",
+   "id": "for1ae46",
+   "pg": "first-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A train is moving at a steady speed. The driver increases the driving force. What happens at first?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "opts": [
+    "The train speeds up",
+    "The train moves at the same steady speed",
+    "The train slows down",
+    "The train stops at once"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The driving force is now bigger than the resistive forces, so there is a resultant force forwards.",
+   "id": "for1uwto",
+   "pg": "first-law"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A cyclist stops pedalling on a flat road. Use the idea of forces to explain why they slow down.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "model": "There is no longer a driving force. Air resistance and friction still act backwards on the cyclist and the bike. The resultant force is backwards, so they slow down.",
+   "id": "fort9x1k",
+   "pg": "first-law"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Reaction time test",
+   "q": "A car is moving at 15 m/s. The driver has a reaction time of 0.80 s. Calculate the thinking distance.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.1",
+   "num": 12,
+   "unit": "m",
+   "exp": "Distance = speed × time = 15 × 0.80 = 12 m.",
+   "id": "for1q61s",
+   "pg": "reaction"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Reaction time test",
+   "q": "Repeating the ruler drop test and working out a mean reduces the effect of random errors.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.2",
+   "ans": true,
+   "exp": "The distance is different each time, so a mean of several drops is a better estimate.",
+   "id": "for1m03l",
+   "pg": "reaction"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Reaction time test",
+   "q": "Which drug, found in coffee and energy drinks, can make a person's reaction time shorter?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.2",
+   "accept": [
+    "caffeine"
+   ],
+   "exp": "Alcohol and tiredness make reaction times longer.",
+   "id": "forfdo8v",
+   "pg": "reaction"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Reaction time test",
+   "q": "Students get better at the ruler drop test each time they try it. How can they make a fair test of the effect of caffeine?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.2",
+   "opts": [
+    "Give everyone the same number of practice goes first",
+    "Only test the students who are the best at it",
+    "Use a different ruler for each student",
+    "Test half of them once and half of them ten times"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Practice improves the results, so everyone needs the same amount of it before the test.",
+   "id": "forpnh5g",
+   "pg": "reaction"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "The free body diagram shows the forces on a box. What is the size of the resultant force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "img": "fbd-box",
+   "num": 25,
+   "unit": "N",
+   "exp": "The 50 N forces up and down balance. Sideways, 40 − 15 = 25 N to the right.",
+   "id": "forwsque",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "The free body diagram shows the forces on a box that is moving to the right. What is the box doing?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "img": "fbd-box",
+   "opts": [
+    "Speeding up",
+    "Slowing down",
+    "Moving at a steady speed",
+    "Moving upwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The resultant force is to the right, the same way as the box is moving.",
+   "id": "for1ngeg",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A boat floats on a lake without moving. Which forces belong on its free body diagram?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "Its weight and the upthrust",
+    "Its weight and the driving force",
+    "The upthrust and the driving force",
+    "Its weight and friction"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They are the same size and in opposite directions, so the resultant force is zero.",
+   "id": "for1xldo",
+   "pg": "free-body"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A lamp with a weight of 15 N hangs still from a cable. What is the tension in the cable?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "num": 15,
+   "unit": "N",
+   "exp": "The lamp isn't moving, so the tension upwards balances the weight downwards.",
+   "id": "for1mthw",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "On the free body diagram of a moving car, the backward arrow is longer than the forward arrow. The car is moving forwards. What is it doing?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "Slowing down",
+    "Speeding up",
+    "Moving at a steady speed",
+    "Moving backwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The resultant force is backwards, against the way the car is moving.",
+   "id": "for1pdn9",
+   "pg": "free-body"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A box slides down a slope at a steady speed. Name the three forces on the box and say what their resultant is.",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "model": "The three forces are its weight, which acts straight down, the normal contact force, which acts at right angles to the slope, and friction, which acts up the slope. The speed and direction are steady, so the resultant force is zero.",
+   "id": "for1gmp7",
+   "pg": "free-body"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resolving forces",
+   "q": "The scale drawing shows a force. Each square represents 2 N. What is the horizontal component of the force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "img": "resolve-86",
+   "num": 16,
+   "unit": "N",
+   "exp": "The arrow goes 8 squares across: 8 × 2 = 16 N.",
+   "id": "for17ny6",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resolving forces",
+   "q": "The scale drawing shows a force. Each square represents 2 N. What is the vertical component of the force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "img": "resolve-86",
+   "num": 12,
+   "unit": "N",
+   "exp": "The arrow goes 6 squares up: 6 × 2 = 12 N.",
+   "id": "formdhoe",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resolving forces",
+   "q": "The scale drawing shows a force. Each square represents 2 N. The arrow is 10 squares long. What is the size of the force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "img": "resolve-86",
+   "num": 20,
+   "unit": "N",
+   "exp": "10 × 2 = 20 N.",
+   "id": "for1r397",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resolving forces",
+   "q": "A force has a component of 5 N to the east and a component of 12 N to the north. What is the size of the force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "num": 13,
+   "unit": "N",
+   "exp": "The components are at right angles, so the force is the long side of a triangle: 5² + 12² = 169, and √169 = 13 N. A scale drawing gives the same answer.",
+   "id": "for1ki5z",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resolving forces",
+   "q": "A force acts straight up. What is its horizontal component?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "Zero",
+    "The same as the force",
+    "Half of the force",
+    "Twice the force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It has no effect sideways. All of the force is vertical.",
+   "id": "for1yrwz",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resolving forces",
+   "q": "The angle of a force above the horizontal is changed from 20° to 70°. The size of the force stays the same. What happens to its components?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "The horizontal one gets smaller and the vertical one gets bigger",
+    "The horizontal one gets bigger and the vertical one gets smaller",
+    "Both of them get bigger",
+    "Neither of them changes"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The force now points more upwards than along.",
+   "id": "for7hify",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "The graph shows a car's journey, with a tangent drawn at 6 s. Use the tangent to find the speed of the car at 6 s.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "img": "dt-tangent",
+   "num": 6,
+   "unit": "m/s",
+   "exp": "The tangent goes from (3 s, 0 m) to (8 s, 30 m). Gradient = 30 ÷ 5 = 6 m/s.",
+   "id": "for13z3r",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "The graph shows a cyclist's journey, with a tangent drawn at 5 s. Use the tangent to find the speed of the cyclist at 5 s.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "img": "dt-slowing",
+   "num": 4,
+   "unit": "m/s",
+   "exp": "The tangent goes from (0 s, 10 m) to (10 s, 50 m). Gradient = 40 ÷ 10 = 4 m/s.",
+   "id": "for1utjq",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "On a distance–time graph, the tangent at 2 s is steeper than the tangent at 6 s. What is the object doing?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "opts": [
+    "Slowing down",
+    "Speeding up",
+    "Moving at a steady speed",
+    "Moving backwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A less steep tangent means a lower speed.",
+   "id": "for1qlcj",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "A tangent to a distance–time graph goes through the points (2 s, 10 m) and (8 s, 40 m). What speed does it show?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "num": 5,
+   "unit": "m/s",
+   "exp": "Gradient = (40 − 10) ÷ (8 − 2) = 30 ÷ 6 = 5 m/s.",
+   "id": "for1k3yo",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "Tangents to a distance–time graph show a speed of 2.5 m/s at 4 s and 6.5 m/s at 8 s. Calculate the average acceleration between these times.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "num": 1,
+   "unit": "m/s²",
+   "exp": "a = Δv ÷ t = (6.5 − 2.5) ÷ (8 − 4) = 4.0 ÷ 4 = 1.0 m/s².",
+   "id": "forb7ytg",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "A tangent to a train's distance–time graph rises 1.2 km in 60 s. What is the speed of the train, in m/s?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "num": 20,
+   "unit": "m/s",
+   "exp": "1.2 km = 1200 m. Gradient = 1200 ÷ 60 = 20 m/s.",
+   "id": "for90xge",
+   "pg": "displacement"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "A tangent should touch the curve at the point you are interested in, with the same steepness as the curve there.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "ans": true,
+   "exp": "Its gradient then gives the speed at that instant.",
+   "id": "forwvrxa",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "A distance–time graph is curved. A student divides the distance at 5 s by 5 s. What does this give?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "opts": [
+    "The average speed for the first 5 s",
+    "The speed at exactly 5 s",
+    "The acceleration at exactly 5 s",
+    "The distance travelled in the next 5 s"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "To find the speed at one instant, you need the gradient of the tangent at that point.",
+   "id": "for1eklj",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "The tangent at one point of a distance–time graph is horizontal. What is the speed at that point?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "opts": [
+    "Zero",
+    "The highest speed of the journey",
+    "The average speed of the journey",
+    "It can't be found from a tangent"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A horizontal line has a gradient of zero.",
+   "id": "for10ac4",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "Where on a curved distance–time graph is the object moving fastest?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "opts": [
+    "Where the tangent is steepest",
+    "Where the tangent is horizontal",
+    "Where the curve starts",
+    "Where the distance is biggest"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The gradient of the tangent is the speed.",
+   "id": "for1t9g7",
+   "pg": "displacement"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "Two students draw a tangent at the same point on the same graph. They get speeds of 5.8 m/s and 6.3 m/s. Suggest why their answers are different, and how to get a better value.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "model": "They judged the slope of the curve by eye, so their tangents have slightly different gradients. They could use a sharp pencil and a long ruler, draw a large triangle to find the gradient, then repeat it and work out a mean.",
+   "id": "forxgwmd",
+   "pg": "displacement"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "What quantity does the gradient of a tangent to a distance–time graph give?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4h",
+   "accept": [
+    "speed",
+    "the speed",
+    "instantaneous speed",
+    "speed at that instant",
+    "the speed at that point",
+    "speed at that point",
+    "velocity"
+   ],
+   "exp": "It is the speed at that one instant, not the average speed.",
+   "id": "for16g71",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "The graph shows a car's journey. How far has the car gone after 6 s?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "img": "dt-tangent",
+   "num": 18,
+   "unit": "m",
+   "exp": "Read up from 6 s to the curve, then across: 18 m.",
+   "id": "for24xpr",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Tangents on distance–time graphs",
+   "q": "The graph shows a cyclist's journey. What does the shape of the curve show?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "img": "dt-slowing",
+   "opts": [
+    "The cyclist is slowing down",
+    "The cyclist is speeding up",
+    "The cyclist is moving at a steady speed",
+    "The cyclist is going back to the start"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The curve gets less steep, so the speed is getting lower.",
+   "id": "for9vbgs",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Conductors & insulators",
+   "q": "Why is copper used for the wires in a house?",
+   "lv": "both",
+   "opts": [
+    "It is a very good conductor and it bends easily",
+    "It is a very good insulator and it bends easily",
+    "It is magnetic and it is very light",
+    "It is the cheapest metal and it never gets warm"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A good conductor has a low resistance, so little energy is wasted.",
+   "id": "ele9szem",
+   "pg": "conductors"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Conductors & insulators",
+   "q": "Which form of carbon, used in pencils, conducts electricity?",
+   "lv": "both",
+   "accept": [
+    "graphite",
+    "graphite carbon"
+   ],
+   "exp": "It is a non-metal, but it has electrons that are free to move.",
+   "id": "ele15t2v",
+   "pg": "conductors"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Conductors & insulators",
+   "q": "Which list has only electrical insulators?",
+   "lv": "both",
+   "opts": [
+    "Glass, rubber, wood",
+    "Glass, copper, wood",
+    "Rubber, plastic, steel",
+    "Graphite, plastic, glass"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Copper, steel and graphite are all conductors.",
+   "id": "elep138u",
+   "pg": "conductors"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Conductors & insulators",
+   "q": "All metals conduct electricity.",
+   "lv": "both",
+   "ans": true,
+   "exp": "They all have electrons that are free to move, but some metals have a lower resistance than others.",
+   "id": "ele1th6v",
+   "pg": "conductors"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Conductors & insulators",
+   "q": "Why do electricians use screwdrivers with plastic handles?",
+   "lv": "both",
+   "opts": [
+    "Plastic doesn't let a current flow through to their hand",
+    "Plastic makes the screwdriver a better conductor",
+    "Plastic is attracted to the metal screws",
+    "Plastic lowers the potential difference of the mains"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Plastic is an insulator. The handle helps to protect them from an electric shock.",
+   "id": "eletyrcw",
+   "pg": "conductors"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Conductors & insulators",
+   "q": "Different objects are put in a gap in a circuit. The lamp lights for a steel nail and a gold ring, but not for a plastic ruler. What does this show?",
+   "lv": "both",
+   "opts": [
+    "The nail and the ring are conductors",
+    "The ruler and the ring are conductors",
+    "The nail and the ruler are insulators",
+    "The nail is the only conductor"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A current flows, and the lamp lights, only when the object in the gap is a conductor.",
+   "id": "eledyhud",
+   "pg": "conductors"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "A graph of resistance against length for a wire is a straight line through the origin. What does this show?",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "opts": [
+    "The resistance is directly proportional to the length",
+    "The resistance doesn't depend on the length",
+    "The resistance gets smaller as the wire gets longer",
+    "The resistance is the same for every wire"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Twice the length gives twice the resistance.",
+   "id": "ele16sls",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "The p.d. across a piece of wire is 1.5 V and the current in it is 0.25 A. Calculate its resistance.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "num": 6,
+   "unit": "Ω",
+   "exp": "R = V ÷ I = 1.5 ÷ 0.25 = 6.0 Ω.",
+   "id": "ele1j2fa",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "Describe how to investigate how the length of a wire affects its resistance.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "model": "Fix the wire along a metre ruler. Connect it to a power supply with an ammeter in series and a voltmeter across the wire. Use crocodile clips to choose a length, such as 10 cm. Switch on, record the current and the p.d., and switch off. Repeat for longer lengths, such as every 10 cm up to 100 cm. Work out each resistance with R = V ÷ I and plot resistance against length.",
+   "id": "ele13gbv",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "A student measures the resistance of a wire at 10 cm, 20 cm, 30 cm and so on, up to 100 cm. Which is the range of lengths?",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "opts": [
+    "10 cm to 100 cm",
+    "10 cm to 20 cm",
+    "10 cm",
+    "1000 cm"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The range goes from the smallest value to the biggest. The interval, the gap between readings, is 10 cm.",
+   "id": "ele172ur",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Light-dependent resistors (LDRs)",
+   "q": "The graph shows how the resistance of an LDR changes with light intensity. What is its resistance at 200 lux, in kΩ?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "img": "ldr-graph",
+   "num": 4,
+   "unit": "kΩ",
+   "exp": "Read up from 200 lux to the curve, then across: 4 kΩ.",
+   "id": "ele9pg7o",
+   "pg": "ldr"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Light-dependent resistors (LDRs)",
+   "q": "The graph shows how the resistance of an LDR changes with light intensity. At what light intensity is its resistance 2 kΩ?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "img": "ldr-graph",
+   "num": 400,
+   "unit": "lux",
+   "exp": "Read across from 2 kΩ to the curve, then down: 400 lux.",
+   "id": "ele1i47j",
+   "pg": "ldr"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Light-dependent resistors (LDRs)",
+   "q": "The graph shows how the resistance of an LDR changes with light intensity. Which statement is correct?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "img": "ldr-graph",
+   "opts": [
+    "The resistance gets smaller as the light gets brighter",
+    "The resistance gets bigger as the light gets brighter",
+    "The resistance is directly proportional to the light intensity",
+    "The resistance doesn't depend on the light intensity"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The curve goes down from left to right.",
+   "id": "elefrrwy",
+   "pg": "ldr"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Light-dependent resistors (LDRs)",
+   "q": "What do the letters LDR stand for?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "accept": [
+    "light-dependent resistor",
+    "light dependent resistor"
+   ],
+   "exp": "Its resistance depends on how bright the light on it is.",
+   "id": "elebmcm0",
+   "pg": "ldr"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Light-dependent resistors (LDRs)",
+   "q": "An LDR is connected in series with a battery and an ammeter. A bright lamp is switched on next to it. What happens to the ammeter reading?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "opts": [
+    "It goes up",
+    "It goes down",
+    "It stays the same",
+    "It falls to zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "More light means a lower resistance, so the current is bigger.",
+   "id": "elex8945",
+   "pg": "ldr"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "A transformer has 960 turns on its primary coil and 48 turns on its secondary coil. The p.d. across the primary coil is 240 V. What is the p.d. across the secondary coil?",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "num": 12,
+   "unit": "V",
+   "exp": "Vs = Vp × ns ÷ np = 240 × 48 ÷ 960 = 12 V.",
+   "id": "eleh5tiu",
+   "pg": "transformers"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "A transformer is 100% efficient. The primary coil has a p.d. of 230 V and a current of 0.50 A. The p.d. across the secondary coil is 11.5 V. What is the current in the secondary coil?",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "num": 10,
+   "unit": "A",
+   "exp": "Vs Is = Vp Ip, so Is = 230 × 0.50 ÷ 11.5 = 10 A.",
+   "id": "ele1ee22",
+   "pg": "transformers"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "What happens in the iron core when an alternating current flows in the primary coil?",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "opts": [
+    "A changing magnetic field is made in it",
+    "An alternating current flows round it",
+    "A steady magnetic field is made in it",
+    "It becomes a permanent magnet"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The changing field passes through the secondary coil and induces an alternating p.d. there.",
+   "id": "ele1tj50",
+   "pg": "transformers"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "In a transformer, current flows from the primary coil through the iron core to the secondary coil.",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "ans": false,
+   "exp": "The coils are insulated from the core. They are linked only by the changing magnetic field.",
+   "id": "ele1my26",
+   "pg": "transformers"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "Which part of the Earth does its magnetic field come from?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "opts": [
+    "The core",
+    "The crust",
+    "The oceans",
+    "The atmosphere"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The behaviour of a magnetic compass is evidence that the Earth's core is magnetic.",
+   "id": "mag5ctqc",
+   "pg": "earth-field"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "The needle of a compass is a small bar magnet.",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "ans": true,
+   "exp": "It is free to turn, so it lines up with the magnetic field around it.",
+   "id": "mag1d5h7",
+   "pg": "earth-field"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "There is a magnetic field only near the Earth's North Pole and South Pole.",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "ans": false,
+   "exp": "The field is all around the Earth. A compass works almost anywhere on its surface.",
+   "id": "mag1kpbg",
+   "pg": "earth-field"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "A bar magnet is hung from a thread so that it can turn freely. There are no other magnets nearby. What does it do?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "opts": [
+    "It turns until it points north and south",
+    "It turns until it points east and west",
+    "It keeps on spinning round and round",
+    "It points straight up and down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It lines up with the Earth's magnetic field, in the same way as a compass needle.",
+   "id": "magcnil5",
+   "pg": "earth-field"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "Why might a compass give the wrong direction near a large iron gate?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "opts": [
+    "The iron affects the magnetic field around the compass",
+    "The iron makes the compass needle too heavy to turn",
+    "The iron takes away the Earth's magnetic field",
+    "The iron passes an electric current to the compass"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Iron is a magnetic material, so it changes the field nearby.",
+   "id": "mag1mg5w",
+   "pg": "earth-field"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "A compass is put next to the north pole of a strong bar magnet. Which way does its needle point?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "opts": [
+    "Its south pole points at the magnet",
+    "Its north pole points at the magnet",
+    "Its north pole always points to the Arctic",
+    "It doesn't point in any direction"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Opposite poles attract. The field of the magnet is much stronger than the Earth's field close up.",
+   "id": "mag1egi8",
+   "pg": "earth-field"
+  },
+  {
+   "type": "short",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "Which instrument uses a small magnet to show the direction of a magnetic field?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "accept": [
+    "compass",
+    "a compass",
+    "plotting compass",
+    "magnetic compass",
+    "a plotting compass"
+   ],
+   "exp": "Its needle points along the field line.",
+   "id": "maguggma",
+   "pg": "earth-field"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "Which describes the shape of the magnetic field lines around the Earth?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "opts": [
+    "Curved lines that go from one magnetic pole to the other",
+    "Circles around the equator",
+    "Straight lines that point out from the centre",
+    "Straight lines from east to west"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The field has the same shape as the field of a bar magnet.",
+   "id": "mag12knv",
+   "pg": "earth-field"
+  },
+  {
+   "type": "multi",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Which of these make the magnetic field of a solenoid stronger? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "A bigger current",
+    "More turns in the same length",
+    "An iron core",
+    "A plastic core",
+    "Thicker insulation on the wire"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Reversing the current would only change the direction of the field.",
+   "id": "magjc5iw",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Why does a scrapyard crane use an electromagnet instead of a permanent magnet?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "It can be switched off to let go of the load",
+    "It can pick up copper and aluminium",
+    "It doesn't need a supply of electricity",
+    "It stays magnetic when the current stops"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Turning off the current turns off the magnetic field, so the scrap iron drops.",
+   "id": "mag15efh",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "The magnetic field outside a solenoid has the same shape as the field of a bar magnet.",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "ans": true,
+   "exp": "One end of the solenoid is a north pole and the other end is a south pole.",
+   "id": "mag1wr07",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Where is the magnetic field around a wire carrying a current strongest?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "Close to the wire",
+    "Far from the wire",
+    "Only at the ends of the wire",
+    "It is the same everywhere"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The field gets weaker as the distance from the wire increases.",
+   "id": "magvskor",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Describe how to show that a wire carrying a current has a magnetic field around it.",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "model": "Put a small compass next to the wire with the current switched off. It points north. Switch the current on, and the needle turns to point along the magnetic field of the wire. Move the compass round the wire to show that the field lines are circles.",
+   "id": "mag1lkfm",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnet strength",
+   "q": "An electromagnet picks up 4 paperclips with a current of 1 A, 9 with 2 A and 13 with 3 A. What does this show?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "A bigger current makes the electromagnet stronger",
+    "A bigger current makes the electromagnet weaker",
+    "The current has no effect on the strength",
+    "The electromagnet works best with no current"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The number of paperclips goes up as the current goes up.",
+   "id": "mag1suds",
+   "pg": "electromagnet"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnet strength",
+   "q": "Which core would make the weakest electromagnet?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "Wood",
+    "Iron",
+    "Steel",
+    "Nickel"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Wood isn't a magnetic material, so it doesn't add to the field of the coil.",
+   "id": "mage88if",
+   "pg": "electromagnet"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnet strength",
+   "q": "Why is counting paperclips not a very precise way to measure the strength of an electromagnet?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "You can only count whole paperclips",
+    "Paperclips aren't attracted to magnets",
+    "The paperclips change the current",
+    "Paperclips are all different colours"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A small change in strength may not be enough to pick up one more. A newtonmeter would show smaller changes.",
+   "id": "mag1asir",
+   "pg": "electromagnet"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "A wire is moved upwards through a magnetic field and a current is induced in it. The wire is then moved downwards. What happens to the current?",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "opts": [
+    "It flows the other way",
+    "It flows the same way as before",
+    "It is zero",
+    "It becomes an electromagnet"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Reversing the movement reverses the direction of the induced p.d.",
+   "id": "mag1yzi6",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "A wire is moved along the same direction as the magnetic field lines. What potential difference is induced across it?",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "opts": [
+    "Zero",
+    "The biggest possible",
+    "A small alternating one",
+    "The same as when it cuts across them"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The wire doesn't cut any field lines, so nothing is induced.",
+   "id": "magdtoue",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "A potential difference can be induced in a coil even when there is a gap in its circuit.",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "ans": true,
+   "exp": "The changing field induces a p.d. in the coil, but a current flows only if the circuit is complete.",
+   "id": "magimp5s",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "multi",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "Which changes reverse the direction of the p.d. induced when a magnet is pushed into a coil? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "opts": [
+    "Using the other pole of the magnet",
+    "Pulling the magnet out instead",
+    "Pushing the magnet in faster",
+    "Using more turns on the coil",
+    "Using a stronger magnet"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "The other three make the p.d. bigger but don't change its direction.",
+   "id": "maghj6cs",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "It is harder to push a magnet into a coil when the coil is part of a complete circuit. Explain why.",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "model": "Moving the magnet induces a p.d. in the coil. The circuit is complete, so a current flows. This current makes its own magnetic field, which opposes the movement of the magnet and repels it. A bigger force is needed, so more work is done.",
+   "id": "mag136lh",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "A magnet is pushed into a coil more quickly than before. How does the meter reading change?",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "opts": [
+    "It is bigger, in the same direction",
+    "It is bigger, in the opposite direction",
+    "It is smaller, in the same direction",
+    "It doesn't change"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The magnetic field through the coil changes more quickly, so the induced p.d. is bigger.",
+   "id": "magn471g",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "In a ripple tank, 5 waves pass a mark in 2.0 s. What is the frequency of the waves?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 2.5,
+   "unit": "Hz",
+   "exp": "Frequency is the number of waves each second: 5 ÷ 2.0 = 2.5 Hz.",
+   "id": "wav136dg",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "Water waves travel at 0.30 m/s and have a frequency of 6.0 Hz. Calculate their wavelength.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 0.05,
+   "unit": "m",
+   "exp": "λ = v ÷ f = 0.30 ÷ 6.0 = 0.050 m.",
+   "id": "wav1vkj3",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "The motor of a ripple tank is made to vibrate more quickly. The depth of the water stays the same. What happens to the waves?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "The frequency goes up and the wavelength gets shorter",
+    "The frequency goes up and the wavelength gets longer",
+    "The frequency goes down and the wavelength gets shorter",
+    "The frequency and the wavelength stay the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The speed stays the same, so v = f λ means a higher frequency has a shorter wavelength.",
+   "id": "wavbdljm",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "Why is it better to measure across 10 waves than across 1 wave?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "The error in the wavelength is smaller",
+    "The waves move more slowly",
+    "The frequency of the waves is lower",
+    "The waves are easier to make"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A small mistake with the ruler is shared between 10 waves.",
+   "id": "wav1nunu",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "What is the main safety risk when using a ripple tank?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "Water spilling near electrical equipment",
+    "Loud sounds made by the water waves",
+    "The ruler becoming too hot to hold",
+    "Radiation from the lamp and screen"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Wipe up spills and keep the power supply dry and away from the tank.",
+   "id": "wav75977",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "Are the ripples on the surface of water transverse or longitudinal?",
+   "lv": "ks4",
+   "sp": "4.6.1.1",
+   "accept": [
+    "transverse",
+    "transverse waves",
+    "they are transverse"
+   ],
+   "exp": "The water moves up and down, at right angles to the direction the ripples travel.",
+   "id": "wavu539l",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Waves in a solid",
+   "q": "A string 0.90 m long vibrates with 2 loops. What is the wavelength of the waves on it?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 0.9,
+   "unit": "m",
+   "exp": "Each loop is half a wavelength, so 2 loops are one whole wavelength: 0.90 m.",
+   "id": "wav99shw",
+   "pg": "solid-waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Waves in a solid",
+   "q": "Waves on a string have a frequency of 40 Hz and a wavelength of 0.50 m. Calculate their speed.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 20,
+   "unit": "m/s",
+   "exp": "v = f λ = 40 × 0.50 = 20 m/s.",
+   "id": "wav6xfk4",
+   "pg": "solid-waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Waves in a solid",
+   "q": "Waves travel along a string at 36 m/s. Their wavelength is 1.2 m. Calculate the frequency.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 30,
+   "unit": "Hz",
+   "exp": "f = v ÷ λ = 36 ÷ 1.2 = 30 Hz.",
+   "id": "wav12ywd",
+   "pg": "solid-waves"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Waves in a solid",
+   "q": "In the vibrating string practical, which change makes the waves travel faster along the string?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "Hanging more masses on the end of the string",
+    "Turning up the frequency of the vibrations",
+    "Turning down the frequency of the vibrations",
+    "Using a string with a brighter colour"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "More masses pull the string tighter. Changing the frequency changes the wavelength, not the speed.",
+   "id": "wav1qjii",
+   "pg": "solid-waves"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Waves in a solid",
+   "q": "Which piece of equipment is used to change the frequency of the vibration generator?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "accept": [
+    "signal generator",
+    "a signal generator",
+    "the signal generator",
+    "signal-generator"
+   ],
+   "exp": "It sends an alternating current of a known frequency to the vibration generator.",
+   "id": "wav1ko4m",
+   "pg": "solid-waves"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Waves in a solid",
+   "q": "In the vibrating string practical, how do you know when the frequency is right for taking a measurement?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "The string shows clear loops that stay in the same place",
+    "The string stops moving completely",
+    "The string makes the loudest possible sound",
+    "The string moves from side to side at random"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "This is a standing wave. The loops can then be measured with a metre ruler.",
+   "id": "wav1tii6",
+   "pg": "solid-waves"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Waves in a solid",
+   "q": "The waves on a string keep the same speed when the frequency is increased, so their wavelength gets shorter.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "ans": true,
+   "exp": "v = f λ. If v stays the same and f goes up, λ goes down.",
+   "id": "wavv6mqb",
+   "pg": "solid-waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "Sound travels at 330 m/s in air. How long does it take to travel 660 m?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 2,
+   "unit": "s",
+   "exp": "t = s ÷ v = 660 ÷ 330 = 2.0 s.",
+   "id": "wav1npdr",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "A student claps once and hears the echo from a wall 82.5 m away after 0.50 s. What value does this give for the speed of sound?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 330,
+   "unit": "m/s",
+   "exp": "The sound travels there and back: 165 m. v = 165 ÷ 0.50 = 330 m/s.",
+   "id": "wavlw0ih",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "A bang is seen and then heard across a field. Why can the time taken by the light be ignored?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "Light travels so fast that it takes almost no time",
+    "Light travels at the same speed as sound",
+    "Light doesn't travel in a straight line",
+    "Light only travels in a vacuum"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Light travels about a million times faster than sound in air.",
+   "id": "wav14egs",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "Sound travels faster in air than it does in steel.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "ans": false,
+   "exp": "It travels much faster in solids, because the particles are close together and strongly linked.",
+   "id": "wavqg5ps",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "multi",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "Which two measurements are needed to work out the speed of sound? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "The distance the sound travels",
+    "The time the sound takes",
+    "The loudness of the sound",
+    "The mass of the air",
+    "The pitch of the sound"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Speed = distance ÷ time.",
+   "id": "wavxnrij",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "The screens show three sounds, A, B and C, with the same settings. Which sound is the loudest?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "scope-abc",
+   "opts": [
+    "B",
+    "A",
+    "C",
+    "They are all equally loud"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "B has the biggest amplitude.",
+   "id": "wavuvf0p",
+   "pg": "sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "The screens show three sounds, A, B and C, with the same settings. Which sound has the highest pitch?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "scope-abc",
+   "opts": [
+    "C",
+    "A",
+    "B",
+    "They all have the same pitch"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "C has the most waves in the same time, so it has the highest frequency.",
+   "id": "wav1r4u8",
+   "pg": "sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "The screens show three sounds, A, B and C, with the same settings. What is the same about A and B?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "scope-abc",
+   "opts": [
+    "Their frequency",
+    "Their amplitude",
+    "Their loudness",
+    "Nothing is the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They have the same number of waves on the screen, so they have the same pitch.",
+   "id": "wavqxy41",
+   "pg": "sound"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "An oscilloscope shows that one complete sound wave takes 0.002 s. What is the frequency of the sound?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 500,
+   "unit": "Hz",
+   "exp": "f = 1 ÷ T = 1 ÷ 0.002 = 500 Hz.",
+   "id": "wav199c1",
+   "pg": "sound"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "Which device turns a sound into an electrical signal, so that an oscilloscope can show it?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "accept": [
+    "microphone",
+    "a microphone",
+    "mic"
+   ],
+   "exp": "The sound wave makes a part of the microphone vibrate.",
+   "id": "wav13llx",
+   "pg": "sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "How does an ultrasound scanner build up a picture?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "opts": [
+    "It times the reflections from boundaries inside the body",
+    "It uses the shadows made by the bones on a film",
+    "It measures how hot each part of the body is",
+    "It uses the light given out by the body"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Some ultrasound is reflected each time it reaches a boundary between two materials.",
+   "id": "wavobggm",
+   "pg": "echo"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "An ultrasound pulse travels through muscle at 1500 m/s. The echo from a bone returns after 0.00012 s. How deep is the bone, in metres?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "num": 0.09,
+   "unit": "m",
+   "exp": "The pulse travels 1500 × 0.00012 = 0.18 m there and back. The depth is half of this: 0.090 m.",
+   "id": "wavka1ce",
+   "pg": "echo"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "A metal block is tested with ultrasound. In one place, an echo comes back much sooner than it does everywhere else. What does this suggest?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "opts": [
+    "There is a crack inside the block there",
+    "The block is thicker there",
+    "The block is hotter there",
+    "The ultrasound is louder there"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The pulse is reflected by the crack before it reaches the far side of the block.",
+   "id": "wav6qpap",
+   "pg": "echo"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "A person claps near a cliff that is 165 m away. Sound travels at 330 m/s. How long is it before they hear the echo?",
+   "lv": "both",
+   "sp": "4.6.1.2",
+   "num": 1,
+   "unit": "s",
+   "exp": "The sound travels there and back: 330 m. t = 330 ÷ 330 = 1.0 s.",
+   "id": "wavdbpgt",
+   "pg": "echo"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "A hard, smooth wall reflects sound better than a thick curtain.",
+   "lv": "both",
+   "sp": "4.6.1.2",
+   "ans": true,
+   "exp": "Soft materials absorb much more of the sound.",
+   "id": "wavfqdkt",
+   "pg": "echo"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "A bat sends out a pulse of sound. The echo from moth A comes back sooner than the echo from moth B. What does this tell the bat?",
+   "lv": "both",
+   "sp": "4.6.1.2",
+   "opts": [
+    "Moth A is closer than moth B",
+    "Moth B is closer than moth A",
+    "Moth A is bigger than moth B",
+    "Moth B is making a louder sound"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The speed is the same, so a shorter time means a shorter distance.",
+   "id": "wavvo587",
+   "pg": "echo"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "Why is an echo quieter than the original sound?",
+   "lv": "both",
+   "sp": "4.6.1.2",
+   "opts": [
+    "The sound spreads out and some of it is absorbed",
+    "The sound slows down when it is reflected",
+    "The sound has a lower frequency after it is reflected",
+    "The sound turns into light at the wall"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Less energy gets back to the ear, so the amplitude is smaller.",
+   "id": "wavw47k8",
+   "pg": "echo"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "The trace shows the seismic waves from an earthquake. How many minutes after the P-waves do the S-waves arrive?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "img": "seismogram",
+   "num": 4,
+   "unit": "minutes",
+   "exp": "The P-waves arrive at 3 minutes and the S-waves arrive at 7 minutes.",
+   "id": "wav9uh71",
+   "pg": "seismic"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "The trace shows the seismic waves from an earthquake. Why do the P-waves arrive before the S-waves?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "img": "seismogram",
+   "opts": [
+    "P-waves travel faster",
+    "P-waves are transverse",
+    "P-waves start before the S-waves",
+    "P-waves have a bigger amplitude"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both start at the same time and place. The gap between them gets bigger further from the earthquake.",
+   "id": "wav1bqhs",
+   "pg": "seismic"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "A seismometer on the far side of the Earth picks up P-waves from an earthquake but no S-waves. Why?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "opts": [
+    "S-waves can't pass through the liquid outer core",
+    "S-waves are too fast for it to detect",
+    "S-waves only travel in the air",
+    "S-waves are absorbed by the oceans"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "S-waves are transverse, and transverse waves can't travel through the inside of a liquid.",
+   "id": "wavy3zq3",
+   "pg": "seismic"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "P-waves travel at 8000 m/s through some rock. How many seconds do they take to travel 2400 km?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "num": 300,
+   "unit": "s",
+   "exp": "2400 km = 2 400 000 m. t = 2 400 000 ÷ 8000 = 300 s.",
+   "id": "wav14wh2",
+   "pg": "seismic"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "Which seismic waves are longitudinal: P-waves or S-waves?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "accept": [
+    "p-waves",
+    "p waves",
+    "p",
+    "p-wave",
+    "p wave"
+   ],
+   "exp": "P-waves can travel through solids and liquids.",
+   "id": "wav1mri1",
+   "pg": "seismic"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "Two cans hold the same amount of hot water. One is matt black and the other is shiny silver. Which one cools faster, and why?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "opts": [
+    "The matt black one, because it is a better emitter of infrared",
+    "The matt black one, because it is a better reflector of infrared",
+    "The shiny silver one, because it is a better emitter of infrared",
+    "The shiny silver one, because it is a better absorber of infrared"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Everything else is the same, so the better emitter transfers energy away more quickly.",
+   "id": "wav9hdrc",
+   "pg": "infrared"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "What is the independent variable in the Leslie cube investigation?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "opts": [
+    "The type of surface",
+    "The reading on the infrared detector",
+    "The distance from the cube to the detector",
+    "The temperature of the water"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "You choose the surface. The detector reading is the dependent variable, and the other two are kept the same.",
+   "id": "wav1bqrh",
+   "pg": "infrared"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "Why are emergency blankets made from shiny foil?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "opts": [
+    "It reflects infrared back to the body and is a poor emitter",
+    "It absorbs infrared from the air and is a good emitter",
+    "It is a good thermal conductor, so it warms the body",
+    "It gives out its own infrared to warm the body"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Less energy is transferred from the person to the surroundings.",
+   "id": "wavi9uha",
+   "pg": "infrared"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "A black can and a shiny silver can hold the same amount of cold water. They are put the same distance from an electric heater. Which one warms up faster? Explain your answer.",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "model": "The water in the black can warms up faster. Black surfaces absorb infrared radiation well. Shiny silver surfaces reflect most of the infrared, so they absorb less energy each second.",
+   "id": "wavdenqw",
+   "pg": "infrared"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "The infrared readings from a Leslie cube are: matt black 62, white 58, shiny black 55, shiny silver 20. Which conclusion is correct?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "opts": [
+    "Shiny silver is the worst emitter",
+    "Shiny silver is the best emitter",
+    "White is a better emitter than matt black",
+    "All of the surfaces emit the same amount"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The higher the reading, the more infrared the surface emits.",
+   "id": "wavkmmbh",
+   "pg": "infrared"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Pinhole camera & the eye",
+   "q": "An object is moved closer to a pinhole camera. What happens to its image?",
+   "lv": "ks3",
+   "opts": [
+    "It gets bigger",
+    "It gets smaller",
+    "It turns the right way up",
+    "It stays the same size"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The rays from the top and bottom of the object cross the hole at a bigger angle.",
+   "id": "wavqzpyv",
+   "pg": "pinhole"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Pinhole camera & the eye",
+   "q": "You walk from bright sunlight into a dark room. What happens to your pupils?",
+   "lv": "ks3",
+   "opts": [
+    "They get bigger to let in more light",
+    "They get smaller to let in less light",
+    "They stay the same size",
+    "They close completely"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The iris is a ring of muscle that changes the size of the pupil.",
+   "id": "wav1raix",
+   "pg": "pinhole"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Pinhole camera & the eye",
+   "q": "What is the hole in the middle of the iris called?",
+   "lv": "ks3",
+   "accept": [
+    "pupil",
+    "the pupil"
+   ],
+   "exp": "It looks black because light goes in and very little comes back out.",
+   "id": "wavjzszs",
+   "pg": "pinhole"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Pinhole camera & the eye",
+   "q": "The image that forms on the retina is upside down.",
+   "lv": "ks3",
+   "ans": true,
+   "exp": "The brain turns the picture round, so we see things the right way up.",
+   "id": "wavimao6",
+   "pg": "pinhole"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Pinhole camera & the eye",
+   "q": "Which fact about light explains how a pinhole camera works?",
+   "lv": "ks3",
+   "opts": [
+    "It travels in straight lines",
+    "It travels faster than sound",
+    "It can travel through a vacuum",
+    "It is made of different colours"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Light from the top of the object goes straight through the hole to the bottom of the screen.",
+   "id": "wav4d3io",
+   "pg": "pinhole"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Pinhole camera & the eye",
+   "q": "The screen of a pinhole camera is moved further from the hole. What happens to the image?",
+   "lv": "ks3",
+   "opts": [
+    "It gets bigger and dimmer",
+    "It gets bigger and brighter",
+    "It gets smaller and dimmer",
+    "It gets smaller and brighter"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The same amount of light is spread over a bigger area.",
+   "id": "wav1y1wm",
+   "pg": "pinhole"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Pinhole camera & the eye",
+   "q": "Which part at the back of the eye detects light?",
+   "lv": "ks3",
+   "accept": [
+    "retina",
+    "the retina"
+   ],
+   "exp": "Its cells turn the light into electrical signals for the brain.",
+   "id": "wav9o7j9",
+   "pg": "pinhole"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "A blue filter is put over a white torch, and the light is shone on a green book. What colour does the book look?",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "opts": [
+    "Black",
+    "Green",
+    "Blue",
+    "White"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Only blue light gets through the filter, and the green book absorbs it.",
+   "id": "wav1ya6v",
+   "pg": "colour"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "Each colour of visible light has its own narrow band of wavelengths.",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "ans": true,
+   "exp": "Red light has the longest wavelengths and violet has the shortest.",
+   "id": "wavzf0cc",
+   "pg": "colour"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "A surface is a very good absorber of infrared radiation. What else is true?",
+   "lv": "ks4",
+   "sp": "4.6.3.1",
+   "opts": [
+    "It is a very good emitter",
+    "It is a very poor emitter",
+    "It is a very good reflector",
+    "It is transparent"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A perfect black body is the best possible absorber and the best possible emitter.",
+   "id": "wavft5se",
+   "pg": "black-body"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "Which type of electromagnetic radiation does a warm person give out most?",
+   "lv": "ks4",
+   "sp": "4.6.3.1",
+   "accept": [
+    "infrared",
+    "infra-red",
+    "infra red",
+    "infrared radiation",
+    "ir"
+   ],
+   "exp": "Our bodies aren't hot enough to give out visible light.",
+   "id": "wav1uyas",
+   "pg": "black-body"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "A thermal imaging camera shows people brighter than the ground at night. Why?",
+   "lv": "ks4",
+   "sp": "4.6.3.1",
+   "opts": [
+    "They are warmer, so they emit more infrared",
+    "They reflect more visible light",
+    "They are cooler, so they emit more infrared",
+    "They absorb all the infrared around them"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "All objects emit infrared, and hotter objects emit more of it in a given time.",
+   "id": "wav177o9",
+   "pg": "black-body"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "An iron bar is heated from 500 °C to 1000 °C. What happens to the radiation it emits each second?",
+   "lv": "ks4",
+   "sp": "4.6.3.2",
+   "opts": [
+    "There is more of it",
+    "There is less of it",
+    "It stays the same",
+    "It stops completely"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The hotter the object, the greater the intensity of the radiation it emits.",
+   "id": "wavlz6f2",
+   "pg": "black-body"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "Without any greenhouse gases in the atmosphere, the Earth would be much colder.",
+   "lv": "ks4",
+   "sp": "4.6.3.2",
+   "ans": true,
+   "exp": "They absorb some of the infrared that the Earth gives out, and send part of it back down.",
+   "id": "wav1alvh",
+   "pg": "black-body"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "How does cutting down forests add to the greenhouse effect?",
+   "lv": "ks4",
+   "sp": "4.6.3.2",
+   "opts": [
+    "Fewer trees are left to take in carbon dioxide",
+    "Fewer trees are left to give out carbon dioxide",
+    "Bare ground gives out visible light",
+    "Bare ground makes the atmosphere thinner"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Burning the wood also releases carbon dioxide.",
+   "id": "wav1kky6",
+   "pg": "black-body"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A spring with a spring constant of 500 N/m is stretched by 0.20 m. Calculate the elastic potential energy stored.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 10,
+   "unit": "J",
+   "exp": "Ee = ½ k e² = ½ × 500 × 0.20² = 10 J.",
+   "id": "enenqznm",
+   "pg": "launcher"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A spring stores 4.0 J when it is stretched by 0.20 m. Calculate its spring constant.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 200,
+   "unit": "N/m",
+   "exp": "k = 2 × Ee ÷ e² = 2 × 4.0 ÷ 0.20² = 200 N/m.",
+   "id": "ene39vz9",
+   "pg": "launcher"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A trolley of mass 0.50 kg leaves a launcher at 4.0 m/s. Calculate its kinetic energy.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 4,
+   "unit": "J",
+   "exp": "Ek = ½ m v² = ½ × 0.50 × 4.0² = 4.0 J.",
+   "id": "enewkr14",
+   "pg": "launcher"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A spring stores 2.94 J. It launches a 0.30 kg ball straight up. How high does the ball go? Ignore air resistance. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 1,
+   "unit": "m",
+   "exp": "All the energy goes to the gravitational potential store. h = Ep ÷ (m g) = 2.94 ÷ (0.30 × 9.8) = 1.0 m.",
+   "id": "ene1t3zu",
+   "pg": "launcher"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "Which change would make a trolley leave a spring launcher faster?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "opts": [
+    "Stretching the spring further",
+    "Using a spring that is less stiff",
+    "Adding masses to the trolley",
+    "Making the track rougher"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "More elastic potential energy is stored, so more is transferred to the trolley's kinetic store.",
+   "id": "enerkuvz",
+   "pg": "launcher"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "A launched trolley rolls up a ramp and slows down. Which energy transfer is happening?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "opts": [
+    "Kinetic to gravitational potential",
+    "Gravitational potential to kinetic",
+    "Elastic potential to kinetic",
+    "Kinetic to elastic potential"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The trolley gains height as it loses speed. Some energy is also dissipated by friction.",
+   "id": "ene1mah2",
+   "pg": "launcher"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Elastic energy launcher",
+   "q": "What is the unit of the spring constant?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "accept": [
+    "N/m",
+    "newtons per metre",
+    "newton per metre",
+    "Nm-1",
+    "N m-1"
+   ],
+   "exp": "It is the force needed for each metre of extension.",
+   "id": "ene1biz1",
+   "pg": "launcher"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "A metal spoon and a wooden spoon are left in a pan of hot soup. Why does the handle of the metal spoon get hot first?",
+   "lv": "both",
+   "sp": "4.1.2.1",
+   "opts": [
+    "Metal has a higher thermal conductivity",
+    "Metal has a lower thermal conductivity",
+    "Wood gives out more infrared",
+    "Wood is a better conductor"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Free electrons in the metal carry energy along the spoon quickly.",
+   "id": "ene14fj2",
+   "pg": "heat"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "Explain how double glazing reduces the energy transferred out of a house.",
+   "lv": "both",
+   "sp": "4.1.2.1",
+   "model": "There is a layer of air or another gas between the two sheets of glass. Gases have a very low thermal conductivity, so little energy is transferred by conduction. The gap is narrow, so the gas can't move around much, which reduces convection.",
+   "id": "eneecdss",
+   "pg": "heat"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "Why does a thick woolly jumper keep you warm?",
+   "lv": "both",
+   "sp": "4.1.2.1",
+   "opts": [
+    "It traps air, which is a poor thermal conductor",
+    "It traps air, which is a good thermal conductor",
+    "It gives out energy to warm the body",
+    "It lets cold air move through it easily"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The trapped air also can't move around, so there is little convection.",
+   "id": "enexgzh2",
+   "pg": "heat"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "What is the name of the property that tells you how well a material conducts energy when it is heated: thermal ...?",
+   "lv": "both",
+   "sp": "4.1.2.1",
+   "accept": [
+    "conductivity",
+    "thermal conductivity"
+   ],
+   "exp": "Metals have a high thermal conductivity. Insulation has a low one.",
+   "id": "ene775sv",
+   "pg": "heat"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "Why can't convection happen in a solid?",
+   "lv": "ks3",
+   "opts": [
+    "Its particles can't move from place to place",
+    "Its particles are too far apart",
+    "Its particles don't have any energy",
+    "Its particles are too hot to move"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "In convection, the warm liquid or gas itself moves and carries the energy with it.",
+   "id": "eneqfj1e",
+   "pg": "heat"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "Cool air sinks because it is denser than the warm air around it.",
+   "lv": "ks3",
+   "ans": true,
+   "exp": "Its particles are closer together. This is part of a convection current.",
+   "id": "ene1g5lv",
+   "pg": "heat"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "Which method of energy transfer happens when vibrating particles pass energy to their neighbours?",
+   "lv": "ks3",
+   "accept": [
+    "conduction",
+    "thermal conduction"
+   ],
+   "exp": "It works best in solids, where the particles are close together.",
+   "id": "eneiyi59",
+   "pg": "heat"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Conduction, convection & radiation",
+   "q": "A flask has a vacuum between its walls. Which methods of energy transfer does the vacuum stop?",
+   "lv": "ks3",
+   "opts": [
+    "Conduction and convection",
+    "Conduction and radiation",
+    "Convection and radiation",
+    "Radiation only"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both need particles. Radiation can cross a vacuum, so the walls are silvered to reflect it.",
+   "id": "eneopebt",
+   "pg": "heat"
+  },
+  {
+   "type": "short",
+   "topic": "particles",
+   "tool": "Brownian motion & diffusion",
+   "q": "What is the name for the jittery, random movement of tiny specks, such as smoke in air?",
+   "lv": "ks3",
+   "accept": [
+    "Brownian motion",
+    "brownian movement"
+   ],
+   "exp": "It is named after the scientist Robert Brown, who saw it in tiny specks in water.",
+   "id": "parostyv",
+   "pg": "brownian"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Brownian motion & diffusion",
+   "q": "The bright specks you see in a smoke cell are air particles.",
+   "lv": "ks3",
+   "ans": false,
+   "exp": "They are specks of smoke. Air particles are far too small to see, but they hit the smoke and make it move.",
+   "id": "par1579i",
+   "pg": "brownian"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Brownian motion & diffusion",
+   "q": "Which change makes diffusion happen faster?",
+   "lv": "ks3",
+   "opts": [
+    "Raising the temperature",
+    "Lowering the temperature",
+    "Using bigger particles",
+    "Changing the gas to a solid"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Hotter particles move faster, so they spread out more quickly.",
+   "id": "par1lu17",
+   "pg": "brownian"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Brownian motion & diffusion",
+   "q": "A coloured gas has spread evenly through a jar. What are its particles doing now?",
+   "lv": "ks3",
+   "opts": [
+    "Moving around at random",
+    "Standing still",
+    "Moving back to where they started",
+    "Sinking slowly to the bottom"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They never stop moving, but they stay evenly spread, so nothing seems to change.",
+   "id": "parh0ro4",
+   "pg": "brownian"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "Brownian motion & diffusion",
+   "q": "A tea bag is put in a mug of hot water and isn't stirred. Explain why the whole mug slowly turns brown.",
+   "lv": "ks3",
+   "model": "The particles of water and tea are always moving at random. The tea particles spread out from where there are a lot of them to where there are few of them. This is diffusion. In hot water, the particles move faster, so it happens more quickly.",
+   "id": "parkykt4",
+   "pg": "brownian"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Brownian motion & diffusion",
+   "q": "In diffusion, which way do particles spread overall?",
+   "lv": "ks3",
+   "opts": [
+    "From where there are many of them to where there are few",
+    "From where there are few of them to where there are many",
+    "Only downwards, because of gravity",
+    "Only from a hot place to a cold place"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Each particle moves at random, but overall they spread out.",
+   "id": "par15jqe",
+   "pg": "brownian"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Earth, Sun & Moon",
+   "q": "Why does the Moon seem to change shape during a month?",
+   "lv": "ks3",
+   "opts": [
+    "We see different amounts of its sunlit half",
+    "The Earth's shadow covers part of it",
+    "Clouds block part of it from view",
+    "It gives out less light at some times"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Half of the Moon is always lit by the Sun. As it orbits the Earth, we see that half from different angles.",
+   "id": "spa182y1",
+   "pg": "sky"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Earth, Sun & Moon",
+   "q": "About how long does the Moon take to orbit the Earth?",
+   "lv": "ks3",
+   "opts": [
+    "27 days",
+    "24 hours",
+    "7 days",
+    "365 days"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "This is just under a month. The Earth takes 365 days to orbit the Sun.",
+   "id": "spa1q24q",
+   "pg": "sky"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Earth, Sun & Moon",
+   "q": "What happens in a solar eclipse?",
+   "lv": "ks3",
+   "opts": [
+    "The Moon comes between the Sun and the Earth",
+    "The Earth comes between the Sun and the Moon",
+    "The Sun comes between the Earth and the Moon",
+    "The Sun stops giving out light for a few minutes"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The Moon's shadow falls on part of the Earth.",
+   "id": "spa1oxrl",
+   "pg": "sky"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Earth, Sun & Moon",
+   "q": "The Moon gives out its own light.",
+   "lv": "ks3",
+   "ans": false,
+   "exp": "We see it because it reflects light from the Sun.",
+   "id": "spanc6fl",
+   "pg": "sky"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Earth, Sun & Moon",
+   "q": "It is summer in the UK. Which is true?",
+   "lv": "ks3",
+   "opts": [
+    "The northern half of the Earth is tilted towards the Sun",
+    "The whole of the Earth is closer to the Sun",
+    "The southern half of the Earth is tilted towards the Sun",
+    "The Earth has stopped spinning"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The Sun is higher in the sky and the days are longer, so the ground gets more energy.",
+   "id": "spa1mvee",
+   "pg": "sky"
+  },
+  {
+   "type": "short",
+   "topic": "space",
+   "tool": "Planets, moons & satellites",
+   "q": "Which is the largest planet in our solar system?",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "accept": [
+    "Jupiter"
+   ],
+   "exp": "It is a gas giant, with more mass than all the other planets put together.",
+   "id": "spaxnwmy",
+   "pg": "planets"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Planets, moons & satellites",
+   "q": "What do dwarf planets, such as Pluto, orbit?",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "opts": [
+    "The Sun",
+    "The Earth",
+    "Jupiter",
+    "The Moon"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Planets and dwarf planets both orbit the Sun.",
+   "id": "spa18p1h",
+   "pg": "planets"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Planets, moons & satellites",
+   "q": "Which list has only things that are in our solar system?",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "opts": [
+    "The Sun, Mars, the Moon",
+    "The Sun, Mars, the Milky Way",
+    "Mars, the Moon, another star",
+    "The Moon, Pluto, another galaxy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The solar system is the Sun and everything that orbits it.",
+   "id": "spa30nfl",
+   "pg": "planets"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Stars, galaxies & light years",
+   "q": "What does the Milky Way contain?",
+   "lv": "both",
+   "sp": "4.8.1.1",
+   "opts": [
+    "Billions of stars, including the Sun",
+    "Only the Sun and its planets",
+    "Billions of galaxies like our own",
+    "Only planets and moons"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Our solar system is a small part of the Milky Way galaxy.",
+   "id": "spai7al1",
+   "pg": "stars"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Stars, galaxies & light years",
+   "q": "The Sun is a star.",
+   "lv": "both",
+   "sp": "4.8.1.1",
+   "ans": true,
+   "exp": "It looks different from other stars because it is so much closer to us.",
+   "id": "spa1cr1b",
+   "pg": "stars"
+  },
+  {
+   "type": "num",
+   "topic": "space",
+   "tool": "Stars, galaxies & light years",
+   "q": "A star is 4.2 light years away. How many years does its light take to reach us?",
+   "lv": "ks3",
+   "num": 4.2,
+   "unit": "years",
+   "exp": "A light year is the distance light travels in one year.",
+   "id": "spatkfzu",
+   "pg": "stars"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "What shape is the orbit of a planet round the Sun?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "Almost a circle",
+    "A straight line",
+    "A square",
+    "A spiral"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Gravity keeps changing the direction the planet is moving in.",
+   "id": "spa1gqx9",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "Which of these is a natural satellite?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "The Moon",
+    "The Sun",
+    "The International Space Station",
+    "A weather satellite"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A natural satellite is a moon. The space station and the weather satellite were made by people.",
+   "id": "spa1oqsi",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "What do the orbits of the Moon and of the Earth have in common?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "Both are caused by gravity",
+    "Both go round the Sun once a month",
+    "Both are the same size",
+    "Both take one day"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The Earth's gravity keeps the Moon in orbit. The Sun's gravity keeps the Earth in orbit.",
+   "id": "spaxsji4",
+   "pg": "orbits"
+  },
+  {
+   "type": "num",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "A satellite travels 42 000 km to go once round the Earth. This takes 1.5 hours. Calculate its speed, in km/h.",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "num": 28000,
+   "unit": "km/h",
+   "exp": "v = distance ÷ time = 42 000 ÷ 1.5 = 28 000 km/h.",
+   "id": "spa1cd80",
+   "pg": "orbits"
+  },
+  {
+   "type": "multi",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "Which of these are uses of artificial satellites? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "Forecasting the weather",
+    "Sending television signals",
+    "Navigation, such as GPS",
+    "Keeping the Moon in its orbit",
+    "Making the tides"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Artificial satellites are made by people and put into orbit round the Earth.",
+   "id": "spa1p6na",
+   "pg": "orbits"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "There is no gravity above the Earth's atmosphere.",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "ans": false,
+   "exp": "Gravity gets weaker further from the Earth, but it still keeps satellites and the Moon in orbit.",
+   "id": "spa7nu3c",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "Which of these does NOT orbit the Sun directly?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "The Moon",
+    "Mars",
+    "Pluto",
+    "Jupiter"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The Moon is a satellite of the Earth. It goes round the Sun only because the Earth does.",
+   "id": "spa1yczg",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "What would happen to the Moon if the Earth's gravity suddenly stopped?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "It would move off in a straight line",
+    "It would fall down to the Earth",
+    "It would stop moving completely",
+    "It would keep going round the Earth"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "There would be no force to keep changing its direction.",
+   "id": "spa1xdaf",
+   "pg": "orbits"
+  },
+  {
+   "type": "num",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "The Earth travels about 940 million km in its orbit in 365 days. How far does it travel each day, in millions of km? Give your answer to 2 significant figures.",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "num": 2.6,
+   "unit": "million km",
+   "exp": "940 ÷ 365 = 2.58, which is 2.6 million km to 2 significant figures.",
+   "id": "spab50g1",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "What is one difference between a moon and an artificial satellite?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "A moon is natural, but an artificial satellite is made by people",
+    "A moon is held in orbit by gravity, but an artificial satellite isn't",
+    "A moon gives out light, but an artificial satellite doesn't",
+    "A moon orbits a star, but an artificial satellite orbits a galaxy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both orbit a planet, and both are kept in orbit by gravity.",
+   "id": "spa1fsf2",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "Galaxy P is much further from us than galaxy Q. What would you expect to see?",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "opts": [
+    "P has a bigger red-shift than Q",
+    "Q has a bigger red-shift than P",
+    "They have the same red-shift",
+    "Neither of them has a red-shift"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The further away a galaxy is, the faster it is moving away from us.",
+   "id": "spaw2hxv",
+   "pg": "redshift"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "Why do most scientists accept the Big Bang theory?",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "opts": [
+    "It explains the evidence, such as red-shift",
+    "It was the first idea anyone thought of",
+    "It can never be changed by new evidence",
+    "Someone was there to see it happen"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Scientists use the theory that best explains the evidence they have so far.",
+   "id": "spa1786c",
+   "pg": "redshift"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "Red-shift shows that the universe is getting smaller.",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "ans": false,
+   "exp": "It shows that distant galaxies are moving away from us, so the universe is expanding.",
+   "id": "spa10odu",
+   "pg": "redshift"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "How are the elements arranged in the modern periodic table?",
+   "lv": "ks4",
+   "opts": [
+    "In order of atomic number",
+    "In order of mass number",
+    "In alphabetical order",
+    "In the order they were discovered"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The atomic number is the number of protons.",
+   "id": "che1wq1d",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "short",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "What name is given to the elements in group 7?",
+   "lv": "ks4",
+   "accept": [
+    "halogens",
+    "the halogens",
+    "halogen"
+   ],
+   "exp": "They include fluorine, chlorine, bromine and iodine.",
+   "id": "chehs3q0",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "short",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "What name is given to the elements in group 1?",
+   "lv": "ks4",
+   "accept": [
+    "alkali metals",
+    "the alkali metals",
+    "alkali metal"
+   ],
+   "exp": "They include lithium, sodium and potassium.",
+   "id": "che1hagc",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "Why do the elements in one group have similar chemical reactions?",
+   "lv": "ks4",
+   "opts": [
+    "They have the same number of electrons in their outer shell",
+    "They have the same number of neutrons in their nucleus",
+    "They have the same number of electron shells",
+    "They have the same atomic number"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Reactions depend on the outer electrons.",
+   "id": "che1qn03",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "What happens to the reactivity of the elements as you go down group 1?",
+   "lv": "ks4",
+   "opts": [
+    "It increases",
+    "It decreases",
+    "It stays the same",
+    "It goes up, then down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The outer electron is further from the nucleus, so it is lost more easily.",
+   "id": "che1vb9k",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "What happens to the reactivity of the elements as you go down group 7?",
+   "lv": "ks4",
+   "opts": [
+    "It decreases",
+    "It increases",
+    "It stays the same",
+    "It goes down, then up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The outer shell is further from the nucleus, so it is harder to gain an electron.",
+   "id": "che1vbfv",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "Why are the noble gases unreactive?",
+   "lv": "ks4",
+   "opts": [
+    "They have a full outer shell of electrons",
+    "They have no electrons at all",
+    "They have one electron in their outer shell",
+    "They have no neutrons in their nucleus"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They don't need to gain, lose or share electrons.",
+   "id": "cheyh3xe",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "What did Mendeleev do in his periodic table that later turned out to be right?",
+   "lv": "ks4",
+   "opts": [
+    "He left gaps for elements that hadn't been found",
+    "He put the elements in alphabetical order",
+    "He put all the metals in one group",
+    "He included protons and neutrons"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The elements found later had the properties he had predicted.",
+   "id": "che1sjic",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "num",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "A sodium atom has the electronic structure 2,8,1. Which group is sodium in?",
+   "lv": "ks4",
+   "num": 1,
+   "unit": "",
+   "exp": "It has 1 electron in its outer shell, so it is in group 1.",
+   "id": "che1o9r0",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "tf",
+   "topic": "chemistry",
+   "tool": "Periodic table",
+   "q": "When metals react, their atoms lose electrons to form positive ions.",
+   "lv": "ks4",
+   "ans": true,
+   "exp": "Non-metals gain electrons to form negative ions, or share electrons.",
+   "id": "checamme",
+   "pg": "periodic-table"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "Why do ionic compounds have high melting points?",
+   "lv": "ks4",
+   "opts": [
+    "There are strong forces between their oppositely charged ions",
+    "There are weak forces between their small molecules",
+    "Their electrons are free to move through them",
+    "Their ions are all the same size"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A lot of energy is needed to overcome the strong electrostatic forces.",
+   "id": "chephe47",
+   "pg": "bonding"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "What is a covalent bond?",
+   "lv": "ks4",
+   "opts": [
+    "A pair of electrons shared between two atoms",
+    "An electron that moves from one atom to another",
+    "The attraction between a metal ion and free electrons",
+    "The weak force between two molecules"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Covalent bonds form between non-metal atoms.",
+   "id": "che1h261",
+   "pg": "bonding"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "Why can metals conduct electricity? Use the idea of metallic bonding.",
+   "lv": "ks4",
+   "opts": [
+    "They have delocalised electrons that can move",
+    "They have ions that can move through the solid",
+    "They have molecules that carry a charge",
+    "They have protons that can leave the nucleus"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The outer electrons are free to move through the whole structure.",
+   "id": "chetd33j",
+   "pg": "bonding"
+  },
+  {
+   "type": "short",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "What is the charge on a chloride ion?",
+   "lv": "ks4",
+   "accept": [
+    "-1",
+    "1-",
+    "minus 1",
+    "negative 1",
+    "- 1",
+    "negative",
+    "minus one",
+    "negative one"
+   ],
+   "exp": "A chlorine atom gains 1 electron to fill its outer shell.",
+   "id": "chebq3wd",
+   "pg": "bonding"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "Why does water have a much lower boiling point than sodium chloride?",
+   "lv": "ks4",
+   "opts": [
+    "The forces between its molecules are weak",
+    "The covalent bonds in its molecules are weak",
+    "Its molecules have no bonds in them",
+    "Its molecules are bigger than ions"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The forces between the molecules are overcome when it boils. The strong covalent bonds don't break.",
+   "id": "che8u7n1",
+   "pg": "bonding"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "Why is diamond very hard?",
+   "lv": "ks4",
+   "opts": [
+    "Each carbon atom forms four strong covalent bonds",
+    "Each carbon atom forms three weak covalent bonds",
+    "It has layers that can slide over each other",
+    "It has delocalised electrons between its layers"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It is a giant covalent structure.",
+   "id": "che19og5",
+   "pg": "bonding"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "Why can graphite conduct electricity?",
+   "lv": "ks4",
+   "opts": [
+    "Each carbon atom has one delocalised electron",
+    "Each carbon atom is a positive ion",
+    "Its layers can slide over each other",
+    "Its atoms form four covalent bonds"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Each atom uses only three of its outer electrons for bonds.",
+   "id": "che1weoi",
+   "pg": "bonding"
+  },
+  {
+   "type": "tf",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "Solid sodium chloride conducts electricity.",
+   "lv": "ks4",
+   "ans": false,
+   "exp": "Its ions can't move in the solid. It conducts when it is melted or dissolved in water.",
+   "id": "chebmfxf",
+   "pg": "bonding"
+  },
+  {
+   "type": "num",
+   "topic": "chemistry",
+   "tool": "Bonding",
+   "q": "How many covalent bonds does the carbon atom have in a molecule of methane, CH₄?",
+   "lv": "ks4",
+   "num": 4,
+   "unit": "",
+   "exp": "It shares one pair of electrons with each of the four hydrogen atoms.",
+   "id": "che1utf9",
+   "pg": "bonding"
+  },
+  {
+   "type": "short",
+   "topic": "chemistry",
+   "tool": "Electrolysis",
+   "q": "What is the name of the negative electrode in electrolysis?",
+   "lv": "ks4",
+   "accept": [
+    "cathode",
+    "the cathode"
+   ],
+   "exp": "Positive ions are attracted to it.",
+   "id": "che181qz",
+   "pg": "electrolysis"
+  },
+  {
+   "type": "short",
+   "topic": "chemistry",
+   "tool": "Electrolysis",
+   "q": "What is the name of the positive electrode in electrolysis?",
+   "lv": "ks4",
+   "accept": [
+    "anode",
+    "the anode"
+   ],
+   "exp": "Negative ions are attracted to it.",
+   "id": "che24vmf",
+   "pg": "electrolysis"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Electrolysis",
+   "q": "Molten zinc chloride is electrolysed. What forms at the cathode?",
+   "lv": "ks4",
+   "opts": [
+    "Zinc",
+    "Chlorine",
+    "Hydrogen",
+    "Oxygen"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The positive zinc ions move to the negative electrode and gain electrons.",
+   "id": "chewclbc",
+   "pg": "electrolysis"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Electrolysis",
+   "q": "What is an electrolyte?",
+   "lv": "ks4",
+   "opts": [
+    "A liquid that conducts because its ions can move",
+    "A solid that conducts because its electrons can move",
+    "The metal rod that is put into the liquid",
+    "The gas that is given off at the anode"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It can be a molten ionic compound or a solution of one.",
+   "id": "chegyotn",
+   "pg": "electrolysis"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Electrolysis",
+   "q": "Which metals have to be extracted from their compounds by electrolysis?",
+   "lv": "ks4",
+   "opts": [
+    "Metals that are more reactive than carbon",
+    "Metals that are less reactive than carbon",
+    "Metals that are found as pure elements",
+    "Metals that are magnetic"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Carbon can't take the oxygen away from the compounds of very reactive metals, such as aluminium.",
+   "id": "che1qr44",
+   "pg": "electrolysis"
+  },
+  {
+   "type": "tf",
+   "topic": "chemistry",
+   "tool": "Electrolysis",
+   "q": "Solid lead bromide can be electrolysed.",
+   "lv": "ks4",
+   "ans": false,
+   "exp": "The ions can't move in the solid, so it has to be melted first.",
+   "id": "che1fnro",
+   "pg": "electrolysis"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "In an endothermic reaction, what happens to the temperature of the surroundings?",
+   "lv": "ks4",
+   "opts": [
+    "It goes down",
+    "It goes up",
+    "It stays the same",
+    "It goes up, then down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The reaction takes in energy from the surroundings.",
+   "id": "che19vb0",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "On the reaction profile for an exothermic reaction, where is the energy level of the products?",
+   "lv": "ks4",
+   "opts": [
+    "Below the reactants",
+    "Above the reactants",
+    "At the same level as the reactants",
+    "At the top of the curve"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The difference in the levels is the energy given out to the surroundings.",
+   "id": "che5m2nd",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "num",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "An acid at 21.0 °C is mixed with an alkali. The highest temperature is 34.5 °C. What is the temperature rise?",
+   "lv": "ks4",
+   "num": 13.5,
+   "unit": "°C",
+   "exp": "34.5 − 21.0 = 13.5 °C, so the reaction is exothermic.",
+   "id": "cheto2st",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "short",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "What do we call a reaction that takes in energy from the surroundings?",
+   "lv": "ks4",
+   "accept": [
+    "endothermic",
+    "an endothermic reaction",
+    "endothermic reaction"
+   ],
+   "exp": "A reaction that gives out energy is exothermic.",
+   "id": "che4jinv",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "tf",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "Particles must collide with at least the activation energy to react.",
+   "lv": "ks4",
+   "ans": true,
+   "exp": "This is the smallest amount of energy they need.",
+   "id": "che1nboa",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "Why is a lid put on the polystyrene cup when measuring a temperature change?",
+   "lv": "ks4",
+   "opts": [
+    "To reduce the energy transferred to the air",
+    "To make the reaction go faster",
+    "To stop the reaction from starting",
+    "To raise the activation energy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The temperature change that is measured is then closer to the true value.",
+   "id": "chea25i7",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "Which type of reaction happens in a hand warmer?",
+   "lv": "ks4",
+   "opts": [
+    "Exothermic",
+    "Endothermic",
+    "Electrolysis",
+    "Thermal decomposition"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It gives out energy, which warms your hands.",
+   "id": "chew2qv6",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "multi",
+   "topic": "chemistry",
+   "tool": "Reaction profiles & energy changes",
+   "q": "Which of these are endothermic? (tick 2)",
+   "lv": "ks4",
+   "opts": [
+    "Thermal decomposition",
+    "Citric acid reacting with sodium hydrogencarbonate",
+    "Burning a fuel",
+    "Neutralisation",
+    "Respiration"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "They take in energy from the surroundings. The other three give it out.",
+   "id": "che1m0qy",
+   "pg": "reaction-profiles"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Rates of reaction",
+   "q": "Why does a more concentrated acid react faster?",
+   "lv": "ks4",
+   "opts": [
+    "There are more acid particles in the same volume",
+    "The acid particles move faster at the same volume",
+    "The acid particles are bigger and heavier",
+    "The activation energy of the reaction is higher"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The particles collide more often.",
+   "id": "che14rf7",
+   "pg": "rates"
+  },
+  {
+   "type": "num",
+   "topic": "chemistry",
+   "tool": "Rates of reaction",
+   "q": "In a reaction, 2.4 g of a reactant is used up in 40 s. Calculate the mean rate of reaction.",
+   "lv": "ks4",
+   "num": 0.06,
+   "unit": "g/s",
+   "exp": "Mean rate = 2.4 ÷ 40 = 0.060 g/s.",
+   "id": "che1ys7k",
+   "pg": "rates"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Rates of reaction",
+   "q": "How does a catalyst make a reaction faster?",
+   "lv": "ks4",
+   "opts": [
+    "It gives a pathway with a lower activation energy",
+    "It gives a pathway with a higher activation energy",
+    "It raises the temperature of the reactants",
+    "It adds more reactant particles"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "More of the collisions then have enough energy to react. The catalyst isn't used up.",
+   "id": "chepubhg",
+   "pg": "rates"
+  },
+  {
+   "type": "mc",
+   "topic": "chemistry",
+   "tool": "Rates of reaction",
+   "q": "On a graph of volume of gas against time, the line becomes horizontal. What does this show?",
+   "lv": "ks4",
+   "opts": [
+    "The reaction has finished",
+    "The reaction is at its fastest",
+    "The reaction has just started",
+    "The gas is escaping"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "No more gas is being made, because one of the reactants has been used up.",
+   "id": "che17m7p",
+   "pg": "rates"
+  },
+  {
+   "type": "short",
+   "topic": "chemistry",
+   "tool": "Rates of reaction",
+   "q": "Which piece of equipment collects a gas and measures its volume directly?",
+   "lv": "ks4",
+   "accept": [
+    "gas syringe",
+    "a gas syringe",
+    "syringe",
+    "measuring cylinder",
+    "an upturned measuring cylinder",
+    "inverted measuring cylinder"
+   ],
+   "exp": "The plunger is pushed out as gas is made.",
+   "id": "che5i0is",
+   "pg": "rates"
+  },
+  {
+   "type": "tf",
+   "topic": "chemistry",
+   "tool": "Rates of reaction",
+   "q": "Increasing the pressure of reacting gases makes the reaction faster.",
+   "lv": "ks4",
+   "ans": true,
+   "exp": "The particles are closer together, so they collide more often.",
+   "id": "chen1pxa",
+   "pg": "rates"
+  },
+  {
+   "type": "num",
+   "topic": "reference",
+   "tool": "Uncertainty & means",
+   "q": "Repeat readings of a force are 5.2 N, 5.6 N and 5.4 N. What is the range of the readings?",
+   "lv": "both",
+   "num": 0.4,
+   "unit": "N",
+   "exp": "Range = biggest − smallest = 5.6 − 5.2 = 0.4 N.",
+   "id": "ref18btr",
+   "pg": "uncertainty"
+  },
+  {
+   "type": "num",
+   "topic": "reference",
+   "tool": "Uncertainty & means",
+   "q": "A length is given as 4.0 cm ± 0.2 cm. What is the smallest value it could be?",
+   "lv": "both",
+   "num": 3.8,
+   "unit": "cm",
+   "exp": "4.0 − 0.2 = 3.8 cm.",
+   "id": "refvo5c9",
+   "pg": "uncertainty"
+  },
+  {
+   "type": "tf",
+   "topic": "reference",
+   "tool": "Uncertainty & means",
+   "q": "Repeating a reading and working out a mean gets rid of a systematic error.",
+   "lv": "both",
+   "ans": false,
+   "exp": "A systematic error is the same every time, so it is still there in the mean. Repeating helps with random errors.",
+   "id": "ref1jbem",
+   "pg": "uncertainty"
+  },
+  {
+   "type": "mc",
+   "topic": "reference",
+   "tool": "Uncertainty & means",
+   "q": "Which of these would cause a systematic error?",
+   "lv": "both",
+   "opts": [
+    "A newtonmeter that reads 0.2 N with nothing on it",
+    "A reaction time that is different each time",
+    "A gust of wind during one of the readings",
+    "Misreading the scale once by mistake"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Every reading would be 0.2 N too big.",
+   "id": "ref41sc8",
+   "pg": "uncertainty"
+  },
+  {
+   "type": "mc",
+   "topic": "reference",
+   "tool": "Uncertainty & means",
+   "q": "The mean of 3.1 s, 3.2 s and 3.2 s is 3.16666... s on a calculator. How should it be written?",
+   "lv": "both",
+   "opts": [
+    "3.2 s",
+    "3.16666 s",
+    "3 s",
+    "3.167 s"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A mean should have no more decimal places than the readings.",
+   "id": "refimkbn",
+   "pg": "uncertainty"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "In physics, what is a system?",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "opts": [
+    "An object or a group of objects",
+    "A set of equations that are used together",
+    "Any machine that has moving parts",
+    "The energy an object has when it moves"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A system is whatever we choose to look at, such as a ball, or a ball and the Earth.",
+   "id": "enecvuky",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A cyclist freewheels down a hill at a steady speed. Which energy store empties as they go down?",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "opts": [
+    "Gravitational potential",
+    "Kinetic",
+    "Elastic potential",
+    "Thermal"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The speed is steady, so the kinetic store doesn't change. The energy goes to the thermal store of the brakes, the bike and the air.",
+   "id": "ene11nb9",
+   "pg": "energy"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A child on a swing moves from the highest point to the lowest point. Describe the changes in the energy stores. Ignore air resistance.",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "model": "At the highest point, the energy is in the child's gravitational potential store. As the child swings down, energy is transferred to the kinetic store. At the lowest point, the kinetic store is at its fullest and the gravitational potential store is at its emptiest.",
+   "id": "ene1ggg1",
+   "pg": "energy"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "When an electric heater warms a room, energy is transferred electrically to the heater and then by heating to the room.",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "ans": true,
+   "exp": "The current transfers energy to the heater. The hot heater then warms the air.",
+   "id": "ene1o3ur",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A car of mass 1200 kg travels at 15 m/s. Calculate its kinetic energy.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 135000,
+   "unit": "J",
+   "exp": "Ek = ½ m v² = ½ × 1200 × 15² = 135 000 J.",
+   "id": "enete861",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A runner has a mass of 60 kg and 1080 J of kinetic energy. Calculate the runner's speed.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 6,
+   "unit": "m/s",
+   "exp": "v² = 2 × Ek ÷ m = 2 × 1080 ÷ 60 = 36, so v = 6.0 m/s.",
+   "id": "ener52oo",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A tennis ball has a mass of 58 g and is hit at 50 m/s. Calculate its kinetic energy.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 72.5,
+   "unit": "J",
+   "exp": "58 g = 0.058 kg. Ek = ½ × 0.058 × 50² = 72.5 J.",
+   "id": "ene94xgi",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "The speed of a car doubles. What happens to its kinetic energy?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "opts": [
+    "It is 4 times as much",
+    "It doubles",
+    "It is 8 times as much",
+    "It stays the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Ek = ½ m v². Doubling v makes v² four times as big.",
+   "id": "ene6e1sg",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A lorry has 10 times the mass of a car. Both travel at the same speed. How does the lorry's kinetic energy compare with the car's?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "opts": [
+    "10 times as much",
+    "100 times as much",
+    "The same",
+    "5 times as much"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Ek = ½ m v². The kinetic energy is directly proportional to the mass.",
+   "id": "ene16rai",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A box of mass 12 kg is lifted on to a shelf 1.5 m above the floor. Calculate the increase in its gravitational potential energy. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 176.4,
+   "unit": "J",
+   "exp": "Ep = m g h = 12 × 9.8 × 1.5 = 176.4 J.",
+   "id": "ene1yh0m",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A crane gives a 250 kg steel beam 49 000 J of gravitational potential energy. How high is the beam lifted? Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 20,
+   "unit": "m",
+   "exp": "h = Ep ÷ (m g) = 49 000 ÷ (250 × 9.8) = 20 m.",
+   "id": "enec5tsu",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A 0.50 kg ball is dropped from a height of 3.2 m. How fast is it moving just before it hits the ground? Ignore air resistance. Gravitational field strength = 9.8 N/kg. Give your answer to 2 significant figures.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 7.9,
+   "unit": "m/s",
+   "exp": "Ep lost = 0.50 × 9.8 × 3.2 = 15.68 J, which becomes kinetic energy. v² = 2 × 15.68 ÷ 0.50 = 62.7, so v = 7.9 m/s.",
+   "id": "ene1ouf2",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A bow string is pulled back 0.60 m. Its spring constant is 250 N/m. Calculate the elastic potential energy stored.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 45,
+   "unit": "J",
+   "exp": "Ee = ½ k e² = ½ × 250 × 0.60² = 45 J.",
+   "id": "enejyoqw",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A spring with a spring constant of 400 N/m stores 2.0 J when it is stretched. What is its extension, in metres?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "num": 0.1,
+   "unit": "m",
+   "exp": "e² = 2 × Ee ÷ k = 2 × 2.0 ÷ 400 = 0.010, so e = 0.10 m.",
+   "id": "ene122d2",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "Two balls of the same mass are dropped, one from 2 m and one from 4 m. Air resistance is ignored. Which is true just before they land?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "opts": [
+    "The ball from 4 m has twice the kinetic energy",
+    "The ball from 4 m has twice the speed",
+    "Both balls have the same speed",
+    "The ball from 4 m has 4 times the kinetic energy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Twice the height means twice the energy transferred to the kinetic store. The speed isn't doubled, because Ek depends on v².",
+   "id": "ene1wb45",
+   "pg": "energy"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A ball that is moving twice as fast always has twice as much kinetic energy.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "ans": false,
+   "exp": "It has 4 times as much, because the speed is squared in Ek = ½ m v².",
+   "id": "enerx38y",
+   "pg": "energy"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A roller coaster car rolls from the top of a hill to the bottom. A student calculates its speed at the bottom from the height of the hill. Explain why the real speed is less than the calculated speed.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "model": "Not all of the gravitational potential energy is transferred to the kinetic store. Friction and air resistance do work on the car, so some energy is dissipated to the thermal store of the track, the wheels and the air. Less kinetic energy means a lower speed.",
+   "id": "eneiez1k",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "How much energy is needed to raise the temperature of 2.0 kg of water by 30 °C? Specific heat capacity of water = 4200 J/kg °C.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "num": 252000,
+   "unit": "J",
+   "exp": "ΔE = m c Δθ = 2.0 × 4200 × 30 = 252 000 J.",
+   "id": "ene4lbgv",
+   "pg": "shc"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "A 1.0 kg metal block is given 18 000 J of energy. Its temperature rises from 20 °C to 40 °C. Calculate the specific heat capacity of the metal.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "num": 900,
+   "unit": "J/kg °C",
+   "exp": "The temperature change is 20 °C. c = ΔE ÷ (m Δθ) = 18 000 ÷ (1.0 × 20) = 900 J/kg °C.",
+   "id": "ene29prl",
+   "pg": "shc"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "A 0.25 kg cup of tea cools from 80 °C to 50 °C. How much energy is transferred to the surroundings? Specific heat capacity of tea = 4200 J/kg °C.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "num": 31500,
+   "unit": "J",
+   "exp": "ΔE = m c Δθ = 0.25 × 4200 × 30 = 31 500 J.",
+   "id": "ene1d7s0",
+   "pg": "shc"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "A 50 W heater warms a 1.0 kg copper block for 154 s. Specific heat capacity of copper = 385 J/kg °C. Calculate the temperature rise. Assume that no energy is lost.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "num": 20,
+   "unit": "°C",
+   "exp": "ΔE = P t = 50 × 154 = 7700 J. Δθ = ΔE ÷ (m c) = 7700 ÷ (1.0 × 385) = 20 °C.",
+   "id": "ene1i80w",
+   "pg": "shc"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "The graph shows the results for a 1.0 kg metal block. Use the graph to work out the specific heat capacity of the metal.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "img": "shc-graph",
+   "num": 900,
+   "unit": "J/kg °C",
+   "exp": "The temperature rises by 40 °C, from 20 °C to 60 °C, when 36 kJ is supplied. c = 36 000 ÷ (1.0 × 40) = 900 J/kg °C.",
+   "id": "ene1vqvx",
+   "pg": "shc"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "The same amount of energy is given to 1 kg of water and 1 kg of iron. The iron gets much hotter. Why?",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "opts": [
+    "Iron has a lower specific heat capacity than water",
+    "Iron has a higher specific heat capacity than water",
+    "Iron is more dense than water",
+    "Iron is a better electrical conductor than water"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A low specific heat capacity means less energy is needed for each degree of temperature rise.",
+   "id": "enej6ezt",
+   "pg": "shc"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "In the specific heat capacity practical, why is a drop of water or oil put in the hole with the thermometer?",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "opts": [
+    "To improve the contact between the thermometer and the block",
+    "To stop the thermometer getting too hot",
+    "To cool the block before the heater is switched on",
+    "To make the block a better insulator"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Air in the gap is a poor conductor. The liquid helps energy to be transferred to the thermometer.",
+   "id": "eneh42k6",
+   "pg": "shc"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "In the specific heat capacity practical, why is the block wrapped in insulation?",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "opts": [
+    "To reduce the energy lost to the surroundings",
+    "To make the heater transfer energy more quickly",
+    "To hold the thermometer firmly in place",
+    "To stop the metal block from melting"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Less energy is wasted, so the value of the specific heat capacity is closer to the accepted value.",
+   "id": "ene145o0",
+   "pg": "shc"
+  },
+  {
+   "type": "multi",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "Which measurements are needed to find the specific heat capacity of a metal block? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "opts": [
+    "The mass of the block",
+    "The temperature rise of the block",
+    "The energy supplied to the heater",
+    "The volume of the block",
+    "The colour of the block"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "c = ΔE ÷ (m Δθ). A joulemeter gives the energy, or it can be found from the p.d., the current and the time.",
+   "id": "enedsly3",
+   "pg": "shc"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "Describe how to find the specific heat capacity of a metal block.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "model": "Measure the mass of the block with a balance. Put a heater and a thermometer in the holes in the block, and wrap the block in insulation. Measure the starting temperature. Connect the heater to a power supply through a joulemeter and switch it on. After about 10 minutes, record the energy supplied and the highest temperature reached. Work out the temperature rise. Use c = ΔE ÷ (m Δθ).",
+   "id": "ene6ot3m",
+   "pg": "shc"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "A temperature–time graph for a heated metal block is curved for the first minute, then straight. Suggest why it curves at the start.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "model": "The heater itself has to warm up first, and it takes time for energy to be transferred through the block to the thermometer. The temperature rises slowly at first, then at a steady rate.",
+   "id": "eneyc739",
+   "pg": "shc"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Power: comparing two motors",
+   "q": "A kettle transfers 360 000 J in 2 minutes. Calculate its power.",
+   "lv": "ks4",
+   "sp": "4.1.1.4",
+   "num": 3000,
+   "unit": "W",
+   "exp": "2 minutes = 120 s. P = E ÷ t = 360 000 ÷ 120 = 3000 W.",
+   "id": "ene12uv3",
+   "pg": "power"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Power: comparing two motors",
+   "q": "A student of mass 50 kg runs up stairs 4.0 m high in 5.0 s. Calculate the student's useful power output. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.1.1.4",
+   "num": 392,
+   "unit": "W",
+   "exp": "Work done = m g h = 50 × 9.8 × 4.0 = 1960 J. P = W ÷ t = 1960 ÷ 5.0 = 392 W.",
+   "id": "ene1y1ke",
+   "pg": "power"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Power: comparing two motors",
+   "q": "A 1.5 kW motor does 45 000 J of work. How many seconds does it take?",
+   "lv": "ks4",
+   "sp": "4.1.1.4",
+   "num": 30,
+   "unit": "s",
+   "exp": "1.5 kW = 1500 W. t = W ÷ P = 45 000 ÷ 1500 = 30 s.",
+   "id": "ene1c3hv",
+   "pg": "power"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Power: comparing two motors",
+   "q": "A crane lifts a 600 kg load through 10 m in 24 s. Calculate its useful power output. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.1.1.4",
+   "num": 2450,
+   "unit": "W",
+   "exp": "W = m g h = 600 × 9.8 × 10 = 58 800 J. P = 58 800 ÷ 24 = 2450 W.",
+   "id": "eneahxyf",
+   "pg": "power"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Power: comparing two motors",
+   "q": "Two cranes lift identical loads to the same height. Crane A takes 10 s and crane B takes 30 s. Which is true?",
+   "lv": "ks4",
+   "sp": "4.1.1.4",
+   "opts": [
+    "They do the same work, but A has more power",
+    "A does more work than B, with the same power",
+    "They do the same work with the same power",
+    "They do the same work, but B has more power"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The work done is the same. Crane A does it in a third of the time, so its power is 3 times as big.",
+   "id": "ene1echg",
+   "pg": "power"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "What does it mean to say that energy is dissipated?",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "opts": [
+    "It is spread out and stored in less useful ways",
+    "It is destroyed",
+    "It is turned into a force",
+    "It is all transferred to where it's needed"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The total amount of energy stays the same, but it is spread out in the surroundings and is hard to use.",
+   "id": "ene1ahie",
+   "pg": "energy"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A 0.20 kg ball is dropped from 5.0 m and bounces back up to 3.0 m. How much energy was dissipated? Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "num": 3.92,
+   "unit": "J",
+   "exp": "The height is 2.0 m less. Energy dissipated = 0.20 × 9.8 × 2.0 = 3.92 J.",
+   "id": "enewcs3q",
+   "pg": "energy"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A pendulum is set swinging. After several minutes it stops. Explain what has happened to its energy.",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "model": "Air resistance and friction at the pivot do work on the pendulum as it moves. Energy is transferred to the thermal store of the air and the pivot. It has been dissipated, not destroyed, so the total energy is the same.",
+   "id": "ene1e6x0",
+   "pg": "energy"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "Which wall transfers energy out of a warm house most slowly?",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "opts": [
+    "A thick wall with a low thermal conductivity",
+    "A thin wall with a low thermal conductivity",
+    "A thick wall with a high thermal conductivity",
+    "A thin wall with a high thermal conductivity"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Thicker walls and a lower thermal conductivity both reduce the rate of energy transfer.",
+   "id": "ene1c9qo",
+   "pg": "insulation"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "The higher the thermal conductivity of a material, the higher the rate of energy transfer by conduction through it.",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "ans": true,
+   "exp": "This is why insulation is made from materials with a low thermal conductivity.",
+   "id": "ene182bs",
+   "pg": "insulation"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "The graph shows how the water in two beakers cooled. The beakers were wrapped in different materials, P and Q. Which statement is correct?",
+   "lv": "ks4",
+   "sp": "4.1.2.1p",
+   "img": "cooling-two",
+   "opts": [
+    "Q is the better insulator, because its water cooled more slowly",
+    "P is the better insulator, because its water cooled more quickly",
+    "P is the better insulator, because its line is lower",
+    "They are equally good, because they started at the same temperature"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Q's temperature fell by 12 °C in 10 minutes and P's fell by 24 °C.",
+   "id": "ene1jj04",
+   "pg": "insulation"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "The graph shows how the water in two beakers cooled. By how many degrees did the water in beaker P cool in 10 minutes?",
+   "lv": "ks4",
+   "sp": "4.1.2.1p",
+   "img": "cooling-two",
+   "num": 24,
+   "unit": "°C",
+   "exp": "It fell from 80 °C to 56 °C.",
+   "id": "enedqext",
+   "pg": "insulation"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "A student compares five insulating materials. Which variable is the independent variable?",
+   "lv": "ks4",
+   "sp": "4.1.2.1p",
+   "opts": [
+    "The type of material",
+    "The temperature of the water after 15 minutes",
+    "The volume of water",
+    "The starting temperature of the water"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The independent variable is the one you choose to change.",
+   "id": "ene1cbi4",
+   "pg": "insulation"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "A student wants to find out how the number of layers of newspaper affects how quickly hot water cools. Describe a method they could use.",
+   "lv": "ks4",
+   "sp": "4.1.2.1p",
+   "model": "Put the same volume of hot water in identical beakers, each wrapped in a different number of layers of newspaper. Leave one with no newspaper as a control. Put a lid on each beaker. Record the starting temperature, which should be the same for all of them. Measure the temperature of each one after the same time, such as 15 minutes. Work out the temperature drops and compare them.",
+   "id": "ene7dj1l",
+   "pg": "insulation"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "A motor is supplied with 500 J and does 350 J of useful work. Calculate its efficiency as a decimal.",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "num": 0.7,
+   "unit": "",
+   "exp": "Efficiency = useful output ÷ total input = 350 ÷ 500 = 0.70.",
+   "id": "ene1u4n4",
+   "pg": "efficiency"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "An LED lamp has an input power of 8.0 W and a useful output power of 3.2 W. What is its efficiency, as a percentage?",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "num": 40,
+   "unit": "%",
+   "exp": "3.2 ÷ 8.0 = 0.40, which is 40%.",
+   "id": "ene1efq6",
+   "pg": "efficiency"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "A pump has an efficiency of 0.65. It is supplied with 2000 J. How much useful energy does it transfer?",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "num": 1300,
+   "unit": "J",
+   "exp": "Useful output = efficiency × total input = 0.65 × 2000 = 1300 J.",
+   "id": "ene1gdho",
+   "pg": "efficiency"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "A machine with an efficiency of 25% has a useful output of 150 J. What is the total energy input?",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "num": 600,
+   "unit": "J",
+   "exp": "Total input = useful output ÷ efficiency = 150 ÷ 0.25 = 600 J.",
+   "id": "enejoacx",
+   "pg": "efficiency"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "An electric heater is supplied with 900 J and has an efficiency of 0.90. How much energy is wasted?",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "num": 90,
+   "unit": "J",
+   "exp": "Useful energy = 0.90 × 900 = 810 J. Wasted energy = 900 − 810 = 90 J.",
+   "id": "enemiq5p",
+   "pg": "efficiency"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "The Sankey diagram shows the energy transfers in a device. What is its efficiency, as a decimal?",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "img": "sankey-4",
+   "num": 0.4,
+   "unit": "",
+   "exp": "The input arrow is 10 squares wide and the useful arrow is 4 squares wide. 4 ÷ 10 = 0.4.",
+   "id": "ene1jlcy",
+   "pg": "efficiency"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "The diagram shows the energy transfers in a motor. 600 J is supplied to it. How much energy is wasted?",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "img": "sankey-7",
+   "num": 180,
+   "unit": "J",
+   "exp": "The useful arrow is 7 of the 10 squares, so 3 of the 10 squares are wasted. 0.3 × 600 = 180 J.",
+   "id": "ene13044",
+   "pg": "efficiency"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "A machine can have an efficiency of 120%.",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "ans": false,
+   "exp": "That would mean more energy coming out than going in, and energy can't be created.",
+   "id": "ene1l5ip",
+   "pg": "efficiency"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "How does lubricating the moving parts of a machine make it more efficient?",
+   "lv": "ks4",
+   "sp": "4.1.2.2h",
+   "opts": [
+    "It reduces friction, so less energy is wasted by heating",
+    "It increases the input power",
+    "It increases friction, so the parts grip better",
+    "It makes the parts better thermal insulators"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Less work is done against friction, so more of the energy supplied is used usefully.",
+   "id": "enel3i8k",
+   "pg": "efficiency"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "A motor lifting a load has an efficiency of 0.60. Suggest two ways to make lifting the load more efficient.",
+   "lv": "ks4",
+   "sp": "4.1.2.2h",
+   "model": "Any two of: lubricate the moving parts to reduce friction. Use wires with a lower resistance so they waste less energy by heating. Make the moving parts lighter, so less energy is used to lift them.",
+   "id": "eneromne",
+   "pg": "efficiency"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "A motor with an efficiency of 0.80 lifts a 20 kg box through 6.0 m. Gravitational field strength = 9.8 N/kg. How much energy is supplied to the motor?",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "num": 1470,
+   "unit": "J",
+   "exp": "Useful output = m g h = 20 × 9.8 × 6.0 = 1176 J. Input = 1176 ÷ 0.80 = 1470 J.",
+   "id": "enem5w7n",
+   "pg": "efficiency"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which list has only renewable energy resources?",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "opts": [
+    "Wind, tidal, geothermal",
+    "Solar, coal, wave",
+    "Hydroelectric, oil, biofuel",
+    "Nuclear, wind, solar"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Renewable resources are replaced as they are used. Fossil fuels and nuclear fuel are not.",
+   "id": "eneqcj0i",
+   "pg": "resources"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which renewable resource is the most predictable?",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "opts": [
+    "Tidal",
+    "Wind",
+    "Solar",
+    "Waves"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The times and heights of the tides can be worked out years ahead. The others depend on the weather.",
+   "id": "ene4dsql",
+   "pg": "resources"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Why are gas-fired power stations often used to meet sudden rises in demand?",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "opts": [
+    "They can be started up quickly",
+    "They don't give out carbon dioxide",
+    "Gas is a renewable resource",
+    "They work best in windy weather"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Gas has the shortest start-up time of the fossil fuel power stations.",
+   "id": "enedg48g",
+   "pg": "resources"
+  },
+  {
+   "type": "multi",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which of these are advantages of nuclear power over burning coal? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "opts": [
+    "It doesn't give out carbon dioxide as it generates electricity",
+    "Much more energy is released from each kilogram of fuel",
+    "Its waste is safe to handle",
+    "It is a renewable resource"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Nuclear waste is radioactive and has to be stored safely for a very long time.",
+   "id": "ene13bsg",
+   "pg": "resources"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Burning a biofuel can be described as carbon neutral because the plants took in carbon dioxide as they grew.",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "ans": true,
+   "exp": "Growing and transporting biofuels can still release some carbon dioxide.",
+   "id": "enedr5fg",
+   "pg": "resources"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which gas, released when fossil fuels burn, is a cause of global warming?",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "accept": [
+    "carbon dioxide",
+    "co2"
+   ],
+   "exp": "Carbon dioxide is a greenhouse gas.",
+   "id": "enemhk77",
+   "pg": "resources"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which gas released by burning coal causes acid rain?",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "accept": [
+    "sulfur dioxide",
+    "sulphur dioxide",
+    "so2"
+   ],
+   "exp": "It can be removed from the waste gases before they reach the air.",
+   "id": "ene1ia7x",
+   "pg": "resources"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "A remote island is sunny and windy but has no rivers. Which pair of resources would suit it best?",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "opts": [
+    "Solar and wind",
+    "Hydroelectric and wind",
+    "Coal and hydroelectric",
+    "Nuclear and hydroelectric"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Hydroelectric power needs flowing water. Solar and wind can cover for each other in some weather.",
+   "id": "ene21i2n",
+   "pg": "resources"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Compare the use of wind turbines and coal-fired power stations to generate electricity.",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "model": "Wind is renewable, but coal will run out. Wind turbines give out no carbon dioxide while they run, but burning coal releases carbon dioxide, which adds to global warming, and sulfur dioxide, which causes acid rain. Wind is unreliable because it depends on the weather, but coal can be burned at any time. Many turbines are needed to match one power station, and some people think they spoil the view.",
+   "id": "enejzb0v",
+   "pg": "resources"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "The UK used to generate much of its electricity from coal, but it closed its last coal-fired power station in 2024. Suggest why.",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "model": "Burning coal releases carbon dioxide, which causes global warming, and sulfur dioxide, which causes acid rain. Governments and the public want to reduce this. Renewable resources, such as wind, have become cheaper and better, and gas power stations give out less carbon dioxide and start more quickly.",
+   "id": "enebqlgk",
+   "pg": "resources"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Scientists agree that burning fossil fuels harms the environment, but countries can't stop using them straight away. Explain why.",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "model": "It takes a long time and a lot of money to build enough new power stations. Many renewable resources are unreliable because they depend on the weather. Most cars and many heating systems still need fossil fuels. There are also political, social and ethical reasons, such as people's jobs.",
+   "id": "ene1rpm0",
+   "pg": "resources"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "What is the difference between the symbols for a cell and a battery?",
+   "lv": "ks4",
+   "sp": "4.2.1.1",
+   "opts": [
+    "A battery is drawn as two or more cells joined together",
+    "A battery is drawn as a circle with a B in it",
+    "A cell is drawn as a rectangle with a line through it",
+    "A cell has two circles joined together"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A battery is two or more cells.",
+   "id": "ele18iev",
+   "pg": "circuits"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A circuit symbol is a rectangle with a diagonal line through it that has a short flat end. Which component is it?",
+   "lv": "ks4",
+   "sp": "4.2.1.1",
+   "accept": [
+    "thermistor"
+   ],
+   "exp": "An arrow through the rectangle would be a variable resistor.",
+   "id": "ele1kxv6",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Which circuit symbol is a circle with two arrows pointing away from it?",
+   "lv": "ks4",
+   "sp": "4.2.1.1",
+   "opts": [
+    "An LED",
+    "An LDR",
+    "A lamp",
+    "A fuse"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The arrows show light being given out. For an LDR, the arrows point towards the symbol.",
+   "id": "ele1ueaw",
+   "pg": "circuits"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Which component does this symbol show?",
+   "lv": "ks4",
+   "sp": "4.2.1.1",
+   "img": "variable-resistor",
+   "accept": [
+    "variable resistor"
+   ],
+   "exp": "The arrow shows that the resistance can be changed.",
+   "id": "elept8pm",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A charge of 45 C passes through a lamp in 30 s. Calculate the current.",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "num": 1.5,
+   "unit": "A",
+   "exp": "I = Q ÷ t = 45 ÷ 30 = 1.5 A.",
+   "id": "eleev9l7",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A phone charger supplies a current of 2.0 A for 1.5 hours. How much charge flows?",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "num": 10800,
+   "unit": "C",
+   "exp": "1.5 hours = 5400 s. Q = I t = 2.0 × 5400 = 10 800 C.",
+   "id": "ele1qqcg",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A current of 250 mA flows until 60 C of charge has passed. How many seconds does this take?",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "num": 240,
+   "unit": "s",
+   "exp": "250 mA = 0.25 A. t = Q ÷ I = 60 ÷ 0.25 = 240 s.",
+   "id": "ele1vgp6",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Current is used up as it goes through each lamp in a series circuit.",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "ans": false,
+   "exp": "The current is the same all the way round a single loop. The energy is what gets transferred.",
+   "id": "ele9lhar",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "What must a closed circuit contain for a current to flow?",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "opts": [
+    "A potential difference",
+    "A lamp or a motor",
+    "A voltmeter and an ammeter",
+    "At least two resistors"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A cell, a battery or a power supply provides the potential difference that pushes the charge around.",
+   "id": "eletaepb",
+   "pg": "circuits"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A student says, \"The current in this series circuit is smaller after the lamp than before it.\" Explain why the student is wrong, and how to show it.",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "model": "The circuit is a single closed loop, so the current is the same at every point. Charge isn't used up by the lamp. To show it, put an ammeter in series on one side of the lamp, then on the other side. The readings will be the same.",
+   "id": "eleo2bdx",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A 12 V battery is connected to a 48 Ω resistor. Calculate the current.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "num": 0.25,
+   "unit": "A",
+   "exp": "I = V ÷ R = 12 ÷ 48 = 0.25 A.",
+   "id": "ele1ca86",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A current of 30 mA flows through a 200 Ω resistor. Calculate the potential difference across it.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "num": 6,
+   "unit": "V",
+   "exp": "30 mA = 0.030 A. V = I R = 0.030 × 200 = 6.0 V.",
+   "id": "ele17ms6",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A charge of 24 C flows through a resistor in 60 s. The p.d. across it is 8.0 V. Calculate its resistance.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "num": 20,
+   "unit": "Ω",
+   "exp": "I = Q ÷ t = 24 ÷ 60 = 0.40 A. R = V ÷ I = 8.0 ÷ 0.40 = 20 Ω.",
+   "id": "eletsqhy",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A heater takes a current of 10 A from the 230 V mains supply. Calculate its resistance.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "num": 23,
+   "unit": "Ω",
+   "exp": "R = V ÷ I = 230 ÷ 10 = 23 Ω.",
+   "id": "ele4jd5x",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "The p.d. across a fixed resistor is halved. Its temperature doesn't change. What happens to the current?",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "opts": [
+    "It halves",
+    "It doubles",
+    "It stays the same",
+    "It falls to a quarter"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "V = I R. With a constant resistance, the current is directly proportional to the p.d.",
+   "id": "ele10www",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "A 30 cm length of wire has a resistance of 1.8 Ω. What is the resistance of 100 cm of the same wire?",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "num": 6,
+   "unit": "Ω",
+   "exp": "Resistance is directly proportional to length. 1.8 ÷ 30 × 100 = 6.0 Ω.",
+   "id": "elek1uuu",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "Why should only a small current be used when measuring the resistance of a wire?",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "opts": [
+    "A large current would heat the wire and change its resistance",
+    "A small current makes the wire shorter",
+    "The ammeter can't measure currents above 1 A",
+    "A large current would make the voltmeter read zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The temperature must stay the same for a fair test.",
+   "id": "ele86n8v",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "A student finds that the voltmeter reads a small p.d. when the length of wire is zero. Name this type of error, and say what the student could do about it.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "model": "It is a zero error, which is a type of systematic error. The extra resistance comes from the contact between the crocodile clip and the wire. The student could subtract this resistance from every reading, or find the gradient of the graph instead.",
+   "id": "ele1mldw",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "Explain why the I–V graph of a filament lamp gets less steep as the potential difference increases.",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "model": "A bigger p.d. makes a bigger current. The current heats the filament, so the ions in the metal vibrate more. Electrons collide with the ions more often, so the resistance goes up. The current increases by less for each extra volt.",
+   "id": "ele1e57e",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "What does the I–V graph of a diode show?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "opts": [
+    "Current flows in one direction only",
+    "Current flows equally in both directions",
+    "The current is directly proportional to the p.d.",
+    "The resistance is the same in both directions"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A diode has a very high resistance in the reverse direction.",
+   "id": "elek5sed",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "A component has a current of 0.20 A at 2.0 V and 0.30 A at 6.0 V. What does this show?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "opts": [
+    "Its resistance has increased",
+    "Its resistance has decreased",
+    "It obeys Ohm's law",
+    "It is a diode in reverse"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "R = 2.0 ÷ 0.20 = 10 Ω, then 6.0 ÷ 0.30 = 20 Ω. This is what a filament lamp does.",
+   "id": "eleyb7hw",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "In the I–V practical, how can the current be measured in the opposite direction through the component?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "opts": [
+    "Swap the connections to the power supply",
+    "Swap the ammeter with the voltmeter",
+    "Turn the variable resistor to zero",
+    "Put the voltmeter in series"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Reversing the connections gives the negative values of p.d. and current.",
+   "id": "eleqgq6f",
+   "pg": "circuits"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "Describe how to find the I–V characteristic of a fixed resistor.",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "model": "Connect the resistor in series with an ammeter, a variable resistor and a power supply. Connect a voltmeter in parallel with the resistor. Record the current and the p.d. Change the variable resistor to get at least 5 more pairs of readings. Swap the connections to the supply to get negative values. Plot current on the y-axis against p.d. on the x-axis. Switch off between readings so that the resistor doesn't heat up.",
+   "id": "ele1o5n8",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "The temperature of a thermistor increases. What happens to its resistance?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "opts": [
+    "It decreases",
+    "It increases",
+    "It stays the same",
+    "It falls to zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "This makes thermistors useful as temperature sensors, such as in a thermostat.",
+   "id": "ele1ul89",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "The graph shows how the resistance of a thermistor changes with temperature. What is its resistance at 20 °C, in kΩ?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "img": "thermistor-graph",
+   "num": 5,
+   "unit": "kΩ",
+   "exp": "Read up from 20 °C to the curve, then across: 5 kΩ.",
+   "id": "elezd4fr",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "The graph shows how the resistance of a thermistor changes with temperature. At what temperature is its resistance 2.5 kΩ?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "img": "thermistor-graph",
+   "num": 40,
+   "unit": "°C",
+   "exp": "Read across from 2.5 kΩ to the curve, then down: 40 °C.",
+   "id": "elef6cji",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "Which use suits a thermistor?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "opts": [
+    "Switching on a heater when a room gets cold",
+    "Turning on street lights when it gets dark",
+    "Letting current flow in one direction only",
+    "Protecting an appliance from too large a current"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Its resistance depends on temperature. Street lights use an LDR.",
+   "id": "ele17mj8",
+   "pg": "circuits"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "A thermistor and a fixed resistor are connected in series to a battery. The thermistor gets hotter. Explain what happens to the p.d. across the fixed resistor.",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "model": "The resistance of the thermistor goes down, so the total resistance goes down and the current goes up. The p.d. across the fixed resistor is V = I R. Its resistance hasn't changed, so the p.d. across it goes up.",
+   "id": "elehhp22",
+   "pg": "circuits"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Light-dependent resistors (LDRs)",
+   "q": "An LDR is used to switch on a security light at night. Explain how its resistance changes as it gets dark, and what this does to the current through it.",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "model": "As it gets dark, the light intensity falls, so the resistance of the LDR goes up. For the same p.d., a bigger resistance means a smaller current. The circuit uses this change to switch the light on.",
+   "id": "eleg9nlp",
+   "pg": "ldr"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "The diagram shows two resistors in series with a 6.0 V battery. What is the total resistance?",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "img": "circuit-series2",
+   "num": 12,
+   "unit": "Ω",
+   "exp": "In series, add the resistances: 4 + 8 = 12 Ω.",
+   "id": "ele1yz8a",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "The diagram shows two resistors in series with a 6.0 V battery. Calculate the current in the circuit.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "img": "circuit-series2",
+   "num": 0.5,
+   "unit": "A",
+   "exp": "The total resistance is 4 + 8 = 12 Ω. I = V ÷ R = 6.0 ÷ 12 = 0.50 A.",
+   "id": "ele1tzqy",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "The diagram shows two resistors in series with a 6.0 V battery. Calculate the potential difference across the 8 Ω resistor.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "img": "circuit-series2",
+   "num": 4,
+   "unit": "V",
+   "exp": "I = 6.0 ÷ 12 = 0.50 A. V = I R = 0.50 × 8 = 4.0 V.",
+   "id": "eleezt5h",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "The diagram shows two resistors in parallel with a 12 V battery. What is the potential difference across the 6 Ω resistor?",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "img": "circuit-parallel2",
+   "num": 12,
+   "unit": "V",
+   "exp": "In parallel, the p.d. across each branch is the same as the p.d. of the battery.",
+   "id": "ele1851p",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "The diagram shows two resistors in parallel with a 12 V battery. Calculate the total current from the battery.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "img": "circuit-parallel2",
+   "num": 3,
+   "unit": "A",
+   "exp": "Through the 6 Ω: 12 ÷ 6 = 2.0 A. Through the 12 Ω: 12 ÷ 12 = 1.0 A. Total = 3.0 A.",
+   "id": "eleis5r0",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "The diagram shows a 6 Ω and a 12 Ω resistor in parallel. Which could be their total resistance?",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "img": "circuit-parallel2",
+   "opts": [
+    "4 Ω",
+    "6 Ω",
+    "9 Ω",
+    "18 Ω"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The total resistance in parallel is less than the smallest resistor, so it must be less than 6 Ω.",
+   "id": "ele1hc89",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Two lamps are in parallel. The current from the battery is 0.90 A and the current in one lamp is 0.35 A. What is the current in the other lamp?",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "num": 0.55,
+   "unit": "A",
+   "exp": "The currents in the branches add up to the total: 0.90 − 0.35 = 0.55 A.",
+   "id": "ele1s5zb",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Two components are in series with a 9.0 V battery. The p.d. across one is 3.5 V. What is the p.d. across the other?",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "num": 5.5,
+   "unit": "V",
+   "exp": "In series, the p.d.s add up to the p.d. of the battery: 9.0 − 3.5 = 5.5 V.",
+   "id": "ele1hqqv",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Why are the lamps in a house connected in parallel?",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "opts": [
+    "Each one can be switched on and off on its own",
+    "The current is the same in every lamp",
+    "It makes the total resistance bigger",
+    "Fewer wires are needed"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Each lamp also gets the full 230 V.",
+   "id": "elezph6u",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Adding another resistor in series increases the total resistance of a circuit.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "ans": true,
+   "exp": "The current then falls, if the p.d. of the battery stays the same.",
+   "id": "eler4ugx",
+   "pg": "circuits"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Two identical lamps are connected in series to a battery. A third identical lamp is added in series. Explain what happens to the brightness of the lamps.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "model": "The total resistance goes up, so the current gets smaller. The p.d. of the battery is now shared between three lamps instead of two, so each gets a smaller p.d. Each lamp has less power, so they are all dimmer.",
+   "id": "eleef6lz",
+   "pg": "circuits"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Explain why the total resistance goes down when a resistor is added in parallel.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "model": "The new resistor gives the charge another path to follow. The p.d. across each branch stays the same, so the current in the first branch doesn't change and the total current goes up. The same p.d. with a bigger total current means a smaller total resistance.",
+   "id": "eleughek",
+   "pg": "circuits"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "What is the frequency of the UK mains supply, in hertz?",
+   "lv": "ks4",
+   "sp": "4.2.3.1",
+   "accept": [
+    "50",
+    "50 hz",
+    "50 hertz"
+   ],
+   "exp": "The p.d. goes through 50 complete cycles every second.",
+   "id": "elei5d3a",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "Which supplies a direct potential difference?",
+   "lv": "ks4",
+   "sp": "4.2.3.1",
+   "opts": [
+    "A battery",
+    "A wall socket",
+    "A power station",
+    "The National Grid"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The p.d. of a battery is always in the same direction. The others are alternating.",
+   "id": "ele1971a",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "What is the potential difference between the live wire and earth?",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "opts": [
+    "About 230 V",
+    "0 V",
+    "About 23 V",
+    "About 50 V"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The neutral wire is at, or close to, 0 V.",
+   "id": "ele1wojk",
+   "pg": "mains"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "What is the job of the earth wire?",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "opts": [
+    "To stop the case of an appliance becoming live",
+    "To complete the circuit in normal use",
+    "To carry the alternating p.d. from the supply",
+    "To make the appliance use less energy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It only carries a current if there is a fault.",
+   "id": "eleegfkj",
+   "pg": "mains"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "What two colours is the insulation of the earth wire?",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "accept": [
+    "green and yellow",
+    "yellow and green",
+    "green yellow",
+    "green & yellow",
+    "yellow & green"
+   ],
+   "exp": "Live is brown, neutral is blue and earth is green and yellow stripes.",
+   "id": "ele1dkmx",
+   "pg": "mains"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "In normal use, no current flows in the earth wire.",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "ans": true,
+   "exp": "It carries a current only when there is a fault.",
+   "id": "ele6rgqr",
+   "pg": "mains"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "A person touches a bare live wire. Explain why they get an electric shock.",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "model": "The live wire is at about 230 V and the person's body is at 0 V. This big potential difference makes a current flow through their body to the ground.",
+   "id": "ele1x852",
+   "pg": "mains"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "Some appliances have a plastic case and no earth wire. Explain why they are still safe.",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "model": "Plastic is an insulator, so the case can't become live even if the live wire comes loose inside. No current can flow through the case to the person. This is called double insulation.",
+   "id": "ele4phuo",
+   "pg": "mains"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "A toaster has a power of 920 W and is connected to the 230 V mains. Calculate the current.",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "num": 4,
+   "unit": "A",
+   "exp": "I = P ÷ V = 920 ÷ 230 = 4.0 A.",
+   "id": "ele14mxm",
+   "pg": "mains"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "An electric shower takes a current of 40 A at 230 V. Calculate its power, in kilowatts.",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "num": 9.2,
+   "unit": "kW",
+   "exp": "P = V I = 230 × 40 = 9200 W = 9.2 kW.",
+   "id": "elegot8q",
+   "pg": "mains"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "A 100 W heating element has a current of 5.0 A through it. Calculate its resistance.",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "num": 4,
+   "unit": "Ω",
+   "exp": "R = P ÷ I² = 100 ÷ 5.0² = 4.0 Ω.",
+   "id": "ele39ogt",
+   "pg": "mains"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "A resistor of 25 Ω has a power of 16 W. Calculate the current through it.",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "num": 0.8,
+   "unit": "A",
+   "exp": "I² = P ÷ R = 16 ÷ 25 = 0.64, so I = 0.80 A.",
+   "id": "ele1wyrx",
+   "pg": "mains"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "A 60 W lamp is left on for 5 minutes. How much energy does it transfer?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "num": 18000,
+   "unit": "J",
+   "exp": "5 minutes = 300 s. E = P t = 60 × 300 = 18 000 J.",
+   "id": "elew2gx5",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "A battery transfers 540 J when 60 C of charge flows. What is the potential difference across it?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "num": 9,
+   "unit": "V",
+   "exp": "V = E ÷ Q = 540 ÷ 60 = 9.0 V.",
+   "id": "ele17zdy",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "A current of 0.50 A flows through a 12 V lamp for 40 s. How much energy is transferred?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "num": 240,
+   "unit": "J",
+   "exp": "Q = I t = 0.50 × 40 = 20 C. E = Q V = 20 × 12 = 240 J.",
+   "id": "elez4wnk",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "A 2.2 kW kettle is given 330 000 J to boil some water. How many seconds does it take?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "num": 150,
+   "unit": "s",
+   "exp": "2.2 kW = 2200 W. t = E ÷ P = 330 000 ÷ 2200 = 150 s.",
+   "id": "elexp9ap",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "What does a power rating of 1200 W on a hairdryer tell you?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "opts": [
+    "It transfers 1200 J every second",
+    "It transfers 1200 J every hour",
+    "It needs a p.d. of 1200 V",
+    "It is more efficient than a 1000 W hairdryer"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "1 watt is 1 joule per second.",
+   "id": "ele1hqha",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "Which appliance is designed to transfer energy mainly to a kinetic store?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "opts": [
+    "A fan",
+    "A toaster",
+    "A kettle",
+    "An iron"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A fan has a motor. The others have heating elements.",
+   "id": "eleuo3lc",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "Describe the energy transfers in a battery-powered hand-held fan.",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "model": "Energy in the chemical store of the battery is transferred electrically to the motor. The motor transfers it to the kinetic store of the blades and the moving air. Some is wasted by heating the motor and the surroundings, and as sound.",
+   "id": "ele1brs0",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "Explain why step-up transformers make the National Grid efficient.",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "model": "A step-up transformer increases the potential difference. For the same power, a higher p.d. means a smaller current (P = V I). The power wasted by heating the cables is P = I² R, so a smaller current wastes much less energy.",
+   "id": "ele1w3gi",
+   "pg": "grid"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "A power station sends out 200 MW at a potential difference of 400 000 V. Calculate the current in the cables.",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "num": 500,
+   "unit": "A",
+   "exp": "200 MW = 200 000 000 W. I = P ÷ V = 200 000 000 ÷ 400 000 = 500 A.",
+   "id": "ele1llg9",
+   "pg": "grid"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "A cable has a resistance of 2.0 Ω and carries a current of 500 A. How much power is wasted by heating?",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "num": 500000,
+   "unit": "W",
+   "exp": "P = I² R = 500² × 2.0 = 500 000 W.",
+   "id": "ele1lbb8",
+   "pg": "grid"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "The p.d. across a power line is increased to 10 times its value, and the same power is sent. What happens to the current?",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "opts": [
+    "It falls to a tenth",
+    "It becomes 10 times bigger",
+    "It stays the same",
+    "It falls to a hundredth"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "P = V I, so if V is 10 times bigger, I is 10 times smaller for the same power.",
+   "id": "ele1i0x6",
+   "pg": "grid"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "Which list is in the right order, from the power station to a home?",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "opts": [
+    "Step-up transformer, transmission cables, step-down transformer",
+    "Step-down transformer, transmission cables, step-up transformer",
+    "Transmission cables, step-up transformer, step-down transformer",
+    "Step-up transformer, step-down transformer, transmission cables"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The p.d. is raised for the journey, then lowered to a safer value for homes.",
+   "id": "ele12v8a",
+   "pg": "grid"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "The step-down transformer near your home increases the potential difference so that it is safe to use.",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "ans": false,
+   "exp": "It decreases the p.d. to about 230 V.",
+   "id": "ele1ecdm",
+   "pg": "grid"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "A polythene rod is rubbed with a cloth and becomes negatively charged. Why?",
+   "lv": "ks4",
+   "sp": "4.2.5.1",
+   "opts": [
+    "Electrons moved from the cloth to the rod",
+    "Electrons moved from the rod to the cloth",
+    "Protons moved from the rod to the cloth",
+    "Protons moved from the cloth to the rod"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Only electrons move. Gaining electrons makes the rod negative.",
+   "id": "elef6b09",
+   "pg": "static"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "A rod is rubbed with a cloth. The rod gains a charge of −3 nC. What is the charge on the cloth?",
+   "lv": "ks4",
+   "sp": "4.2.5.1",
+   "opts": [
+    "+3 nC",
+    "−3 nC",
+    "0 nC",
+    "+6 nC"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The electrons the rod gained came from the cloth, so the two charges are equal and opposite.",
+   "id": "ele1h09r",
+   "pg": "static"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "Explain why a person walking on a nylon carpet may get a small electric shock when they touch a metal door handle.",
+   "lv": "ks4",
+   "sp": "4.2.5.1",
+   "model": "Friction between their shoes and the carpet transfers electrons, so the person becomes charged. This makes a potential difference between them and the door handle. When they reach for the handle, electrons flow through the air as a spark, or through the metal, and they feel a shock.",
+   "id": "ele1np34",
+   "pg": "static"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "A metal rod held in the hand can easily be charged by rubbing.",
+   "lv": "ks4",
+   "sp": "4.2.5.1",
+   "ans": false,
+   "exp": "Metal is a conductor, so the charge flows away through the hand to the ground.",
+   "id": "elewhb7h",
+   "pg": "static"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "A charged balloon sticks to a wall. What does this show?",
+   "lv": "ks4",
+   "sp": "4.2.5.1",
+   "opts": [
+    "The surfaces that touch have opposite charges",
+    "The surfaces that touch have the same charge",
+    "The wall behind the balloon is magnetic",
+    "There is no force between the balloon and the wall"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The charge on the balloon pushes or pulls the electrons in the wall's surface, so the nearest part of the wall has the opposite charge.",
+   "id": "ele6e3i9",
+   "pg": "static"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "A positive charge is moved closer to a charged sphere. What happens to the force on it?",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "opts": [
+    "It gets stronger",
+    "It gets weaker",
+    "It stays the same",
+    "It becomes zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The electric field is stronger close to the sphere, where the field lines are closer together.",
+   "id": "ele1cvz7",
+   "pg": "static"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "What does the direction of an electric field line show?",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "opts": [
+    "The direction of the force on a positive charge",
+    "The direction of the force on a negative charge",
+    "The path an electron always follows",
+    "The direction of the Earth's magnetic field"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A negative charge feels a force in the opposite direction.",
+   "id": "ele1payz",
+   "pg": "static"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "Use the idea of an electric field to explain how a spark can jump between two highly charged objects.",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "model": "There is a strong electric field between the objects. The field pulls electrons off the air particles, so the air is ionised. Ionised air conducts, so charge flows through it as a spark.",
+   "id": "elejgzve",
+   "pg": "static"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "What is the name for a region where a charged object feels a force?",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "accept": [
+    "electric field",
+    "an electric field"
+   ],
+   "exp": "A magnetic field affects magnets and magnetic materials. An electric field affects charges.",
+   "id": "elet4ijn",
+   "pg": "static"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "A metal cube has sides of 2.0 cm and a mass of 63.2 g. Calculate its density, in g/cm³.",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "num": 7.9,
+   "unit": "g/cm³",
+   "exp": "Volume = 2.0³ = 8.0 cm³. Density = 63.2 ÷ 8.0 = 7.9 g/cm³.",
+   "id": "par1jbty",
+   "pg": "density"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "A concrete block has a volume of 0.015 m³ and a density of 2400 kg/m³. Calculate its mass.",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "num": 36,
+   "unit": "kg",
+   "exp": "m = ρ V = 2400 × 0.015 = 36 kg.",
+   "id": "par1v59t",
+   "pg": "density"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "A stone of mass 130 g is lowered into a measuring cylinder. The water level rises from 40 cm³ to 90 cm³. What is the density of the stone, in g/cm³?",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "num": 2.6,
+   "unit": "g/cm³",
+   "exp": "Volume = 90 − 40 = 50 cm³. Density = 130 ÷ 50 = 2.6 g/cm³.",
+   "id": "paropg9h",
+   "pg": "density"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "An oil has a density of 920 kg/m³. What volume does 4.6 kg of the oil have, in m³?",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "num": 0.005,
+   "unit": "m³",
+   "exp": "V = m ÷ ρ = 4.6 ÷ 920 = 0.0050 m³.",
+   "id": "parnj4ke",
+   "pg": "density"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "An empty measuring cylinder has a mass of 85 g. With 50 cm³ of a liquid in it, the mass is 125 g. What is the density of the liquid, in g/cm³?",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "num": 0.8,
+   "unit": "g/cm³",
+   "exp": "Mass of the liquid = 125 − 85 = 40 g. Density = 40 ÷ 50 = 0.80 g/cm³.",
+   "id": "parq5u1g",
+   "pg": "density"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "A gas is much less dense than the same substance as a liquid. Why?",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "opts": [
+    "Its particles are much further apart",
+    "Its particles are smaller",
+    "Its particles have less mass",
+    "It has no particles in most of it, only air"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The particles are the same, but the same mass takes up a much bigger volume.",
+   "id": "par1eqpx",
+   "pg": "density"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "Describe how to find the density of a small, irregular stone.",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "model": "Measure the mass of the stone with a balance. Fill a displacement can with water up to the spout. Lower the stone gently into the water on a thread, and collect the water that comes out in a measuring cylinder. The volume of this water is the volume of the stone. Use density = mass ÷ volume.",
+   "id": "par1ga7i",
+   "pg": "density"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "A student finds the volume of a stone with a displacement can. The can isn't filled right up to the spout before the stone is put in. What happens to the value of the density?",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "opts": [
+    "It is too high",
+    "It is too low",
+    "It is correct",
+    "It is zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Too little water comes out, so the volume is too small. Dividing by a smaller volume gives a bigger density.",
+   "id": "park6lj6",
+   "pg": "density"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "Why is melting a physical change and not a chemical change?",
+   "lv": "ks4",
+   "sp": "4.3.1.2",
+   "opts": [
+    "The substance gets its properties back if it is frozen",
+    "A new substance is made that has different properties",
+    "The mass of the substance goes up as it melts",
+    "The particles are broken up into smaller ones"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Freeze the melted substance and you have the same solid again.",
+   "id": "par1pbx1",
+   "pg": "states"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "A sealed flask holds 50 g of ice. The ice melts and then some of the water evaporates inside the flask. What is the total mass of ice, water and water vapour in the flask?",
+   "lv": "ks4",
+   "sp": "4.3.1.2",
+   "num": 50,
+   "unit": "g",
+   "exp": "Mass is conserved in changes of state, and nothing can get out of a sealed flask.",
+   "id": "paragjuy",
+   "pg": "states"
+  },
+  {
+   "type": "short",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "What is the name for a solid changing straight into a gas?",
+   "lv": "ks4",
+   "sp": "4.3.1.2",
+   "accept": [
+    "sublimation",
+    "subliming",
+    "sublimates",
+    "sublime"
+   ],
+   "exp": "Solid carbon dioxide does this at room pressure.",
+   "id": "par6tvvd",
+   "pg": "states"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "When 100 g of water freezes, it makes more than 100 g of ice, because ice takes up more space.",
+   "lv": "ks4",
+   "sp": "4.3.1.2",
+   "ans": false,
+   "exp": "The volume goes up but the mass stays the same, because the number of particles doesn't change.",
+   "id": "par1beea",
+   "pg": "states"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "What is the internal energy of a system?",
+   "lv": "ks4",
+   "sp": "4.3.2.1",
+   "opts": [
+    "The total kinetic and potential energy of its particles",
+    "The kinetic energy of the whole object as it moves",
+    "The energy needed to melt it",
+    "The energy it gets from its height above the ground"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Heating a system increases the energy stored by its particles.",
+   "id": "parmjyb5",
+   "pg": "states"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "Energy is supplied to a solid and its temperature goes up. Which is true?",
+   "lv": "ks4",
+   "sp": "4.3.2.1",
+   "opts": [
+    "The mean kinetic energy of its particles goes up",
+    "The mass of each of its particles goes up",
+    "Each of its particles gets bigger as it expands",
+    "The particles stop vibrating and start to flow"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A higher temperature means the particles vibrate more.",
+   "id": "paritsl8",
+   "pg": "states"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "Heating a substance always raises its temperature.",
+   "lv": "ks4",
+   "sp": "4.3.2.1",
+   "ans": false,
+   "exp": "While it changes state, the energy is used to change the arrangement of the particles and the temperature stays the same.",
+   "id": "par1ftxm",
+   "pg": "states"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "A beaker of water at 100 °C and the same mass of steam at 100 °C are at the same temperature. Explain why the steam has more internal energy.",
+   "lv": "ks4",
+   "sp": "4.3.2.1",
+   "model": "The temperatures are the same, so the particles have the same mean kinetic energy. Energy had to be supplied to change the water into steam. This energy separated the particles, so the particles in the steam have more potential energy.",
+   "id": "par1qdfi",
+   "pg": "states"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "Two metal blocks have the same mass and are made from the same metal. Block A is given twice as much energy as block B. How do their temperature rises compare?",
+   "lv": "ks4",
+   "sp": "4.3.2.2",
+   "opts": [
+    "A's is twice as big as B's",
+    "They are the same",
+    "A's is half as big as B's",
+    "A's is 4 times as big as B's"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "ΔE = m c Δθ. With the same m and c, the temperature rise is directly proportional to the energy.",
+   "id": "ene46oah",
+   "pg": "shc"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "The same heater is used to heat 1 kg and 2 kg of water for the same time. How does the temperature rise of the 2 kg compare with that of the 1 kg?",
+   "lv": "ks4",
+   "sp": "4.3.2.2",
+   "opts": [
+    "It is half as big",
+    "It is twice as big",
+    "It is the same",
+    "It is a quarter as big"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The same energy is shared between twice as much water.",
+   "id": "ene5upu2",
+   "pg": "shc"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "An 1800 W kettle heats 0.50 kg of water from 20 °C to 100 °C. Specific heat capacity of water = 4200 J/kg °C. What is the shortest time this could take, to the nearest second?",
+   "lv": "ks4",
+   "sp": "4.3.2.2",
+   "num": 93,
+   "unit": "s",
+   "exp": "ΔE = 0.50 × 4200 × 80 = 168 000 J. t = E ÷ P = 168 000 ÷ 1800 = 93 s.",
+   "id": "ene1sktn",
+   "pg": "shc"
+  },
+  {
+   "type": "num",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "A 2.0 kg block of aluminium is given 27 000 J of energy. It starts at 18 °C. Specific heat capacity of aluminium = 900 J/kg °C. What is its final temperature?",
+   "lv": "ks4",
+   "sp": "4.3.2.2",
+   "num": 33,
+   "unit": "°C",
+   "exp": "Δθ = 27 000 ÷ (2.0 × 900) = 15 °C. Final temperature = 18 + 15 = 33 °C.",
+   "id": "ene1xbks",
+   "pg": "shc"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "Sand on a beach gets much hotter than the sea on a sunny day. Suggest why.",
+   "lv": "ks4",
+   "sp": "4.3.2.2",
+   "model": "Water has a much higher specific heat capacity than sand, so it needs more energy for each degree of temperature rise. The sunlight also warms only a thin layer of sand, but it spreads through a deeper layer of water. The same energy makes the sand much hotter.",
+   "id": "eneiv4ao",
+   "pg": "shc"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "The graph shows a substance being heated from a solid to a gas. Which letter marks the section where the substance is boiling?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "img": "heating-curve",
+   "opts": [
+    "D",
+    "A",
+    "B",
+    "C"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The temperature stays the same while the state changes. The first flat section, B, is melting and the second, D, is boiling.",
+   "id": "parqx3jq",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "The graph shows a substance being heated from a solid to a gas. What is its melting point?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "img": "heating-curve",
+   "num": 60,
+   "unit": "°C",
+   "exp": "The first flat section, where the solid melts, is at 60 °C.",
+   "id": "par1vu2l",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "The graph shows a substance being heated at a steady rate. Section D is longer than section B. What does this show?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "img": "heating-curve",
+   "opts": [
+    "More energy is needed to boil the substance than to melt it",
+    "The substance boils at a lower temperature than it melts",
+    "The heater was more powerful during D",
+    "The substance has a bigger mass in D than in B"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The latent heat of vaporisation is bigger than the latent heat of fusion.",
+   "id": "par1g8cb",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "How much energy is needed to change 0.10 kg of ice at 0 °C into water at 20 °C? Specific latent heat of fusion = 334 000 J/kg. Specific heat capacity of water = 4200 J/kg °C.",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "num": 41800,
+   "unit": "J",
+   "exp": "Melting: 0.10 × 334 000 = 33 400 J. Warming: 0.10 × 4200 × 20 = 8400 J. Total = 41 800 J.",
+   "id": "parhd9gv",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "1130 kJ of energy boils away some water that is already at 100 °C. Specific latent heat of vaporisation = 2 260 000 J/kg. What mass of water boils away?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "num": 0.5,
+   "unit": "kg",
+   "exp": "1130 kJ = 1 130 000 J. m = E ÷ L = 1 130 000 ÷ 2 260 000 = 0.50 kg.",
+   "id": "par1nbcu",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "Water and ice can both exist at 0 °C.",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "ans": true,
+   "exp": "Water freezes and ice melts at the same temperature. Ice can also be much colder than 0 °C.",
+   "id": "par1d4jo",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "Explain why a scald from steam at 100 °C is worse than one from the same mass of water at 100 °C.",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "model": "When the steam touches the skin it condenses into water. This releases a lot of energy, the latent heat of vaporisation, to the skin. The hot water made then cools down and releases more energy. The water at 100 °C only releases energy as it cools.",
+   "id": "parte2em",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A gas in a sealed, rigid container is cooled. What happens to its pressure?",
+   "lv": "ks4",
+   "sp": "4.3.3.1",
+   "opts": [
+    "It decreases, because the particles hit the walls less often",
+    "It increases, because the particles move closer together",
+    "It stays the same, because the volume hasn't changed",
+    "It decreases, because there are fewer particles in it"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Cooler particles move more slowly, so they also hit the walls with less force.",
+   "id": "pare6c4v",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "What is the temperature of a gas related to?",
+   "lv": "ks4",
+   "sp": "4.3.3.1",
+   "opts": [
+    "The mean kinetic energy of its particles",
+    "The total number of particles in the gas",
+    "The size of each of the gas particles",
+    "The mass of the container it is in"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A higher temperature means the particles move faster on average.",
+   "id": "par16hbi",
+   "pg": "gas"
+  },
+  {
+   "type": "short",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "What word describes the motion of the particles in a gas?",
+   "lv": "ks4",
+   "sp": "4.3.3.1",
+   "accept": [
+    "random",
+    "constant random motion",
+    "random motion"
+   ],
+   "exp": "They move in all directions, with a range of speeds.",
+   "id": "par1c27f",
+   "pg": "gas"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A car tyre is pumped up in the morning. In the afternoon it is hotter and the pressure in the tyre is higher. The volume of the tyre hasn't changed. Explain why the pressure is higher.",
+   "lv": "ks4",
+   "sp": "4.3.3.1",
+   "model": "The particles of air have more kinetic energy when they are hotter, so they move faster. They hit the inside of the tyre more often and with a bigger force. A bigger total force on the same area means a higher pressure.",
+   "id": "par13p7r",
+   "pg": "gas"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A gas has a volume of 0.030 m³ at a pressure of 200 kPa. It expands to 0.12 m³ at the same temperature. What is its new pressure, in kPa?",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "num": 50,
+   "unit": "kPa",
+   "exp": "p V is constant. 200 × 0.030 = p × 0.12, so p = 6 ÷ 0.12 = 50 kPa.",
+   "id": "par1vwb3",
+   "pg": "gas"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A syringe holds 60 cm³ of air at 100 kPa. The plunger is pushed in slowly until the pressure is 150 kPa. The temperature stays the same. What is the new volume?",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "num": 40,
+   "unit": "cm³",
+   "exp": "p V is constant. 100 × 60 = 150 × V, so V = 40 cm³.",
+   "id": "parj7ygu",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "The volume of a fixed mass of gas is reduced to a third at a constant temperature. What happens to its pressure?",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "opts": [
+    "It becomes 3 times as big",
+    "It falls to a third",
+    "It becomes 9 times as big",
+    "It stays the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "p V = constant, so a third of the volume means 3 times the pressure.",
+   "id": "parr5x32",
+   "pg": "gas"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A gas is squashed into a smaller volume at a constant temperature. Use the particle model to explain why its pressure goes up.",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "model": "The particles are in a smaller space, so they hit the walls more often. The temperature is the same, so they hit at the same average speed. More collisions each second on each square metre means a bigger force on each square metre, so the pressure is higher.",
+   "id": "parprarr",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "In which direction does the pressure of a gas push on the wall of its container?",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "opts": [
+    "At right angles to the wall",
+    "Parallel to the wall",
+    "Always downwards",
+    "Always towards the middle"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The pressure makes a net force at right angles to the surface of the container.",
+   "id": "par1le0b",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "Air is let out of a tyre and the valve feels cold. Why does the air cool as it expands?",
+   "lv": "ks4",
+   "sp": "4.3.3.3",
+   "opts": [
+    "The air does work on the air outside",
+    "The air gains energy from the tyre",
+    "The particles in the air get smaller",
+    "The tyre does work on the air inside it"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Work done by the gas is a transfer of energy out of it, so its internal energy and its temperature go down.",
+   "id": "par23mwn",
+   "pg": "gas"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A piston is pushed 0.12 m into a cylinder of gas with an average force of 250 N. How much work is done on the gas?",
+   "lv": "ks4",
+   "sp": "4.3.3.3",
+   "num": 30,
+   "unit": "J",
+   "exp": "W = F s = 250 × 0.12 = 30 J. If no energy escapes, the internal energy of the gas goes up by 30 J.",
+   "id": "par1t9k8",
+   "pg": "gas"
+  },
+  {
+   "type": "open",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A gas is compressed so quickly that no energy has time to leave it. Explain what happens to its temperature.",
+   "lv": "ks4",
+   "sp": "4.3.3.3",
+   "model": "A force pushes the piston through a distance, so work is done on the gas. This increases the internal energy of the gas. The particles have more kinetic energy, so the temperature goes up.",
+   "id": "par1jsxj",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "What is the approximate radius of an atom?",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "opts": [
+    "1 × 10⁻¹⁰ m",
+    "1 × 10⁻¹⁴ m",
+    "1 × 10⁻⁵ m",
+    "1 × 10¹⁰ m"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The radius of the nucleus is less than 1/10 000 of this.",
+   "id": "ato109uo",
+   "pg": "atom"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "About how many times bigger is the radius of an atom than the radius of its nucleus?",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "opts": [
+    "10 000",
+    "10",
+    "100",
+    "1000"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "If the nucleus were 1 cm across, the atom would be about 100 m across.",
+   "id": "ato9q88y",
+   "pg": "atom"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "An electron moves to a higher energy level in an atom. What has happened?",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "opts": [
+    "The atom has absorbed electromagnetic radiation",
+    "The atom has emitted electromagnetic radiation",
+    "The nucleus has lost a proton",
+    "The atom has become a different element"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It emits electromagnetic radiation when the electron drops back to a lower energy level.",
+   "id": "atovo1kt",
+   "pg": "atom"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "Why does an atom have no overall charge?",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "opts": [
+    "It has equal numbers of protons and electrons",
+    "It has equal numbers of protons and neutrons",
+    "Its neutrons cancel out its electrons",
+    "Its particles have no charge"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The positive charge of the protons balances the negative charge of the electrons.",
+   "id": "ato17ctz",
+   "pg": "atom"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "Most of the mass of an atom is in its nucleus.",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "ans": true,
+   "exp": "Protons and neutrons are nearly 2000 times heavier than electrons.",
+   "id": "atohq7ze",
+   "pg": "atom"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "The radius of a gold atom is about 1 × 10⁻¹⁰ m, and the radius of its nucleus is about 7 × 10⁻¹⁵ m. What does this tell you about the structure of the atom?",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "model": "The nucleus is tiny compared with the atom, more than 10 000 times smaller. This means that most of the atom is empty space, with the electrons moving around a long way from the nucleus.",
+   "id": "ato1skom",
+   "pg": "atom"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "An atom of iron has the atomic number 26 and the mass number 56. How many neutrons does it have?",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "num": 30,
+   "unit": "",
+   "exp": "Neutrons = mass number − atomic number = 56 − 26 = 30.",
+   "id": "atomg717",
+   "pg": "atom"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "A magnesium atom has 12 protons. It loses 2 electrons to become an ion. How many electrons does the ion have?",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "num": 10,
+   "unit": "",
+   "exp": "A neutral atom has 12 electrons. 12 − 2 = 10.",
+   "id": "ato16ku2",
+   "pg": "atom"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "Carbon-12 and carbon-14 are isotopes. Which statement is correct?",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "opts": [
+    "They have the same number of protons but different numbers of neutrons",
+    "They have the same number of neutrons but different numbers of protons",
+    "They have different numbers of electrons but the same mass",
+    "They are different elements"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both have 6 protons. Carbon-12 has 6 neutrons and carbon-14 has 8.",
+   "id": "atoghtss",
+   "pg": "atom"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "Four atoms have these numbers of protons and neutrons. W: 8 and 8. X: 8 and 10. Y: 9 and 10. Z: 7 and 8. Which two are isotopes of the same element?",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "opts": [
+    "W and X",
+    "X and Y",
+    "W and Z",
+    "Y and Z"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Isotopes have the same number of protons.",
+   "id": "ato2761t",
+   "pg": "atom"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "An atom loses one or more electrons. What type of ion does it become: positive or negative?",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "accept": [
+    "positive",
+    "a positive ion",
+    "positive ion",
+    "+"
+   ],
+   "exp": "It now has more protons than electrons.",
+   "id": "atou1y63",
+   "pg": "atom"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "In the alpha scattering experiment, a very small number of alpha particles bounced back from the gold foil. What did this show?",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "opts": [
+    "The atom has a tiny nucleus with a positive charge",
+    "The atom is a solid ball of positive charge",
+    "The atom has no charged particles inside it",
+    "The electrons in the atom are in energy levels"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Only a small, heavy, positive nucleus could push an alpha particle straight back.",
+   "id": "ato12ugx",
+   "pg": "atom-history"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "What did Niels Bohr add to the nuclear model?",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "opts": [
+    "Electrons orbit the nucleus at certain distances",
+    "The nucleus contains neutrons",
+    "The atom is a ball of positive charge",
+    "Atoms can't be divided"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "His calculations agreed with the results of experiments.",
+   "id": "ato1niun",
+   "pg": "atom-history"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "What is the right order for these ideas about the atom, earliest first?",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "opts": [
+    "Tiny spheres that can't be divided, plum pudding model, nuclear model, neutrons in the nucleus",
+    "Plum pudding model, tiny spheres that can't be divided, neutrons in the nucleus, nuclear model",
+    "Nuclear model, plum pudding model, tiny spheres that can't be divided, neutrons in the nucleus",
+    "Plum pudding model, nuclear model, tiny spheres that can't be divided, neutrons in the nucleus"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The electron led to the plum pudding model. Alpha scattering led to the nuclear model, and Chadwick found the neutron about 20 years after that.",
+   "id": "ato1l1tn",
+   "pg": "atom-history"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "Give two differences between the plum pudding model and the nuclear model of the atom.",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "model": "Any two of: in the plum pudding model the positive charge is spread through the whole atom, but in the nuclear model it is all in the nucleus. In the plum pudding model the mass is spread out, but in the nuclear model it is nearly all in the nucleus. In the plum pudding model the electrons are stuck inside the ball, but in the nuclear model they orbit the nucleus. The plum pudding model has no empty space, but most of the nuclear model is empty.",
+   "id": "atoubojh",
+   "pg": "atom-history"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "Explain why scientists sometimes replace an old scientific model with a new one.",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "model": "New evidence from experiments may not agree with the old model. The new model can explain the new evidence as well as the old results. Other scientists check the evidence by repeating the experiment before the new model is accepted.",
+   "id": "ato1p16d",
+   "pg": "atom-history"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "A source is tested. Its radiation passes through paper but is stopped by 5 mm of aluminium. Which radiation does it give out?",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "opts": [
+    "Beta",
+    "Alpha",
+    "Gamma",
+    "Neutrons"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Alpha is stopped by paper. Gamma would pass through the aluminium.",
+   "id": "ato1eytn",
+   "pg": "radiation"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "How far can alpha particles travel in air?",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "opts": [
+    "A few centimetres",
+    "A few metres",
+    "A few kilometres",
+    "They can't travel in air"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Beta particles travel about a metre or so in air, and gamma rays travel very long distances.",
+   "id": "ato1tqs5",
+   "pg": "radiation"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "A detector counts 1500 counts in 5 minutes. What is the mean count-rate, in counts per second?",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "num": 5,
+   "unit": "counts/s",
+   "exp": "5 minutes = 300 s. 1500 ÷ 300 = 5.0 counts per second.",
+   "id": "ato1674j",
+   "pg": "radiation"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "What is the difference between activity and count-rate?",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "opts": [
+    "Activity is decays per second, and count-rate is what a detector records",
+    "Activity is what a detector records, and count-rate is decays per second",
+    "Activity is measured in seconds, and count-rate is measured in becquerels",
+    "There is no difference, because both are measured in counts per second"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A detector picks up only some of the radiation, so the count-rate is lower than the activity.",
+   "id": "ato1xo1i",
+   "pg": "radiation"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "Why is alpha radiation the most ionising?",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "opts": [
+    "It has a large mass and a charge of +2",
+    "It travels at the speed of light in air",
+    "It has no charge, so it isn't repelled",
+    "It can pass through most materials"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It interacts strongly with the atoms it passes and easily knocks electrons off them, so it loses its energy quickly and doesn't travel far.",
+   "id": "atoupebj",
+   "pg": "radiation"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "You have a radioactive source, a detector, a sheet of paper, a 5 mm sheet of aluminium and some lead. Describe how to find out whether the source gives out alpha, beta or gamma radiation.",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "model": "Measure the background count first. Measure the count-rate from the source. Put the paper between the source and the detector: if the count-rate falls to about background, it is alpha. If it doesn't change, use the aluminium: if it now falls to about background, it is beta. If there is still a count-rate well above background, it is gamma, and thick lead will reduce it.",
+   "id": "ato177gn",
+   "pg": "radiation"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Nuclear equations",
+   "q": "Uranium-238 has the atomic number 92. It decays by giving out an alpha particle. What is the atomic number of the new nucleus?",
+   "lv": "ks4",
+   "sp": "4.4.2.2",
+   "num": 90,
+   "unit": "",
+   "exp": "An alpha particle takes away 2 protons: 92 − 2 = 90.",
+   "id": "ato14ikm",
+   "pg": "nuclear"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Nuclear equations",
+   "q": "Carbon-14 has the atomic number 6. It decays by giving out a beta particle. What is the atomic number of the new nucleus?",
+   "lv": "ks4",
+   "sp": "4.4.2.2",
+   "num": 7,
+   "unit": "",
+   "exp": "A neutron turns into a proton and an electron, so the atomic number goes up by 1.",
+   "id": "ato14dep",
+   "pg": "nuclear"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Nuclear equations",
+   "q": "A nucleus has the mass number 218. It gives out an alpha particle and then a beta particle. What is its final mass number?",
+   "lv": "ks4",
+   "sp": "4.4.2.2",
+   "num": 214,
+   "unit": "",
+   "exp": "Alpha decay takes 4 off the mass number. Beta decay doesn't change it. 218 − 4 = 214.",
+   "id": "atoilep9",
+   "pg": "nuclear"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Nuclear equations",
+   "q": "A nucleus gives out one alpha particle and then two beta particles. How does its atomic number change overall?",
+   "lv": "ks4",
+   "sp": "4.4.2.2",
+   "opts": [
+    "It stays the same",
+    "It goes down by 2",
+    "It goes up by 2",
+    "It goes down by 4"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Alpha: down by 2. Each beta: up by 1. −2 + 1 + 1 = 0, so it is an isotope of the element it started as.",
+   "id": "atoldh9b",
+   "pg": "nuclear"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Nuclear equations",
+   "q": "Describe what happens in the nucleus during beta decay.",
+   "lv": "ks4",
+   "sp": "4.4.2.2",
+   "model": "A neutron turns into a proton and an electron. The electron leaves the nucleus as a beta particle. The mass number stays the same and the atomic number goes up by 1, so a new element is made.",
+   "id": "ato1m2rd",
+   "pg": "nuclear"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "The graph shows how the count-rate from a source changes with time. What is the half-life of the source?",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "img": "half-life-graph",
+   "num": 3,
+   "unit": "hours",
+   "exp": "The count-rate falls from 800 to 400 counts per minute in 3 hours.",
+   "id": "ato1walb",
+   "pg": "half-life"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "The graph shows how the count-rate from a source changes with time. What will the count-rate be after 15 hours?",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "img": "half-life-graph",
+   "num": 25,
+   "unit": "counts/min",
+   "exp": "The half-life is 3 hours, so 15 hours is 5 half-lives. 800 → 400 → 200 → 100 → 50 → 25.",
+   "id": "atodmp41",
+   "pg": "half-life"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "An isotope has a half-life of 8 days. A sample has 6.4 million undecayed nuclei. How many are left after 24 days? Give your answer in millions.",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "num": 0.8,
+   "unit": "million",
+   "exp": "24 days is 3 half-lives. 6.4 → 3.2 → 1.6 → 0.8 million.",
+   "id": "ato1bhrf",
+   "pg": "half-life"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "A source has a count-rate of 130 counts per minute, including a background count of 10. Its half-life is 2 hours. What count-rate will the detector show after 4 hours?",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "num": 40,
+   "unit": "counts/min",
+   "exp": "The source gives 130 − 10 = 120. After 2 half-lives it gives 30. Add the background: 30 + 10 = 40.",
+   "id": "ato1i0pe",
+   "pg": "half-life"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "What fraction of the unstable nuclei in a sample is left after 4 half-lives?",
+   "lv": "ks4",
+   "sp": "4.4.2.3h",
+   "opts": [
+    "1/16",
+    "1/4",
+    "1/8",
+    "0"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "½ × ½ × ½ × ½ = 1/16.",
+   "id": "ato2kyjj",
+   "pg": "half-life"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "What is the net decline in activity after 3 half-lives, as a ratio of the final activity to the starting activity?",
+   "lv": "ks4",
+   "sp": "4.4.2.3h",
+   "opts": [
+    "1 : 8",
+    "1 : 3",
+    "1 : 6",
+    "7 : 8"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The activity halves 3 times: 1/2 × 1/2 × 1/2 = 1/8.",
+   "id": "ato13oz4",
+   "pg": "half-life"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "The activity of a source falls to 12.5% of its starting value in 36 hours. What is its half-life?",
+   "lv": "ks4",
+   "sp": "4.4.2.3h",
+   "num": 12,
+   "unit": "hours",
+   "exp": "12.5% is 1/8, which is 3 half-lives. 36 ÷ 3 = 12 hours.",
+   "id": "ato14mu7",
+   "pg": "half-life"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "After two half-lives, all of the nuclei in a sample have decayed.",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "ans": false,
+   "exp": "A quarter of them are left.",
+   "id": "atophbsr",
+   "pg": "half-life"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "A student says, \"The half-life is the time for one nucleus to decay by half.\" Correct this statement.",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "model": "The half-life is the time it takes for the number of undecayed nuclei in a sample to halve, or for the count-rate or activity of the sample to halve. It isn't about a single nucleus. A nucleus either decays or it doesn't, and you can't predict when.",
+   "id": "atol7ibr",
+   "pg": "half-life"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Which source is the most dangerous outside the body, a few metres away?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Gamma",
+    "Alpha",
+    "Beta",
+    "They are all equally dangerous"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Gamma can travel that far and pass into the body. Alpha is stopped by a few centimetres of air.",
+   "id": "ato1aoan",
+   "pg": "background"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Compare the hazards of contamination and irradiation.",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "model": "In contamination, radioactive atoms get on or into the body. They keep giving out radiation until they decay or are removed, so the hazard lasts. In irradiation, the body is exposed to radiation from a source outside it. The exposure stops when the source is taken away or shielded, and the person doesn't become radioactive.",
+   "id": "atol20hf",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "A teacher uses tongs to move a radioactive source. How does this make it safer?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "It keeps the source further from the body",
+    "It stops the source from decaying",
+    "It makes the half-life much shorter",
+    "It absorbs all of the gamma rays"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A bigger distance reduces the irradiation. The tongs also stop radioactive atoms from getting on the teacher's hands.",
+   "id": "ato1efi5",
+   "pg": "background"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "It is important that scientists publish their studies on the effects of radiation, so that other scientists can check them.",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "ans": true,
+   "exp": "This checking by other experts is called peer review.",
+   "id": "atoj7q2v",
+   "pg": "background"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "A detector near a source reads 85 counts per minute. With the source taken away, it reads 25 counts per minute. What is the count-rate from the source?",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "num": 60,
+   "unit": "counts/min",
+   "exp": "Take away the background count: 85 − 25 = 60.",
+   "id": "ato12b28",
+   "pg": "background"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "One dental X-ray gives a dose of 0.005 mSv. A person's background dose is about 2.7 mSv a year. How many of these X-rays give the same dose as a year of background radiation?",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "num": 540,
+   "unit": "",
+   "exp": "2.7 ÷ 0.005 = 540.",
+   "id": "ato8kui1",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Why do people who live in some parts of the UK get a bigger dose of background radiation?",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "opts": [
+    "The rocks there release more radon gas",
+    "They live closer to the Sun",
+    "There are more mobile phone masts",
+    "The air pressure is lower"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Granite, as in parts of Cornwall, contains uranium, which decays and gives off radon.",
+   "id": "ato15ng0",
+   "pg": "background"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Radiation dose is measured in sieverts. How many millisieverts are in 1 sievert?",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "accept": [
+    "1000",
+    "1 000",
+    "one thousand"
+   ],
+   "exp": "The prefix milli means a thousandth.",
+   "id": "atozn4ol",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Which source would be the biggest hazard a week after a leak? They start with the same activity.",
+   "lv": "ks4",
+   "sp": "4.4.3.2",
+   "opts": [
+    "One with a half-life of 8 days",
+    "One with a half-life of 6 hours",
+    "One with a half-life of 2 minutes",
+    "One with a half-life of 1 second"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The others would have decayed almost completely by then.",
+   "id": "ato1o9gf",
+   "pg": "background"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Two sources start with the same number of unstable nuclei. Source A has a half-life of 1 hour and source B has a half-life of 100 years. Compare how hazardous they are.",
+   "lv": "ks4",
+   "sp": "4.4.3.2",
+   "model": "Source A has a high activity at first, because its nuclei decay quickly, so it is very hazardous for a short time. Its activity soon falls to almost nothing. Source B has a much lower activity, but it stays radioactive for hundreds of years, so it is a hazard for a very long time and has to be stored safely.",
+   "id": "ato11ddz",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Uses of radiation",
+   "q": "A medical tracer gives out gamma rays. Why is gamma used, not alpha?",
+   "lv": "ks4",
+   "sp": "4.4.3.3",
+   "opts": [
+    "Gamma can pass out of the body and be detected",
+    "Gamma is stopped by the skin, so it stays inside",
+    "Alpha always has a much longer half-life",
+    "Alpha isn't ionising, so it can't be detected"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Gamma is also less ionising. Alpha would be absorbed inside the body, where it would damage cells.",
+   "id": "atox6xk8",
+   "pg": "uses"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Uses of radiation",
+   "q": "Four isotopes give out gamma rays. Which half-life best suits a medical tracer for a scan that takes 1 hour?",
+   "lv": "ks4",
+   "sp": "4.4.3.3",
+   "opts": [
+    "6 hours",
+    "5 seconds",
+    "2 years",
+    "60 years"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It has to last long enough for the scan, but then decay quickly to keep the dose low.",
+   "id": "atorq4i3",
+   "pg": "uses"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Uses of radiation",
+   "q": "A doctor suggests treating a tumour with gamma rays from outside the body. Give one benefit and one risk of the treatment, and explain how the risk is reduced.",
+   "lv": "ks4",
+   "sp": "4.4.3.3",
+   "model": "Benefit: the gamma rays can kill the cancer cells and may save the patient's life without surgery. Risk: gamma rays can also damage healthy cells, and may cause another cancer. The risk is reduced by aiming beams from several directions, so the dose is high only where they cross at the tumour.",
+   "id": "ato1wzvu",
+   "pg": "uses"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "Describe how a chain reaction happens in a nuclear reactor, and how it is controlled.",
+   "lv": "ks4",
+   "sp": "4.4.4.1",
+   "model": "A uranium or plutonium nucleus absorbs a neutron and becomes unstable. It splits into two smaller nuclei, and releases two or three neutrons, gamma rays and energy. The neutrons can be absorbed by other nuclei, which split too. Control rods absorb some of the neutrons, so that on average only one neutron from each fission goes on to cause another.",
+   "id": "atoswnhn",
+   "pg": "fission"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "What is released when a nucleus undergoes fission?",
+   "lv": "ks4",
+   "sp": "4.4.4.1",
+   "opts": [
+    "Smaller nuclei, neutrons, gamma rays and energy",
+    "One larger nucleus, a proton and some energy",
+    "Two electrons, a proton and some gamma rays",
+    "An alpha particle, a beta particle and energy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "All the fission products have kinetic energy.",
+   "id": "atoryj73",
+   "pg": "fission"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "How is the reaction in a nuclear weapon different from the one in a nuclear reactor?",
+   "lv": "ks4",
+   "sp": "4.4.4.1",
+   "opts": [
+    "The chain reaction isn't controlled",
+    "It uses fusion of hydrogen only",
+    "It doesn't release any neutrons",
+    "It happens more slowly"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The energy is released very quickly, which causes the explosion.",
+   "id": "atoa3p58",
+   "pg": "fission"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "Each fission in a sample releases 3 neutrons, and every one of them causes another fission. The first stage is 1 fission. How many fissions are there in the 4th stage?",
+   "lv": "ks4",
+   "sp": "4.4.4.1",
+   "num": 27,
+   "unit": "",
+   "exp": "1 → 3 → 9 → 27.",
+   "id": "ato19s42",
+   "pg": "fission"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "Nuclei often split on their own, without absorbing a neutron.",
+   "lv": "ks4",
+   "sp": "4.4.4.1",
+   "ans": false,
+   "exp": "Spontaneous fission is rare. Usually the nucleus has to absorb a neutron first.",
+   "id": "ato14nxr",
+   "pg": "fission"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "Why does nuclear fusion need a very high temperature?",
+   "lv": "ks4",
+   "sp": "4.4.4.2",
+   "opts": [
+    "So the nuclei have enough energy to get close together",
+    "So the nuclei melt and can be mixed with each other",
+    "So the nuclei get bigger and are easier to split",
+    "So the protons in the nuclei all turn into neutrons"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Nuclei are all positively charged, so they repel each other. They have to be moving very fast to get close enough to join.",
+   "id": "ato1g45x",
+   "pg": "fission"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "Compare nuclear fission and nuclear fusion.",
+   "lv": "ks4",
+   "sp": "4.4.4.2",
+   "model": "In fission, a large unstable nucleus splits into two smaller nuclei. In fusion, two light nuclei join to make a heavier nucleus. Both release energy. Fission is used in nuclear power stations, and fusion happens in stars. Fusion needs a very high temperature.",
+   "id": "atoylmcb",
+   "pg": "fission"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "Which element is made when hydrogen nuclei fuse in the Sun?",
+   "lv": "ks4",
+   "sp": "4.4.4.2",
+   "accept": [
+    "helium",
+    "he"
+   ],
+   "exp": "Two light nuclei join to make a heavier one.",
+   "id": "ato11948",
+   "pg": "fission"
+  },
+  {
+   "type": "multi",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "Which of these are vector quantities? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.5.1.1",
+   "opts": [
+    "Displacement",
+    "Momentum",
+    "Acceleration",
+    "Mass",
+    "Energy",
+    "Temperature"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Vectors have a size and a direction. Mass, energy and temperature have only a size.",
+   "id": "for1g7pd",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "What makes a vector different from a scalar?",
+   "lv": "ks4",
+   "sp": "4.5.1.1",
+   "opts": [
+    "It has a direction as well as a size",
+    "It has a unit, but a scalar doesn't",
+    "It is always bigger than a scalar",
+    "It can never have a negative value"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A scalar, such as distance, has only a size.",
+   "id": "for11o2s",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "A force of 30 N is drawn as an arrow 6.0 cm long. How long is the arrow for a force of 45 N on the same scale?",
+   "lv": "ks4",
+   "sp": "4.5.1.1",
+   "num": 9,
+   "unit": "cm",
+   "exp": "30 ÷ 6.0 = 5 N for each centimetre. 45 ÷ 5 = 9.0 cm.",
+   "id": "for1u0tp",
+   "pg": "displacement"
+  },
+  {
+   "type": "multi",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "Which of these are contact forces? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "opts": [
+    "Friction",
+    "Tension",
+    "Air resistance",
+    "Gravitational force",
+    "Magnetic force",
+    "Electrostatic force"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "The objects must touch for a contact force. The other three act at a distance.",
+   "id": "for1q2xg",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "A magnet hangs from a string near a steel block, without touching it. Which non-contact forces act on the magnet?",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "opts": [
+    "Its weight and the magnetic force",
+    "The tension and its weight",
+    "The tension and the magnetic force",
+    "Its weight and friction"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The tension is a contact force, because the string touches the magnet.",
+   "id": "for1qdu3",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Weight on other planets",
+   "q": "A dog has a mass of 14 kg. Calculate its weight. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "num": 137.2,
+   "unit": "N",
+   "exp": "W = m g = 14 × 9.8 = 137.2 N.",
+   "id": "for5ck0j",
+   "pg": "weight"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Weight on other planets",
+   "q": "A bag has a weight of 24.5 N on Earth. Calculate its mass. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "num": 2.5,
+   "unit": "kg",
+   "exp": "m = W ÷ g = 24.5 ÷ 9.8 = 2.5 kg.",
+   "id": "forf64vx",
+   "pg": "weight"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Weight on other planets",
+   "q": "A rock has a mass of 5.0 kg and a weight of 18.5 N on Mars. What is the gravitational field strength on Mars?",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "num": 3.7,
+   "unit": "N/kg",
+   "exp": "g = W ÷ m = 18.5 ÷ 5.0 = 3.7 N/kg.",
+   "id": "form6ega",
+   "pg": "weight"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Weight on other planets",
+   "q": "What is the centre of mass of an object?",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "opts": [
+    "The point where its weight can be thought to act",
+    "The heaviest part of the object",
+    "The point where it touches the ground",
+    "The point exactly halfway up it"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "On a diagram, the arrow for the weight starts from this point.",
+   "id": "for1lyoj",
+   "pg": "weight"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Weight on other planets",
+   "q": "An object has the same weight everywhere in the solar system.",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "ans": false,
+   "exp": "Its mass is the same everywhere, but its weight depends on the gravitational field strength.",
+   "id": "fort89nu",
+   "pg": "weight"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Weight on other planets",
+   "q": "The weight of an object is directly proportional to its mass.",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "ans": true,
+   "exp": "W = m g. In the same place, twice the mass has twice the weight.",
+   "id": "for1t5ug",
+   "pg": "weight"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Weight on other planets",
+   "q": "An astronaut has a mass of 80 kg on Earth. What are their mass and weight on the Moon, where the gravitational field strength is 1.6 N/kg?",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "opts": [
+    "80 kg and 128 N",
+    "13 kg and 128 N",
+    "80 kg and 784 N",
+    "13 kg and 784 N"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The mass doesn't change. W = m g = 80 × 1.6 = 128 N.",
+   "id": "forepck2",
+   "pg": "weight"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "A rocket has a weight of 5.0 MN and its engines give an upward thrust of 7.5 MN. What is the size of the resultant force, in MN?",
+   "lv": "ks4",
+   "sp": "4.5.1.4",
+   "num": 2.5,
+   "unit": "MN",
+   "exp": "The forces are in opposite directions: 7.5 − 5.0 = 2.5 MN upwards.",
+   "id": "for1nf4u",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "Forces of 8 N to the left and 8 N to the right act on a moving toy car. What happens to the car?",
+   "lv": "ks4",
+   "sp": "4.5.1.4",
+   "opts": [
+    "It keeps moving at the same velocity",
+    "It slows down and stops straight away",
+    "It speeds up",
+    "It changes direction"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The resultant force is zero, so its velocity doesn't change.",
+   "id": "forf4wg6",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "The scale drawing shows two forces at right angles acting on a boat. Each square represents 10 N. What is the size of the resultant force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "img": "vectors-34",
+   "num": 50,
+   "unit": "N",
+   "exp": "The forces are 40 N and 30 N. The diagonal of the rectangle is 5 squares long: 5 × 10 = 50 N.",
+   "id": "for7ipnr",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "The scale drawing shows two forces acting on a boat. Each square represents 10 N. What is the size of the horizontal force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "img": "vectors-34",
+   "num": 40,
+   "unit": "N",
+   "exp": "The horizontal arrow is 4 squares long: 4 × 10 = 40 N.",
+   "id": "forrsn43",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "Describe how to use a scale drawing to find the resultant of a 6 N force to the east and an 8 N force to the north.",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "model": "Choose a scale, such as 1 cm for 1 N. Draw an arrow 6 cm long to the east. From its tip, draw an arrow 8 cm long to the north. Draw the resultant from the start of the first arrow to the tip of the second. Measure its length, 10 cm, so the resultant is 10 N. Measure its angle with a protractor to give the direction.",
+   "id": "for130gc",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resolving forces",
+   "q": "A force is resolved into a horizontal component and a vertical component. Which statement is true?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "Together they have the same effect as the original force",
+    "They are always equal in size to each other",
+    "Each one is bigger than the original force",
+    "They act in opposite directions along the same line"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The components are at right angles, and together they replace the single force.",
+   "id": "for1e75g",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "A person pushes a trolley 25 m with a force of 60 N in the direction it moves. How much work is done?",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "num": 1500,
+   "unit": "J",
+   "exp": "W = F s = 60 × 25 = 1500 J.",
+   "id": "for1q5ja",
+   "pg": "work"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "A child does 180 J of work pulling a sledge 12 m. What force do they use?",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "num": 15,
+   "unit": "N",
+   "exp": "F = W ÷ s = 180 ÷ 12 = 15 N.",
+   "id": "for1rrbk",
+   "pg": "work"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "A weightlifter lifts a 100 kg bar through 1.8 m. How much work do they do against gravity? Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "num": 1764,
+   "unit": "J",
+   "exp": "The force needed is the weight: 100 × 9.8 = 980 N. W = F s = 980 × 1.8 = 1764 J.",
+   "id": "for1qnwp",
+   "pg": "work"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "A crate is pushed 400 cm across a floor. The friction force on it is 35 N. How much work is done against friction?",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "num": 140,
+   "unit": "J",
+   "exp": "400 cm = 4.0 m. W = F s = 35 × 4.0 = 140 J.",
+   "id": "for5vv20",
+   "pg": "work"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "What is 1 joule equal to?",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "opts": [
+    "1 newton-metre",
+    "1 newton per metre",
+    "1 newton per kilogram",
+    "1 watt per second"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Work done = force × distance, so the unit is N m.",
+   "id": "for1fmce",
+   "pg": "work"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "A person holds a heavy bag still for one minute. How much work is done on the bag?",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "opts": [
+    "None, because the bag doesn't move",
+    "A lot, because the bag is heavy",
+    "60 J, because it takes 60 seconds",
+    "It depends on the mass of the person"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Work is done only when the force moves the object through a distance.",
+   "id": "for1piug",
+   "pg": "work"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "A box is pushed across a rough floor at a steady speed. Describe the energy transfer, and explain why the kinetic energy of the box doesn't change.",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "model": "The push does work on the box. Friction does the same amount of work against it, so the energy is transferred to the thermal store of the box and the floor, and they get warmer. The resultant force is zero, so the speed and the kinetic energy stay the same.",
+   "id": "for115hn",
+   "pg": "work"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A force of 6.0 N stretches a spring by 0.15 m. Calculate the spring constant.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "num": 40,
+   "unit": "N/m",
+   "exp": "k = F ÷ e = 6.0 ÷ 0.15 = 40 N/m.",
+   "id": "formx59j",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A spring has a spring constant of 25 N/m. A weight of 2.0 N is hung from it. Calculate the extension, in centimetres.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "num": 8,
+   "unit": "cm",
+   "exp": "e = F ÷ k = 2.0 ÷ 25 = 0.080 m = 8.0 cm.",
+   "id": "for18a0p",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A spring is 5.0 cm long. With a 3.0 N weight on it, it is 11.0 cm long. Calculate its spring constant.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "num": 50,
+   "unit": "N/m",
+   "exp": "The extension is 11.0 − 5.0 = 6.0 cm = 0.060 m. k = 3.0 ÷ 0.060 = 50 N/m.",
+   "id": "for1hilc",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "The graph shows the force on a spring against its extension. Use the straight part to calculate the spring constant.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "img": "force-ext",
+   "num": 50,
+   "unit": "N/m",
+   "exp": "At the end of the straight part, F = 6 N and e = 12 cm = 0.12 m. k = 6 ÷ 0.12 = 50 N/m.",
+   "id": "for2lq82",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "The graph shows the force on a spring against its extension. What is the force at the limit of proportionality?",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "img": "force-ext",
+   "num": 6,
+   "unit": "N",
+   "exp": "The graph is a straight line up to 6 N, then it curves.",
+   "id": "forpy6g6",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "The graph shows the force on a spring against its extension. Calculate the elastic potential energy stored when the extension is 12 cm.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "img": "force-ext",
+   "num": 0.36,
+   "unit": "J",
+   "exp": "k = 6 ÷ 0.12 = 50 N/m. Ee = ½ k e² = ½ × 50 × 0.12² = 0.36 J.",
+   "id": "forfzba9",
+   "pg": "springs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "Why are at least two forces needed to stretch a spring?",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "opts": [
+    "One force would just make the whole spring move",
+    "One force can't ever be bigger than about 1 N",
+    "Two forces make the spring stiffer and stronger",
+    "One force would always squash the spring"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "To stretch, bend or squash an object that isn't moving, more than one force has to act on it.",
+   "id": "for14j2p",
+   "pg": "springs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "In the spring practical, why should the ruler be read at eye level?",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "opts": [
+    "To avoid a parallax error",
+    "To avoid a zero error",
+    "To make the spring stretch further",
+    "To keep the force constant"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Looking from above or below makes the pointer seem to line up with the wrong mark.",
+   "id": "forshbqg",
+   "pg": "springs"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "Extension is the total length of a stretched spring.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "ans": false,
+   "exp": "Extension = stretched length − original length.",
+   "id": "fory5wrw",
+   "pg": "springs"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "Describe how to investigate the relationship between force and extension for a spring.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "model": "Hang the spring from a clamp stand next to a ruler. Measure its length with no weight on it. Add a known weight, such as 1 N, and measure the new length at eye level. Work out the extension by taking away the original length. Repeat with more weights, but don't go past the limit of proportionality. Plot a graph of force against extension.",
+   "id": "for1ip2x",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "The diagram shows a balanced beam. A force of 300 N acts 1.2 m to the left of the pivot. Calculate the force that acts 0.9 m to the right of the pivot.",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "img": "seesaw",
+   "num": 400,
+   "unit": "N",
+   "exp": "Anticlockwise moment = 300 × 1.2 = 360 N m. Clockwise: F × 0.9 = 360, so F = 400 N.",
+   "id": "for2iucz",
+   "pg": "moments"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "A spanner 0.25 m long is used to turn a nut with a moment of 15 N m. What force is needed at the end of the spanner?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "num": 60,
+   "unit": "N",
+   "exp": "F = M ÷ d = 15 ÷ 0.25 = 60 N.",
+   "id": "for12lf3",
+   "pg": "moments"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "In moment = force × distance, which distance is used?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "opts": [
+    "The perpendicular distance from the pivot to the line of the force",
+    "The full length of the object, from one end to the other end of it",
+    "The distance that the end of the object moves as it turns",
+    "The distance between the clockwise force and the anticlockwise force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It has to be measured at right angles to the force.",
+   "id": "fork8zrn",
+   "pg": "moments"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "How is a door handle placed to make the door easy to open?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "opts": [
+    "As far as possible from the hinges",
+    "As near as possible to the hinges",
+    "At the very top of the door",
+    "In the middle of the door"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A bigger distance from the pivot gives a bigger moment for the same force.",
+   "id": "for1x3ap",
+   "pg": "moments"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "A lever that multiplies the force also multiplies the energy you put in.",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "ans": false,
+   "exp": "The smaller force has to move further, so the work done can't be more than the energy put in.",
+   "id": "forafgll",
+   "pg": "moments"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Levers & gears",
+   "q": "A small gear drives a larger gear. How does the larger gear turn?",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "opts": [
+    "More slowly, with a bigger moment",
+    "More quickly, with a bigger moment",
+    "More slowly, with a smaller moment",
+    "More quickly, with a smaller moment"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The force on the teeth is the same for both gears, but it acts further from the centre of the larger gear.",
+   "id": "for1vve3",
+   "pg": "levers"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure on solids",
+   "q": "A box with a weight of 480 N rests on an area of 0.60 m². Calculate the pressure on the floor.",
+   "lv": "ks4",
+   "sp": "4.5.5.1.1",
+   "num": 800,
+   "unit": "Pa",
+   "exp": "p = F ÷ A = 480 ÷ 0.60 = 800 Pa.",
+   "id": "forwtpdf",
+   "pg": "solid-pressure"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure on solids",
+   "q": "The pressure in a car tyre is 200 kPa and it touches the road over an area of 0.015 m². What force does the tyre exert on the road?",
+   "lv": "ks4",
+   "sp": "4.5.5.1.1",
+   "num": 3000,
+   "unit": "N",
+   "exp": "200 kPa = 200 000 Pa. F = p A = 200 000 × 0.015 = 3000 N.",
+   "id": "for1r1yb",
+   "pg": "solid-pressure"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure on solids",
+   "q": "A force of 90 N on a piston makes a pressure of 45 000 Pa in a liquid. What is the area of the piston, in m²?",
+   "lv": "ks4",
+   "sp": "4.5.5.1.1",
+   "num": 0.002,
+   "unit": "m²",
+   "exp": "A = F ÷ p = 90 ÷ 45 000 = 0.0020 m².",
+   "id": "for1vpuy",
+   "pg": "solid-pressure"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "The pressure due to the water at the bottom of a swimming pool is 24 500 Pa. How deep is the pool? Density of water = 1000 kg/m³. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.5.5.1.2",
+   "num": 2.5,
+   "unit": "m",
+   "exp": "h = p ÷ (ρ g) = 24 500 ÷ (1000 × 9.8) = 2.5 m.",
+   "id": "fora5off",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "A tank holds oil to a depth of 1.5 m. The oil has a density of 900 kg/m³. Calculate the pressure due to the oil at the bottom. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.5.5.1.2",
+   "num": 13230,
+   "unit": "Pa",
+   "exp": "p = h ρ g = 1.5 × 900 × 9.8 = 13 230 Pa.",
+   "id": "forqyha0",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "Why does pressure in a liquid increase with depth?",
+   "lv": "ks4",
+   "sp": "4.5.5.1.2",
+   "opts": [
+    "There is a greater weight of liquid above",
+    "The liquid is much hotter lower down",
+    "The particles are bigger lower down",
+    "The upthrust is smaller lower down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The weight of the liquid above a point pushes down on it.",
+   "id": "foru5wih",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "A steel ship floats, but a solid steel block sinks. Explain why.",
+   "lv": "ks4",
+   "sp": "4.5.5.1.2",
+   "model": "The ship is hollow and full of air, so its average density is less than the density of water. It can push aside enough water for the upthrust to equal its weight, so it floats. The density of the solid block is greater than that of water. Even when it is completely under water, the upthrust is less than its weight, so it sinks.",
+   "id": "for1hyjz",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "The atmosphere pushes a suction cup against a window with a force of 250 N. The area of the cup is 0.0025 m². Calculate the atmospheric pressure.",
+   "lv": "ks4",
+   "sp": "4.5.5.2",
+   "num": 100000,
+   "unit": "Pa",
+   "exp": "p = F ÷ A = 250 ÷ 0.0025 = 100 000 Pa.",
+   "id": "ford2yyd",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "A little water is boiled in a metal can. The can is sealed and left to cool, and it is crushed. Explain why.",
+   "lv": "ks4",
+   "sp": "4.5.5.2",
+   "model": "Steam pushes most of the air out of the can. When the can cools, the steam condenses, so there is much less gas inside and the pressure inside falls. The atmospheric pressure outside is now much bigger than the pressure inside, so the air outside crushes the can.",
+   "id": "fortec0y",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "A swimmer swims 4 lengths of a 25 m pool, and finishes where they started. What distance do they swim?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.1",
+   "num": 100,
+   "unit": "m",
+   "exp": "Distance = 4 × 25 = 100 m. Their displacement is zero.",
+   "id": "for9kb9g",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "A hiker walks 3 km north and then 3 km south. Which is correct?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.1",
+   "opts": [
+    "Distance 6 km, displacement 0 km",
+    "Distance 0 km, displacement 6 km",
+    "Distance 6 km, displacement 6 km north",
+    "Distance 3 km, displacement 3 km south"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They end where they started, so their displacement is zero.",
+   "id": "for1yvoe",
+   "pg": "displacement"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "The size of a displacement can never be bigger than the distance travelled.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.1",
+   "ans": true,
+   "exp": "Displacement is the straight line from start to finish, which is the shortest route.",
+   "id": "forx0sd1",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "A cyclist rides 4.5 km in 15 minutes. Calculate their average speed, in m/s.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.2",
+   "num": 5,
+   "unit": "m/s",
+   "exp": "4.5 km = 4500 m and 15 minutes = 900 s. v = s ÷ t = 4500 ÷ 900 = 5.0 m/s.",
+   "id": "forlhbo8",
+   "pg": "speed"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "A person walks at a typical speed of 1.5 m/s. How many minutes will it take them to walk 1.8 km?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.2",
+   "num": 20,
+   "unit": "minutes",
+   "exp": "t = s ÷ v = 1800 ÷ 1.5 = 1200 s = 20 minutes.",
+   "id": "fora9wy2",
+   "pg": "speed"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "A runner runs 200 m at 5.0 m/s, then walks 100 m at 2.0 m/s. Calculate their average speed for the whole journey. Give your answer to 2 significant figures.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.2",
+   "num": 3.3,
+   "unit": "m/s",
+   "exp": "Times: 200 ÷ 5.0 = 40 s and 100 ÷ 2.0 = 50 s. Average speed = 300 ÷ 90 = 3.3 m/s.",
+   "id": "for482ew",
+   "pg": "speed"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "Which is a typical speed for a person cycling?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.2",
+   "opts": [
+    "6 m/s",
+    "0.6 m/s",
+    "1.5 m/s",
+    "60 m/s"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Walking is about 1.5 m/s and running is about 3 m/s.",
+   "id": "forv8n6i",
+   "pg": "speed"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "Which of these does NOT affect how fast a person usually walks?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.2",
+   "opts": [
+    "The colour of the path",
+    "Their age",
+    "Their fitness",
+    "The slope of the ground"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Age, terrain, fitness and distance travelled all affect walking speed.",
+   "id": "for1c59d",
+   "pg": "speed"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "What is the velocity of an object?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.3",
+   "opts": [
+    "Its speed in a given direction",
+    "The distance it travels",
+    "Its rate of change of speed",
+    "Its mass multiplied by its speed"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Velocity is a vector.",
+   "id": "fortco82",
+   "pg": "displacement"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "A satellite moves in a circle around the Earth at a steady speed. Explain why its velocity is changing.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.3h",
+   "model": "Velocity is a vector, so it has a direction as well as a size. The satellite's direction is always changing as it goes round the circle. The velocity is changing even though the speed is steady.",
+   "id": "for3hqha",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "The graph shows a cyclist's journey. For how many seconds does the cyclist stop?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "img": "dt-journey",
+   "num": 3,
+   "unit": "s",
+   "exp": "The line is horizontal from 4 s to 7 s.",
+   "id": "for5hltp",
+   "pg": "speed"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "The graph shows a cyclist's journey. Calculate the speed in the first 4 seconds.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "img": "dt-journey",
+   "num": 5,
+   "unit": "m/s",
+   "exp": "Speed is the gradient: 20 ÷ 4 = 5 m/s.",
+   "id": "for8u7ln",
+   "pg": "speed"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "The graph shows a cyclist's journey. Calculate the average speed for the whole 12 seconds.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "img": "dt-journey",
+   "num": 5,
+   "unit": "m/s",
+   "exp": "Total distance ÷ total time = 60 ÷ 12 = 5 m/s.",
+   "id": "forza521",
+   "pg": "speed"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "The graph shows a cyclist's journey. When is the cyclist moving fastest?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "img": "dt-journey",
+   "opts": [
+    "From 7 s to 12 s",
+    "From 0 s to 4 s",
+    "From 4 s to 7 s",
+    "The speed never changes"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The steepest part of the graph shows the greatest speed: 40 ÷ 5 = 8 m/s.",
+   "id": "for1h83j",
+   "pg": "speed"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "The graph shows the motion of a tram. Calculate its acceleration in the first 4 seconds.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "img": "vt-journey",
+   "num": 3,
+   "unit": "m/s²",
+   "exp": "Acceleration is the gradient: 12 ÷ 4 = 3.0 m/s².",
+   "id": "fory819a",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "The graph shows the motion of a tram. How far does it travel between 4 s and 10 s?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5h",
+   "img": "vt-journey",
+   "num": 72,
+   "unit": "m",
+   "exp": "Distance is the area under the line: 12 × 6 = 72 m.",
+   "id": "forjyhmx",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "The graph shows the motion of a tram. Calculate the total distance it travels.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5h",
+   "img": "vt-journey",
+   "num": 120,
+   "unit": "m",
+   "exp": "The area under the line: ½ × 4 × 12 + 6 × 12 + ½ × 4 × 12 = 24 + 72 + 24 = 120 m.",
+   "id": "for1nxe5",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "The graph shows the motion of a tram. What is it doing between 4 s and 10 s?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "img": "vt-journey",
+   "opts": [
+    "Moving at a steady 12 m/s",
+    "Standing still",
+    "Speeding up",
+    "Slowing down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A horizontal line on a velocity–time graph shows a constant velocity.",
+   "id": "for89rih",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A train slows from 30 m/s to 12 m/s in 60 s. What is the size of its deceleration?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 0.3,
+   "unit": "m/s²",
+   "exp": "Change in velocity ÷ time = (30 − 12) ÷ 60 = 0.30 m/s².",
+   "id": "for1cbk9",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A car accelerates at 2.5 m/s² from rest. How many seconds does it take to reach 20 m/s?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 8,
+   "unit": "s",
+   "exp": "t = Δv ÷ a = 20 ÷ 2.5 = 8.0 s.",
+   "id": "formnlh8",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A motorbike speeds up from 10 m/s to 20 m/s over a distance of 75 m. Calculate its acceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 2,
+   "unit": "m/s²",
+   "exp": "v² − u² = 2 a s, so a = (20² − 10²) ÷ (2 × 75) = 300 ÷ 150 = 2.0 m/s².",
+   "id": "for12pwm",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A stone is dropped from rest and falls 20 m. Its acceleration is 9.8 m/s². How fast is it moving when it lands? Ignore air resistance.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 19.8,
+   "unit": "m/s",
+   "exp": "v² = u² + 2 a s = 0 + 2 × 9.8 × 20 = 392, so v = 19.8 m/s.",
+   "id": "for197rr",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A plane lands at 70 m/s and stops with a steady deceleration of 3.5 m/s². What length of runway does it need?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 700,
+   "unit": "m",
+   "exp": "0² − 70² = 2 × (−3.5) × s, so s = 4900 ÷ 7.0 = 700 m.",
+   "id": "for21uat",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "The graph shows the velocity of a skydiver. What happens at point C?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5p",
+   "img": "vt-terminal",
+   "opts": [
+    "The parachute opens",
+    "They jump out of the plane",
+    "They reach the ground",
+    "They reach their first terminal velocity"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The velocity drops quickly because the parachute gives a much bigger air resistance.",
+   "id": "forr8bxz",
+   "pg": "terminal"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "The graph shows the velocity of a skydiver. Which section shows them falling at their first terminal velocity?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5p",
+   "img": "vt-terminal",
+   "opts": [
+    "B",
+    "A",
+    "C",
+    "D"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The line is horizontal, so the velocity is constant. D is the second, slower terminal velocity.",
+   "id": "forphfoi",
+   "pg": "terminal"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "Explain, using forces, why a skydiver reaches a terminal velocity before the parachute opens.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "model": "At first the only large force is the weight, so the skydiver accelerates. As they speed up, the air resistance gets bigger, so the resultant force and the acceleration get smaller. In the end the air resistance is the same size as the weight. The resultant force is zero, so they fall at a constant velocity.",
+   "id": "for19ru6",
+   "pg": "terminal"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "What is the approximate acceleration of an object falling freely near the Earth's surface?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "9.8 m/s²",
+    "0.98 m/s²",
+    "98 m/s²",
+    "330 m/s²"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "This is when gravity is the only force on it.",
+   "id": "for14rv0",
+   "pg": "terminal"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A car travels at a steady 20 m/s along a flat road. How do the forces on it compare?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "opts": [
+    "The driving force equals the resistive forces",
+    "The driving force is greater than the resistive forces",
+    "The driving force is smaller than the resistive forces",
+    "There are no forces on the car"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "At a constant velocity the resultant force is zero.",
+   "id": "for1ft4x",
+   "pg": "first-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A cyclist is speeding up. Which must be true?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "opts": [
+    "The driving force is greater than the resistive forces",
+    "The driving force is equal to the resistive forces",
+    "The resistive forces are zero",
+    "The cyclist's weight is zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A resultant force forwards gives an acceleration forwards.",
+   "id": "forb9d65",
+   "pg": "first-law"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A car of mass 1500 kg accelerates at 2.4 m/s². Calculate the resultant force on it.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "num": 3600,
+   "unit": "N",
+   "exp": "F = m a = 1500 × 2.4 = 3600 N.",
+   "id": "for1l85v",
+   "pg": "acceleration"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A 65 kg cyclist on a 15 kg bike has a resultant force of 120 N. Calculate the acceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "num": 1.5,
+   "unit": "m/s²",
+   "exp": "Total mass = 80 kg. a = F ÷ m = 120 ÷ 80 = 1.5 m/s².",
+   "id": "for1kvdx",
+   "pg": "acceleration"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A car of mass 1000 kg has a driving force of 3000 N and resistive forces of 1200 N. Calculate its acceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "num": 1.8,
+   "unit": "m/s²",
+   "exp": "Resultant force = 3000 − 1200 = 1800 N. a = 1800 ÷ 1000 = 1.8 m/s².",
+   "id": "forgupcf",
+   "pg": "acceleration"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A car of mass 1200 kg speeds up from rest to 18 m/s in 9.0 s. Calculate the resultant force on it.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "num": 2400,
+   "unit": "N",
+   "exp": "a = 18 ÷ 9.0 = 2.0 m/s². F = m a = 1200 × 2.0 = 2400 N.",
+   "id": "for1rdkc",
+   "pg": "acceleration"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A rocket has a mass of 2000 kg and a thrust of 29 600 N straight up. Calculate its acceleration as it takes off. Gravitational field strength = 9.8 N/kg.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "num": 5,
+   "unit": "m/s²",
+   "exp": "Weight = 2000 × 9.8 = 19 600 N. Resultant force = 29 600 − 19 600 = 10 000 N. a = 10 000 ÷ 2000 = 5.0 m/s².",
+   "id": "for1ou2r",
+   "pg": "acceleration"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "How does the acceleration of an object depend on its mass, for a constant resultant force?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "opts": [
+    "It is inversely proportional to the mass",
+    "It is directly proportional to the mass",
+    "It doesn't depend on the mass",
+    "It is proportional to the mass squared"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Twice the mass gives half the acceleration.",
+   "id": "for14lvu",
+   "pg": "acceleration"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "Describe how to investigate how the force on a trolley affects its acceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "model": "Join a trolley to a hanging mass with a string that goes over a pulley. Tilt the runway slightly so that friction is balanced. Let go, and use two light gates to measure the acceleration. Change the force by moving masses from the trolley to the hanger, so that the total mass stays the same. Repeat each reading and find the mean. Plot acceleration against force.",
+   "id": "for10plh",
+   "pg": "acceleration"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "A boat's propeller pushes the water backwards with a force of 900 N. What force does the water exert on the propeller?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "900 N forwards",
+    "900 N backwards",
+    "Less than 900 N forwards",
+    "More than 900 N forwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "When two objects interact, the forces they exert on each other are equal and opposite.",
+   "id": "for1x096",
+   "pg": "third-law"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "A person steps off a small boat on to the shore, and the boat moves away. Use Newton's third law to explain why.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "model": "The person's foot pushes backwards on the boat. The boat pushes forwards on the person's foot with an equal and opposite force. The force on the boat makes it accelerate away from the shore.",
+   "id": "for1fv8x",
+   "pg": "third-law"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "The bar chart shows stopping distances. What is the braking distance at 50 mph?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.1",
+   "img": "stopping-bars",
+   "num": 38,
+   "unit": "m",
+   "exp": "The braking part of the bar at 50 mph is 38 m long.",
+   "id": "formf5f5",
+   "pg": "stopping"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "The bar chart shows stopping distances. Calculate the stopping distance at 30 mph.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.1",
+   "img": "stopping-bars",
+   "num": 23,
+   "unit": "m",
+   "exp": "Thinking distance + braking distance = 9 + 14 = 23 m.",
+   "id": "for117pi",
+   "pg": "stopping"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "The bar chart shows stopping distances. Which statement does it support?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.1",
+   "img": "stopping-bars",
+   "opts": [
+    "Braking distance increases more quickly with speed than thinking distance",
+    "Thinking distance is the same at every speed",
+    "Braking distance is always bigger than thinking distance",
+    "Doubling the speed always doubles the stopping distance"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "From 20 mph to 40 mph the thinking distance doubles but the braking distance is 4 times as big.",
+   "id": "for1hla7",
+   "pg": "stopping"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "A car travels at 15 m/s. The driver's reaction time is 0.60 s and the braking distance is 17 m. Calculate the stopping distance.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.1",
+   "num": 26,
+   "unit": "m",
+   "exp": "Thinking distance = 15 × 0.60 = 9.0 m. Stopping distance = 9.0 + 17 = 26 m.",
+   "id": "for12trq",
+   "pg": "stopping"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Reaction time test",
+   "q": "Two students measure their reaction times. One uses the ruler drop test, and the other uses a computer that records how quickly they click when the screen changes colour. Which method is better? Explain your answer.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.2",
+   "model": "The computer is better. It measures the time directly, to a small fraction of a second, and there is no human error in reading a ruler. The person can't see someone about to let go, so they can't guess when to react. The ruler gives a distance, which has to be changed into a time. Either method should be repeated and a mean found.",
+   "id": "form4hc5",
+   "pg": "reaction"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Reaction time test",
+   "q": "A driver's reaction time goes up from 0.5 s to 1.0 s because they are tired. They drive at the same speed. What happens to their thinking distance?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.2",
+   "opts": [
+    "It doubles",
+    "It halves",
+    "It stays the same",
+    "It is 4 times as big"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Thinking distance = speed × reaction time.",
+   "id": "fornem0t",
+   "pg": "reaction"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Which change would affect only the thinking distance?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.3",
+   "opts": [
+    "The driver has drunk alcohol",
+    "The road is covered in ice",
+    "The car's tyres are worn",
+    "The car's brakes are worn"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The other three reduce the friction or the braking force, so they affect the braking distance.",
+   "id": "for144s7",
+   "pg": "stopping"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Explain why worn tyres are dangerous on a wet road.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.3",
+   "model": "Tyres with little tread can't push the water out of the way, so there is less friction between the tyre and the road. The braking force is smaller, so the braking distance is longer. The car may skid, and it may not stop before a hazard.",
+   "id": "for19yxk",
+   "pg": "stopping"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "A car of mass 1000 kg travels at 20 m/s. How much work must the brakes do to stop it?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4",
+   "num": 200000,
+   "unit": "J",
+   "exp": "The work done equals the kinetic energy: ½ × 1000 × 20² = 200 000 J.",
+   "id": "for1bif1",
+   "pg": "stopping"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "A 1600 kg van decelerates at 6.0 m/s² when its driver brakes hard. Estimate the braking force.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4h",
+   "num": 9600,
+   "unit": "N",
+   "exp": "F = m a = 1600 × 6.0 = 9600 N.",
+   "id": "for2jlc9",
+   "pg": "stopping"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Why is it dangerous for the brakes to get too hot?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4",
+   "opts": [
+    "They may not work as well, so the car takes longer to stop",
+    "They may push harder on the wheels, so the car stops at once",
+    "They increase the driver's reaction time, so the car goes further",
+    "They make the tyres grip the road more, so the car can't turn"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A very large braking force can overheat the brakes, or make the driver lose control.",
+   "id": "for1py9b",
+   "pg": "stopping"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A lorry of mass 7500 kg travels at 12 m/s. Calculate its momentum.",
+   "lv": "ks4",
+   "sp": "4.5.7.1",
+   "num": 90000,
+   "unit": "kg m/s",
+   "exp": "p = m v = 7500 × 12 = 90 000 kg m/s.",
+   "id": "for1xwxm",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 1200 kg car has the same momentum as a 3000 kg van moving at 8.0 m/s. How fast is the car moving?",
+   "lv": "ks4",
+   "sp": "4.5.7.1",
+   "num": 20,
+   "unit": "m/s",
+   "exp": "Momentum of the van = 3000 × 8.0 = 24 000 kg m/s. v = 24 000 ÷ 1200 = 20 m/s.",
+   "id": "fortqn9r",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 2.0 kg trolley moving at 3.0 m/s hits a 1.0 kg trolley that isn't moving. They stick together. Calculate their velocity after the collision.",
+   "lv": "ks4",
+   "sp": "4.5.7.2p",
+   "num": 2,
+   "unit": "m/s",
+   "exp": "Momentum before = 2.0 × 3.0 = 6.0 kg m/s. After: 3.0 × v = 6.0, so v = 2.0 m/s.",
+   "id": "forelcz",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 60 kg skater and an 80 kg skater stand still, then push each other apart. The 60 kg skater moves at 2.0 m/s. How fast does the 80 kg skater move?",
+   "lv": "ks4",
+   "sp": "4.5.7.2p",
+   "num": 1.5,
+   "unit": "m/s",
+   "exp": "The total momentum stays zero, so 80 × v = 60 × 2.0. v = 120 ÷ 80 = 1.5 m/s, in the opposite direction.",
+   "id": "forthr65",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 4.0 kg gun fires a 0.010 kg bullet at 400 m/s. What is the recoil speed of the gun?",
+   "lv": "ks4",
+   "sp": "4.5.7.2p",
+   "num": 1,
+   "unit": "m/s",
+   "exp": "Momentum of the bullet = 0.010 × 400 = 4.0 kg m/s. Speed of the gun = 4.0 ÷ 4.0 = 1.0 m/s.",
+   "id": "foriz8ni",
+   "pg": "momentum"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "Explain what is meant by conservation of momentum.",
+   "lv": "ks4",
+   "sp": "4.5.7.2",
+   "model": "In a closed system, where no external forces act, the total momentum before an event, such as a collision, is equal to the total momentum after it.",
+   "id": "for19puo",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 0.060 kg tennis ball arrives at 20 m/s and is hit back in the opposite direction at 30 m/s. The racket touches it for 0.0050 s. Calculate the average force on the ball.",
+   "lv": "ks4",
+   "sp": "4.5.7.3",
+   "num": 600,
+   "unit": "N",
+   "exp": "The change in velocity is 20 + 30 = 50 m/s. F = m Δv ÷ Δt = 0.060 × 50 ÷ 0.0050 = 600 N.",
+   "id": "forthfdr",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 70 kg passenger is moving at 14 m/s when the car crashes. An air bag stops them in 0.20 s. Calculate the average force on the passenger.",
+   "lv": "ks4",
+   "sp": "4.5.7.3",
+   "num": 4900,
+   "unit": "N",
+   "exp": "F = m Δv ÷ Δt = 70 × 14 ÷ 0.20 = 4900 N.",
+   "id": "for102ym",
+   "pg": "momentum"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "Explain how a cycle helmet reduces the risk of a head injury in a fall.",
+   "lv": "ks4",
+   "sp": "4.5.7.3",
+   "model": "The foam in the helmet squashes when it hits the ground. This increases the time taken for the head to stop. The change in momentum is the same, but the rate of change of momentum is smaller, so the force on the head is smaller.",
+   "id": "for10ykw",
+   "pg": "momentum"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "A floating duck bobs up and down as ripples pass it, but it doesn't move along with the ripples. What does this show about waves?",
+   "lv": "ks4",
+   "sp": "4.6.1.1",
+   "model": "The wave travels across the pond, but the water doesn't. The water at each point only moves up and down. The wave transfers energy, not matter.",
+   "id": "wav1kxxh",
+   "pg": "waves"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "What is a compression in a longitudinal wave?",
+   "lv": "ks4",
+   "sp": "4.6.1.1",
+   "opts": [
+    "A place where the particles are close together",
+    "A place where the particles are far apart",
+    "The highest point of the wave",
+    "The distance between two waves"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The places where the particles are spread out are called rarefactions.",
+   "id": "wavb96ui",
+   "pg": "waves"
+  },
+  {
+   "type": "multi",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "Which of these are transverse waves? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.6.1.1",
+   "opts": [
+    "Light",
+    "Ripples on the surface of water",
+    "Radio waves",
+    "Sound in air",
+    "Ultrasound"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "All electromagnetic waves are transverse. Sound and ultrasound are longitudinal.",
+   "id": "wavh1g2e",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "The graph shows a wave on a rope. What is its amplitude, in cm?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "wave-graph",
+   "num": 3,
+   "unit": "cm",
+   "exp": "Amplitude is measured from the middle line to a peak: 3 cm.",
+   "id": "wavbj1uu",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "The graph shows a wave on a rope. What is its wavelength, in m?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "wave-graph",
+   "num": 0.8,
+   "unit": "m",
+   "exp": "One complete wave takes up 0.8 m along the rope.",
+   "id": "wav1j6q0",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "The graph shows a wave on a rope. Its frequency is 2.5 Hz. Calculate the speed of the wave.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "wave-graph",
+   "num": 2,
+   "unit": "m/s",
+   "exp": "The wavelength is 0.8 m. v = f λ = 2.5 × 0.8 = 2.0 m/s.",
+   "id": "wav1pd90",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "A sound wave has a frequency of 660 Hz and a speed of 330 m/s. Calculate its wavelength.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 0.5,
+   "unit": "m",
+   "exp": "λ = v ÷ f = 330 ÷ 660 = 0.50 m.",
+   "id": "wav1ige0",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "A radio station broadcasts at 100 MHz. Radio waves travel at 300 000 000 m/s. Calculate the wavelength.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 3,
+   "unit": "m",
+   "exp": "100 MHz = 100 000 000 Hz. λ = 300 000 000 ÷ 100 000 000 = 3.0 m.",
+   "id": "wav1wx4w",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "A wave has a period of 0.020 s. Calculate its frequency.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 50,
+   "unit": "Hz",
+   "exp": "f = 1 ÷ T = 1 ÷ 0.020 = 50 Hz.",
+   "id": "wavjgiqd",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "12 water waves pass a post in 30 s. Calculate the frequency of the waves.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 0.4,
+   "unit": "Hz",
+   "exp": "Frequency is the number of waves each second: 12 ÷ 30 = 0.40 Hz.",
+   "id": "wavlpqp9",
+   "pg": "waves"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "The frequency of the waves in a ripple tank is doubled. Their speed doesn't change. What happens to the wavelength?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "It halves",
+    "It doubles",
+    "It stays the same",
+    "It is 4 times as long"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "v = f λ. If v is constant, doubling f halves λ.",
+   "id": "wav1lkps",
+   "pg": "waves"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "A louder sound travels through the air faster than a quiet one.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "ans": false,
+   "exp": "The speed depends on the material the sound is travelling through. A louder sound has a bigger amplitude.",
+   "id": "wav1gzco",
+   "pg": "waves"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "The trace shows a sound wave on an oscilloscope. What is the period of the wave, in ms?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "scope-trace",
+   "num": 4,
+   "unit": "ms",
+   "exp": "One complete wave takes 4 ms.",
+   "id": "wavcp4qq",
+   "pg": "sound"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "The trace shows a sound wave on an oscilloscope. Calculate the frequency of the sound.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "img": "scope-trace",
+   "num": 250,
+   "unit": "Hz",
+   "exp": "T = 4 ms = 0.004 s. f = 1 ÷ T = 1 ÷ 0.004 = 250 Hz.",
+   "id": "wav13qhm",
+   "pg": "sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "The horizontal axis of an oscilloscope trace shows time. What is the time from one peak to the next?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "opts": [
+    "The period of the wave",
+    "The wavelength of the wave",
+    "The amplitude of the wave",
+    "The speed of the wave"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "You would need a graph against distance to read off the wavelength.",
+   "id": "wav1vg4y",
+   "pg": "sound"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "In a ripple tank, 10 wavelengths measure 25 cm and the frequency is 8.0 Hz. Calculate the speed of the waves, in m/s.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 0.2,
+   "unit": "m/s",
+   "exp": "λ = 25 ÷ 10 = 2.5 cm = 0.025 m. v = f λ = 8.0 × 0.025 = 0.20 m/s.",
+   "id": "wav1wdp3",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Ripple tank",
+   "q": "Describe how to measure the wavelength of the waves in a ripple tank as accurately as possible.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "model": "Shine a lamp through the tank so that the waves make a pattern on white card below. Take a photo, or use a strobe light, so that the pattern looks still. Put a ruler in the picture. Measure across at least 10 waves, then divide by the number of waves.",
+   "id": "wavu39tx",
+   "pg": "ripple-tank"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "A sound wave goes from air into water and speeds up. What happens to its frequency and wavelength?",
+   "lv": "ks4",
+   "sp": "4.6.1.2p",
+   "opts": [
+    "The frequency stays the same and the wavelength gets longer",
+    "The frequency goes up and the wavelength stays the same",
+    "The frequency stays the same and the wavelength gets shorter",
+    "Both get bigger"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The frequency is set by the source. v = f λ, so a higher speed means a longer wavelength.",
+   "id": "wav2hauu",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "A sound with a frequency of 500 Hz travels in water at 1500 m/s. Calculate its wavelength in the water.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 3,
+   "unit": "m",
+   "exp": "λ = v ÷ f = 1500 ÷ 500 = 3.0 m.",
+   "id": "wavo04vt",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Measuring the speed of sound",
+   "q": "You see a lightning flash and hear the thunder 5.0 s later. Sound travels at 330 m/s in air. How far away was the lightning, in metres?",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 1650,
+   "unit": "m",
+   "exp": "s = v t = 330 × 5.0 = 1650 m. The light arrives almost at once.",
+   "id": "wav1q0wb",
+   "pg": "speed-of-sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "A wave reaches the boundary between two materials. Which three things can happen to it?",
+   "lv": "ks4",
+   "sp": "4.6.1.3",
+   "opts": [
+    "It can be reflected, absorbed or transmitted",
+    "It can be amplified, reflected or destroyed",
+    "It can be reflected, created or absorbed",
+    "It can be transmitted, ionised or destroyed"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Often some of the wave does each one.",
+   "id": "wavts9wh",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "From which line are the angles of incidence and reflection measured?",
+   "lv": "ks4",
+   "sp": "4.6.1.3",
+   "opts": [
+    "The normal",
+    "The surface of the mirror",
+    "The incident ray",
+    "The edge of the page"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The normal is drawn at right angles to the surface.",
+   "id": "wavhsy21",
+   "pg": "light-box"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "A ray of light makes an angle of 30° with the surface of a flat mirror. What is the angle of reflection?",
+   "lv": "ks4",
+   "sp": "4.6.1.3",
+   "num": 60,
+   "unit": "°",
+   "exp": "The angle of incidence is measured from the normal: 90° − 30° = 60°. The angle of reflection is the same.",
+   "id": "wavw9th1",
+   "pg": "light-box"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "Describe how to investigate the reflection of light by a flat surface.",
+   "lv": "ks4",
+   "sp": "4.6.1.3",
+   "model": "Draw a straight line on paper and stand a mirror on it. Draw a normal at right angles to the line. Shine a narrow ray from a ray box at the point where the normal meets the mirror. Mark the incident ray and the reflected ray with crosses, take the ray box away and join the crosses with a ruler. Measure the angles from the normal with a protractor. Repeat for other angles of incidence.",
+   "id": "wav1vil2",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "In the light practical, why is a narrow ray of light used?",
+   "lv": "ks4",
+   "sp": "4.6.1.3",
+   "opts": [
+    "So the angles can be measured accurately",
+    "So the ray travels faster through the block",
+    "So the glass block doesn't get too hot",
+    "So the light is reflected but not refracted"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It is hard to tell where the middle of a wide ray is.",
+   "id": "wav1g2j9",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "Why can't people hear sounds above about 20 kHz?",
+   "lv": "ks4",
+   "sp": "4.6.1.4",
+   "opts": [
+    "The parts of the ear can't vibrate quickly enough",
+    "The sounds don't have enough energy to travel in air",
+    "The sounds can only travel in water and in solids",
+    "The sounds are transverse, so the ear can't detect them"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The process of turning sound waves into vibrations of a solid only works over a limited range of frequencies.",
+   "id": "wav1so0m",
+   "pg": "sound"
+  },
+  {
+   "type": "multi",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "Which frequencies can a person with normal hearing hear? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.6.1.4",
+   "opts": [
+    "50 Hz",
+    "15 kHz",
+    "5 Hz",
+    "25 kHz",
+    "2 MHz"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "The normal range is from 20 Hz to 20 kHz.",
+   "id": "wav1qf1q",
+   "pg": "sound"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "Describe how a sound wave in the air makes you hear a sound.",
+   "lv": "ks4",
+   "sp": "4.6.1.4",
+   "model": "The sound wave makes the ear drum vibrate at the same frequency. The vibrations pass through small bones and other parts of the ear, and are turned into electrical signals that go to the brain.",
+   "id": "wav19wf0",
+   "pg": "sound"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "A ship's sonar sends a pulse to the sea bed 900 m below. Sound travels at 1500 m/s in sea water. How long is it before the echo returns?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "num": 1.2,
+   "unit": "s",
+   "exp": "The pulse travels there and back: 1800 m. t = s ÷ v = 1800 ÷ 1500 = 1.2 s.",
+   "id": "wav1ha2p",
+   "pg": "echo"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "Why is ultrasound used instead of X-rays to scan an unborn baby?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "opts": [
+    "It isn't ionising, so it doesn't damage cells",
+    "It travels faster than X-rays",
+    "It gives a picture of the bones only",
+    "It passes through without being reflected"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "X-rays are ionising and could harm the baby.",
+   "id": "wavhjdnh",
+   "pg": "echo"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "An ultrasound pulse is sent through a steel block 0.24 m thick. It returns from the far side after 0.000080 s. Calculate the speed of ultrasound in the steel.",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "num": 6000,
+   "unit": "m/s",
+   "exp": "The pulse travels 2 × 0.24 = 0.48 m. v = 0.48 ÷ 0.000080 = 6000 m/s.",
+   "id": "wav1w7id",
+   "pg": "echo"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "Which statement about P-waves is correct?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "opts": [
+    "They are longitudinal and travel through solids and liquids",
+    "They are transverse and travel through solids only",
+    "They are longitudinal and travel through solids only",
+    "They are transverse and travel through solids and liquids"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "S-waves are transverse and can't travel through a liquid.",
+   "id": "wavgpw3e",
+   "pg": "seismic"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "How do seismic waves tell scientists about the inside of the Earth?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "opts": [
+    "Their paths and speeds depend on the materials inside",
+    "They carry samples of the rocks up to the surface",
+    "They only travel along the surface of the Earth",
+    "They make the core of the Earth give out light"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They give evidence about parts of the Earth that nobody can see directly.",
+   "id": "wavz5eao",
+   "pg": "seismic"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which list is in order of increasing frequency?",
+   "lv": "ks4",
+   "sp": "4.6.2.1",
+   "opts": [
+    "Microwaves, infrared, visible light, X-rays",
+    "X-rays, visible light, infrared, microwaves",
+    "Infrared, microwaves, visible light, X-rays",
+    "Microwaves, visible light, infrared, X-rays"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Radio waves have the lowest frequency and gamma rays the highest.",
+   "id": "wavt9p2t",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which group of electromagnetic waves comes between visible light and X-rays?",
+   "lv": "ks4",
+   "sp": "4.6.2.1",
+   "accept": [
+    "ultraviolet",
+    "uv",
+    "ultra violet",
+    "ultra-violet",
+    "ultraviolet light",
+    "ultraviolet radiation"
+   ],
+   "exp": "The order is radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.",
+   "id": "wav1kysj",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Radio waves are sent to the Moon, and their reflection comes back 2.56 s later. They travel at 300 000 000 m/s. How far away is the Moon, in kilometres?",
+   "lv": "ks4",
+   "sp": "4.6.2.1",
+   "num": 384000,
+   "unit": "km",
+   "exp": "The waves reach the Moon in 1.28 s. s = v t = 300 000 000 × 1.28 = 384 000 000 m, which is 384 000 km.",
+   "id": "wav1nv5x",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which part of the electromagnetic spectrum can our eyes detect?",
+   "lv": "ks4",
+   "sp": "4.6.2.1",
+   "opts": [
+    "Visible light only",
+    "Visible light and infrared",
+    "Ultraviolet and visible light",
+    "All of it"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Our eyes detect only a small range of wavelengths.",
+   "id": "wav1fsnu",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "A ray of light goes from glass into air at an angle. Which way does it bend?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "opts": [
+    "Away from the normal",
+    "Towards the normal",
+    "Along the normal",
+    "It doesn't bend"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Light speeds up as it leaves the glass, so it bends away from the normal.",
+   "id": "wavl1kkh",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "A ray of light goes into a glass block along the normal. What happens to it?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "opts": [
+    "It slows down but doesn't change direction",
+    "It slows down and bends towards the normal",
+    "It speeds up but doesn't change direction",
+    "It is completely reflected"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The whole wave front slows down at the same time, so there's no change of direction.",
+   "id": "wav1o2uh",
+   "pg": "light-box"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "Use wave fronts to explain why light changes direction when it goes from air into glass at an angle.",
+   "lv": "ks4",
+   "sp": "4.6.2.2h",
+   "model": "Light travels more slowly in glass than in air. The part of each wave front that reaches the glass first slows down first. The rest is still in the air and is travelling faster. This makes the wave front turn, so the direction of the light changes towards the normal.",
+   "id": "wav12ea3",
+   "pg": "light-box"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "Describe how to use a Leslie cube to compare the infrared radiation emitted by different surfaces.",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "model": "Put the Leslie cube on a heatproof mat and fill it with hot water. Hold an infrared detector a fixed distance, such as 5 cm, from one face. Wait for the reading to settle, then record it. Repeat for the other faces at the same distance. The face with the highest reading is the best emitter.",
+   "id": "wav1ydjv",
+   "pg": "infrared"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "A Leslie cube is filled with hot water. Which change would make the results for the four faces unfair to compare?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "opts": [
+    "Holding the detector closer to one face",
+    "Using the same detector for all the faces",
+    "Reading all four faces at the same temperature",
+    "Waiting for each reading to settle"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The distance must be the same for each face.",
+   "id": "wavzv10y",
+   "pg": "infrared"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which electromagnetic waves are ionising?",
+   "lv": "ks4",
+   "sp": "4.6.2.3",
+   "opts": [
+    "X-rays and gamma rays",
+    "Radio waves and microwaves",
+    "Infrared and visible light",
+    "Microwaves and infrared"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "They can damage cells, cause mutations of genes and lead to cancer. Ultraviolet can also damage skin cells.",
+   "id": "wavarg0s",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Explain why a radiographer stands behind a screen when an X-ray is taken, but the patient doesn't.",
+   "lv": "ks4",
+   "sp": "4.6.2.3",
+   "model": "X-rays are ionising, so they can damage cells and increase the risk of cancer. The radiographer takes many X-rays every day, so without a screen their total dose would be high. The patient gets only a small dose, and the benefit of finding the injury is greater than the risk.",
+   "id": "wav199c6",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "What can happen when radio waves are absorbed by an aerial?",
+   "lv": "ks4",
+   "sp": "4.6.2.3h",
+   "opts": [
+    "They make an alternating current of the same frequency",
+    "They make a direct current that never changes",
+    "They make the metal of the aerial radioactive",
+    "They make the aerial give out visible light"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The current is made in the electrical circuit connected to the aerial. This is how a radio or a television receives a signal.",
+   "id": "wav1b5j9",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "A person has a chest X-ray with a dose of 0.014 mSv. How many of these X-rays would give a total dose of 0.70 mSv?",
+   "lv": "ks4",
+   "sp": "4.6.2.3",
+   "num": 50,
+   "unit": "",
+   "exp": "0.70 ÷ 0.014 = 50.",
+   "id": "wavi7x6y",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which waves are used in an electric grill or toaster to cook food?",
+   "lv": "ks4",
+   "sp": "4.6.2.4",
+   "opts": [
+    "Infrared",
+    "Ultraviolet",
+    "X-rays",
+    "Radio waves"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Infrared is absorbed by the surface of the food and heats it.",
+   "id": "wavr5zkp",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which waves are used in energy efficient lamps and for sun tanning?",
+   "lv": "ks4",
+   "sp": "4.6.2.4",
+   "opts": [
+    "Ultraviolet",
+    "Infrared",
+    "Microwaves",
+    "Gamma rays"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "In an energy efficient lamp, a coating absorbs the ultraviolet and gives out visible light.",
+   "id": "wav13ee9",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "multi",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which of these use radio waves? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.6.2.4",
+   "opts": [
+    "Television signals",
+    "Bluetooth",
+    "Cooking food in a grill",
+    "Sterilising surgical instruments",
+    "Taking pictures of bones"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Radio waves are used for television, radio and Bluetooth.",
+   "id": "wav9drjy",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Explain why X-rays are suitable for taking pictures of broken bones.",
+   "lv": "ks4",
+   "sp": "4.6.2.4h",
+   "model": "X-rays pass through soft tissue, such as muscle, but are absorbed by bone. The X-rays that pass through reach a detector or film, so the bones show up as a shadow. A break lets more X-rays through, so it can be seen.",
+   "id": "wav12a87",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "An object 2.0 cm tall has an image 7.0 cm tall. Calculate the magnification.",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "num": 3.5,
+   "unit": "",
+   "exp": "Magnification = image height ÷ object height = 7.0 ÷ 2.0 = 3.5. It has no unit.",
+   "id": "wav1710r",
+   "pg": "light-box"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "A lens gives a magnification of 0.25. The object is 12 cm tall. What is the height of the image, in cm?",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "num": 3,
+   "unit": "cm",
+   "exp": "Image height = magnification × object height = 0.25 × 12 = 3.0 cm.",
+   "id": "wav1t6vz",
+   "pg": "light-box"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "An insect is 4 mm long. Its image in a magnifying glass is 2.8 cm long. Calculate the magnification.",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "num": 7,
+   "unit": "",
+   "exp": "2.8 cm = 28 mm. Magnification = 28 ÷ 4 = 7.",
+   "id": "wav8czcx",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "The ray diagram shows an image made by a convex lens. Which words describe the image?",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "img": "lens-real",
+   "opts": [
+    "Real, inverted and diminished",
+    "Virtual, upright and magnified",
+    "Real, upright and magnified",
+    "Virtual, inverted and diminished"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The rays really meet, so it is real. It is upside down and smaller than the object.",
+   "id": "wav173xs",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "Which describes the image made by a concave lens?",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "opts": [
+    "Always virtual",
+    "Always real",
+    "Always magnified",
+    "Always inverted"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The rays spread out, so they only seem to come from the image.",
+   "id": "wav1jam0",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "What is the focal length of a convex lens?",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "opts": [
+    "The distance from the lens to the principal focus",
+    "The distance from the object to the lens",
+    "The width of the lens",
+    "The distance from the object to the image"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Rays that are parallel to the axis are brought together at the principal focus.",
+   "id": "wav2itqu",
+   "pg": "light-box"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "Describe how to draw a ray diagram to find the image made by a convex lens.",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "model": "Draw the axis, the lens and the principal focus on each side. Draw the object as an upright arrow on the axis. From its tip, draw a ray parallel to the axis to the lens, then through the principal focus on the far side. Draw a second ray from the tip straight through the centre of the lens. The tip of the image is where the two rays meet.",
+   "id": "wav1lupy",
+   "pg": "light-box"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "A real image can be shown on a screen.",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "ans": true,
+   "exp": "The light rays really do meet at a real image. They don't at a virtual image.",
+   "id": "wav1qxhj",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "A blue book is looked at in white light. Why does it look blue?",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "opts": [
+    "It reflects blue light and absorbs the other colours",
+    "It absorbs blue light and reflects the other colours",
+    "It gives out its own blue light",
+    "It turns all of the light into blue light"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The colour of an opaque object depends on the wavelengths it reflects.",
+   "id": "wav1ttjf",
+   "pg": "colour"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "A green apple is looked at through a red filter. What colour does it look?",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "opts": [
+    "Black",
+    "Green",
+    "Red",
+    "Yellow"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The apple reflects green light, but the red filter absorbs green, so no light reaches the eye.",
+   "id": "wav1q08m",
+   "pg": "colour"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "Explain the difference between transparent, translucent and opaque objects.",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "model": "A transparent object lets light through so that you can see clearly through it. A translucent object lets light through but scatters it, so you can't see clearly through it. An opaque object doesn't let light through: it reflects or absorbs it.",
+   "id": "wav1l6br",
+   "pg": "colour"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "Why can you see your face in a mirror but not in a sheet of white paper?",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "opts": [
+    "The mirror is smooth, so the reflection is specular",
+    "The paper is opaque, so it absorbs all the light",
+    "The mirror gives out its own light",
+    "The paper reflects light in one direction only"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The paper has a rough surface, so it scatters the light in all directions. This is diffuse reflection.",
+   "id": "wav1sp2n",
+   "pg": "colour"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "Two identical metal blocks are at 40 °C and 80 °C. Which gives out more infrared radiation in one second?",
+   "lv": "ks4",
+   "sp": "4.6.3.1",
+   "opts": [
+    "The block at 80 °C",
+    "The block at 40 °C",
+    "They give out the same",
+    "Neither gives out any"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The hotter an object is, the more infrared radiation it gives out in a given time.",
+   "id": "wav11j3d",
+   "pg": "black-body"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "A perfect black body absorbs all of the radiation that reaches it.",
+   "lv": "ks4",
+   "sp": "4.6.3.1",
+   "ans": true,
+   "exp": "It doesn't reflect or transmit any. It is also the best possible emitter.",
+   "id": "wavt9ibk",
+   "pg": "black-body"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "Explain why solar panels that heat water are painted black.",
+   "lv": "ks4",
+   "sp": "4.6.3.1",
+   "model": "Matt black surfaces are the best absorbers of infrared radiation. The panel absorbs more of the energy from the Sun and reflects less, so more energy is transferred to the water.",
+   "id": "wav46jqz",
+   "pg": "black-body"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "An object absorbs radiation faster than it emits it. What happens to its temperature?",
+   "lv": "ks4",
+   "sp": "4.6.3.2h",
+   "opts": [
+    "It increases",
+    "It decreases",
+    "It stays the same",
+    "It falls, then stays the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "More energy goes in than comes out each second.",
+   "id": "wavz6i2j",
+   "pg": "black-body"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "A cold drink is taken out of a fridge. It warms up, then stays at room temperature. Explain this using the radiation it absorbs and emits.",
+   "lv": "ks4",
+   "sp": "4.6.3.2h",
+   "model": "At first the drink is colder than the room, so it absorbs radiation faster than it emits it, and its temperature goes up. As it warms up, it emits radiation faster. When it emits at the same rate as it absorbs, its temperature stays constant.",
+   "id": "wav1d9s0",
+   "pg": "black-body"
+  },
+  {
+   "type": "multi",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "Which of these affect the temperature of the Earth? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.6.3.2h",
+   "opts": [
+    "How much of the Sun's radiation is absorbed by the Earth",
+    "How much radiation is reflected into space by clouds and ice",
+    "How much radiation the Earth emits into space",
+    "The strength of the Earth's magnetic field",
+    "The speed of sound in air"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "The temperature depends on the balance between the radiation absorbed and emitted.",
+   "id": "wav16xgj",
+   "pg": "black-body"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "What is the difference between a permanent magnet and an induced magnet?",
+   "lv": "ks4",
+   "sp": "4.7.1.1",
+   "opts": [
+    "An induced magnet is only a magnet while it is in a magnetic field",
+    "An induced magnet always repels a permanent magnet held near it",
+    "A permanent magnet has only one pole, but an induced magnet has two",
+    "A permanent magnet only works while there is a current in it"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "An induced magnet becomes a magnet only when it is in a magnetic field.",
+   "id": "maghytq3",
+   "pg": "magnets"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "The force between a permanent magnet and an induced magnet is always attractive.",
+   "lv": "ks4",
+   "sp": "4.7.1.1",
+   "ans": true,
+   "exp": "Repulsion between two objects shows that both are permanent magnets.",
+   "id": "mag10fdh",
+   "pg": "magnets"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "You have three metal bars that look the same: a magnet, an unmagnetised iron bar and a copper bar. Describe how to tell which is which, using another magnet.",
+   "lv": "ks4",
+   "sp": "4.7.1.1",
+   "model": "Hold each end of each bar near one pole of the magnet. The magnet is the only bar that is repelled at one end. The iron bar is attracted at both ends, because it becomes an induced magnet. The copper bar isn't attracted at all, because copper isn't magnetic.",
+   "id": "magz0pfk",
+   "pg": "magnets"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "Describe how to plot the magnetic field around a bar magnet with a compass.",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "model": "Put the magnet on a sheet of paper and draw round it. Place the compass near one pole. Mark a dot at each end of the needle. Move the compass so that one end of the needle is at the last dot, and mark the other end. Repeat until you reach the other pole or the edge of the paper. Join the dots and add an arrow from north to south. Start again from other points to draw more lines.",
+   "id": "mag14nfh",
+   "pg": "magnets"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "What does it mean when magnetic field lines are close together?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "opts": [
+    "The field is strong there",
+    "The field is weak there",
+    "There is no field there",
+    "The field changes direction there"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The field is strongest at the poles, where the lines are closest.",
+   "id": "mag10kw8",
+   "pg": "magnets"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "Which list has only magnetic materials?",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "opts": [
+    "Iron, steel, nickel, cobalt",
+    "Iron, copper, nickel, tin",
+    "Steel, aluminium, cobalt, iron",
+    "Nickel, gold, steel, silver"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Most metals, such as copper and aluminium, are not magnetic.",
+   "id": "magzb2mm",
+   "pg": "magnets"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "What shape is the magnetic field around a straight wire carrying a current?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "Circles around the wire",
+    "Straight lines along the wire",
+    "Straight lines pointing away from the wire",
+    "The same as a bar magnet's"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The field is strongest close to the wire.",
+   "id": "mag9j7qh",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "The current in a straight wire is reversed. What happens to its magnetic field?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "Its direction is reversed",
+    "It disappears",
+    "It gets stronger",
+    "It stays exactly the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The size of the field depends on the size of the current, and its direction depends on the direction of the current.",
+   "id": "mag8upun",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "What is the magnetic field like inside a long solenoid?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "opts": [
+    "Strong and uniform",
+    "Weak and uniform",
+    "Zero",
+    "Strong at one end and zero at the other"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Outside, the field has the same shape as the field of a bar magnet.",
+   "id": "maggfu5n",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "An electric doorbell uses an electromagnet to pull an iron arm that hits the bell. As the arm moves, it breaks the circuit. Explain why the bell keeps ringing while the button is pressed.",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "model": "When the button is pressed, a current flows and the electromagnet attracts the iron arm. The arm hits the bell. This movement breaks the circuit, so the electromagnet loses its magnetism and a spring pulls the arm back. The circuit is complete again, so the current flows and the cycle repeats.",
+   "id": "mag1pigb",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "A low current in one circuit can switch on a motor in another circuit, using a relay. Explain how.",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "model": "The low current flows through the coil of an electromagnet. The iron core becomes magnetic and attracts an iron arm. The arm turns and pushes the contacts in the second circuit together. This completes the circuit, so a large current flows through the motor. The two circuits are not joined.",
+   "id": "magzxl6v",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "num",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "A wire 0.050 m long is at right angles to a magnetic field of 0.40 T. The force on it is 0.060 N. Calculate the current in the wire.",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "num": 3,
+   "unit": "A",
+   "exp": "I = F ÷ (B l) = 0.060 ÷ (0.40 × 0.050) = 3.0 A.",
+   "id": "mag13jg3",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "num",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "A wire 15 cm long carries a current of 4.0 A at right angles to a magnetic field. The force on it is 0.12 N. Calculate the magnetic flux density.",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "num": 0.2,
+   "unit": "T",
+   "exp": "15 cm = 0.15 m. B = F ÷ (I l) = 0.12 ÷ (4.0 × 0.15) = 0.20 T.",
+   "id": "mag1aka2",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "A wire carrying a current is parallel to a magnetic field. What is the force on it?",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "opts": [
+    "Zero",
+    "The biggest it can be",
+    "Half as big as when it's at right angles",
+    "Always upwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "F = B I l is for a wire at right angles to the field. There is no force on a wire along the field.",
+   "id": "mag7z6yt",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "The current in a wire in a magnetic field is reversed, and the field is reversed too. What happens to the direction of the force?",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "opts": [
+    "It stays the same",
+    "It reverses",
+    "It turns through 90°",
+    "The force becomes zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Reversing one reverses the force. Reversing both brings it back to the same direction.",
+   "id": "magx4zhg",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "short",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "What is the unit of magnetic flux density?",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "accept": [
+    "tesla",
+    "t",
+    "teslas"
+   ],
+   "exp": "It is named after Nikola Tesla.",
+   "id": "mag1ld31",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Explain why the coil in a simple electric motor keeps turning in the same direction.",
+   "lv": "ks4",
+   "sp": "4.7.2.3",
+   "model": "There is a current in the coil, which is in a magnetic field, so there is a force on each side of it. The currents in the two sides are in opposite directions, so one side is pushed up and the other is pushed down. This turns the coil. Every half turn, the split-ring commutator reverses the current in the coil, so the forces keep turning it the same way.",
+   "id": "mag1nn65",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Two changes are made to a motor: the current is reversed and the magnets are swapped over. Which way does the motor turn?",
+   "lv": "ks4",
+   "sp": "4.7.2.3",
+   "opts": [
+    "The same way as before",
+    "The opposite way",
+    "It doesn't turn",
+    "It turns back and forth"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Each change on its own would reverse it. Both together cancel out.",
+   "id": "magd3uod",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "What type of current must flow in the coil of a loudspeaker to make a steady note?",
+   "lv": "ks4",
+   "sp": "4.7.2.4",
+   "opts": [
+    "An alternating current",
+    "A steady direct current",
+    "No current",
+    "A very large direct current"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The force on the coil has to keep changing direction so that the cone moves in and out.",
+   "id": "mag1kp0a",
+   "pg": "generators"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "The frequency of the alternating current in a loudspeaker is increased. What happens to the sound?",
+   "lv": "ks4",
+   "sp": "4.7.2.4",
+   "opts": [
+    "It has a higher pitch",
+    "It has a lower pitch",
+    "It gets louder",
+    "It stops"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The cone vibrates at the same frequency as the current.",
+   "id": "magb6oj5",
+   "pg": "generators"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "A magnet is dropped through a coil of wire that is connected to a sensitive ammeter. Describe and explain what the ammeter shows.",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "model": "As the magnet falls into the coil, the magnetic field through the coil changes, so a potential difference is induced. The circuit is complete, so a current flows and the needle moves. As the magnet leaves the coil, the needle moves the other way, because the change in the field is reversed. When the magnet has gone, the reading is zero.",
+   "id": "mag1a8it",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnetic induction",
+   "q": "A magnet is moved towards a coil, and a current is induced. What does the magnetic field of the coil do?",
+   "lv": "ks4",
+   "sp": "4.7.3.1",
+   "opts": [
+    "It opposes the movement of the magnet",
+    "It pulls the magnet in faster",
+    "It has no effect on the magnet",
+    "It makes the magnet lose its magnetism"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The induced current always makes a field that opposes the change that caused it. This is why work has to be done to push the magnet in.",
+   "id": "magqxjey",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "The graphs show the outputs of two generators, P and Q. Which statement is correct?",
+   "lv": "ks4",
+   "sp": "4.7.3.2",
+   "img": "pd-pq",
+   "opts": [
+    "P is an alternator and Q is a dynamo",
+    "P is a dynamo and Q is an alternator",
+    "Both are alternators",
+    "Both are dynamos"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "P's p.d. changes direction, so it is alternating. Q's p.d. never goes below zero, so it is direct.",
+   "id": "magxn44s",
+   "pg": "generators"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "The coil of an alternator is turned twice as fast. How does its graph of p.d. against time change?",
+   "lv": "ks4",
+   "sp": "4.7.3.2",
+   "opts": [
+    "The peaks are higher and closer together",
+    "The peaks are higher and further apart",
+    "The peaks are lower and closer together",
+    "Only the height of the peaks changes"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Turning faster changes the field through the coil more quickly, so the p.d. is bigger, and the frequency doubles.",
+   "id": "magnjqfl",
+   "pg": "generators"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "Compare how a moving-coil loudspeaker and a moving-coil microphone work.",
+   "lv": "ks4",
+   "sp": "4.7.3.3",
+   "model": "Both have a coil in a magnetic field. In a loudspeaker, an alternating current in the coil makes a force on it (the motor effect), so the cone vibrates and makes a sound. A microphone works the other way round: sound makes the coil vibrate in the field, which induces an alternating potential difference (the generator effect).",
+   "id": "magdrnre",
+   "pg": "generators"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "A sound with a bigger amplitude reaches a moving-coil microphone. What happens to its output?",
+   "lv": "ks4",
+   "sp": "4.7.3.3",
+   "opts": [
+    "The induced p.d. is bigger",
+    "The induced p.d. is smaller",
+    "The frequency of the p.d. is higher",
+    "The p.d. becomes direct"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The coil moves further and faster, so the field through it changes more quickly.",
+   "id": "magxl83e",
+   "pg": "generators"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "A transformer changes 230 V to 11.5 V. It has 1200 turns on its primary coil. How many turns does its secondary coil have?",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "num": 60,
+   "unit": "turns",
+   "exp": "ns = np × Vs ÷ Vp = 1200 × 11.5 ÷ 230 = 60 turns.",
+   "id": "eleo09ud",
+   "pg": "transformers"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "A transformer has a p.d. of 230 V across its primary coil and 12 V across its secondary coil. The current in the secondary coil is 2.3 A. Calculate the current in the primary coil. Assume it is 100% efficient.",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "num": 0.12,
+   "unit": "A",
+   "exp": "Vp Ip = Vs Is, so Ip = 12 × 2.3 ÷ 230 = 0.12 A.",
+   "id": "eleqeucq",
+   "pg": "transformers"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "A transformer has 400 turns on the primary coil and 8000 turns on the secondary coil. The p.d. across the secondary coil is 500 V. What is the p.d. across the primary coil?",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "num": 25,
+   "unit": "V",
+   "exp": "Vp = Vs × np ÷ ns = 500 × 400 ÷ 8000 = 25 V.",
+   "id": "elecr8vw",
+   "pg": "transformers"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "Why is the core of a transformer made of iron?",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "opts": [
+    "Iron is easily magnetised",
+    "Iron is a very good electrical insulator",
+    "Iron stays magnetised for a long time",
+    "Iron has a low density"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The core carries the changing magnetic field from the primary coil to the secondary coil.",
+   "id": "ele19zcn",
+   "pg": "transformers"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "Explain why a transformer doesn't work with a direct current.",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "model": "A steady direct current in the primary coil makes a magnetic field that doesn't change. A potential difference is only induced in the secondary coil when the magnetic field through it is changing. An alternating current makes the changing field that is needed.",
+   "id": "ele6ch91",
+   "pg": "transformers"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Planets, moons & satellites",
+   "q": "Where in the universe is our solar system?",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "opts": [
+    "It is a small part of the Milky Way galaxy",
+    "It is at the very centre of the universe",
+    "It is in the empty space between two galaxies",
+    "It contains the whole of the Milky Way galaxy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The Sun is one of billions of stars in the Milky Way.",
+   "id": "spa6mo0u",
+   "pg": "planets"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Planets, moons & satellites",
+   "q": "What is the difference between a planet and a dwarf planet?",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "opts": [
+    "A dwarf planet hasn't cleared other objects from its orbit",
+    "A dwarf planet orbits a planet, not the Sun",
+    "A dwarf planet is always made of gas",
+    "A dwarf planet gives out its own light"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Pluto is a dwarf planet that orbits the Sun.",
+   "id": "spawcykn",
+   "pg": "planets"
+  },
+  {
+   "type": "open",
+   "topic": "space",
+   "tool": "Life cycle of a star",
+   "q": "Describe how the Sun formed.",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "model": "A cloud of dust and gas, called a nebula, was pulled together by gravity. As it collapsed, it got hotter and denser and became a protostar. When the temperature was high enough, hydrogen nuclei began to fuse to make helium. The energy released by fusion made an outward pressure that balanced the pull of gravity, so the Sun became a stable star.",
+   "id": "spae0cma",
+   "pg": "star-life"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Life cycle of a star",
+   "q": "What is the right order for the life cycle of a star like the Sun?",
+   "lv": "ks4",
+   "sp": "4.8.1.2",
+   "opts": [
+    "Protostar, main sequence star, red giant, white dwarf, black dwarf",
+    "Protostar, main sequence star, red super giant, supernova, neutron star",
+    "Main sequence star, protostar, white dwarf, red giant, black dwarf",
+    "Protostar, red giant, main sequence star, white dwarf, supernova"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Only stars much more massive than the Sun become red super giants and explode.",
+   "id": "spavfj73",
+   "pg": "star-life"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Life cycle of a star",
+   "q": "What can be left behind after a supernova?",
+   "lv": "ks4",
+   "sp": "4.8.1.2",
+   "opts": [
+    "A neutron star or a black hole",
+    "A white dwarf or a black dwarf",
+    "A red giant or a protostar",
+    "A planet or a moon"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The most massive stars leave a black hole.",
+   "id": "spaaje9u",
+   "pg": "star-life"
+  },
+  {
+   "type": "open",
+   "topic": "space",
+   "tool": "Life cycle of a star",
+   "q": "Explain why a main sequence star is stable, and what happens when it starts to run out of hydrogen.",
+   "lv": "ks4",
+   "sp": "4.8.1.2",
+   "model": "In a main sequence star, the inward pull of gravity is balanced by the outward pressure from fusion. When the hydrogen in the core starts to run out, the forces are no longer balanced. The star expands and cools. It becomes a red giant, or a red super giant if it is much more massive than the Sun.",
+   "id": "spa1f0jq",
+   "pg": "star-life"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Life cycle of a star",
+   "q": "Elements heavier than iron are made in a supernova.",
+   "lv": "ks4",
+   "sp": "4.8.1.2",
+   "ans": true,
+   "exp": "The explosion also spreads the elements through the universe.",
+   "id": "spa1t5cc",
+   "pg": "star-life"
+  },
+  {
+   "type": "open",
+   "topic": "space",
+   "tool": "Life cycle of a star",
+   "q": "The Earth contains elements that are heavier than iron. What does this tell us about how the solar system formed?",
+   "lv": "ks4",
+   "sp": "4.8.1.2",
+   "model": "Elements heavier than iron are only made in a supernova. The supernova spread these elements into space. The nebula that the solar system formed from must have contained material from an earlier star that exploded.",
+   "id": "spa11ef3",
+   "pg": "star-life"
+  },
+  {
+   "type": "num",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "A satellite travels once around the Earth in 24 hours, in a circular orbit with a circumference of 264 000 km. Calculate its speed, in km/h.",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "num": 11000,
+   "unit": "km/h",
+   "exp": "v = distance ÷ time = 264 000 ÷ 24 = 11 000 km/h.",
+   "id": "spa54okj",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "A satellite in a stable circular orbit slows down. What must happen for it to be in a stable orbit again?",
+   "lv": "ks4",
+   "sp": "4.8.1.3h",
+   "opts": [
+    "The radius of its orbit must be bigger",
+    "The radius of its orbit must be smaller",
+    "Its mass must be bigger",
+    "Gravity must stop acting on it"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A slower satellite needs a weaker gravitational force, which is found further from the Earth.",
+   "id": "spau85u7",
+   "pg": "orbits"
+  },
+  {
+   "type": "open",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "Explain why the velocity of a planet in a circular orbit changes even though its speed doesn't.",
+   "lv": "ks4",
+   "sp": "4.8.1.3h",
+   "model": "Gravity pulls the planet towards the Sun, at right angles to the way it is moving. This force changes the direction of the planet but not its speed. Velocity includes direction, so the velocity changes.",
+   "id": "spa1se1t",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "What is one difference between the orbit of a moon and the orbit of a planet?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "opts": [
+    "A moon orbits a planet, and a planet orbits a star",
+    "A moon's orbit isn't caused by gravity",
+    "A planet's orbit is always smaller",
+    "A moon doesn't move in its orbit"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both are kept in orbit by gravity.",
+   "id": "spaa7oca",
+   "pg": "orbits"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "The diagram shows dark lines in the light from the Sun and from two galaxies, X and Y. Which statement is correct?",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "img": "redshift-lines",
+   "opts": [
+    "Y is moving away from us faster than X",
+    "X is moving away from us faster than Y",
+    "Both galaxies are moving towards us",
+    "Y is closer to us than X"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The lines from Y are shifted further towards the red end, so Y has the bigger red-shift.",
+   "id": "spa1qim7",
+   "pg": "redshift"
+  },
+  {
+   "type": "open",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "Explain how red-shift gives evidence for the Big Bang theory.",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "model": "Light from distant galaxies is red-shifted: its wavelength has increased. This shows that the galaxies are moving away from us. The more distant galaxies have a bigger red-shift, so they are moving away faster. This means that the universe is expanding. Working backwards, it must have started from a very small, very hot and very dense region.",
+   "id": "spagomay",
+   "pg": "redshift"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "What have observations of supernovae since 1998 suggested?",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "opts": [
+    "Distant galaxies are moving away faster and faster",
+    "The universe has stopped growing and is getting smaller",
+    "All of the galaxies are moving at the same speed",
+    "Light from distant galaxies has no red-shift"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Scientists don't yet understand why. Dark energy is one idea.",
+   "id": "spagsyew",
+   "pg": "redshift"
+  },
+  {
+   "type": "short",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "What name is given to the mass in galaxies that can't be seen, but is needed to explain how they rotate?",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "accept": [
+    "dark matter",
+    "dark mass"
+   ],
+   "exp": "There is still much about the universe that isn't understood, such as dark mass and dark energy.",
+   "id": "spa1t285",
+   "pg": "redshift"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A stretched rubber band is let go and flies across the room. Which energy store fills up as it speeds up?",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "accept": [
+    "kinetic",
+    "kinetic energy",
+    "kinetic store",
+    "the kinetic store",
+    "kinetic energy store"
+   ],
+   "exp": "The elastic potential store of the band empties as its kinetic store fills.",
+   "id": "ene1hub9",
+   "pg": "energy"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "When a car brakes, its kinetic energy is destroyed.",
+   "lv": "ks4",
+   "sp": "4.1.1.1",
+   "ans": false,
+   "exp": "Energy can't be destroyed. It is transferred to the thermal store of the brakes and the surroundings.",
+   "id": "enedlpz4",
+   "pg": "energy"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "An object needs twice as much energy to be lifted 4 m as it does to be lifted 2 m.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "ans": true,
+   "exp": "Ep = m g h. Twice the height needs twice the energy.",
+   "id": "ene27wxt",
+   "pg": "energy"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "A 2 kg ball moving at 3 m/s has the same kinetic energy as a 3 kg ball moving at 2 m/s.",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "ans": false,
+   "exp": "½ × 2 × 3² = 9 J, but ½ × 3 × 2² = 6 J. The speed is squared, so it matters more.",
+   "id": "ene1xbek",
+   "pg": "energy"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Energy stores",
+   "q": "In the equation Ep = m g h, what does g stand for?",
+   "lv": "ks4",
+   "sp": "4.1.1.2",
+   "accept": [
+    "gravitational field strength",
+    "the gravitational field strength"
+   ],
+   "exp": "On Earth, g = 9.8 N/kg.",
+   "id": "ene1gddt",
+   "pg": "energy"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "A material with a high specific heat capacity heats up quickly.",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "ans": false,
+   "exp": "It needs more energy for each degree of temperature rise, so it heats up slowly.",
+   "id": "ene1ml2d",
+   "pg": "shc"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Specific heat capacity",
+   "q": "What is the unit of specific heat capacity?",
+   "lv": "ks4",
+   "sp": "4.1.1.3",
+   "accept": [
+    "J/kg °C",
+    "J/kg oC",
+    "J/kg C",
+    "joules per kilogram per degree Celsius",
+    "joules per kilogram degree Celsius",
+    "J/kg/°C",
+    "J/kg/C"
+   ],
+   "exp": "It is the energy needed to raise the temperature of 1 kg by 1 °C.",
+   "id": "ene1od6z",
+   "pg": "shc"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Power: comparing two motors",
+   "q": "One watt is the same as one joule per ...",
+   "lv": "ks4",
+   "sp": "4.1.1.4",
+   "accept": [
+    "second",
+    "seconds",
+    "s",
+    "sec"
+   ],
+   "exp": "P = E ÷ t, so 1 W = 1 J/s.",
+   "id": "ene1cjrw",
+   "pg": "power"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "Insulation stops all energy transfer from a warm house.",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "ans": false,
+   "exp": "It only reduces the rate at which energy is transferred to the surroundings.",
+   "id": "ene19i88",
+   "pg": "insulation"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "A liquid is added to an engine to reduce friction between its moving parts. What is this called?",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "accept": [
+    "lubrication",
+    "lubricating",
+    "lubricant",
+    "oiling"
+   ],
+   "exp": "Less friction means less energy is wasted by heating.",
+   "id": "ene1ug23",
+   "pg": "insulation"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "A device that wastes 30% of its energy has an efficiency of 0.70.",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "ans": true,
+   "exp": "The other 70% is transferred usefully, and 70% is 0.70 as a decimal.",
+   "id": "enex4nhf",
+   "pg": "efficiency"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Efficiency",
+   "q": "Efficiency is measured in joules.",
+   "lv": "ks4",
+   "sp": "4.1.2.2",
+   "ans": false,
+   "exp": "It is a ratio, so it has no unit. It is given as a decimal or a percentage.",
+   "id": "enegkwbz",
+   "pg": "efficiency"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Nuclear fuel is a renewable energy resource.",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "ans": false,
+   "exp": "Uranium and plutonium will run out. Nuclear power is low in carbon dioxide, but it isn't renewable.",
+   "id": "ene1ukmx",
+   "pg": "resources"
+  },
+  {
+   "type": "short",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which renewable energy resource uses energy from hot rocks underground?",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "accept": [
+    "geothermal",
+    "geothermal energy",
+    "geothermal power"
+   ],
+   "exp": "Water pumped down to the rocks comes back up as steam or hot water.",
+   "id": "ene3tx5j",
+   "pg": "resources"
+  },
+  {
+   "type": "multi",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which energy resources depend on the weather? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "opts": [
+    "Wind",
+    "Solar",
+    "Geothermal",
+    "Nuclear",
+    "Coal"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "No wind means no output from a wind turbine, and solar panels make much less in cloudy weather and nothing at night.",
+   "id": "eneucdi9",
+   "pg": "resources"
+  },
+  {
+   "type": "multi",
+   "topic": "energy",
+   "tool": "Energy resources",
+   "q": "Which of these are fossil fuels? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.1.3",
+   "opts": [
+    "Coal",
+    "Oil",
+    "Natural gas",
+    "Uranium",
+    "Wood"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Wood is a biofuel and uranium is a nuclear fuel.",
+   "id": "ene1v5bm",
+   "pg": "resources"
+  },
+  {
+   "type": "multi",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Which two components have a resistance that depends on their surroundings? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.2.1.1",
+   "opts": [
+    "Thermistor",
+    "LDR",
+    "Fuse",
+    "Cell",
+    "Switch"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "A thermistor responds to temperature and an LDR to light intensity.",
+   "id": "eleqbhsd",
+   "pg": "circuits"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "What is the unit of electric charge?",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "accept": [
+    "coulombs",
+    "coulomb",
+    "c"
+   ],
+   "exp": "Q = I t, so 1 coulomb is 1 ampere for 1 second.",
+   "id": "ele1gknk",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A current of 2 A means that 2 C of charge passes a point every second.",
+   "lv": "ks4",
+   "sp": "4.2.1.2",
+   "ans": true,
+   "exp": "Current is the rate of flow of charge: 1 A = 1 C/s.",
+   "id": "ele11dwv",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A voltmeter is connected in series with a component.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "ans": false,
+   "exp": "A voltmeter is connected in parallel, across the component. An ammeter goes in series.",
+   "id": "ele1w8bo",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Resistance of a wire",
+   "q": "If the length of a wire is doubled, its resistance doubles.",
+   "lv": "ks4",
+   "sp": "4.2.1.3",
+   "ans": true,
+   "exp": "At a constant temperature, the resistance of a wire is directly proportional to its length.",
+   "id": "elep0imf",
+   "pg": "wire-resistance"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "Which component lets current flow in one direction only?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "accept": [
+    "diode",
+    "a diode",
+    "led",
+    "light emitting diode",
+    "light-emitting diode"
+   ],
+   "exp": "It has a very high resistance in the reverse direction.",
+   "id": "eleohm01",
+   "pg": "circuits"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "What does an ohmic conductor need to keep constant for its current to be directly proportional to the p.d.?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "accept": [
+    "temperature",
+    "its temperature",
+    "the temperature"
+   ],
+   "exp": "If it heats up, its resistance changes.",
+   "id": "elejmq62",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "The resistance of a thermistor increases as it gets hotter.",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "ans": false,
+   "exp": "It decreases as the temperature goes up.",
+   "id": "elesy694",
+   "pg": "circuits"
+  },
+  {
+   "type": "multi",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "Which components are non-ohmic? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "opts": [
+    "Filament lamp",
+    "Diode",
+    "Thermistor",
+    "A fixed resistor at a constant temperature",
+    "A metal wire at a constant temperature"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "Their resistance changes as the current or the conditions change.",
+   "id": "elew5zbp",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "In a parallel circuit, the potential difference across each branch is the same.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "ans": true,
+   "exp": "Each branch is connected across the same supply.",
+   "id": "ele1dzth",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Adding more resistors in parallel increases the total resistance.",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "ans": false,
+   "exp": "It gives the charge more paths, so the total resistance goes down.",
+   "id": "ele2hunr",
+   "pg": "circuits"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Two lamps are connected so that when one breaks, the other stays on. Are they in series or in parallel?",
+   "lv": "ks4",
+   "sp": "4.2.2",
+   "accept": [
+    "parallel",
+    "in parallel"
+   ],
+   "exp": "Each lamp is in its own loop. In series, one break would turn both off.",
+   "id": "ele1jbrq",
+   "pg": "circuits"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "The UK mains supply is a direct current with a frequency of 50 Hz.",
+   "lv": "ks4",
+   "sp": "4.2.3.1",
+   "ans": false,
+   "exp": "It is an alternating current. The frequency is 50 Hz and the p.d. is about 230 V.",
+   "id": "eleb2pxt",
+   "pg": "mains"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "The alternating supply on an aircraft has a frequency of 400 Hz. How long does one cycle take, in milliseconds?",
+   "lv": "ks4",
+   "sp": "4.2.3.1",
+   "num": 2.5,
+   "unit": "ms",
+   "exp": "T = 1 ÷ f = 1 ÷ 400 = 0.0025 s = 2.5 ms.",
+   "id": "ele1i5n9",
+   "pg": "mains"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "Which wire carries the alternating potential difference from the supply: live, neutral or earth?",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "accept": [
+    "live",
+    "live wire",
+    "the live wire"
+   ],
+   "exp": "The live wire has brown insulation.",
+   "id": "ele19mfw",
+   "pg": "mains"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "Which wire completes the circuit: live, neutral or earth?",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "accept": [
+    "neutral",
+    "neutral wire",
+    "the neutral wire"
+   ],
+   "exp": "The neutral wire has blue insulation. It is at, or close to, 0 V.",
+   "id": "ele15vka",
+   "pg": "mains"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "The live wire can be dangerous even when an appliance's switch is off.",
+   "lv": "ks4",
+   "sp": "4.2.3.2",
+   "ans": true,
+   "exp": "The live wire up to the switch is still at about 230 V.",
+   "id": "ele19e3h",
+   "pg": "mains"
+  },
+  {
+   "type": "open",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "An extension lead is safe up to a current of 13 A. A 2300 W heater and an 1150 W iron are plugged into it and used at the same time. The mains supply is 230 V. Use a calculation to explain why this isn't safe.",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "model": "The total power is 2300 + 1150 = 3450 W. I = P ÷ V = 3450 ÷ 230 = 15 A. This is more than 13 A, so the extension lead could overheat and start a fire.",
+   "id": "ele1cg4n",
+   "pg": "mains"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Mains electricity",
+   "q": "If the current through a resistor doubles, the power also doubles.",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "ans": false,
+   "exp": "P = I² R, so doubling the current makes the power 4 times as big.",
+   "id": "elek0yvn",
+   "pg": "mains"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "What quantity can be found by multiplying charge by potential difference?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "accept": [
+    "energy",
+    "energy transferred",
+    "the energy transferred",
+    "work done"
+   ],
+   "exp": "E = Q V.",
+   "id": "eleswxwm",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "A high potential difference is used in transmission cables because it makes the current bigger.",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "ans": false,
+   "exp": "For the same power, a higher p.d. makes the current smaller. This wastes less energy in the cables.",
+   "id": "ele1aqly",
+   "pg": "grid"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "Which type of transformer increases the potential difference: step-up or step-down?",
+   "lv": "ks4",
+   "sp": "4.2.4.3",
+   "accept": [
+    "step-up",
+    "step up",
+    "step-up transformer",
+    "step up transformer"
+   ],
+   "exp": "It is used at the power station end of the National Grid.",
+   "id": "ele1wsne",
+   "pg": "grid"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "Which particles move from one material to the other when they are rubbed together?",
+   "lv": "ks4",
+   "sp": "4.2.5.1",
+   "accept": [
+    "electrons",
+    "electron"
+   ],
+   "exp": "Protons are held in the nucleus, so they don't move.",
+   "id": "ele1n3ry",
+   "pg": "static"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "An object with a positive charge has gained protons.",
+   "lv": "ks4",
+   "sp": "4.2.5.1",
+   "ans": false,
+   "exp": "It has lost electrons. Protons stay in the nucleus.",
+   "id": "elejbane",
+   "pg": "static"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "The electric field around a charged sphere gets weaker further from the sphere.",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "ans": true,
+   "exp": "The field lines spread out as they get further away.",
+   "id": "eleonwmo",
+   "pg": "static"
+  },
+  {
+   "type": "short",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "What is the standard unit of density?",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "accept": [
+    "kg/m³",
+    "kg/m3",
+    "kilograms per cubic metre",
+    "kilograms per metre cubed",
+    "kg per m³",
+    "kg m-3"
+   ],
+   "exp": "Density = mass ÷ volume. g/cm³ is also used.",
+   "id": "par1y1ed",
+   "pg": "density"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Density",
+   "q": "If a block of metal is cut in half, each half has half the density.",
+   "lv": "ks4",
+   "sp": "4.3.1.1",
+   "ans": false,
+   "exp": "Each half has half the mass and half the volume, so the density is the same.",
+   "id": "par1873g",
+   "pg": "density"
+  },
+  {
+   "type": "short",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "What stays the same when a substance changes state: its mass or its volume?",
+   "lv": "ks4",
+   "sp": "4.3.1.2",
+   "accept": [
+    "mass",
+    "its mass",
+    "the mass"
+   ],
+   "exp": "The number of particles doesn't change, so the mass is conserved.",
+   "id": "parltp80",
+   "pg": "states"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "An object at 0 °C has no internal energy.",
+   "lv": "ks4",
+   "sp": "4.3.2.1",
+   "ans": false,
+   "exp": "Its particles still move, so it still has kinetic and potential energy.",
+   "id": "par6p45i",
+   "pg": "states"
+  },
+  {
+   "type": "short",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "What is the name for the energy needed to change 1 kg of a liquid into a vapour, with no change in temperature?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "accept": [
+    "specific latent heat of vaporisation",
+    "latent heat of vaporisation",
+    "the specific latent heat of vaporisation",
+    "specific latent heat of vaporization",
+    "latent heat of vaporization"
+   ],
+   "exp": "Fusion is for changing a solid into a liquid.",
+   "id": "par1470q",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Specific latent heat",
+   "q": "The temperature of pure water stays the same while it boils, even though it is still being heated.",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "ans": true,
+   "exp": "The energy separates the particles instead of making them move faster.",
+   "id": "par1g1qc",
+   "pg": "latent-heat"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "Gas pressure is caused by the particles hitting each other.",
+   "lv": "ks4",
+   "sp": "4.3.3.1",
+   "ans": false,
+   "exp": "It is caused by the particles hitting the walls of the container.",
+   "id": "par1fd11",
+   "pg": "gas"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "For a fixed mass of gas at a constant temperature, doubling the volume halves the pressure.",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "ans": true,
+   "exp": "p V = constant.",
+   "id": "parlljx5",
+   "pg": "gas"
+  },
+  {
+   "type": "short",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A bicycle pump gets warm when it is used quickly. What is done on the air to raise its temperature?",
+   "lv": "ks4",
+   "sp": "4.3.3.3",
+   "accept": [
+    "work",
+    "work is done",
+    "work done"
+   ],
+   "exp": "Doing work on a gas increases its internal energy.",
+   "id": "par94rwe",
+   "pg": "gas"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "The nucleus takes up most of the space in an atom.",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "ans": false,
+   "exp": "It is less than 1/10 000 of the radius of the atom. Most of the atom is empty space.",
+   "id": "ato1n6m5",
+   "pg": "atom"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "Which two types of particle are in the nucleus of an atom?",
+   "lv": "ks4",
+   "sp": "4.4.1.1",
+   "accept": [
+    "protons and neutrons",
+    "neutrons and protons",
+    "proton and neutron",
+    "neutron and proton",
+    "protons neutrons",
+    "neutrons protons"
+   ],
+   "exp": "The electrons are outside the nucleus.",
+   "id": "atoxa0xw",
+   "pg": "atom"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "What do we call atoms of the same element that have different numbers of neutrons?",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "accept": [
+    "isotopes",
+    "isotope"
+   ],
+   "exp": "They have the same atomic number but different mass numbers.",
+   "id": "ato1lbpj",
+   "pg": "atom"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "All atoms of the same element have the same number of protons.",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "ans": true,
+   "exp": "The number of protons is the atomic number, which decides which element it is.",
+   "id": "ato1k0cf",
+   "pg": "atom"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "The plum pudding model of the atom replaced the nuclear model.",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "ans": false,
+   "exp": "It was the other way round. The alpha scattering experiment showed that the plum pudding model was wrong.",
+   "id": "ato5zkjo",
+   "pg": "atom-history"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "Which particle in the nucleus did James Chadwick find evidence for?",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "accept": [
+    "neutron",
+    "neutrons",
+    "the neutron"
+   ],
+   "exp": "This was about 20 years after the nucleus became an accepted idea.",
+   "id": "ato1vt9v",
+   "pg": "atom-history"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "History of the atom",
+   "q": "Most of the alpha particles fired at gold foil went straight through.",
+   "lv": "ks4",
+   "sp": "4.4.1.3",
+   "ans": true,
+   "exp": "This showed that most of the atom is empty space.",
+   "id": "atovze72",
+   "pg": "atom-history"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "Which type of nuclear radiation is made of two protons and two neutrons?",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "accept": [
+    "alpha",
+    "alpha particle",
+    "alpha particles",
+    "alpha radiation"
+   ],
+   "exp": "It is the same as a helium nucleus.",
+   "id": "ato18weo",
+   "pg": "radiation"
+  },
+  {
+   "type": "multi",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "Which of these can be given out by an unstable nucleus? (tick 4)",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "opts": [
+    "Alpha particle",
+    "Beta particle",
+    "Gamma ray",
+    "Neutron",
+    "X-ray",
+    "Microwave"
+   ],
+   "ans": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "exp": "Neutrons can also be given out in radioactive decay.",
+   "id": "ato16dvq",
+   "pg": "radiation"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "Beta particles are high-speed electrons that come from the shells of the atom.",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "ans": false,
+   "exp": "They are high-speed electrons from the nucleus, made when a neutron turns into a proton.",
+   "id": "ato1jyc1",
+   "pg": "radiation"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Nuclear equations",
+   "q": "Alpha decay lowers the mass number of a nucleus by 4.",
+   "lv": "ks4",
+   "sp": "4.4.2.2",
+   "ans": true,
+   "exp": "It loses 2 protons and 2 neutrons.",
+   "id": "atotmrrv",
+   "pg": "nuclear"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "Heating a radioactive source makes it decay faster.",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "ans": false,
+   "exp": "Radioactive decay is random and isn't affected by temperature or other conditions.",
+   "id": "ato76hv0",
+   "pg": "half-life"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "A worker gets radioactive dust on their skin. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "accept": [
+    "contamination",
+    "radioactive contamination"
+   ],
+   "exp": "Radioactive atoms are on the worker, so they keep giving out radiation until they are washed off or decay.",
+   "id": "atoh4glo",
+   "pg": "background"
+  },
+  {
+   "type": "multi",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Which of these are man-made sources of background radiation? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "opts": [
+    "Fallout from nuclear weapons testing",
+    "Fallout from nuclear accidents",
+    "Rocks",
+    "Cosmic rays from space",
+    "Radon gas"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Rocks, radon and cosmic rays are natural sources.",
+   "id": "ato1ciwg",
+   "pg": "background"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Uses of radiation",
+   "q": "A medical tracer should have a half-life of many years.",
+   "lv": "ks4",
+   "sp": "4.4.3.3",
+   "ans": false,
+   "exp": "It should be a few hours, so that it lasts for the scan but the patient isn't irradiated for long.",
+   "id": "ato1atu6",
+   "pg": "uses"
+  },
+  {
+   "type": "short",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "What is the name for the process where neutrons from one fission go on to cause more fissions?",
+   "lv": "ks4",
+   "sp": "4.4.4.1",
+   "accept": [
+    "chain reaction",
+    "a chain reaction",
+    "nuclear chain reaction"
+   ],
+   "exp": "In a reactor it is controlled. In a nuclear weapon it isn't.",
+   "id": "ato1oqcg",
+   "pg": "fission"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "In nuclear fusion, some of the mass of the nuclei may be converted into the energy of radiation.",
+   "lv": "ks4",
+   "sp": "4.4.4.2",
+   "ans": true,
+   "exp": "The new nucleus has slightly less mass than the nuclei that joined to make it.",
+   "id": "ato3hwu5",
+   "pg": "fission"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "Is momentum a scalar or a vector quantity?",
+   "lv": "ks4",
+   "sp": "4.5.1.1",
+   "accept": [
+    "vector",
+    "a vector",
+    "vector quantity",
+    "a vector quantity"
+   ],
+   "exp": "It has a direction as well as a size.",
+   "id": "for1o0yu",
+   "pg": "displacement"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "What name is given to a single force that has the same effect as all the forces acting on an object?",
+   "lv": "ks4",
+   "sp": "4.5.1.4",
+   "accept": [
+    "resultant",
+    "resultant force",
+    "the resultant force",
+    "the resultant",
+    "net force"
+   ],
+   "exp": "For forces along a line, add those in one direction and take away those in the other.",
+   "id": "for1j3j6",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Work done",
+   "q": "Pushing hard against a wall that doesn't move does no work on the wall.",
+   "lv": "ks4",
+   "sp": "4.5.2",
+   "ans": true,
+   "exp": "W = F s. The distance moved is zero, so no work is done on the wall.",
+   "id": "forlbnv1",
+   "pg": "work"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A spring that doesn't go back to its original length when the force is removed has been inelastically deformed.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "ans": true,
+   "exp": "An elastically deformed spring goes back to its original length.",
+   "id": "forhv6qv",
+   "pg": "springs"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "What is the gradient of the straight part of a graph of force against extension?",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "accept": [
+    "spring constant",
+    "the spring constant",
+    "k"
+   ],
+   "exp": "F = k e, so the gradient F ÷ e is k.",
+   "id": "for13950",
+   "pg": "springs"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Moments",
+   "q": "When an object is balanced, the total clockwise moment equals the total anticlockwise moment.",
+   "lv": "ks4",
+   "sp": "4.5.4",
+   "ans": true,
+   "exp": "This is true about any pivot.",
+   "id": "for184i5",
+   "pg": "moments"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Pressure on solids",
+   "q": "A wide tractor tyre sinks less into soft ground because it makes the tractor weigh less.",
+   "lv": "ks4",
+   "sp": "4.5.5.1.1",
+   "ans": false,
+   "exp": "The weight is the same, but it is spread over a bigger area, so the pressure is smaller.",
+   "id": "forsypij",
+   "pg": "solid-pressure"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Pressure in fluids & upthrust",
+   "q": "What happens to atmospheric pressure as you climb a mountain?",
+   "lv": "ks4",
+   "sp": "4.5.5.2",
+   "accept": [
+    "it decreases",
+    "decreases",
+    "it gets lower",
+    "falls",
+    "it falls",
+    "it drops",
+    "goes down",
+    "it goes down",
+    "gets lower",
+    "drops",
+    "lower",
+    "decrease"
+   ],
+   "exp": "There are fewer air molecules above you, so there is less weight of air pushing down.",
+   "id": "foro3jnz",
+   "pg": "fluid-pressure"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "A horizontal line on a distance–time graph shows an object moving at a steady speed.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "ans": false,
+   "exp": "The distance isn't changing, so the object is stationary.",
+   "id": "for1tlk6",
+   "pg": "speed"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "On a distance–time graph, a steeper line means a lower speed.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.4",
+   "ans": false,
+   "exp": "The gradient is the speed, so a steeper line means a higher speed.",
+   "id": "for1cba7",
+   "pg": "speed"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A line on a velocity–time graph slopes down towards the time axis. Is the object speeding up, slowing down or moving at a steady speed?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "accept": [
+    "slowing down",
+    "slowing",
+    "decelerating",
+    "it is slowing down",
+    "slows down",
+    "deceleration"
+   ],
+   "exp": "The velocity is getting smaller, so the gradient, which is the acceleration, is negative.",
+   "id": "for18k0z",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A negative acceleration always means that an object is standing still.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "ans": false,
+   "exp": "It means the velocity is changing in the negative direction. A car that is slowing down is still moving.",
+   "id": "fortzkox",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "What does the area under a velocity–time graph give?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5h",
+   "accept": [
+    "distance",
+    "distance travelled",
+    "the distance travelled",
+    "displacement",
+    "the displacement",
+    "the distance"
+   ],
+   "exp": "Count the squares, or split the area into triangles and rectangles.",
+   "id": "for1xk7h",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "At terminal velocity, a skydiver has stopped moving.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "ans": false,
+   "exp": "They fall at a steady velocity, because the air resistance equals their weight.",
+   "id": "forrqr0w",
+   "pg": "terminal"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "A skydiver starts to move upwards when their parachute opens.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "ans": false,
+   "exp": "They keep falling, but they slow down because the air resistance is bigger than their weight.",
+   "id": "fortv8op",
+   "pg": "terminal"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "What name is given to the tendency of an object to stay at rest or keep moving at the same velocity?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1h",
+   "accept": [
+    "inertia"
+   ],
+   "exp": "A bigger mass has more inertia, so its velocity is harder to change.",
+   "id": "forq34yv",
+   "pg": "first-law"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "What quantity is a measure of how hard it is to change the velocity of an object, found from force ÷ acceleration?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2h",
+   "accept": [
+    "inertial mass",
+    "mass",
+    "the inertial mass"
+   ],
+   "exp": "A bigger inertial mass needs a bigger force for the same acceleration.",
+   "id": "for4qip8",
+   "pg": "acceleration"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "What two distances are added to find the stopping distance?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.1",
+   "accept": [
+    "thinking distance and braking distance",
+    "braking distance and thinking distance",
+    "thinking and braking",
+    "braking and thinking",
+    "thinking and braking distance",
+    "braking and thinking distance",
+    "thinking distance braking distance",
+    "thinking distance + braking distance",
+    "thinking braking"
+   ],
+   "exp": "Thinking distance is travelled during the reaction time. Braking distance is travelled while the brakes are on.",
+   "id": "for135r1",
+   "pg": "stopping"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Reaction time test",
+   "q": "Drinking alcohol makes a driver's braking distance longer, but not their thinking distance.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.2",
+   "ans": false,
+   "exp": "It is the other way round. Alcohol slows the driver's reactions, so the thinking distance is longer.",
+   "id": "for1dhyk",
+   "pg": "reaction"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Rain or ice on the road makes the braking distance longer.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.3",
+   "ans": true,
+   "exp": "There is less friction between the tyres and the road.",
+   "id": "forzr9ph",
+   "pg": "stopping"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "When a car brakes, what happens to the temperature of the brakes?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4",
+   "accept": [
+    "increases",
+    "it increases",
+    "goes up",
+    "it goes up",
+    "it gets hotter",
+    "rises",
+    "it rises",
+    "they get hotter",
+    "gets hotter",
+    "increase",
+    "they heat up",
+    "it gets higher"
+   ],
+   "exp": "Work done by friction transfers energy from the car's kinetic store to the thermal store of the brakes.",
+   "id": "for1ah89",
+   "pg": "stopping"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 0.40 kg football has a momentum of 6.0 kg m/s. How fast is it moving?",
+   "lv": "ks4",
+   "sp": "4.5.7.1",
+   "num": 15,
+   "unit": "m/s",
+   "exp": "v = p ÷ m = 6.0 ÷ 0.40 = 15 m/s.",
+   "id": "for15jy4",
+   "pg": "momentum"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A stationary lorry has more momentum than a moving bicycle.",
+   "lv": "ks4",
+   "sp": "4.5.7.1",
+   "ans": false,
+   "exp": "The lorry's velocity is zero, so its momentum is zero.",
+   "id": "fors9vv0",
+   "pg": "momentum"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "Two identical trolleys move towards each other at the same speed. Their total momentum is zero.",
+   "lv": "ks4",
+   "sp": "4.5.7.2",
+   "ans": true,
+   "exp": "Their momentums are the same size in opposite directions, so they cancel out.",
+   "id": "for1b43c",
+   "pg": "momentum"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "An air bag makes the change in momentum of a passenger smaller.",
+   "lv": "ks4",
+   "sp": "4.5.7.3",
+   "ans": false,
+   "exp": "The change in momentum is the same. The air bag makes it happen over a longer time, so the force is smaller.",
+   "id": "for12bwf",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "A boat bobs up and down 6 times in 24 s as waves pass under it. Calculate the frequency of the waves.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "num": 0.25,
+   "unit": "Hz",
+   "exp": "Frequency is the number of waves each second: 6 ÷ 24 = 0.25 Hz.",
+   "id": "wav1gzhs",
+   "pg": "waves"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Transverse & longitudinal waves",
+   "q": "A wave with a frequency of 10 Hz has a period of 0.1 s.",
+   "lv": "ks4",
+   "sp": "4.6.1.2",
+   "ans": true,
+   "exp": "T = 1 ÷ f = 1 ÷ 10 = 0.1 s.",
+   "id": "wav10wh5",
+   "pg": "waves"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "The angle of incidence is always equal to the angle of reflection.",
+   "lv": "ks4",
+   "sp": "4.6.1.3",
+   "ans": true,
+   "exp": "Both are measured from the normal.",
+   "id": "wav5u6ip",
+   "pg": "light-box"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Echo sounding & ultrasound scans",
+   "q": "What name is given to sound with a frequency above 20 kHz?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "accept": [
+    "ultrasound",
+    "ultrasonic",
+    "ultra sound"
+   ],
+   "exp": "It is too high for people to hear.",
+   "id": "wav2wsbn",
+   "pg": "echo"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Seismic waves",
+   "q": "Which type of seismic wave can't travel through a liquid: P-waves or S-waves?",
+   "lv": "ks4",
+   "sp": "4.6.1.5",
+   "accept": [
+    "s-waves",
+    "s waves",
+    "s",
+    "s-wave",
+    "s wave"
+   ],
+   "exp": "S-waves are transverse. This is evidence that the Earth has a liquid outer core.",
+   "id": "wavwlica",
+   "pg": "seismic"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Radio waves travel more slowly than light in a vacuum.",
+   "lv": "ks4",
+   "sp": "4.6.2.1",
+   "ans": false,
+   "exp": "All electromagnetic waves travel at the same speed in a vacuum.",
+   "id": "wav2wy6v",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "As the wavelength of electromagnetic waves gets shorter, their frequency gets higher.",
+   "lv": "ks4",
+   "sp": "4.6.2.1",
+   "ans": true,
+   "exp": "They all have the same speed in a vacuum, and v = f λ.",
+   "id": "wav1jrd5",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "What is the line drawn at right angles to a surface, from which angles are measured, called?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "accept": [
+    "normal",
+    "the normal",
+    "normal line",
+    "the normal line"
+   ],
+   "exp": "Angles of incidence, reflection and refraction are all measured from it.",
+   "id": "wav13z0s",
+   "pg": "light-box"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Infrared radiation",
+   "q": "Which surface is the best emitter of infrared: matt black, shiny black, white or shiny silver?",
+   "lv": "ks4",
+   "sp": "4.6.2.2",
+   "accept": [
+    "matt black",
+    "matte black",
+    "black matt",
+    "matt"
+   ],
+   "exp": "It is also the best absorber. Shiny silver is the worst emitter.",
+   "id": "wavuowo1",
+   "pg": "infrared"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Ultraviolet waves can make skin age early and increase the risk of skin cancer.",
+   "lv": "ks4",
+   "sp": "4.6.2.3",
+   "ans": true,
+   "exp": "X-rays and gamma rays can also cause cancer, by damaging genes.",
+   "id": "wavyzg4h",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "What unit is used for radiation dose?",
+   "lv": "ks4",
+   "sp": "4.6.2.3",
+   "accept": [
+    "sievert",
+    "sieverts",
+    "sv",
+    "millisievert",
+    "millisieverts",
+    "msv"
+   ],
+   "exp": "It is a measure of the risk of harm from the radiation.",
+   "id": "wav11qqw",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which electromagnetic waves are used to send signals along optical fibres and are also seen by our eyes?",
+   "lv": "ks4",
+   "sp": "4.6.2.4",
+   "accept": [
+    "visible light",
+    "visible",
+    "light"
+   ],
+   "exp": "Infrared can be used in optical fibres too, but our eyes can't see it.",
+   "id": "wav1h4af",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "multi",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which of these use microwaves? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.6.2.4",
+   "opts": [
+    "Satellite communications",
+    "Cooking food",
+    "Sun tanning",
+    "Treating cancer",
+    "Television remote controls"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Remote controls use infrared.",
+   "id": "wav1epvd",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "What do we call the point where parallel rays meet after passing through a convex lens?",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "accept": [
+    "principal focus",
+    "the principal focus",
+    "focal point",
+    "focus",
+    "the focal point",
+    "the focus"
+   ],
+   "exp": "Its distance from the lens is the focal length.",
+   "id": "wav1imlg",
+   "pg": "light-box"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "Magnification is measured in centimetres.",
+   "lv": "ks4",
+   "sp": "4.6.2.5",
+   "ans": false,
+   "exp": "It is one height divided by another, so it has no unit.",
+   "id": "wav1vv6z",
+   "pg": "light-box"
+  },
+  {
+   "type": "short",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "Which colour of light passes through a green filter?",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "accept": [
+    "green",
+    "green light"
+   ],
+   "exp": "The filter absorbs the other colours.",
+   "id": "wav15hjl",
+   "pg": "colour"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Colour & filters",
+   "q": "A white object absorbs all the colours of light.",
+   "lv": "ks4",
+   "sp": "4.6.2.6",
+   "ans": false,
+   "exp": "It reflects all wavelengths of visible light equally. A black object absorbs them all.",
+   "id": "wavrnobi",
+   "pg": "colour"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "An object at a constant temperature absorbs radiation at the same rate as it emits it.",
+   "lv": "ks4",
+   "sp": "4.6.3.2h",
+   "ans": true,
+   "exp": "If it absorbed faster than it emitted, it would warm up.",
+   "id": "wavphzox",
+   "pg": "black-body"
+  },
+  {
+   "type": "short",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "Two north poles are held close together. Do they attract or repel?",
+   "lv": "ks4",
+   "sp": "4.7.1.1",
+   "accept": [
+    "repel",
+    "they repel",
+    "repulsion",
+    "repelled"
+   ],
+   "exp": "Like poles repel and unlike poles attract.",
+   "id": "magiibf9",
+   "pg": "magnets"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Bar magnet fields",
+   "q": "Magnetic field lines around a bar magnet go from the north pole to the south pole.",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "ans": true,
+   "exp": "The direction is the way a north pole placed there would be pushed.",
+   "id": "mag1ay86",
+   "pg": "magnets"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Earth’s magnetic field",
+   "q": "A compass gives evidence that the Earth has a magnetic field.",
+   "lv": "ks4",
+   "sp": "4.7.1.2",
+   "ans": true,
+   "exp": "The needle is a small magnet, and it lines up with the Earth's field.",
+   "id": "magcdkc9",
+   "pg": "earth-field"
+  },
+  {
+   "type": "short",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "What is a coil of wire that makes a magnetic field when a current flows in it called?",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "accept": [
+    "solenoid",
+    "a solenoid",
+    "electromagnet",
+    "an electromagnet"
+   ],
+   "exp": "Adding an iron core makes the field stronger, and makes it an electromagnet.",
+   "id": "magkxmo7",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "The magnetic field of a straight wire gets stronger as you move away from the wire.",
+   "lv": "ks4",
+   "sp": "4.7.2.1",
+   "ans": false,
+   "exp": "It gets weaker further from the wire.",
+   "id": "mage88nn",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "multi",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Which changes increase the force on a wire at right angles to a magnetic field? (tick 3)",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "opts": [
+    "A bigger current",
+    "A stronger magnetic field",
+    "A longer piece of wire in the field",
+    "Reversing the current",
+    "Swapping the magnetic poles"
+   ],
+   "ans": [
+    0,
+    1,
+    2
+   ],
+   "exp": "F = B I l. Reversing the current or the field only changes the direction of the force.",
+   "id": "mag19dj3",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "short",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "In Fleming's left-hand rule, what does the second finger show?",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "accept": [
+    "current",
+    "the current",
+    "direction of the current",
+    "the direction of the current"
+   ],
+   "exp": "The first finger shows the field and the thumb shows the force.",
+   "id": "mag1b1jo",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "short",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "Which type of generator produces an alternating current: an alternator or a dynamo?",
+   "lv": "ks4",
+   "sp": "4.7.3.2",
+   "accept": [
+    "alternator",
+    "an alternator"
+   ],
+   "exp": "A dynamo has a commutator and produces a direct current.",
+   "id": "magaqmv4",
+   "pg": "generators"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "A transformer has more turns on its secondary coil than on its primary coil. Is it a step-up or a step-down transformer?",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "accept": [
+    "step-up",
+    "step up",
+    "step-up transformer",
+    "step up transformer"
+   ],
+   "exp": "The p.d. across the secondary coil is bigger.",
+   "id": "ele1fjxp",
+   "pg": "transformers"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Transformers",
+   "q": "A step-up transformer gives out more power than is put into it.",
+   "lv": "ks4",
+   "sp": "4.7.3.4",
+   "ans": false,
+   "exp": "The p.d. goes up but the current goes down. Even if it is 100% efficient, the power out only equals the power in.",
+   "id": "ele1qzpa",
+   "pg": "transformers"
+  },
+  {
+   "type": "short",
+   "topic": "space",
+   "tool": "Stars, galaxies & light years",
+   "q": "What is the name of our galaxy?",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "accept": [
+    "milky way",
+    "the milky way",
+    "milky way galaxy",
+    "the milky way galaxy"
+   ],
+   "exp": "The Sun is one of billions of stars in it.",
+   "id": "spalabqq",
+   "pg": "stars"
+  },
+  {
+   "type": "short",
+   "topic": "space",
+   "tool": "Stars, galaxies & light years",
+   "q": "What is a cloud of dust and gas in space, which stars form from, called?",
+   "lv": "ks4",
+   "sp": "4.8.1.1",
+   "accept": [
+    "nebula",
+    "a nebula",
+    "nebulae"
+   ],
+   "exp": "Gravity pulls the dust and gas together.",
+   "id": "spaa1th3",
+   "pg": "stars"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Life cycle of a star",
+   "q": "The Sun will end its life as a black hole.",
+   "lv": "ks4",
+   "sp": "4.8.1.2",
+   "ans": false,
+   "exp": "It isn't massive enough. It will become a red giant, then a white dwarf, then a black dwarf.",
+   "id": "spakt20e",
+   "pg": "star-life"
+  },
+  {
+   "type": "short",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "Which force keeps planets in orbit around the Sun?",
+   "lv": "ks4",
+   "sp": "4.8.1.3",
+   "accept": [
+    "gravity",
+    "gravitational force",
+    "the force of gravity",
+    "force of gravity",
+    "gravitational attraction",
+    "gravitational"
+   ],
+   "exp": "It always acts towards the Sun.",
+   "id": "spa14o2p",
+   "pg": "orbits"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Orbits",
+   "q": "In a stable circular orbit, a satellite closer to the Earth moves faster than one further away.",
+   "lv": "ks4",
+   "sp": "4.8.1.3h",
+   "ans": true,
+   "exp": "The gravitational force is stronger closer to the Earth, so a higher speed is needed.",
+   "id": "spa1a2dh",
+   "pg": "orbits"
+  },
+  {
+   "type": "tf",
+   "topic": "space",
+   "tool": "Red-shift",
+   "q": "Light from a galaxy moving away from us has a shorter wavelength than normal.",
+   "lv": "ks4",
+   "sp": "4.8.2",
+   "ans": false,
+   "exp": "The wavelength is longer, so the light is shifted towards the red end of the spectrum.",
+   "id": "spabcthx",
+   "pg": "redshift"
   },
   {
    "type": "mc",
@@ -7574,6 +20940,242 @@ window.QUIZ_BANK = {
    "exp": "With bigger changes in distance and time, small reading errors matter less.",
    "id": "for1l7nn",
    "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A book lies still on a table. Which forces belong on the free body diagram of the book?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "Its weight and the normal contact force from the table",
+    "Its weight only",
+    "Its weight and the push of the book on the table",
+    "The weight of the table and the weight of the book"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A free body diagram only shows the forces acting on that one object. The push of the book on the table acts on the table.",
+   "id": "fory0l5p",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A football is in the air after being kicked. Which forces are acting on it?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "Weight and air resistance",
+    "Weight, air resistance and the force of the kick",
+    "The force of the kick only",
+    "Weight and the normal contact force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The kick ended when the foot stopped touching the ball, so it isn't on the diagram.",
+   "id": "forfn8c6",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A lift moves upwards at a steady speed. How does the tension in the cable compare with the weight of the lift?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h 4.5.6.2.1",
+   "opts": [
+    "They are the same size",
+    "The tension is bigger",
+    "The weight is bigger",
+    "There is no tension"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The speed is steady, so the resultant force is zero and the two forces are balanced.",
+   "id": "for1el0h",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A lift is moving upwards and slowing down. How do the arrows on its free body diagram compare?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "The weight arrow is longer than the tension arrow",
+    "The tension arrow is longer than the weight arrow",
+    "The arrows are the same length",
+    "There is only a weight arrow"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "It is slowing down, so the resultant force points the opposite way to its motion: downwards.",
+   "id": "forhl3n8",
+   "pg": "free-body"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "The free body diagram of a car shows a driving force of 5000 N forwards, air resistance of 1200 N backwards and friction of 800 N backwards. What is the size of the resultant force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "num": 3000,
+   "unit": "N",
+   "exp": "Backwards: 1200 + 800 = 2000 N. Then 5000 − 2000 = 3000 N forwards.",
+   "id": "for64rp8",
+   "pg": "free-body"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A box on a floor has a weight of 60 N. Someone pushes straight down on it with a force of 25 N. What is the size of the normal contact force from the floor?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "num": 85,
+   "unit": "N",
+   "exp": "The box stays still, so the forces up and down are balanced: 60 + 25 = 85 N.",
+   "id": "for12gqh",
+   "pg": "free-body"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "The length of an arrow on a free body diagram shows how fast the object is moving.",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "ans": false,
+   "exp": "The length shows the size of the force. Velocity isn't drawn on a free body diagram.",
+   "id": "for6df7l",
+   "pg": "free-body"
+  },
+  {
+   "type": "multi",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "What should you leave off a free body diagram? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "The object's velocity",
+    "The forces the object puts on other things",
+    "The object's weight",
+    "Friction acting on the object"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Only draw the forces that act on the object itself.",
+   "id": "for13p2l",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "A skydiver has just opened a parachute. The air resistance arrow is longer than the weight arrow. What is happening?",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "opts": [
+    "They are falling and slowing down",
+    "They are moving upwards",
+    "They have stopped in the air",
+    "They are falling and speeding up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The resultant force is upwards but they are still moving downwards, so they slow down.",
+   "id": "for1f3a8",
+   "pg": "free-body"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Free body diagrams",
+   "q": "Describe how to draw a free body diagram for a car driving along a flat road at a steady speed.",
+   "lv": "ks4",
+   "sp": "4.5.1.4h",
+   "model": "Draw a dot or a box for the car. Draw its weight downwards and the normal contact force upwards, with arrows of the same length. Draw the driving force forwards and the air resistance and friction backwards. The total length of the backwards arrows is the same as the forwards arrow, because the resultant force is zero.",
+   "exp": "The speed is steady, so the forces are balanced.",
+   "id": "for5hx32",
+   "pg": "free-body"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "Dice are used as a model of radioactive decay. Any dice that shows a 6 is taken out after each throw. What does taking out a dice stand for?",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "opts": [
+    "A nucleus decaying",
+    "A half-life passing",
+    "A nucleus being made",
+    "The source being turned off"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Each dice stands for an unstable nucleus. The ones left are the nuclei that haven't decayed yet.",
+   "id": "atosrmdi",
+   "pg": "half-life"
+  },
+  {
+   "type": "num",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "A class throws 200 dice and takes out the ones that have \"decayed\" after each throw. After 4 throws there are 100 left. After 8 throws there are 50 left. What is the half-life, in throws?",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "num": 4,
+   "unit": "throws",
+   "exp": "The number left halves every 4 throws: 200 to 100, then 100 to 50.",
+   "id": "atom78gi",
+   "pg": "half-life"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "Why are dice a good model of radioactive decay?",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "opts": [
+    "You can't tell which dice will decay on the next throw, just as you can't tell which nucleus will decay next",
+    "Dice give out radiation",
+    "Every dice decays on the same throw",
+    "You can choose which dice decay"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Radioactive decay is random. Each nucleus has the same chance of decaying in each second.",
+   "id": "ato1ymz5",
+   "pg": "half-life"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "Two groups each throw 100 dice as a model of radioactive decay. Their graphs aren't exactly the same. Explain why, and how they could get a smoother graph.",
+   "lv": "ks4",
+   "sp": "4.4.2.3",
+   "model": "Which dice decay on each throw is random, so the number that decay is a bit different each time. They could use more dice, or repeat the experiment and add their results together.",
+   "exp": "A real source has a huge number of nuclei, so its graph is very smooth.",
+   "id": "atoacguu",
+   "pg": "half-life"
   },
   {
    "type": "mc",

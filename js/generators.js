@@ -42,7 +42,7 @@ function pointer(x1, y1, x2, y2, col, w = 2.5) {
 }
 // An oscilloscope screen showing the last few seconds of a trace (newest on the right)
 function scope(c, x, y, w, h, trace, now, span, vmax, label, unitText) {
-  ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.roundRect(x - 10, y - 10, w + 20, h + 46, 10); ctx.fill();
+  ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.roundRect(x - 10, y - 10, w + 20, h + 54, 10); ctx.fill();
   ctx.fillStyle = '#0d1a14'; ctx.fillRect(x, y, w, h);
   ctx.strokeStyle = 'rgba(143, 217, 168, .18)'; ctx.lineWidth = 1; ctx.beginPath();
   for (let i = 1; i < 8; i++) { ctx.moveTo(x + (w * i) / 8, y); ctx.lineTo(x + (w * i) / 8, y + h); }
@@ -54,7 +54,7 @@ function scope(c, x, y, w, h, trace, now, span, vmax, label, unitText) {
   trace.forEach((p, i) => { const px = x + w - ((now - p.t) / span) * w, py = y + h / 2 - (p.v / vmax) * (h / 2); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
   ctx.stroke(); ctx.restore();
   tag(c, label, x + w / 2, y + h + 16, '#cfd8dc', 'center', 12, 700, null);
-  tag(c, unitText, x + w / 2, y + h + 31, '#90a4ae', 'center', 11, 600, null);
+  tag(c, unitText, x + w / 2, y + h + 34, '#90a4ae', 'center', 11, 600, null);
 }
 
 // ---------- Alternator & dynamo ----------
@@ -219,13 +219,13 @@ function drawSpeaker(c) {
   tag(c, 'orange dots: the current', 236, 384, FLOW, 'center', 12, 800);
   snd.trace.push({ t: state.t, v: current * loudness() });
   while (snd.trace.length && snd.trace[0].t < state.t - 3) snd.trace.shift();
-  ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.roundRect(10, 310, 120, 96, 8); ctx.fill();
+  ctx.fillStyle = '#37474f'; ctx.beginPath(); ctx.roundRect(10, 310, 120, 104, 8); ctx.fill();
   ctx.fillStyle = '#0d1a14'; ctx.fillRect(18, 318, 104, 58);
   ctx.save(); ctx.beginPath(); ctx.rect(18, 318, 104, 58); ctx.clip();
   ctx.strokeStyle = '#ffcc80'; ctx.lineWidth = 2; ctx.beginPath();
   snd.trace.forEach((p, i) => { const px = 122 - ((state.t - p.t) / 3) * 104, py = 347 - p.v * 8; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
   ctx.stroke(); ctx.restore();
-  tag(c, 'current from the amplifier', 70, 392, '#cfd8dc', 'center', 10, 700, null);
+  tag(c, 'current from', 70, 387, '#cfd8dc', 'center', 10, 700, null); tag(c, 'the amplifier', 70, 403, '#cfd8dc', 'center', 10, 700, null);
   waveLabels(c, 316, 340, 790);
 }
 function drawMic(c) {
@@ -251,9 +251,9 @@ function drawMic(c) {
   tag(c, 'coil', 540, 292, COPPER, 'center', 12, 800);
   tag(c, 'magnet', 572, 128, c.muted, 'center', 12, 800);
   // Wires to the oscilloscope
-  ctx.strokeStyle = c.text; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(512, 247); ctx.lineTo(512, 402); ctx.lineTo(680, 402); ctx.lineTo(680, 296); ctx.moveTo(520, 247); ctx.lineTo(520, 394); ctx.lineTo(720, 394); ctx.lineTo(720, 296); ctx.stroke(); ctx.lineWidth = 1;
-  dotsAlong([[512, 247], [512, 402], [680, 402], [680, 296]], flow); dotsAlong([[720, 296], [720, 394], [520, 394], [520, 247]], flow);
-  tag(c, 'orange dots: the induced current', 600, 414, FLOW, 'center', 12, 800);
+  ctx.strokeStyle = c.text; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(512, 247); ctx.lineTo(512, 394); ctx.lineTo(680, 394); ctx.lineTo(680, 304); ctx.moveTo(520, 247); ctx.lineTo(520, 386); ctx.lineTo(720, 386); ctx.lineTo(720, 304); ctx.stroke(); ctx.lineWidth = 1;
+  dotsAlong([[512, 247], [512, 394], [680, 394], [680, 304]], flow); dotsAlong([[720, 304], [720, 386], [520, 386], [520, 247]], flow);
+  tag(c, 'orange dots: the induced current', 600, 409, FLOW, 'center', 12, 800);
   const peak = [0, 2, 5, 10][loudness()];   // mV
   snd.trace.push({ t: state.t, v: current * peak });
   while (snd.trace.length && snd.trace[0].t < state.t - 6) snd.trace.shift();

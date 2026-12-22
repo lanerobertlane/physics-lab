@@ -230,7 +230,7 @@ const OBJ = {
   ball: { name: 'football', m: 0.45, shape: 'ball', r: 0.11, col: '#eceff1' },
   bowl: { name: 'bowling ball', m: 6, shape: 'ball', r: 0.11, col: '#37474f' },
   books: { name: 'box of books', m: 20, shape: 'box', w: 0.5, h: 0.36, col: '#ef8a3a' },
-  car: { name: 'small car', m: 1000, shape: 'car', w: 3.6, h: 1.4, col: '#1e88e5' },
+  car: { name: 'small car', m: 1000, shape: 'car', w: 3.6 },
 };
 const PLACE = { earth: { name: 'on Earth', g: 9.8 }, moon: { name: 'on the Moon', g: 1.6 }, space: { name: 'in deep space', g: 0 } };
 const PPM3 = 60, FLOOR3 = 290;
@@ -265,10 +265,8 @@ function drawMass(c) {
     w = o.w * PPM3; h = o.h * PPM3; top = FLOOR3 - h - lift;
     ctx.fillStyle = o.col; ctx.fillRect(x - w / 2, top, w, h); ctx.strokeStyle = '#a5531a'; ctx.lineWidth = 2; ctx.strokeRect(x - w / 2, top, w, h); ctx.lineWidth = 1;
   } else {
-    w = o.w * PPM3; h = o.h * PPM3; top = FLOOR3 - h - lift;
-    ctx.fillStyle = o.col; ctx.beginPath(); ctx.moveTo(x - w / 2, top + h * 0.85); ctx.lineTo(x - w / 2, top + h * 0.45); ctx.lineTo(x - w * 0.25, top + h * 0.4); ctx.lineTo(x - w * 0.1, top); ctx.lineTo(x + w * 0.22, top); ctx.lineTo(x + w * 0.38, top + h * 0.4); ctx.lineTo(x + w / 2, top + h * 0.48); ctx.lineTo(x + w / 2, top + h * 0.85); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#cfe8ff'; ctx.fillRect(x - w * 0.06, top + h * 0.08, w * 0.25, h * 0.28);
-    ctx.fillStyle = '#263238'; for (const k of [-0.3, 0.3]) { ctx.beginPath(); ctx.arc(x + k * w, top + h * 0.85, h * 0.15, 0, Math.PI * 2); ctx.fill(); }
+    const k = (o.w * PPM3) / 213; w = o.w * PPM3; h = 92 * k; top = FLOOR3 - h - lift;
+    FIG.car(ctx, x, FLOOR3 - lift, { k, spin: inSpace ? 0 : (im.x * PPM3) / (21 * k), dark: PK.isDark(), shadow: !inSpace });
   }
   tag(c, `${o.m < 1 ? o.m.toFixed(2) : spaced(o.m)} kg`, x + w / 2 + 8, top + Math.min(h / 2, 12), ink, 'left', 13, 800, halo);
   if ($('forces').checked) {

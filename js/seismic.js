@@ -146,9 +146,9 @@ function drawEarth(c) {
   tag(c, 'P waves', x0 + 22, 30, P_COL(), 'left', 13); tag(c, 'S waves', x0 + 22, 50, S_COL(), 'left', 13);
   ctx.strokeStyle = P_COL(); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, 30); ctx.lineTo(x0 + 16, 30); ctx.stroke();
   ctx.strokeStyle = S_COL(); ctx.beginPath(); ctx.moveTo(x0, 50); ctx.lineTo(x0 + 16, 50); ctx.stroke(); ctx.lineWidth = 1;
-  tag(c, '▲ seismometer: blue gets P, red gets S, purple both, grey nothing', x0, 72, c.muted, 'left', 11, 700);
-  if (T >= 0) tag(c, `Time since the earthquake: ${mins(Math.min(T, END))}`, x0, 100, c.text, 'left', 14, 800);
-  if (T >= 1300) { tag(c, '- - shadow zones: no S waves (red), no direct P waves (blue)', x0, 124, c.muted, 'left', 11, 700); }
+  tag(c, '▲ seismometer: blue gets P, red gets S,', x0, 72, c.muted, 'left', 11, 700); tag(c, 'purple gets both, grey gets nothing', x0 + 16, 88, c.muted, 'left', 11, 700);
+  if (T >= 0) tag(c, `Time since the earthquake: ${mins(Math.min(T, END))}`, x0, 114, c.text, 'left', 14, 800);
+  if (T >= 1300) { tag(c, '- - shadow zones: no S waves (red),', x0, 140, c.muted, 'left', 11, 700); tag(c, 'no direct P waves (blue)', x0 + 16, 156, c.muted, 'left', 11, 700); }
   drawSeismogram(c, x0, 240, 300, 150);
 }
 function drawSeismogram(c, x, y, w, h) {

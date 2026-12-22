@@ -47,7 +47,7 @@ function makeQuestion(keep = state.keep) {
 // The tool (and tab) where each equation can be explored
 const TOOL_FOR = {
   weight: ['weight.html', 'Weight on other planets'], momentum: ['momentum.html', 'Momentum & collisions'], impulse: ['momentum.html#safety', 'Momentum & collisions (crash safety)'], work: ['work.html', 'Work done'], 'power-w': ['power.html', 'Power: comparing two motors'], 'power-e': ['power.html', 'Power: comparing two motors'],
-  hooke: ['springs.html', 'Springs & Hooke’s law'], epe: ['springs.html', 'Springs & Hooke’s law'],
+  hooke: ['springs.html', 'Springs & Hooke’s law'], epe: ['launcher.html', 'Elastic energy launcher'],
   moment: ['moments.html', 'Moments'], speed: ['speed.html', 'Speed & distance–time'], suvat: ['motion-graphs.html', 'Motion graphs'],
   accel: ['acceleration.html', 'Acceleration'], newton2: ['resultant-forces.html', 'Resultant forces'],
   ke: ['energy.html', 'Energy stores'], gpe: ['work.html#lift', 'Work done (lifting)'],
@@ -56,7 +56,7 @@ const TOOL_FOR = {
   'power-vi': ['mains.html#safe', 'Mains electricity (earth wire & fuse)'], 'energy-pt': ['electricity-cost.html#cost', 'Paying for electricity'], 'power-i2r': ['grid.html', 'The National Grid'],
   pressure: ['solid-pressure.html', 'Pressure on solids'], liquid: ['fluid-pressure.html', 'Pressure in fluids'],
   density: ['density.html', 'Density'], wave: ['waves.html', 'Waves'], period: ['waves.html', 'Transverse & longitudinal waves'],
-  shc: ['shc.html', 'Specific heat capacity'], latent: ['states.html', 'States of matter'], gas: ['gas.html', 'Gas pressure'],
+  shc: ['shc.html', 'Specific heat capacity'], latent: ['latent-heat.html', 'Specific latent heat'], gas: ['gas.html', 'Gas pressure'],
   fbil: ['electromagnetism.html#m=motor', 'Electromagnets & the motor effect'], 'transformer-ratio': ['transformers.html', 'Transformers'], 'transformer-power': ['transformers.html', 'Transformers'],
 };
 

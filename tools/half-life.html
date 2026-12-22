@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Half-life · GCSE Physics · Mr Lane's Physics Lab</title>
   <!-- About this page, for search engines and school web filters -->
-  <meta name="description" content="Watch radioactive nuclei decay at random, plot the number left against time, and find the half-life from the graph, including for a mystery source.">
+  <meta name="description" content="Watch radioactive nuclei decay at random, or throw dice as a model of decay, and find the half-life from the graph. Includes a mystery source.">
   <meta name="rating" content="general">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Robert Lane">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mr Lane’s Physics Lab">
   <meta property="og:title" content="Half-life">
-  <meta property="og:description" content="Watch radioactive nuclei decay at random, plot the number left against time, and find the half-life from the graph, including for a mystery source.">
+  <meta property="og:description" content="Watch radioactive nuclei decay at random, or throw dice as a model of decay, and find the half-life from the graph. Includes a mystery source.">
   <meta property="og:url" content="https://lanerobertlane.space/tools/half-life.html">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Half-life", "description": "Watch radioactive nuclei decay at random, plot the number left against time, and find the half-life from the graph, including for a mystery source.", "url": "https://lanerobertlane.space/tools/half-life.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Half-life", "description": "Watch radioactive nuclei decay at random, or throw dice as a model of decay, and find the half-life from the graph. Includes a mystery source.", "url": "https://lanerobertlane.space/tools/half-life.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
   <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Physics Lab">
@@ -32,9 +32,16 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    #grid { aspect-ratio: 25 / 16; }
-    @media (max-width: 920px) { .tool-layout.wide { --graph-h: min(265px, max(210px, var(--room))); } }
+    #grid { aspect-ratio: 25 / 12; }
+    @media (max-width: 920px) { .tool-layout.wide { --graph-h: min(265px, max(210px, var(--room))); } .tool-layout.wide > aside > #dice-set { order: 1; } }
     .stage-wrap { padding: 14px; }
+    #dtable { max-height: 190px; overflow-y: auto; margin-top: 10px; }
+    .results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .88rem; }
+    .results th, .results td { border: 1px solid var(--border-strong); padding: 2px 6px; text-align: center; }
+    .results th { background: var(--surface-2); }
+    .likeness { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .likeness th, .likeness td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+    .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
   </style>
 </head>
@@ -42,14 +49,24 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Half-life</h1>
-      <p>You can’t predict which nucleus will decay next, but the number left halves in the same time, again and again: the <b>half-life</b>.</p>
+      <p id="intro">You can’t predict which nucleus will decay next, but the number left halves in the same time, again and again: the <b>half-life</b>.</p>
+    </div>
+
+    <div class="chip-group" id="tabs" style="margin-bottom:12px" aria-label="Show">
+      <button class="chip" data-t="nuclei" aria-pressed="true">Nuclei</button>
+      <button class="chip" data-t="dice" aria-pressed="false">Dice model</button>
     </div>
 
     <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <div class="stage-wrap"><canvas id="grid" data-copy-at="bar" aria-label="Grid of unstable nuclei"></canvas></div>
-          <div class="stage-bar">
+          <div class="stage-bar" data-for="dice" hidden>
+            <button class="btn primary" id="throw">🎲 Throw the dice</button>
+            <button class="btn" id="auto">▶ Keep throwing</button>
+            <button class="btn" id="dreset">↺ Start again</button>
+          </div>
+          <div class="stage-bar" data-for="nuclei">
             <button class="btn primary" id="play">▶ Start</button>
             <button class="btn" id="reset">↺ Reset</button>
             <select class="select" id="count" aria-label="Number of nuclei">
@@ -60,18 +77,50 @@
           </div>
         </div>
         <div class="panel gpanel after-aside">
-          <h2>Number of undecayed nuclei against time</h2>
+          <h2 id="graph-title">Number of undecayed nuclei against time</h2>
           <canvas id="curve" aria-label="Decay curve"></canvas>
-          <label class="toggle"><input type="checkbox" id="expected" checked> Show the smooth curve and half-life markers</label>
+          <label class="toggle" data-for="nuclei"><input type="checkbox" id="expected" checked> Show the smooth curve and half-life markers</label>
+          <label class="toggle" data-for="dice" hidden><input type="checkbox" id="dsmooth"> Show the smooth curve and half-life markers</label>
+        </div>
+        <div class="panel after-aside" data-for="dice" hidden>
+          <h2>What the dice stand for</h2>
+          <table class="likeness">
+            <thead><tr><th>In the model</th><th>In a radioactive source</th></tr></thead>
+            <tbody>
+              <tr><td>One dice</td><td>An unstable nucleus</td></tr>
+              <tr><td>A throw</td><td>A length of time, such as a second or a year</td></tr>
+              <tr><td>A dice showing <span id="drule-word">a 6</span></td><td>A nucleus decaying during that time</td></tr>
+              <tr><td>The number of dice left</td><td>The number of nuclei that haven’t decayed yet</td></tr>
+              <tr><td>How many decay in each throw</td><td>The activity</td></tr>
+              <tr><td>Throws for half of the dice to decay</td><td>The half-life</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Each dice has the same chance of decaying on every throw, however many times it has been thrown before. Nuclei are the same: they don’t get “due” to decay.</p>
+          <p class="note">The model isn’t perfect. A real source has far more nuclei than this, so its graph is much smoother, and they decay all the time instead of once every throw.</p>
         </div>
       </div>
       <aside>
-        <div class="panel side1">
+        <div class="panel side1" data-for="dice" hidden>
+          <h2>Results</h2>
+          <dl class="readout" id="dreadout"></dl>
+          <div class="working" id="dworking"></div>
+          <div id="dtable"></div>
+        </div>
+        <div class="panel" id="dice-set" data-for="dice" hidden>
+          <h2>Settings</h2>
+          <p class="set-label">Number of dice</p>
+          <div class="chip-group" id="dcount" aria-label="Number of dice" style="margin-bottom:12px"><button class="chip" data-v="40" aria-pressed="false">40</button><button class="chip" data-v="100" aria-pressed="true">100</button><button class="chip" data-v="200" aria-pressed="false">200</button></div>
+          <p class="set-label">A dice has decayed if it shows</p>
+          <div class="chip-group" id="drule" aria-label="A dice has decayed if it shows"><button class="chip" data-v="6" aria-pressed="true">a 6</button><button class="chip" data-v="56" aria-pressed="false">a 5 or a 6</button><button class="chip" data-v="246" aria-pressed="false">an even number</button></div>
+          <p class="note" id="drule-note"></p>
+          <div class="btn-row" style="margin-top:10px"><button class="btn" id="dclear">Clear the graph</button></div>
+        </div>
+        <div class="panel side1" data-for="nuclei">
           <h2>Readings</h2>
           <dl class="readout" id="readout"></dl>
           <div class="working" id="working"></div>
         </div>
-        <div class="panel">
+        <div class="panel" data-for="nuclei">
           <h2>Settings</h2>
           <div class="num-row" id="half-row"><label for="half">Half-life</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: half-life">−</button><input type="number" id="half" min="2" max="20" step="any" data-inc="1" value="5" inputmode="decimal"><span class="unit">s</span><button data-step="1" aria-label="More: half-life">+</button></div></div>
           <div class="btn-row" style="margin-bottom:10px"><button class="btn" id="mystery">❓ Mystery half-life</button></div>

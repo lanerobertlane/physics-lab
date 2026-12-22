@@ -120,7 +120,7 @@ function draw(dt) {
   label('transformer', 745, 270, '#1b1f2a');
   ctx.fillStyle = '#e57373';
   for (let i = 0; i < 2; i++) { const hx = 690 + i * 40; ctx.fillStyle = '#ffe0b2'; ctx.fillRect(hx - 15, 296, 30, 24); ctx.fillStyle = '#c62828'; ctx.beginPath(); ctx.moveTo(hx - 19, 297); ctx.lineTo(hx, 282); ctx.lineTo(hx + 19, 297); ctx.closePath(); ctx.fill(); }
-  label('Homes: 230 V', 630, 300, '#1b1f2a', 12, 800);
+  label('Homes: 230 V', 614, 304, '#1b1f2a', 12, 800);
 }
 
 // ---------- Panel ----------

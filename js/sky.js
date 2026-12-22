@@ -294,7 +294,7 @@ function drawSeasons() {
 
   // Midday sunshine: a beam of the same width spreads over more ground when the Sun is low
   const h = noonHeight(UK.lat, dl), BX = 600, GY = 330;
-  sctx.fillStyle = '#17202c'; sctx.fillRect(430, 30, 350, 370);
+  sctx.fillStyle = '#17202c'; sctx.fillRect(430, 30, 350, 358);
   sctx.fillStyle = '#5c8a3a'; sctx.fillRect(440, GY, 330, 50);
   sctx.fillStyle = '#fff'; sctx.font = `800 13px ${font()}`; sctx.textAlign = 'center'; sctx.textBaseline = 'top';
   sctx.fillText(planet === 'earth' ? 'Midday sunshine in the UK' : 'Midday sunshine at the UK’s latitude', 605, 40);
@@ -306,7 +306,7 @@ function drawSeasons() {
   const a = h * RAD, beamW = 46, spread = beamW / Math.sin(a);
   const dx = Math.cos(a), dy = -Math.sin(a), L = 230;
   const x1 = BX - spread / 2, x2 = BX + spread / 2;
-  sctx.save(); sctx.beginPath(); sctx.rect(430, 30, 350, 370); sctx.clip();
+  sctx.save(); sctx.beginPath(); sctx.rect(430, 30, 350, 358); sctx.clip();
   sctx.fillStyle = 'rgba(255, 220, 80, .35)';
   sctx.beginPath(); sctx.moveTo(x1, GY); sctx.lineTo(x2, GY); sctx.lineTo(x2 - dx * L, GY + dy * L); sctx.lineTo(x1 - dx * L, GY + dy * L); sctx.closePath(); sctx.fill();
   sctx.strokeStyle = '#ffd23f'; sctx.lineWidth = 2;
@@ -321,8 +321,8 @@ function drawSeasons() {
   sctx.restore();
   sctx.fillStyle = '#fff'; sctx.font = `700 13px ${font()}`;
   sctx.fillText(`Sun ${h.toFixed(0)}° above the horizon`, 605, 62);
-  sctx.fillText(`The light is spread over ${(1 / Math.sin(a)).toFixed(1)} × the area`, 605, GY + 18);
-  sctx.fillText('it would cover if the Sun were overhead', 605, GY + 34);
+  sctx.fillText(`The light is spread over ${(1 / Math.sin(a)).toFixed(1)} × the area`, 605, GY + 8);
+  sctx.fillText('it would cover if the Sun were overhead', 605, GY + 27);
 }
 
 function renderSeasonsPanel() {

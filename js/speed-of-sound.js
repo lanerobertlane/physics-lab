@@ -172,14 +172,10 @@ function label(text, x, y, opts = {}) {
   c.font = `${opts.w || 700} ${opts.s || 15}px ${font()}`; c.textAlign = opts.a || 'center'; c.textBaseline = opts.b || 'alphabetic';
   c.fillStyle = opts.col || PK.cssVar('--text'); c.fillText(text, x, y);
 }
-// A stick figure, the same style as on Background radiation
-function figure(x, ground, armL, armR) {
-  c.strokeStyle = '#20262e'; c.lineWidth = 4; c.lineCap = 'round';
-  c.beginPath(); c.arc(x, ground - 94, 11, 0, Math.PI * 2); c.stroke();
-  c.beginPath(); c.moveTo(x, ground - 83); c.lineTo(x, ground - 42);
-  c.moveTo(x, ground - 42); c.lineTo(x - 11, ground); c.moveTo(x, ground - 42); c.lineTo(x + 11, ground);
-  c.moveTo(x, ground - 74); c.lineTo(x + armL[0], ground - armL[1]); c.moveTo(x, ground - 74); c.lineTo(x + armR[0], ground - armR[1]);
-  c.stroke(); c.lineCap = 'butt';
+// Someone standing with their hands at two places, each (across, up) from their feet
+function figure(x, ground, hand1, hand2, who = {}, bend = [1, 1]) {
+  const to = ([dx, up], i) => ({ to: [x + dx, ground - up], bend: bend[i] });
+  FIG.paint(c, FIG.person(x, ground, 112, { ...who, pose: { ...FIG.POSE.stand, arms: [to(hand1, 0), to(hand2, 1)] } }).shapes);
 }
 function outdoors(ground) {
   const sky = c.createLinearGradient(0, 0, 0, ground);
@@ -213,7 +209,7 @@ function drawField(now) {
   const hit = field.phase === 'travel' || field.phase === 'heard';
   const since = hit ? now - field.flashAt : 1e9;
   const open = hit && since <= 200 ? 5 : 24;
-  figure(F_X, GROUND, [open, 118], [-open, 118]);
+  figure(F_X, GROUND, [open, 115], [-open, 115], {}, [1, -1]);
   c.fillStyle = '#9b6a3c';
   c.fillRect(F_X + open - 5, GROUND - 133, 10, 26); c.fillRect(F_X - open - 5, GROUND - 133, 10, 26);
   if (hit && since < 160) {
@@ -235,7 +231,7 @@ function drawField(now) {
   }
 
   // The person with the stopwatch
-  figure(x, GROUND, [-18, 56], [-22, 62]);
+  figure(x, GROUND, [-23, 60], [-20, 56], { ...FIG.LOOK.b, face: -1 });
   c.fillStyle = '#d8dee8'; c.strokeStyle = '#20262e'; c.lineWidth = 2; c.beginPath(); c.arc(x - 25, GROUND - 64, 9, 0, Math.PI * 2); c.fill(); c.stroke();
   if (field.phase === 'heard' && now - field.heardAt < 700) {
     c.font = `900 22px ${font()}`; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -259,7 +255,7 @@ function drawEcho(now) {
   for (let y = 8; y < E_G; y += 12) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 34, y); c.stroke(); for (let bx = ((y / 12) % 2 ? 0 : 8); bx < 34; bx += 16) { c.beginPath(); c.moveTo(x + bx, y); c.lineTo(x + bx, y + 12); c.stroke(); } }
   // Person
   const justClapped = echoRun.on && now - echoRun.last < 90;
-  figure(E_X, E_G, [justClapped ? 4 : 26, 80], [justClapped ? 7 : 22, 74]);
+  figure(E_X, E_G, justClapped ? [27, 74] : [28, 88], justClapped ? [28, 76] : [24, 60]);
   arrowBetween(E_X + 4, x - 3, E_G + 9, `${d} m`);
 
   // Claps on their way there and back

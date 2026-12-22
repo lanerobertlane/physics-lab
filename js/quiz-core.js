@@ -69,6 +69,16 @@ window.QZ = (() => {
       if (typeof p === 'function') box.replaceChildren(p()); else if (p) box.innerHTML = p;
     });
   }
+  // Circuits are drawn on a canvas in the theme's text colour, so draw them again when the theme changes
+  window.addEventListener('pk-theme', () => {
+    document.querySelectorAll('[data-img]').forEach((box) => {
+      const p = IMGS()[box.dataset.img], old = box.querySelector('canvas');
+      if (!old || typeof p !== 'function') return;
+      const now = p();
+      old.width = now.width; old.height = now.height;
+      old.getContext('2d').drawImage(now, 0, 0);
+    });
+  });
 
   // ---------- The question card ----------
   // opts: { res: an earlier result to show, seed, keepOrder, onResult(res), nextLabel, onNext }

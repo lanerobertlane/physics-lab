@@ -3,6 +3,7 @@
 // specification points. Keyed by the tool's name in js/catalogue.js.
 window.SEARCH_WORDS = {
   'Resultant forces': 'net force, balanced, unbalanced, forces diagram, free body diagram, scale drawing, F = m a, newton, accelerate',
+  'Free body diagrams': 'force diagram, force arrows, forces on an object, balanced forces, unbalanced, weight, normal contact force, reaction, tension, driving force, friction, air resistance, elevator, parachute, terminal velocity, book on a table, steady speed',
   "Newton's third law pairs": 'action reaction, equal and opposite, interaction pair, newton',
   "Newton's first law & inertia": 'first law, newton, constant velocity, steady speed, keeps moving, heavy, hard to move, F = m a',
   'Motion graphs': 'distance time graph, velocity time graph, speed time graph, gradient, area under the graph, journey, car',
@@ -51,7 +52,9 @@ window.SEARCH_WORDS = {
   'Pinhole camera & the eye': 'pinhole, camera, eye, eyes, retina, lens, pupil, iris, cornea, optic nerve, image, upside down, focus, light',
   'Waves in a solid': 'string, vibration generator, signal generator, standing wave, loops, metal rod, frequency, wavelength, wave speed, v = f λ, required practical',
   'Measuring the speed of sound': 'speed of sound, echo, clap, 330 m/s, microphones, oscilloscope, timing, sound',
-  'Energy stores': 'energy store, kinetic, gravitational potential, elastic, thermal, chemical, nuclear, rollercoaster, roller coaster, pendulum, bouncing ball, conservation of energy, E = ½ m v², E = m g h',
+  'Elastic energy launcher': 'elastic potential energy, Ee = ½ k e², stretched spring, trolley, launch, catapult, spring constant, extension, light gate, ramp, kinetic energy, gravitational potential energy, conservation of energy, limit of proportionality',
+  'Specific latent heat': 'latent heat, heating graph, heating curve, temperature stays the same, flat part, fusion, vaporisation, melting ice, boiling water, E = m L, joulemeter, heater, balance, change of state, funnel, control, steam, kettle',
+  'Energy stores': 'throw a ball, ball thrown upwards, car braking, brakes, crash, hitting a wall, speeding up, kettle, energy store, kinetic, gravitational potential, elastic, thermal, chemical, nuclear, rollercoaster, roller coaster, pendulum, bouncing ball, conservation of energy, E = ½ m v², E = m g h',
   'Efficiency': 'efficiency, sankey, useful energy, wasted energy, percentage, efficient, light bulb',
   'Specific heat capacity': 'specific heat capacity, heating, heater, temperature rise, joulemeter, ΔE = m c Δθ, block, water, required practical, heat',
   'Thermal insulation': 'insulation, insulate, cooling, beaker, cotton wool, bubble wrap, foil, required practical, heat loss',
@@ -65,7 +68,7 @@ window.SEARCH_WORDS = {
   'Atom builder': 'atom, protons, neutrons, electrons, nucleus, isotope, ion, atomic number, mass number',
   'History of the atom': 'plum pudding, rutherford, gold foil, alpha scattering, bohr, chadwick, dalton, thomson, nuclear model',
   'Alpha, beta & gamma': 'alpha, beta, gamma, radiation, penetration, absorbed, paper, aluminium, lead, ionising, radioactive, radioactivity',
-  'Half-life': 'half life, halflife, radioactive decay, decay, radioactivity, radioactive, isotope, count rate, Geiger counter, becquerel',
+  'Half-life': 'half life, halflife, dice, dice experiment, modelling decay, random, radioactive decay, decay, radioactivity, radioactive, isotope, count rate, Geiger counter, becquerel',
   'Nuclear fission & fusion': 'fission, fusion, chain reaction, nuclear reactor, uranium, nuclear power, sun, stars, neutron',
   'Nuclear equations': 'nuclear equation, alpha decay, beta decay, gamma, mass number, atomic number, radioactivity',
   'Uses of radiation': 'radioactive tracer, radiotherapy, smoke alarm, sterilising, thickness, medical, cancer, radioactivity',

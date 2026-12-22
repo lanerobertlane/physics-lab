@@ -27,8 +27,9 @@ const toolNames = new Set(cat.TOOLS.map((t) => `${t.topic}|${t.name}`));
 // Pictures are drawn in js/quiz-images.js; [img: key] must name one of them
 const imgSrc = fs.readFileSync(path.join(root, 'js', 'quiz-images.js'), 'utf8');
 const IMG_KEYS = new Set([
-  ...[...imgSrc.matchAll(/^\s+'?([a-z0-9-]+)'?: (?:S\(|C\.component\()/gm)].map((m) => m[1]),
-  ...[...imgSrc.matchAll(/pics\.([a-z0-9]+) = /g)].map((m) => m[1]),
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `sankey-${n}`),
+  ...[...imgSrc.matchAll(/^\s+'?([a-z0-9-]+)'?: (?:S\(|graph\(|C\.component\()/gm)].map((m) => m[1]),
+  ...[...imgSrc.matchAll(/pics(?:\.|\[')([a-z0-9-]+)(?:'\])? = /g)].map((m) => m[1]),
 ]);
 const IMG = {
   'fixed resistor symbol': 'resistor',
@@ -171,6 +172,19 @@ if (added.length) console.log(`Practice tab scripts added to: ${added.join(', ')
 const onPoint = (c) => questions.filter((q) => (q.sp || '').split(' ').some((s) => s.replace(/[hp]+$/, '') === c)).length;
 const few = [...SPEC].filter((c) => onPoint(c) < 4);
 if (few.length) console.log(`Fewer than 4 questions on: ${few.join(', ')}`);
+// Every tool needs 15 questions that Foundation students can do (15 Higher ones if the topic is Higher only,
+// and KS3 ones count on a tool with no GCSE content). Reference pages with no questions of their own are left out
+const HIGHER_ONLY = new Set(['Free body diagrams', 'Resolving forces', 'Tangents on distance–time graphs', 'Momentum & collisions', 'Transformers',
+  'Electromagnetic induction', 'Generators, loudspeakers & microphones', 'Echo sounding & ultrasound scans', 'Seismic waves']);
+const HT = new Set(ck.window.CHECKLIST.filter((p) => p.ht).map((p) => p.c));
+const isHigher = (q) => /^Higher:/.test(q.q) || Boolean(q.sp) && q.sp.split(' ').every((s) => /h/.test(s.match(/[hp]*$/)[0]) || HT.has(s.replace(/[hp]+$/, '')));
+for (const t of cat.TOOLS) {
+  const qs = questions.filter((q) => q.topic === t.topic && q.tool === t.name);
+  if (!qs.length && t.topic === 'reference') continue;
+  const gcse = qs.filter((q) => q.lv !== 'ks3');
+  const [n, kind] = HIGHER_ONLY.has(t.name) ? [gcse.filter(isHigher).length, 'Higher'] : t.gcse ? [gcse.filter((q) => !isHigher(q)).length, 'Foundation'] : [qs.length, 'KS3'];
+  if (n < 15) console.log(`Fewer than 15 ${kind} questions: ${t.name} (${n})`);
+}
 const untagged = questions.filter((q) => q.lv !== 'ks3' && !q.sp && !['chemistry', 'reference'].includes(q.topic));
 if (untagged.length) console.log(`${untagged.length} GCSE questions have no spec point`);
 const unlinked = questions.filter((q) => !q.pg).length;

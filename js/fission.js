@@ -14,7 +14,7 @@ PK.header({
 const $ = (id) => document.getElementById(id);
 const font = () => PK.cssVar('--font-body') || 'sans-serif';
 function size(cv, w, h) { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * (h / w) * dpr); }
-function text(c, t, x, y, o = {}) { c.fillStyle = o.col || PK.cssVar('--text'); c.font = `${o.w || 700} ${o.s || 13}px ${font()}`; c.textAlign = o.a || 'center'; c.textBaseline = o.b || 'middle'; c.fillText(t, x, y); }
+function text(c, t, x, y, o = {}) { c.fillStyle = o.col || PK.cssVar('--text'); c.font = `${o.w || 700} ${o.s || 13}px ${font()}`; c.textAlign = o.a || 'center'; c.textBaseline = o.b || 'middle'; if (o.halo) { c.strokeStyle = PK.cssVar('--surface'); c.lineWidth = 6; c.lineJoin = 'round'; c.strokeText(t, x, y); } c.fillText(t, x, y); }
 function blob(c, x, y, r, col, col2) {
   const g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
   g.addColorStop(0, col2); g.addColorStop(1, col); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
@@ -113,9 +113,9 @@ function drawFission() {
   // Key
   const ky = BOT + 22;
   blob(fx, 30, ky, 9, '#1565c0', '#90caf9'); text(fx, 'uranium-235', 46, ky, { a: 'left', s: 13 });
-  blob(fx, 160, ky, 4.5, '#616161', '#e0e0e0'); text(fx, 'neutron', 172, ky, { a: 'left', s: 13 });
-  blob(fx, 250, ky, 7, '#fb8c00', '#fff3e0'); blob(fx, 266, ky, 6, '#43a047', '#fff3e0'); text(fx, 'smaller nuclei (e.g. barium + krypton)', 280, ky, { a: 'left', s: 13 });
-  fx.strokeStyle = '#8e24aa'; fx.beginPath(); for (let s = 0; s <= 16; s += 2) fx.lineTo(520 + s, ky + Math.sin(s) * 3); fx.stroke(); text(fx, 'gamma ray', 542, ky, { a: 'left', s: 13 });
+  blob(fx, 158, ky, 4.5, '#616161', '#e0e0e0'); text(fx, 'neutron', 168, ky, { a: 'left', s: 13 });
+  blob(fx, 246, ky, 7, '#fb8c00', '#fff3e0'); blob(fx, 262, ky, 6, '#43a047', '#fff3e0'); text(fx, 'smaller nuclei (e.g. barium + krypton)', 274, ky, { a: 'left', s: 13 });
+  fx.strokeStyle = '#8e24aa'; fx.beginPath(); for (let s = 0; s <= 16; s += 2) fx.lineTo(562 + s, ky + Math.sin(s) * 3); fx.stroke(); text(fx, 'gamma ray', 584, ky, { a: 'left', s: 13 });
   // Graph of fissions over time
   const gx = 20, gy = BOT + 42, gw = FW - 40, gh = 40;
   fx.strokeStyle = PK.cssVar('--border-strong'); fx.lineWidth = 1; fx.strokeRect(gx, gy, gw, gh);
@@ -124,7 +124,7 @@ function drawFission() {
   fis.hist.forEach((v, i) => { const x = gx + (i / 59) * gw, y = gy + gh - (v / max) * (gh - 4); if (i) fx.lineTo(x, y); else fx.moveTo(x, y); });
   fx.stroke();
   text(fx, 'fissions every ½ second (last 30 s)', gx + 6, gy + 9, { a: 'left', s: 13, col: PK.cssVar('--muted') });
-  if (!fis.count && !fis.neutrons.length) text(fx, 'Fire a neutron at the uranium.', FW / 2, (TOP + BOT) / 2, { s: 15, w: 800 });
+  if (!fis.count && !fis.neutrons.length) text(fx, 'Fire a neutron at the uranium.', FW / 2, (TOP + BOT) / 2, { s: 15, w: 800, halo: true });
 }
 
 function trend() {
@@ -230,7 +230,7 @@ function drawFusion() {
   text(ux, '+ energy', kx + 90, 248, { s: 14, w: 800, col: '#ef6c00' });
   const verdict = fus.temp < 30 ? 'Too cold: the nuclei repel' : fus.temp < 80 ? 'Fusion is rare' : 'Hot enough: lots of fusion';
   text(ux, verdict, kx + 90, 300, { s: 13, w: 800, col: fus.temp < 30 ? '#1e63c6' : fus.temp < 80 ? '#ef6c00' : '#2e7d32' });
-  if (fus.temp < 30) { text(ux, 'The Sun manages fusion at 15 million °C', kx + 90, 324, { s: 13 }); text(ux, 'because of the huge pressure in its core.', kx + 90, 340, { s: 13 }); }
+  if (fus.temp < 30) { ['The Sun manages fusion', 'at 15 million °C, because of', 'the huge pressure in its core.'].forEach((l, i) => text(ux, l, kx + 90, 323 + i * 18, { s: 13 })); }
 }
 function renderFusion() {
   const fuel = fus.parts.filter((p) => p.kind === 'D' || p.kind === 'T').length;

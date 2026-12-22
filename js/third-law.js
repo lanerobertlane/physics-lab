@@ -13,28 +13,39 @@ PK.header({
 const $ = (id) => document.getElementById(id);
 const svg = $('scene');
 
-// ---------- Scene art helpers (colours come from CSS variables so dark mode works) ----------
+// ---------- Scene art ----------
+// Softer colours in dark mode, so the force arrows still stand out
 
+const pick = (light, dark) => (PK.isDark() ? dark : light);
+const F = FIG, flat = (shapes) => FIG.svg(shapes);
+const label = (x, y, text, anchor = 'middle') =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="15" font-weight="700" style="fill: var(--text); stroke: var(--surface); paint-order: stroke" stroke-width="4" stroke-linejoin="round">${text}</text>`;
+
+const sky = (top = pick('#d9ecfa', '#1d2a36'), low = pick('#f5fafd', '#2b3b49')) => `
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${low}"/></linearGradient></defs>
+  <rect width="640" height="440" fill="url(#sky)"/>`;
+// The top of the Earth: grass, then soil with a few stones in it
 const EARTH_TOP = 340;
-const earth = (label = 'Earth') => `
-  <circle cx="320" cy="${EARTH_TOP + 900}" r="900" style="fill: color-mix(in srgb, var(--t-energy) 30%, var(--surface)); stroke: var(--t-energy)" stroke-width="2"/>
-  <text x="560" y="425" text-anchor="middle" font-size="15" font-weight="700" style="fill: var(--muted)">${label}</text>`;
-// Drawings use the soft --art grey so the coloured force arrows stand out against them.
-const solid = 'style="fill: var(--surface-2); stroke: var(--art)" stroke-width="2.5"';const label = (x, y, text, anchor = 'middle') =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="14" font-weight="700" style="fill: var(--muted)">${text}</text>`;
+const earth = (name = 'Earth') => `
+  ${flat([
+    F.fill(F.circle(320, EARTH_TOP + 900, 900), pick('#7fb65f', '#4b7a3b')), F.fill(F.circle(320, EARTH_TOP + 913, 900), pick('#d2b08a', '#6b5440')),
+    ...[[70, 412, 9], [150, 428, 6], [262, 404, 5], [395, 424, 8], [500, 392, 5], [590, 408, 8]].map(([x, y, r]) => F.fill(F.oval(x, y, r * 1.4, r), pick('#b8936b', '#57432f'))),
+  ])}
+  ${label(590, 432, name, name === 'Earth' ? 'middle' : 'end')}`;
+const tree = () => flat([
+  F.fill(F.poly([0, 60], [0, 84], [150, 62], [262, 78], [268, 72], [156, 46]), pick('#8a6848', '#5f4934')),
+  ...[[40, 40, 46], [96, 34, 40], [150, 30, 36], [205, 48, 28], [250, 58, 20], [20, 88, 34], [120, 74, 24]].map(([x, y, r], i) => F.fill(F.circle(x, y, r), i % 2 ? pick('#6fa650', '#446b34') : pick('#83b863', '#50793e'))),
+]);
 
-function personSvg(x, top, { walking = false, flip = false, arms = '' } = {}) {
-  const s = flip ? -1 : 1;
-  const legs = walking
-    ? `<path d="M${x} ${top + 100} L${x - 30} ${top + 195} M${x} ${top + 100} L${x + 35} ${top + 195}"/>`
-    : `<path d="M${x} ${top + 100} L${x - 18} ${top + 195} M${x} ${top + 100} L${x + 18} ${top + 195}"/>`;
-  return `<g style="stroke: var(--art)" stroke-width="5" stroke-linecap="round" fill="none">
-    <circle cx="${x}" cy="${top + 18}" r="17" ${solid}/>
-    <path d="M${x} ${top + 36} L${x} ${top + 100}"/>
-    ${arms || `<path d="M${x} ${top + 52} L${x + 26 * s} ${top + 80} M${x} ${top + 52} L${x - 24 * s} ${top + 82}"/>`}
-    ${legs}
-  </g>`;
+// A bar magnet sitting on the bench: a lighter top, and its ends in the usual red and blue
+function magnet(x, y, w, h) {
+  const d = h * 0.2;
+  return [F.fill(F.oval(x + w / 2, y + h + 1, w * 0.52, 5), '#000', { op: 0.16 }),
+    F.fill(F.box(x, y, w / 2, h, 3), pick('#d64541', '#b23a37')), F.fill(F.box(x + w / 2, y, w / 2, h, 3), pick('#3d78c9', '#3466ab')),
+    F.fill(F.box(x, y, w / 2, d, 3), pick('#e8726e', '#c95450')), F.fill(F.box(x + w / 2, y, w / 2, d, 3), pick('#6f9fe0', '#5583c2'))];
 }
+const pole = (x, y, t, size) => `<text x="${x}" y="${y + size * 0.2}" text-anchor="middle" font-size="${size}" font-weight="800" fill="#fff">${t}</text>`;
+const WALK = 1.45;   // how far through a step: one foot in front, the other pushing off behind
 
 // ---------- Scenes ----------
 // Each force: by, on (object ids), type, mag (N), arrow (x1,y1)->(x2,y2), pair (shared id with its partner).
@@ -45,13 +56,17 @@ const SCENES = [
     id: 'book', name: 'Book on a table',
     caption: 'The weight of the book and the normal contact force are equal and opposite — but they are not a third-law pair. Can you see why?',
     objects: { book: 'the book', table: 'the table', earth: 'the Earth' },
-    art: () => `${earth()}
-      <rect x="170" y="230" width="300" height="14" rx="3" ${solid}/>
-      <rect x="190" y="244" width="12" height="104" ${solid}/>
-      <rect x="438" y="244" width="12" height="104" ${solid}/>
-      <rect x="250" y="194" width="130" height="36" rx="4" style="fill: color-mix(in srgb, var(--t-forces) 30%, var(--surface)); stroke: var(--art)" stroke-width="2.5"/>
-      ${label(315, 217, 'Book')}
-      ${label(470, 222, 'Table', 'end')}`,
+    art: () => `${sky()}${earth()}${flat([
+      F.fill(F.oval(320, 349, 150, 7), '#000', { op: 0.14 }),
+      F.fill(F.poly([192, 244], [208, 244], [204, 347], [195, 347]), pick('#8a6242', '#6d4e36')), F.fill(F.poly([432, 244], [448, 244], [445, 347], [436, 347]), pick('#8a6242', '#6d4e36')),
+      F.fill(F.box(184, 243, 272, 13), pick('#97704e', '#755640')), F.fill(F.box(168, 230, 304, 15, 4), pick('#bb8c63', '#94704f')),
+      F.stroke(F.line([182, 236], [300, 236]), pick('#a67a54', '#7d5e42'), 1.5), F.stroke(F.line([330, 239], [458, 239]), pick('#a67a54', '#7d5e42'), 1.5),
+      // A hardback book lying flat, with its spine on the left
+      F.fill(F.box(256, 197, 122, 30), pick('#fbf5e4', '#cfc8b4')), ...[203, 208, 213, 218, 223].map((y) => F.stroke(F.line([264, y], [378, y]), pick('#e0d6bd', '#aaa38f'), 1)),
+      F.fill(F.box(250, 193, 134, 6, 2), pick('#a8465a', '#8c3c4d')), F.fill(F.box(250, 225, 134, 6, 2), pick('#a8465a', '#8c3c4d')), F.fill(F.box(248, 193, 13, 38, 5), pick('#8f3649', '#742d3c')),
+    ])}
+      ${label(238, 216, 'Book', 'end')}
+      ${label(182, 276, 'Table', 'end')}`,
     forces: [
       { id: 'w', pair: 'g', by: 'earth', on: 'book', type: 'gravitational', mag: 10, text: 'The Earth pulls the book down', a: [285, 212, 285, 287] },
       { id: 'wr', pair: 'g', by: 'book', on: 'earth', type: 'gravitational', mag: 10, text: 'The book pulls the Earth up', a: [285, 435, 285, 360] },
@@ -63,15 +78,18 @@ const SCENES = [
     id: 'apple', name: 'Falling apple',
     caption: 'Weight and air resistance both act on the apple and are different types of force, so they can never be a pair.',
     objects: { apple: 'the apple', earth: 'the Earth', air: 'the air' },
-    art: () => `${earth()}
-      <g style="fill: var(--muted)" opacity=".35">
-        ${[[140, 90], [190, 200], [460, 120], [500, 240], [230, 290], [420, 300], [120, 260], [540, 60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}
+    art: () => `${sky()}${earth()}${tree()}
+      <g fill="${pick('#7ea9cb', '#6f8ba3')}" opacity=".6">
+        ${[[140, 150], [190, 210], [460, 120], [500, 240], [230, 290], [420, 300], [120, 270], [540, 60], [390, 90], [580, 170], [70, 200], [440, 200], [260, 150], [350, 280], [560, 300], [170, 310]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5"/>`).join('')}
       </g>
-      <path d="M310 112 l0 -18 M330 116 l0 -26 M350 112 l0 -18" style="stroke: var(--muted)" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-      <circle cx="320" cy="170" r="28" style="fill: color-mix(in srgb, var(--t-forces) 55%, var(--surface)); stroke: var(--art)" stroke-width="2.5"/>
-      <path d="M320 142 q4 -12 12 -14" style="stroke: var(--art)" stroke-width="3" fill="none"/>
-      ${label(160, 160, 'Air')}
-      ${label(370, 176, 'Apple', 'start')}`,
+      ${flat([
+        F.stroke(F.line([288, 126], [288, 106]), pick('#8fb3cf', '#6f8ba3'), 2.5), F.stroke(F.line([308, 116], [308, 90]), pick('#8fb3cf', '#6f8ba3'), 2.5),
+        F.fill('M320 150C305 134 283 143 285 168C286 192 304 208 320 200C336 208 354 192 355 168C357 143 335 134 320 150Z', pick('#d6453d', '#b83c35')),
+        F.fill('M297 152C291 158 290 168 292 176C296 178 299 176 298 171C297 163 299 158 303 154C303 150 300 149 297 152Z', '#fff', { op: 0.45 }),
+        F.stroke('M320 151Q321 140 317 131', pick('#6d4c33', '#8a6748'), 3.5), F.fill('M318 139Q312 127 297 129Q302 142 318 139Z', pick('#6fa650', '#5f9145')),
+      ])}
+      ${label(160, 188, 'Air')}
+      ${label(368, 176, 'Apple', 'start')}`,
     forces: [
       { id: 'w', pair: 'g', by: 'earth', on: 'apple', type: 'gravitational', mag: 3, text: 'The Earth pulls the apple down', a: [305, 175, 305, 265] },
       { id: 'wr', pair: 'g', by: 'apple', on: 'earth', type: 'gravitational', mag: 3, text: 'The apple pulls the Earth up', a: [305, 438, 305, 348] },
@@ -83,27 +101,32 @@ const SCENES = [
     id: 'walk', name: 'Walking',
     caption: 'To walk forwards, your foot pushes the ground backwards. The ground pushes you forwards with an equal and opposite friction force.',
     objects: { person: 'the person', earth: 'the Earth (ground)' },
-    art: () => `${earth('Earth (ground)')}${personSvg(300, 145, { walking: true })}${label(240, 150, 'Person', 'end')}`,
+    art: () => `${sky()}${earth('Earth (ground)')}${flat([F.fill(F.oval(300, 343, 66, 5), '#000', { op: 0.14 })])}${flat(F.person(300, 342, 205, { pose: F.POSE.walk(WALK) }).shapes)}${label(270, 160, 'Person', 'end')}`,
     forces: [
-      { id: 'f', pair: 'f', by: 'earth', on: 'person', type: 'friction', mag: 200, text: 'The ground pushes the person forwards', a: [340, 334, 385, 334] },
-      { id: 'fr', pair: 'f', by: 'person', on: 'earth', type: 'friction', mag: 200, text: "The person's foot pushes the ground backwards", a: [335, 352, 290, 352], l: [312, 374, 'middle'] },
-      { id: 'w', pair: 'g', by: 'earth', on: 'person', type: 'gravitational', mag: 600, text: 'The Earth pulls the person down', a: [300, 205, 300, 295], l: [317, 254, 'start'] },
+      { id: 'f', pair: 'f', by: 'earth', on: 'person', type: 'friction', mag: 200, text: 'The ground pushes the person forwards', a: [277, 337, 322, 337], l: [300, 328, 'middle'] },
+      { id: 'fr', pair: 'f', by: 'person', on: 'earth', type: 'friction', mag: 200, text: "The person's foot pushes the ground backwards", a: [262, 354, 217, 354], l: [240, 376, 'middle'] },
+      { id: 'w', pair: 'g', by: 'earth', on: 'person', type: 'gravitational', mag: 600, text: 'The Earth pulls the person down', a: [300, 205, 300, 295], l: [286, 262, 'end'] },
       { id: 'wr', pair: 'g', by: 'person', on: 'earth', type: 'gravitational', mag: 600, text: 'The person pulls the Earth up', a: [450, 438, 450, 348], l: [462, 396, 'start'] },
-      { id: 'n', pair: 'n', by: 'earth', on: 'person', type: 'normal contact', mag: 600, text: 'The ground pushes the person up', a: [262, 335, 262, 245], l: [250, 257, 'end'] },
-      { id: 'nr', pair: 'n', by: 'person', on: 'earth', type: 'normal contact', mag: 600, text: 'The person pushes the ground down', a: [225, 345, 225, 435] },
+      { id: 'n', pair: 'n', by: 'earth', on: 'person', type: 'normal contact', mag: 600, text: 'The ground pushes the person up', a: [346, 336, 346, 246], l: [358, 258, 'start'] },
+      { id: 'nr', pair: 'n', by: 'person', on: 'earth', type: 'normal contact', mag: 600, text: 'The person pushes the ground down', a: [346, 347, 346, 437], l: [334, 430, 'end'] },
     ],
   },
   {
     id: 'rocket', name: 'Rocket launch',
     caption: 'The rocket pushes exhaust gas down; the gas pushes the rocket up. The thrust is bigger than the weight, so the rocket accelerates upwards.',
     objects: { rocket: 'the rocket', gas: 'the exhaust gas', earth: 'the Earth' },
-    art: () => `${earth()}
-      <path d="M320 40 C 345 70 350 110 350 140 L350 230 L290 230 L290 140 C 290 110 295 70 320 40 Z" ${solid}/>
-      <path d="M290 190 L268 236 L290 226 Z M350 190 L372 236 L350 226 Z" ${solid}/>
-      <circle cx="320" cy="120" r="11" style="fill: color-mix(in srgb, var(--t-waves) 45%, var(--surface)); stroke: var(--art)" stroke-width="2"/>
-      <path d="M296 232 Q 300 290 320 325 Q 340 290 344 232 Z" style="fill: color-mix(in srgb, var(--t-electricity) 60%, var(--surface)); stroke: var(--t-electricity)" stroke-width="2"/>
-      ${label(370, 110, 'Rocket', 'start')}
-      ${label(370, 300, 'Exhaust gas', 'start')}`,
+    art: () => `${sky(pick('#bcdcf4', '#18232e'))}${earth()}${flat([
+      // Smoke spreading out over the ground, then the flame, then the rocket
+      ...[[214, 334, 24], [246, 326, 28], [282, 334, 26], [362, 334, 27], [396, 326, 28], [428, 335, 22], [180, 342, 14], [462, 342, 13]].map(([x, y, r], i) => F.fill(F.circle(x, y, r), i % 2 ? pick('#ffffff', '#55636f') : pick('#e8eef3', '#4a5762'))),
+      F.fill('M294 232Q286 292 320 342Q354 292 346 232Z', pick('#ffb347', '#e8973a')), F.fill('M303 232Q300 280 320 318Q340 280 337 232Z', pick('#ffe08a', '#ffd06a')),
+      F.fill(F.poly([290, 182], [262, 240], [292, 224]), pick('#c0473f', '#a13c35')), F.fill(F.poly([350, 182], [378, 240], [348, 224]), pick('#c0473f', '#a13c35')),
+      F.fill(F.poly([300, 224], [340, 224], [346, 236], [294, 236]), '#5b6770'),
+      F.fill('M320 34C348 66 352 110 352 142L350 226L290 226L288 142C288 110 292 66 320 34Z', pick('#f7fafc', '#c9d2da')), F.stroke('M320 34C348 66 352 110 352 142L350 226L290 226L288 142C288 110 292 66 320 34Z', pick('#9fb0bd', '#7d8c98'), 2),
+      F.fill('M320 34C334 50 342 68 346.500 86L293.500 86C298 68 306 50 320 34Z', pick('#c0473f', '#a13c35')),
+      F.fill(F.circle(320, 107, 13), '#5b6770'), F.fill(F.circle(320, 107, 9), pick('#8ec9ee', '#6ba6cb')),
+    ])}
+      ${label(372, 100, 'Rocket', 'start')}
+      ${label(362, 290, 'Exhaust gas', 'start')}`,
     forces: [
       { id: 't', pair: 't', by: 'gas', on: 'rocket', type: 'contact (thrust)', mag: 30000, text: 'The gas pushes the rocket up', a: [308, 205, 308, 130], l: [282, 150, 'end'] },
       { id: 'tr', pair: 't', by: 'rocket', on: 'gas', type: 'contact (thrust)', mag: 30000, text: 'The rocket pushes the gas down', a: [308, 245, 308, 320], l: [288, 300, 'end'] },
@@ -115,36 +138,37 @@ const SCENES = [
     id: 'skaters', name: 'Ice skaters',
     caption: 'Both skaters move apart — even if only one of them does the pushing. Each one feels the same size of force.',
     objects: { a: 'skater A', b: 'skater B' },
-    art: () => `
-      <rect x="0" y="340" width="640" height="100" style="fill: color-mix(in srgb, var(--t-waves) 18%, var(--surface)); stroke: var(--t-waves)" stroke-width="2"/>
-      ${label(560, 425, 'Ice')}
-      ${personSvg(230, 145, { arms: '<path d="M230 197 L280 190 M230 197 L282 206"/>' })}
-      ${personSvg(410, 145, { flip: true, arms: '<path d="M410 197 L360 190 M410 197 L358 206"/>' })}
-      ${label(230, 132, 'Skater A')}
-      ${label(410, 132, 'Skater B')}`,
+    art: () => `${sky(pick('#e3eef6', '#1d2a36'))}${flat([
+      F.fill(F.box(0, 268, 640, 66), pick('#f4f7fa', '#33434f')), F.fill(F.box(0, 268, 640, 7), pick('#c9d5de', '#455763')), F.fill(F.box(0, 324, 640, 10), pick('#e9cf73', '#8a7a41')),
+      F.fill(F.box(0, 334, 640, 106), pick('#d4ebf7', '#2c4657')),
+      ...[[60, 372, 90], [210, 408, 120], [390, 376, 70], [470, 418, 110], [40, 424, 60]].map(([x, y, w]) => F.stroke(F.line([x, y], [x + w, y - 5]), pick('#ffffff', '#456579'), 2)),
+      F.fill(F.oval(263, 351, 38, 5), '#000', { op: 0.12 }), F.fill(F.oval(377, 351, 38, 5), '#000', { op: 0.12 }),
+      ...F.person(379, 349, 196, { ...F.LOOK.b, face: -1, skates: true, pose: { ...F.POSE.stand, arms: [{ to: [323, 194] }, { to: [323, 209] }] } }).shapes,
+      ...F.person(261, 349, 196, { skates: true, pose: { ...F.POSE.stand, arms: [{ to: [317, 201] }, { to: [317, 187] }] } }).shapes,
+    ])}
+      ${label(590, 428, 'Ice')}
+      ${label(252, 140, 'Skater A')}
+      ${label(388, 140, 'Skater B')}`,
     forces: [
-      { id: 'ab', pair: 'p', by: 'a', on: 'b', type: 'contact (push)', mag: 50, text: 'Skater A pushes skater B to the right', a: [415, 250, 495, 250] },
-      { id: 'ba', pair: 'p', by: 'b', on: 'a', type: 'contact (push)', mag: 50, text: 'Skater B pushes skater A to the left', a: [225, 250, 145, 250] },
+      { id: 'ab', pair: 'p', by: 'a', on: 'b', type: 'contact (push)', mag: 50, text: 'Skater A pushes skater B to the right', a: [391, 226, 471, 226] },
+      { id: 'ba', pair: 'p', by: 'b', on: 'a', type: 'contact (push)', mag: 50, text: 'Skater B pushes skater A to the left', a: [249, 226, 169, 226] },
     ],
   },
   {
     id: 'magnets', name: 'Two magnets',
     caption: 'Non-contact forces come in pairs too. The small magnet pulls on the big magnet just as hard as the big one pulls on it.',
     objects: { big: 'the big magnet', small: 'the small magnet' },
-    art: () => `
-      <rect x="80" y="200" width="110" height="60" style="fill: color-mix(in srgb, var(--t-forces) 55%, var(--surface)); stroke: var(--art)" stroke-width="2.5"/>
-      <rect x="190" y="200" width="110" height="60" style="fill: color-mix(in srgb, var(--t-waves) 55%, var(--surface)); stroke: var(--art)" stroke-width="2.5"/>
-      <text x="135" y="239" text-anchor="middle" font-size="24" font-weight="800" style="fill: var(--text)">N</text>
-      <text x="245" y="239" text-anchor="middle" font-size="24" font-weight="800" style="fill: var(--text)">S</text>
-      <rect x="380" y="210" width="70" height="40" style="fill: color-mix(in srgb, var(--t-forces) 55%, var(--surface)); stroke: var(--art)" stroke-width="2.5"/>
-      <rect x="450" y="210" width="70" height="40" style="fill: color-mix(in srgb, var(--t-waves) 55%, var(--surface)); stroke: var(--art)" stroke-width="2.5"/>
-      <text x="415" y="237" text-anchor="middle" font-size="18" font-weight="800" style="fill: var(--text)">N</text>
-      <text x="485" y="237" text-anchor="middle" font-size="18" font-weight="800" style="fill: var(--text)">S</text>
-      ${label(190, 188, 'Big magnet')}
-      ${label(450, 198, 'Small magnet')}`,
+    art: () => `${sky(pick('#eef3f8', '#1f2b36'), pick('#f9fbfd', '#2a3946'))}${flat([
+      F.fill(F.box(0, 264, 640, 176), pick('#d9b48c', '#6f563f')), F.fill(F.box(0, 264, 640, 10), pick('#e6c7a4', '#80654b')),
+      ...[[30, 306, 230], [330, 330, 260], [120, 372, 300], [470, 402, 140]].map(([x, y, w]) => F.stroke(F.line([x, y], [x + w, y]), pick('#cba57c', '#604a36'), 2)),
+      ...magnet(40, 200, 200, 70), ...magnet(440, 228, 140, 42),
+    ])}
+      ${pole(84, 243, 'N', 28)}${pole(180, 243, 'S', 28)}${pole(470, 257, 'N', 22)}${pole(548, 257, 'S', 22)}
+      ${label(140, 186, 'Big magnet')}
+      ${label(510, 214, 'Small magnet')}`,
     forces: [
-      { id: 'sb', pair: 'm', by: 'small', on: 'big', type: 'magnetic', mag: 2, text: 'The small magnet pulls the big magnet to the right', a: [190, 300, 270, 300] },
-      { id: 'bs', pair: 'm', by: 'big', on: 'small', type: 'magnetic', mag: 2, text: 'The big magnet pulls the small magnet to the left', a: [450, 300, 370, 300] },
+      { id: 'sb', pair: 'm', by: 'small', on: 'big', type: 'magnetic', mag: 2, text: 'The small magnet pulls the big magnet to the right', a: [240, 240, 320, 240], l: [282, 224, 'middle'] },
+      { id: 'bs', pair: 'm', by: 'big', on: 'small', type: 'magnetic', mag: 2, text: 'The big magnet pulls the small magnet to the left', a: [440, 250, 360, 250], l: [398, 234, 'middle'] },
     ],
   },
 ];
@@ -212,9 +236,11 @@ function arrow(f, colour, width, opacity) {
   const [lx, ly, anchor] = f.l || [x2 + (Math.abs(uy) > 0.5 ? 12 : 0), y2 + (Math.abs(uy) > 0.5 ? (uy > 0 ? -4 : 12) : -12), Math.abs(uy) > 0.5 ? 'start' : 'middle'];
   return `<g class="force" data-id="${f.id}" opacity="${opacity}" role="button" aria-label="${f.text}">
     <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="30"/>
+    <line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" style="stroke: var(--surface)" stroke-width="${width + 5}"/>
+    <polygon points="${x2},${y2} ${bx + px},${by + py} ${bx - px},${by - py}" style="fill: var(--surface); stroke: var(--surface)" stroke-width="5" stroke-linejoin="round"/>
     <line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" style="stroke: ${colour}" stroke-width="${width}"/>
     <polygon points="${x2},${y2} ${bx + px},${by + py} ${bx - px},${by - py}" style="fill: ${colour}"/>
-    <text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="14" font-weight="800" style="fill: ${colour}">${fmtN(f.mag)}</text>
+    <text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="15" font-weight="800" style="fill: ${colour}; stroke: var(--surface); paint-order: stroke" stroke-width="4" stroke-linejoin="round">${fmtN(f.mag)}</text>
   </g>`;
 }
 
@@ -236,7 +262,7 @@ const ROLE_STYLE = {
 function render() {
   const s = state.scene;
   const stroke = parseFloat(PK.cssVar('--stroke')) || 1;
-  svg.innerHTML = `<rect width="640" height="440" style="fill: var(--surface)"/>${s.art()}${
+  svg.innerHTML = `${s.art()}${
     s.forces.map((f) => {
       const [col, w, op] = ROLE_STYLE[roleOf(f)];
       return arrow(f, col, w * stroke, op);

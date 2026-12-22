@@ -208,38 +208,29 @@ function drawTrack(c) {
   ctx.fillText('air track (no friction)', 102, TRACK_Y + 52);
 }
 
-function drawCrash(c) {
-  const ppm = (W - 2 * X0) / ROAD, roadY = 230;
-  ctx.fillStyle = '#7d8590'; ctx.fillRect(0, roadY, W, 40);
-  ctx.fillStyle = '#e8e8e8'; for (let x = 10; x < W; x += 60) ctx.fillRect(x, roadY + 18, 30, 4);
+// The same car, wall and road as in Energy stores
+const NOSE = 108, CAR_K = 1.15, PUSHED = 30;   // the car's front from its middle, its size, and how far the front can be pushed in (px)
+function drawCrash() {
+  const ppm = (W - 2 * X0) / ROAD, roadY = 262, top = roadY - 34, dark = PK.isDark(), tone = (a, b) => (dark ? b : a), paint = (...q) => FIG.paint(ctx, q.flat(2)), wx = X0 + WALL * ppm;
+  const sky = ctx.createLinearGradient(0, 0, 0, top); sky.addColorStop(0, tone('#cfe6f8', '#1d2a36')); sky.addColorStop(1, tone('#f3f9fd', '#2b3b49')); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, top);
+  paint([[90, 70], [420, 84], [740, 64]].map(([x, h]) => FIG.fill(FIG.oval(x, top + 6, 250, h), tone('#c2dcb6', '#36503a'))), FIG.fill(FIG.box(0, top - 8, W, 10), tone('#9fca85', '#456b3a')), [[60, 1], [250, 0.85], [470, 1.1]].map(([x, k]) => FIG.tree(x, top, k, dark)),
+    FIG.fill(FIG.box(0, top, W, H - top), tone('#69737d', '#3f4850')), FIG.fill(FIG.box(0, top, W, 3), tone('#dfe5ea', '#7d8790')));
+  ctx.fillStyle = tone('#ffffff', '#aeb7bf'); for (let x = 14; x < W; x += 120) ctx.fillRect(x, roadY + 17, 58, 5);
   // The wall
-  const wx = X0 + WALL * ppm;
-  for (let r = 0; r < 9; r++) for (let k = 0; k < 3; k++) {
-    ctx.fillStyle = (r + k) % 2 ? '#a5523b' : '#b9623f';
-    ctx.fillRect(wx + k * 22 + (r % 2 ? 11 : 0), roadY - (r + 1) * 20, 21, 19);
+  const wh = 134, ww = 56;
+  paint(FIG.fill(FIG.box(wx, roadY - wh, ww, wh + 6, 2), tone('#b5583f', '#8f4735')));
+  ctx.strokeStyle = tone('#d9a795', '#5e2f24'); ctx.lineWidth = 2;
+  for (let i = 1; i * 17 < wh + 6; i++) { const by = roadY - wh + i * 17, bx = wx + (i % 2 ? 18 : 38); ctx.beginPath(); ctx.moveTo(wx, by); ctx.lineTo(wx + ww, by); ctx.moveTo(bx, by - 17); ctx.lineTo(bx, by); ctx.stroke(); }
+  // The car. Its front stays against the wall while the rest of it carries on, squashing the front in
+  const crush = Math.min(1, crash.squash / 1.2), front = X0 + Math.min(crash.x + CAR_LEN, WALL) * ppm, x = front - (NOSE - crush * PUSHED) * CAR_K, rolled = crash.x + Math.min(crash.squash, 1.2) * 0.4;
+  FIG.car(ctx, x, roadY, { k: CAR_K, spin: (rolled * ppm) / (21 * CAR_K), dark, crush });
+  if (crash.phase === 'stopping') {
+    ctx.strokeStyle = tone('#f59b00', '#ffc247'); ctx.lineWidth = 3;
+    for (let i = 0; i < 9; i++) { const a = Math.PI / 2 + (i / 8) * Math.PI, cy = roadY - 46; ctx.beginPath(); ctx.moveTo(front + Math.cos(a) * 18, cy + Math.sin(a) * 18); ctx.lineTo(front + Math.cos(a) * 38, cy + Math.sin(a) * 38); ctx.stroke(); }
   }
-  // The car: its front squashes against the wall
-  const len = CAR_LEN, squash = Math.min(crash.squash, 1.2);
-  const front = X0 + Math.min(crash.x + len, WALL) * ppm;
-  const back = front - (len - squash) * ppm;
-  const bodyCol = '#1e88e5';
-  ctx.fillStyle = bodyCol;
-  ctx.fillRect(back, roadY - 62, front - back, 38);
-  ctx.beginPath(); ctx.moveTo(back + 0.25 * (front - back), roadY - 62); ctx.lineTo(back + 0.35 * (front - back), roadY - 96); ctx.lineTo(back + 0.7 * (front - back), roadY - 96); ctx.lineTo(back + 0.82 * (front - back), roadY - 62); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#cfe8ff'; ctx.fillRect(back + 0.38 * (front - back), roadY - 90, 0.28 * (front - back), 24);
-  // Crumpled front shown as zig-zags
-  if (squash > 0.02 && $('crumple').checked) {
-    ctx.strokeStyle = '#0d47a1'; ctx.lineWidth = 2; ctx.beginPath();
-    const zx = front - 0.9 * ppm;
-    for (let i = 0; i <= 8; i++) ctx.lineTo(zx + (i % 2 ? 10 : 0) + (i / 8) * (front - zx - 10), roadY - 60 + (i % 2 ? 8 : 0) + i * 4);
-    ctx.stroke();
-  }
-  ctx.fillStyle = '#111';
-  for (const fx of [0.2, 0.78]) { ctx.beginPath(); ctx.arc(back + fx * (front - back), roadY - 22, 13, 0, Math.PI * 2); ctx.fill(); }
-  ctx.fillStyle = c.text; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-  const label = crash.phase === 'stopping' ? `stopping… ${crash.v.toFixed(1)} m/s` : crash.phase === 'done' ? 'stopped' : `${num('cv')} m/s`;
-  ctx.fillText(label, (back + front) / 2, roadY - 104);
-  if (crash.phase !== 'done') arrow(front + 6, roadY - 120, Math.max(0, crash.v) * 3, '#1e88e5', '', c.font);
+  // The speed is only words: an arrow on the car could be mistaken for a force
+  const v = crash.phase === 'ready' ? num('cv') : crash.v;
+  FIG.words(ctx, { ready: `${v} m/s`, driving: `${v} m/s`, stopping: `stopping… ${v.toFixed(1)} m/s` }[crash.phase] || 'stopped', x, roadY - 124, { s: 17 });
 }
 
 function draw() {
@@ -247,7 +238,7 @@ function draw() {
   ctx.setTransform(k, 0, 0, k, 0, 0);
   const c = { surface: PK.cssVar('--surface'), text: PK.cssVar('--text'), muted: PK.cssVar('--muted'), font: PK.cssVar('--font-body') || 'sans-serif' };
   ctx.fillStyle = c.surface; ctx.fillRect(0, 0, W, H);
-  if (state.tab === 'safety') return drawCrash(c);
+  if (state.tab === 'safety') return drawCrash();
   drawTrack(c);
   const explode = state.tab === 'explode';
   if (explode && !sim.hit) {

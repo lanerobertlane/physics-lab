@@ -103,7 +103,7 @@ function battery(cx, cy, n) {
 
 // The ruler, in the same style as the Ripple tank's: millimetre marks, a number every centimetre
 function ruler() {
-  const end = RL + (D_MAX + 1.4) * RP;
+  const end = RL + (D_MAX + 2.1) * RP;
   c.fillStyle = '#f6e7a3'; c.fillRect(RL - 12, RY, end - RL + 12, 40);
   c.strokeStyle = '#7a6a1f'; c.lineWidth = 1.5; c.strokeRect(RL - 12, RY, end - RL + 12, 40);
   c.strokeStyle = '#222';

@@ -120,7 +120,7 @@ function stepIons(dt) {
       else ion.vx += (toward ? Math.sign(e.cat - ion.x) : Math.sign(e.an[0] - ion.x)) * 50 * dt;
     }
     ion.x += ion.vx * dt; ion.y += ion.vy * dt;
-    ion.x = Math.max(b.l + 9, Math.min(b.r - 9, ion.x)); ion.y = Math.max(b.t + 9, Math.min(b.b - 9, ion.y));
+    ion.x = Math.max(b.l + 12, Math.min(b.r - 12, ion.x)); ion.y = Math.max(b.t + 12, Math.min(b.b - 12, ion.y));
     if (!on || ion.kind === 'w' || ion.leaving) continue;
     // Arriving at an electrode
     const where = discharges(ion);
@@ -299,6 +299,7 @@ function drawElectrode(c, x, top, bottom, label, coat, coatCol) {
   tag(c, label, x + (left ? -24 : 24), top + 22, left ? NEG : POS, left ? 'right' : 'left', 12);
 }
 function drawIons(c, small) {
+  ctx.labelMin = 10;   // the signs have to fit inside the ions
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const water = state.tab !== 'solution' || $('water').checked;
   for (const ion of sim.ions) {
@@ -307,16 +308,17 @@ function drawIons(c, small) {
     if (ion.kind === 'w') {
       // A water molecule: not charged, so drawn pale, with a dark label
       ctx.fillStyle = '#e3eaee'; ctx.strokeStyle = '#90a4ae'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(ion.x, ion.y, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#455a64'; ctx.font = `800 8px ${c.font}`; ctx.fillText('H₂O', ion.x, ion.y + 0.5);
+      ctx.beginPath(); ctx.arc(ion.x, ion.y, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#455a64'; ctx.font = `800 9px ${c.font}`; ctx.fillText('H₂O', ion.x, ion.y + 0.5);
       ctx.globalAlpha = 1;
       continue;
     }
-    const r = small || ion.kind === 'h' || ion.kind === 'oh' ? 9 : 12, col = ion.kind === 'pos' ? POS : ion.kind === 'neg' ? NEG : WATER;
+    const r = small || ion.kind === 'h' || ion.kind === 'oh' ? 12 : 14, col = ion.kind === 'pos' ? POS : ion.kind === 'neg' ? NEG : WATER;
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ion.x, ion.y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `800 ${r > 10 ? 9 : 8}px ${c.font}`; ctx.fillText(ion.label, ion.x, ion.y + 0.5);
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${r > 12 ? 10 : 9}px ${c.font}`; ctx.fillText(ion.label, ion.x, ion.y + 0.5);
     ctx.globalAlpha = 1;
   }
+  delete ctx.labelMin;
   if (water) for (const e of sim.events) { ctx.globalAlpha = Math.min(1, e.life / 0.6); tag(c, e.text, e.x, e.y, '#37474f', 'center', 11); ctx.globalAlpha = 1; }
   for (const f of sim.flashes) { ctx.strokeStyle = '#ffb300'; ctx.globalAlpha = f.life / 0.4; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(f.x, f.y, 13 - f.life * 10, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
 }

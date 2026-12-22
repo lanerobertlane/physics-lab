@@ -68,19 +68,17 @@ function drawRoad() {
   rctx.fillStyle = '#ffb300'; rctx.fillRect(x0, 60, tx - x0, 18);
   rctx.fillStyle = '#e53935'; rctx.fillRect(tx, 60, bx - tx, 18);
   rctx.fillStyle = '#1b1f2a'; rctx.font = `700 13px ${font}`; rctx.textBaseline = 'bottom'; rctx.textAlign = 'left';
-  rctx.fillText(`thinking ${PK.ansText(thinking().toFixed(0))} m`, x0, 56);
-  rctx.textAlign = 'right'; rctx.fillText(`braking ${braking().toFixed(0)} m`, Math.min(W - 6, bx), 56);
+  const thinks = `thinking ${PK.ansText(thinking().toFixed(0))} m`, brakes = `braking ${braking().toFixed(0)} m`;
+  rctx.fillText(thinks, x0, 56);
+  rctx.fillText(brakes, Math.max(x0 + rctx.measureText(thinks).width + 14, Math.min(W - 6, bx) - rctx.measureText(brakes).width), 56);   // never on top of each other
 
   // Hazard and car
   if (state.phase !== 'ready') {
     rctx.font = `800 26px ${font}`; rctx.textAlign = 'center'; rctx.textBaseline = 'middle';
     rctx.fillText('⚠', x0 - 30, 110);
   }
-  const cx = x0 + state.x * ppm, y = 96;
-  rctx.fillStyle = '#1e88e5';
-  rctx.fillRect(cx - 46, y + 18, 46, 18); rctx.fillRect(cx - 36, y + 6, 26, 14);
-  rctx.fillStyle = '#111'; rctx.beginPath(); rctx.arc(cx - 36, y + 38, 7, 0, Math.PI * 2); rctx.arc(cx - 10, y + 38, 7, 0, Math.PI * 2); rctx.fill();
-  if (state.phase === 'braking' || state.phase === 'stopped') { rctx.fillStyle = '#ff1744'; rctx.fillRect(cx - 48, y + 22, 4, 8); }
+  const cx = x0 + state.x * ppm, k0 = 0.27;   // cx is the front of the car
+  FIG.car(rctx, cx - 108 * k0, 144, { k: k0, spin: (state.x * ppm) / (21 * k0), brake: state.phase === 'braking' || state.phase === 'stopped', dark: PK.isDark() });
   const label = { ready: 'Press Hazard!', thinking: 'Driver reacting… (thinking distance)', braking: 'Braking… (braking distance)', stopped: 'Stopped' }[state.phase];
   rctx.fillStyle = '#1b1f2a'; rctx.font = `700 15px ${font}`; rctx.textAlign = 'left'; rctx.textBaseline = 'top';
   rctx.fillText(label, 12, 10);
@@ -94,7 +92,7 @@ function drawChart() {
   const speeds = [20, 30, 40, 50, 60, 70];
   const rows = speeds.map((s) => { const vv = s * MPH; return { s, th: vv * state.react, br: (vv * vv) / (2 * a()) }; });
   const max = Math.max(100, Math.ceil(Math.max(...rows.map((r) => r.th + r.br)) / 50) * 50);
-  const L = 70, R = 20, T = 10, rowH = (GH - T - 30) / speeds.length;
+  const L = 70, R = 56, T = 10, rowH = (GH - T - 30) / speeds.length;
   const X = (m) => L + (m / max) * (GW - L - R);
   cctx.strokeStyle = c.grid; cctx.fillStyle = c.muted; cctx.font = `600 13px ${c.font}`; cctx.textAlign = 'center'; cctx.textBaseline = 'top';
   for (let m = 0; m <= max; m += 50) { cctx.beginPath(); cctx.moveTo(X(m), T); cctx.lineTo(X(m), GH - 28); cctx.stroke(); cctx.fillText(`${m} m`, X(m), GH - 24); }

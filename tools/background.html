@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #pie { aspect-ratio: 800 / 360; }
-    #scene { aspect-ratio: 800 / 340; }
+    #scene { aspect-ratio: 800 / 370; }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .counter { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 10px; }
     .counter .digits { font-size: 2.4rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--answer, var(--text)); }
@@ -79,8 +79,9 @@
 
         <!-- Contamination -->
         <div class="panel stage" data-tab="contamination" hidden>
-          <canvas id="scene" aria-label="A person walking past a radioactive source"></canvas>
+          <canvas id="scene" aria-label="A person walking past a radioactive source, through a spill or past an empty bench, then into a radiation monitor"></canvas>
           <div class="stage-bar">
+            <button class="btn primary" id="walk-none">▶ No source</button>
             <button class="btn primary" id="walk-sealed">▶ Walk past a sealed source</button>
             <button class="btn primary" id="walk-spill">▶ Walk through a spill</button>
             <button class="btn" id="wash" disabled>🧼 Wash and change clothes</button>
@@ -114,6 +115,7 @@
   </main>
 
   <script src="../js/common.js"></script>
+  <script src="../js/figures.js"></script>
   <script src="../js/background.js"></script>
   <script src="../js/equations-data.js"></script>
   <script src="../js/practice-core.js"></script>

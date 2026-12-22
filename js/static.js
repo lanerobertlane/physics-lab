@@ -190,7 +190,7 @@ function drawField() {
   }
   fx.fillStyle = '#2e7d32'; fx.beginPath(); fx.arc(T.x, T.y, 8, 0, Math.PI * 2); fx.fill();
   text(fx, '+', T.x, T.y + 0.5, { s: 13, w: 800, col: '#fff' });
-  text(fx, 'test charge: drag me', T.x, T.y - 18, { s: 13, col: '#2e7d32' });
+  text(fx, 'test charge: drag me', T.x, T.y + (ey < 0 ? 20 : -18), { s: 13, col: '#2e7d32' });
   text(fx, fld.charges.length ? 'Tap to add or remove charges. Green arrow: the force on a small positive charge.' : 'Tap to add a charge.', 14, FH - 14, { a: 'left', s: 13, col: PK.cssVar('--muted') });
 }
 function point(e) { const r = fc.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * FW, y: ((e.clientY - r.top) / r.height) * FH }; }
@@ -338,7 +338,7 @@ $('bal-reset').addEventListener('click', resetBal);
 
 const vc = $('vdg'), vx = vc.getContext('2d');
 const VW = 800, VH = 440, VFLOOR = 410;
-const DOME = { x: 360, y: 150, r: 70 }, SPH_R = 24, GMAX = 115, TOUCH_X = 215, ARM = 64;
+const DOME = { x: 360, y: 150, r: 70 }, SPH_R = 24, GMAX = 115, TOUCH_X = 258;
 const vdg = { on: false, V: 0, Vp: 0, belt: 0, px: 80, s: { x: 640, y: 160 }, sparkAt: -1e9, drainAt: -1e9, path: null, movedP: false, movedS: false };
 const touching = () => vdg.px >= TOUCH_X - 0.5;
 const sphereGap = () => Math.hypot(vdg.s.x - DOME.x, vdg.s.y - DOME.y) - DOME.r - SPH_R;
@@ -433,35 +433,26 @@ function tag(s, x, y, col, size = 13) {
 }
 // The insulating mat stays put. On it the person keeps their charge; off it, standing on the
 // floor, they are earthed and the charge flows through them into the ground.
-const MAT = { x1: 150, x2: 280 }, MAT_TOP = 400;
+const MAT = { x1: 160, x2: 296 }, MAT_TOP = 400;
 const onMat = () => vdg.px >= MAT.x1 + 14;
 function arrowTip(c, x, y, ux, uy) {
   c.beginPath(); c.moveTo(x + ux * 5, y + uy * 5); c.lineTo(x - uy * 4, y + ux * 4); c.lineTo(x + uy * 4, y - ux * 4); c.closePath(); c.fill();
 }
 function drawPerson(now) {
   const c = vx, x = vdg.px, drop = onMat() ? 0 : VFLOOR - MAT_TOP, len = 28;
-  const feet = MAT_TOP + drop, hip = 334 + drop, sh = 288 + drop, hy = 258 + drop, hr = 21;
+  const feet = MAT_TOP + drop, h = 195, sh = feet - 0.774 * h;
   c.fillStyle = '#37474f'; c.fillRect(MAT.x1, MAT_TOP, MAT.x2 - MAT.x1, VFLOOR - MAT_TOP);
   text(c, 'insulating mat', (MAT.x1 + MAT.x2) / 2, VFLOOR + 15, { s: 12, col: PK.cssVar('--muted') });
-  c.strokeStyle = '#20262e'; c.lineWidth = 4; c.lineCap = 'round';
-  c.beginPath();
-  c.moveTo(x, hy + hr); c.lineTo(x, hip);
-  c.moveTo(x, hip); c.lineTo(x - 13, feet); c.moveTo(x, hip); c.lineTo(x + 13, feet);
-  c.moveTo(x, sh); c.lineTo(x - 20, sh + 50);
-  if (touching()) {
-    // The arm reaches up to the nearest point on the dome
-    const dx = x - DOME.x, dy = sh - DOME.y, d = Math.hypot(dx, dy), hx = DOME.x + (dx / d) * DOME.r, hyy = DOME.y + (dy / d) * DOME.r;
-    const L = Math.min(Math.hypot(hx - x, hyy - sh), 2 * ARM - 1), mx = (x + hx) / 2, my = (sh + hyy) / 2, h = Math.sqrt(ARM * ARM - (L / 2) ** 2);
-    const nx = -(hyy - sh) / L, ny = (hx - x) / L, ex = mx + nx * h * (ny > 0 ? 1 : -1), ey = my + ny * h * (ny > 0 ? 1 : -1);
-    c.moveTo(x, sh); c.lineTo(ex, ey); c.lineTo(hx, hyy);
-  } else { c.moveTo(x, sh); c.lineTo(x + 20, sh + 50); }
-  c.stroke();
-  c.fillStyle = PK.cssVar('--surface'); c.beginPath(); c.arc(x, hy, hr, 0, Math.PI * 2); c.fill(); c.stroke();
+  // The arm reaches up to the nearest point on the dome
+  const dx = x - DOME.x, dy = sh - DOME.y, d = Math.hypot(dx, dy), arms = [[-0.06, 0.25], [0.1, 0.25]];
+  if (touching()) arms[0] = { to: [DOME.x + (dx / d) * (DOME.r + 3), DOME.y + (dy / d) * (DOME.r + 3)] };
+  const who = FIG.person(x, feet, h, { arm: 1.25, pose: { ...FIG.POSE.stand, arms } }), [hx, hy] = who.at.head, hr = who.at.r, hip = who.at.hip[1];
+  FIG.paint(c, who.shapes); c.lineCap = 'round';
   // Hair: lying flat when uncharged, standing on end when charged
   const up = Math.max(0, Math.min(1, vdg.Vp * 1.3)), tips = [];
-  c.strokeStyle = '#5d4037'; c.lineWidth = 2.5;
-  for (let i = 0; i < 10; i++) {
-    const phi = -Math.PI + ((i + 0.5) * Math.PI) / 10, rx0 = x + Math.cos(phi) * hr, ry0 = hy + Math.sin(phi) * hr;
+  c.strokeStyle = '#4a3428'; c.lineWidth = 2.5;
+  for (let i = 0; i < (up > 0.3 ? 10 : 7); i++) {   // lying flat, it stays off the face
+    const phi = -Math.PI + ((i + 0.5) * Math.PI) / 10, rx0 = hx + Math.cos(phi) * hr, ry0 = hy + Math.sin(phi) * hr;
     const flat = phi < -Math.PI / 2 ? phi - Math.PI / 2 : phi + Math.PI / 2, dir = flat + (phi - flat) * up;
     const tx = rx0 + Math.cos(dir) * len, ty = ry0 + Math.sin(dir) * len;
     c.beginPath(); c.moveTo(rx0, ry0);
@@ -482,16 +473,16 @@ function drawPerson(now) {
         c.beginPath(); c.moveTo(mx - ux * half, my - uy * half); c.lineTo(mx + ux * half, my + uy * half); c.stroke();
         arrowTip(c, mx + ux * half, my + uy * half, ux, uy); arrowTip(c, mx - ux * half, my - uy * half, -ux, -uy);
       }
-      tag('like charges repel', x, hy - hr - len - 28, '#e65100');
+      tag('like charges repel', Math.min(x, 222), hy - hr - len - 28, '#e65100');
     }
   }
-  if (vdg.Vp > 0.1) tag(`person: ${PK.ansText('negative')}`, x, hy - hr - len - (vdg.Vp > 0.3 ? 50 : 28), '#1e63c6');
+  if (vdg.Vp > 0.1) tag(`person: ${PK.ansText('negative')}`, Math.min(x, 222), hy - hr - len - (vdg.Vp > 0.3 ? 50 : 28), '#1e63c6');
   // Stepping off the mat: electrons flow down through their feet into the ground
   const age = now - vdg.drainAt;
   if (age >= 0 && age < 900) {
-    for (let i = 0; i < 4; i++) { const f = (age / 900 + i * 0.25) % 1, side = i % 2 ? 1 : -1; text(c, '−', x + side * (8 + 13 * f), hip + (feet - hip) * f, { s: 16, w: 800, col: '#1e63c6' }); }
+    for (let i = 0; i < 4; i++) { const f = (age / 900 + i * 0.25) % 1, side = i % 2 ? 1 : -1; text(c, '−', x + side * 26, hip + (feet - hip) * f, { s: 19, w: 900, col: '#1e63c6' }); }
   }
-  if (age >= 0 && age < 2500) tag('to earth ↓', x + 56, VFLOOR - 12, '#1e63c6');
+  if (age >= 0 && age < 2500) tag('to earth ↓', x + 72, VFLOOR - 24, '#1e63c6');
 }
 function drawVdg(now) {
   const c = vx, k = vc.width / VW;
@@ -548,7 +539,7 @@ function drawVdg(now) {
     }
   }
 
-  if (!vdg.movedP) vPill('Drag the person to the dome', Math.max(150, vdg.px + 40), 200);
+  if (!vdg.movedP) vPill('Drag the person to the dome', Math.max(150, vdg.px + 40), 172);
   if (!vdg.movedS) vPill('Drag the sphere close to the dome', s.x, s.y + SPH_R + 26);
   text(c, '− electron    + positive charge', VW - 14, VH - 14, { a: 'right', s: 13, col: PK.cssVar('--muted') });
 }
@@ -576,7 +567,7 @@ vc.addEventListener('pointerdown', ensureAudio);
 PK.dragOn(vc, VW, VH, {
   hit: (p) => {
     if (Math.hypot(p.x - vdg.s.x, p.y - vdg.s.y) < SPH_R + 10) return { what: 'sphere', dx: vdg.s.x - p.x, dy: vdg.s.y - p.y };
-    if (Math.abs(p.x - vdg.px) < 40 && p.y > 230 && p.y < VFLOOR) return { what: 'person', dx: vdg.px - p.x };
+    if (Math.abs(p.x - vdg.px) < 40 && p.y > 200 && p.y < VFLOOR) return { what: 'person', dx: vdg.px - p.x };
     if (p.x > 300 && p.x < 420 && p.y > 360 && p.y < VFLOOR) return { what: 'motor' };
     return null;
   },

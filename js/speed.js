@@ -123,7 +123,9 @@ function axis(max, ticks) {
   return { step: max, n: 1, top: max };
 }
 
-function drawIcon(icon, x, y, flip, size = 26) {
+// People are drawn like the ones in the other tools; along (how far they've gone) moves their legs
+function drawIcon(icon, x, y, flip, size = 26, along = 0) {
+  if (FIG.icon(ctx, icon, x, y, size, along, /🚗|🚙/u.test(icon) && !flip ? -1 : 1)) return;
   ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
   ctx.font = `${size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#000'; ctx.fillText(icon, 0, 0);
@@ -182,7 +184,7 @@ function drawLanes(c) {
       ctx.fillStyle = r.colour; ctx.font = `800 14px ${c.font}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       ctx.fillText(`${r.lane + 1}`, X0 - 20, y);   // clear of the racer on the start line
     }
-    drawIcon(r.icon, px, y, true, Math.min(30, laneH * 0.75));
+    drawIcon(r.icon, px, y, true, Math.min(38, laneH * 0.75), px - X0);
   }
 }
 
@@ -221,7 +223,7 @@ function drawRoadside(c) {
   }
   for (const r of m.movers) {
     const x = px(r.pos(state.t)), y = ys[r.name];
-    drawIcon(r.icon, x, y, r.flip, 34);
+    drawIcon(r.icon, x, y, r.flip, 34, x - X0);
     carLabel(r.name, x, y - 24, r.colour, c);
   }
   ctx.fillStyle = c.text; ctx.font = `700 13px ${c.font}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
@@ -232,11 +234,11 @@ function drawRide(c) {
   const m = state.model, S = 3, cx = SW / 2, [A, B] = m.movers, xA = A.pos(state.t), xB = B.pos(state.t), ys = laneYs();
   const px = (x) => cx + (x - xA) * S;
   drawRoad(px, xA - cx / S - 40, xA + cx / S + 40, 20, 40);
-  drawIcon(A.icon, cx, ys.A, true, 34);
+  drawIcon(A.icon, cx, ys.A, true, 34, xA * S);
   carLabel('A', cx, ys.A - 24, A.colour, c);
   const opposite = state.dir === 'opposite', bx = px(xB);
   if (bx > -20 && bx < SW + 20) {
-    drawIcon(B.icon, bx, ys.B, !opposite, 34);
+    drawIcon(B.icon, bx, ys.B, !opposite, 34, xB * S);
     carLabel('B', bx, ys.B - 24, B.colour, c);
   } else {
     ctx.fillStyle = '#fff'; ctx.font = `800 14px ${c.font}`; ctx.textBaseline = 'middle';

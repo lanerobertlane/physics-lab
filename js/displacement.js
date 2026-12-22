@@ -166,7 +166,9 @@ function tag(c2, c, text, x, y, col, align = 'center', size = 13, weight = 800) 
   c2.fillStyle = col; c2.fillText(text, x, y); c2.lineWidth = 1;
 }
 
-function emoji(c2, icon, x, y, flip, size = 26) {
+// people are drawn like the ones in the other tools; along moves their legs
+function emoji(c2, icon, x, y, flip, size = 26, along = 0) {
+  if (FIG.icon(c2, icon, x, y, size, along, flip ? 1 : -1)) return;
   c2.save(); c2.translate(x, y); if (flip) c2.scale(-1, 1);
   c2.font = `${size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`; c2.textAlign = 'center'; c2.textBaseline = 'middle';
   c2.fillStyle = '#000'; c2.fillText(icon, 0, 0);
@@ -279,7 +281,7 @@ function drawMap(c) {
     if (r.who === 'car') drawCar(X(here.x), Y(here.y), Math.atan2(-here.dy, here.dx), k);
     else {
       if (Math.abs(here.dx) > 0.3) flipWho = here.dx > 0;
-      emoji(ctx, r.who, X(here.x), Y(here.y) - 12, flipWho, 26);
+      emoji(ctx, r.who, X(here.x), Y(here.y) - 16, flipWho, 34, s * (X(1) - X(0)));
     }
   }
   // Clock, and what you can drag
@@ -313,7 +315,7 @@ function drawRoad(c) {
     ctx.fillStyle = c.muted; ctx.fillText(`${fmt(d)} m`, x(d), y + 33);
   }
   const t = Math.min(state.t, j.T);
-  emoji(ctx, j.who, x(j.d(t)), y - 8, true, 30);
+  emoji(ctx, j.who, x(j.d(t)), y - 10, true, 40, x(j.d(t)) - x(0));
   tag(ctx, c, `Time: ${state.t.toFixed(1)} s`, SW / 2, 18, c.text, 'center', 16);
   if (PK.answersShown()) tag(ctx, c, `speed ${f1(j.v(t))} m/s`, 12, 18, VEL, 'left', 14);
 }

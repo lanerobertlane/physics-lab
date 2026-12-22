@@ -77,20 +77,13 @@ function drawSnow() {
   const h1 = cx + shoe.hole[0], h2 = cx + shoe.hole[1];
   c.fillStyle = 'rgba(160,190,215,.35)'; c.fillRect(h1, SNOW_TOP, h2 - h1, sink);   // the hole the foot has made
   // The walker, with all their weight on the front foot
-  const ankle = foot - shoe.ankle, hip = ankle - 84, shoulder = hip - 62, head = shoulder - 22;
-  c.strokeStyle = '#20262e'; c.lineWidth = 5; c.lineCap = 'round';
-  c.beginPath();
-  c.moveTo(cx, hip); c.lineTo(cx, ankle);                                        // the leg taking the weight
-  c.moveTo(cx, hip); c.lineTo(cx - 34, hip + 48); c.lineTo(cx - 52, hip + 70);   // the back leg, lifted
-  c.moveTo(cx, hip); c.lineTo(cx, shoulder);
-  c.moveTo(cx, shoulder + 8); c.lineTo(cx + 26, shoulder + 50); c.moveTo(cx, shoulder + 8); c.lineTo(cx - 26, shoulder + 48);
-  c.stroke(); c.lineCap = 'butt';
-  c.fillStyle = PK.cssVar('--surface'); c.beginPath(); c.arc(cx, head, 15, 0, Math.PI * 2); c.fill(); c.stroke();
+  const ankle = foot - shoe.ankle, hip = ankle - 84;
+  const heel = snow.shoe === 3, down = heel ? -0.5 : 0;
+  FIG.paint(c, FIG.person(cx, ankle, 184, { look: { shoes: heel ? '#b0154a' : '#1f3f8f' }, pose: { hip: 0.46, legs: [[0, 0, down], [-0.42, 0.85, down - 0.7]], arms: [[-0.4, 0.3], [0.4, 0.3]] } }).shapes);
   // What's on the foot
-  if (snow.shoe === 0) { c.fillStyle = '#1f5fd1'; c.beginPath(); c.roundRect(cx - 12, foot - 10, 34, 10, 4); c.fill(); }
-  else if (snow.shoe === 1) { c.strokeStyle = '#5d4037'; c.lineWidth = 3; c.beginPath(); c.ellipse(cx + 4, foot - 3, 46, 5, 0, 0, Math.PI * 2); c.stroke(); c.fillStyle = '#1f5fd1'; c.beginPath(); c.roundRect(cx - 12, foot - 12, 30, 9, 4); c.fill(); }
-  else if (snow.shoe === 2) { c.fillStyle = '#c62828'; c.beginPath(); c.roundRect(cx - 150, foot - 6, 300, 6, 3); c.fill(); c.beginPath(); c.moveTo(cx + 150, foot - 6); c.quadraticCurveTo(cx + 166, foot - 8, cx + 168, foot - 19); c.lineTo(cx + 162, foot - 19); c.quadraticCurveTo(cx + 158, foot - 5, cx + 146, foot); c.fill(); c.fillStyle = '#1f5fd1'; c.beginPath(); c.roundRect(cx - 12, foot - 15, 30, 9, 4); c.fill(); }
-  else stiletto(cx, foot);
+  if (snow.shoe === 1) { c.strokeStyle = '#5d4037'; c.lineWidth = 3; c.beginPath(); c.ellipse(cx + 4, foot - 3, 46, 5, 0, 0, Math.PI * 2); c.stroke(); }
+  else if (snow.shoe === 2) { c.fillStyle = '#c62828'; c.beginPath(); c.roundRect(cx - 150, foot - 6, 300, 6, 3); c.fill(); c.beginPath(); c.moveTo(cx + 150, foot - 6); c.quadraticCurveTo(cx + 166, foot - 8, cx + 168, foot - 19); c.lineTo(cx + 162, foot - 19); c.quadraticCurveTo(cx + 158, foot - 5, cx + 146, foot); c.fill(); }
+  else if (heel) stiletto(cx, foot);
   // The snow in front, with a hole where the foot has pushed in
   c.fillStyle = '#ffffff';
   c.beginPath(); c.moveTo(0, SNOW_TOP); c.lineTo(h1, SNOW_TOP); c.lineTo(h1, foot); c.lineTo(h2, foot); c.lineTo(h2, SNOW_TOP); c.lineTo(W, SNOW_TOP);
