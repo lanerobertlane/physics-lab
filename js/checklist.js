@@ -175,7 +175,7 @@ async function loadMarks(file) {
   putMarks(got.marks, course, tier, `Loaded ${marksWord(codes.length)} from your file.${differ ? ` ${differ} replaced a different mark.` : ''}${moved ? ` You’re now on ${COURSES[course]}, ${TIERS[tier]}.` : ''}`);
 }
 // Marks the points in a file or a test code. Points that aren't in it keep the mark they have.
-function putMarks(marks, course, tier, message) {
+function putMarks(marks, course, tier, message, at) {
   const before = [['check.rag', PKCheck.marks()], ['check.course', PKCheck.course()], ['check.tier', PKCheck.tier()]];
   PK.store.set('check.rag', { ...PKCheck.marks(), ...marks });
   PK.store.set('check.course', course); PK.store.set('check.tier', tier);
@@ -184,8 +184,8 @@ function putMarks(marks, course, tier, message) {
   said(message, () => {
     before.forEach(([k, v]) => PK.store.set(k, v));
     render();
-    said('Undone. Your marks are back as they were.');
-  });
+    said('Undone. Your marks are back as they were.', null, at);
+  }, at);
 }
 
 // ---------- Results from a test ----------
@@ -231,30 +231,33 @@ function readCode(text) {
   }
   return null;
 }
-$('ck-test').addEventListener('click', () => {
-  const open = $('ck-codebox').hidden;
+// The box opens from the small link by My progress, or straight away at checklist.html#code
+function codeBox(open) {
   $('ck-codebox').hidden = !open; $('ck-test').setAttribute('aria-expanded', String(open));
   said('');
   if (open) $('ck-code').focus();
-});
+}
+$('ck-test').addEventListener('click', () => codeBox($('ck-codebox').hidden));
+window.addEventListener('hashchange', () => { if (location.hash === '#code') codeBox(true); });
 $('ck-codebox').addEventListener('submit', (e) => {
   e.preventDefault();
   const got = readCode($('ck-code').value), marks = got ? got.marks : {}, codes = Object.keys(marks), now = PKCheck.marks();
-  if (!got) { said($('ck-code').value.trim() ? 'That code isn’t right. Copy all of it, from QLA to the last letter or number, and try again.' : 'Paste your code in the box first.'); return; }
-  if (!codes.length) { said('None of the topics in that code are on this Physics checklist.'); return; }
-  if (codes.every((c) => now[c] === marks[c])) { said('Those results are already here, so nothing has changed.'); return; }
+  const tell = (text) => said(text, null, 'ck-codesaid');
+  if (!got) { tell($('ck-code').value.trim() ? 'That code isn’t right. Copy all of it, from QLA to the last letter or number, and try again.' : 'Paste your code in the box first.'); return; }
+  if (!codes.length) { tell('None of the topics in that code are on this Physics checklist.'); return; }
+  if (codes.every((c) => now[c] === marks[c])) { tell('Those results are already here, so nothing has changed.'); return; }
   const differ = codes.filter((c) => now[c] && now[c] !== marks[c]).length;
   const hidden = codes.filter((c) => !PKCheck.fits(PKCheck.byCode(c).po, PKCheck.byCode(c).ht)).length;
-  $('ck-code').value = ''; $('ck-codebox').hidden = true; $('ck-test').setAttribute('aria-expanded', 'false');
-  putMarks(marks, PKCheck.course(), PKCheck.tier(), `Added your test results: ${codes.length} point${codes.length === 1 ? '' : 's'} marked.${differ ? ` ${differ} replaced a different mark.` : ''}${hidden ? ` ${hidden} of them ${hidden === 1 ? 'isn’t' : 'aren’t'} in the course and tier chosen above.` : ''}${got.unknown ? ` ${got.unknown} topic${got.unknown === 1 ? ' on your sheet isn’t' : 's on your sheet aren’t'} on this checklist.` : ''}`);
+  $('ck-code').value = ''; codeBox(false);
+  putMarks(marks, PKCheck.course(), PKCheck.tier(), `Added your test results: ${codes.length} point${codes.length === 1 ? '' : 's'} marked.${differ ? ` ${differ} replaced a different mark.` : ''}${hidden ? ` ${hidden} of them ${hidden === 1 ? 'isn’t' : 'aren’t'} in the course and tier chosen above.` : ''}${got.unknown ? ` ${got.unknown} topic${got.unknown === 1 ? ' on your sheet isn’t' : 's on your sheet aren’t'} on this checklist.` : ''}`, 'ck-codesaid');
 });
-// A message under the buttons, with an Undo button if there's something to undo
-function said(text, undo) {
-  $('ck-said').textContent = text; $('ck-said').hidden = !text;
+// A message under the buttons (or under the code box), with an Undo button if there's something to undo
+function said(text, undo, at = 'ck-said') {
+  for (const id of ['ck-said', 'ck-codesaid']) { $(id).textContent = id === at ? text : ''; $(id).hidden = id !== at || !text; }
   if (!undo) return;
   const b = document.createElement('button');
   b.className = 'btn'; b.textContent = 'Undo'; b.addEventListener('click', undo);
-  $('ck-said').append(b);
+  $(at).append(b);
 }
 $('ck-save').addEventListener('click', saveMarks);
 $('ck-load').addEventListener('click', () => $('ck-file').click());
@@ -263,3 +266,4 @@ $('ck-week').hidden = navigator.standalone !== false;   // only an iPad or iPhon
 if (Object.keys(PKCheck.marks()).length) PK.keep();
 window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });   // back from a quiz, where points can be marked again
 render();
+if (PK.initialHash === '#code') codeBox(true);

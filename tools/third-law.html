@@ -30,8 +30,6 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     .scene-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -47,10 +45,6 @@
     .force-btn.sel .dot { background: var(--f2); }
     .force-btn.partner { border-color: var(--f3); }
     .force-btn.partner .dot { background: var(--f3); }
-    .force-btn.right { border-color: var(--good); background: var(--good-soft); }
-    .force-btn.right .dot { background: var(--good); }
-    .force-btn.wrong { border-color: var(--bad); background: var(--bad-soft); }
-    .force-btn.wrong .dot { background: var(--bad); }
     .force-btn small { display: block; color: var(--muted); }
     .checks { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
     .checks li { display: grid; grid-template-columns: 24px 1fr; gap: 6px; font-size: .92rem; }
@@ -59,7 +53,6 @@
     .pair-box { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); margin-top: 8px; }
     .pair-box b { display: block; }
     .scene-caption { padding: 10px 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; }
-    .score { font-weight: 700; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -79,10 +72,6 @@
 
       <aside>
         <div class="panel">
-          <div class="chip-group" id="mode" style="margin-bottom:12px">
-            <button class="chip" data-mode="explore" aria-pressed="true">Explore</button>
-            <button class="chip" data-mode="quiz" aria-pressed="false">Find the partner</button>
-          </div>
           <div id="info"></div>
         </div>
 

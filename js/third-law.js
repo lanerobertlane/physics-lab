@@ -1,4 +1,4 @@
-// Newton's third law pairs: scenes with force arrows; tap to find partners, or quiz yourself.
+// Newton's third law pairs: scenes with force arrows. Tap one to see its partner.
 
 PK.header({
   title: 'Third law pairs',
@@ -151,10 +151,7 @@ const SCENES = [
 
 const state = {
   scene: SCENES[0],
-  mode: 'explore',
-  selected: null,       // explore: chosen force id
-  quiz: null,           // { target, picked }
-  score: { right: 0, total: 0 },
+  selected: null,       // chosen force id
 };
 
 // ---------- Logic ----------
@@ -222,31 +219,17 @@ function arrow(f, colour, width, opacity) {
 }
 
 function roleOf(f) {
-  if (state.mode === 'explore') {
-    if (!state.selected) return 'idle';
-    const sel = forceById(state.selected);
-    if (f.id === sel.id) return 'sel';
-    if (f.id === partnerOf(sel).id) return 'partner';
-    return 'faded';
-  }
-  const q = state.quiz;
-  if (!q) return 'idle';
-  if (f.id === q.target) return 'sel';
-  if (q.picked) {
-    const correct = partnerOf(forceById(q.target)).id;
-    if (f.id === correct) return 'right';
-    if (f.id === q.picked) return 'wrong';
-    return 'faded';
-  }
-  return 'idle';
+  if (!state.selected) return 'idle';
+  const sel = forceById(state.selected);
+  if (f.id === sel.id) return 'sel';
+  if (f.id === partnerOf(sel).id) return 'partner';
+  return 'faded';
 }
 
 const ROLE_STYLE = {
   idle: ['var(--accent)', 5, 1],
   sel: ['var(--f2)', 6, 1],
   partner: ['var(--f3)', 6, 1],
-  right: ['var(--good)', 6, 1],
-  wrong: ['var(--bad)', 6, 1],
   faded: ['var(--muted)', 4, 0.25],
 };
 
@@ -261,11 +244,10 @@ function render() {
   $('caption').textContent = s.caption;
 
   document.querySelectorAll('#scenes .btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === s.id)));
-  document.querySelectorAll('#mode .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
 
   $('force-list').innerHTML = s.forces.map((f) => {
     const role = roleOf(f);
-    const cls = { sel: 'sel', partner: 'partner', right: 'right', wrong: 'wrong' }[role] || '';
+    const cls = role === 'sel' || role === 'partner' ? role : '';
     return `<button class="force-btn ${cls}" data-id="${f.id}"><span class="dot"></span><span>${f.text}<small>${cap(f.type)} · ${fmtN(f.mag)}</small></span></button>`;
   }).join('');
 
@@ -274,66 +256,21 @@ function render() {
 
 function renderInfo() {
   const el = $('info');
-  if (state.mode === 'explore') {
-    if (!state.selected) {
-      el.innerHTML = '<p class="note" style="margin:0">Tap any force arrow (or one from the list) to see its third-law partner.</p>';
-      return;
-    }
-    const f = forceById(state.selected), g = partnerOf(f);
-    el.innerHTML = `${forceCard(f, '--f2')}
-      <p style="margin:8px 0 0; font-weight:700; text-align:center">↕ is paired with</p>
-      ${forceCard(g, '--f3')}
-      ${checksHtml(compare(f, g))}`;
+  if (!state.selected) {
+    el.innerHTML = '<p class="note" style="margin:0">Tap any force arrow (or one from the list) to see its third-law partner.</p>';
     return;
   }
-
-  const q = state.quiz;
-  const target = forceById(q.target);
-  const score = `<span class="score">Score: ${state.score.right} / ${state.score.total}</span>`;
-  if (!q.picked) {
-    el.innerHTML = `<p style="margin:0 0 4px"><b>Which force is the partner of the highlighted one?</b></p>
-      ${forceCard(target, '--f2')}
-      <p class="note">Tap an arrow or choose from the list. ${score}</p>`;
-    return;
-  }
-  const picked = forceById(q.picked);
-  const correct = partnerOf(target).id === picked.id;
-  el.innerHTML = `
-    <span class="badge ${correct ? 'good' : 'bad'}">${correct ? 'Correct — that’s the pair' : 'Not a third-law pair'}</span>
-    ${forceCard(target, '--f2')}
-    ${forceCard(picked, correct ? '--good' : '--bad')}
-    ${checksHtml(compare(target, picked))}
-    ${correct ? '' : `<p class="note">The real partner is shown in green: <b>${partnerOf(target).text.toLowerCase()}</b>.</p>`}
-    <div class="btn-row" style="margin-top:10px; align-items:center">
-      <button class="btn primary" id="next">Next question</button>${score}
-    </div>`;
-  $('next').addEventListener('click', nextQuestion);
+  const f = forceById(state.selected), g = partnerOf(f);
+  el.innerHTML = `${forceCard(f, '--f2')}
+    <p style="margin:8px 0 0; font-weight:700; text-align:center">↕ is paired with</p>
+    ${forceCard(g, '--f3')}
+    ${checksHtml(compare(f, g))}`;
 }
 
 // ---------- Interaction ----------
 
 function choose(id) {
-  if (state.mode === 'explore') {
-    state.selected = state.selected === id ? null : id;
-  } else {
-    const q = state.quiz;
-    if (q.picked || id === q.target) return;
-    q.picked = id;
-    state.score.total += 1;
-    if (partnerOf(forceById(q.target)).id === id) state.score.right += 1;
-  }
-  render();
-}
-
-function nextQuestion() {
-  // Pick a scene with enough forces to make it a real question, then a random force in it.
-  const pool = SCENES.filter((s) => s.forces.length >= 4);
-  const prev = state.quiz && state.quiz.target;
-  let scene = state.scene.forces.length >= 4 && Math.random() < 0.5 ? state.scene : pool[Math.floor(Math.random() * pool.length)];
-  let target;
-  do { target = scene.forces[Math.floor(Math.random() * scene.forces.length)].id; } while (scene === state.scene && target === prev && scene.forces.length > 1);
-  state.scene = scene;
-  state.quiz = { target, picked: null };
+  state.selected = state.selected === id ? null : id;
   render();
 }
 
@@ -353,24 +290,9 @@ $('scenes').addEventListener('click', (e) => {
   if (!b) return;
   state.scene = SCENES.find((s) => s.id === b.dataset.scene);
   state.selected = null;
-  if (state.mode === 'quiz') {
-    const forces = state.scene.forces;
-    state.quiz = { target: forces[Math.floor(Math.random() * forces.length)].id, picked: null };
-  }
   history.replaceState(null, '', '#scene=' + state.scene.id);
   render();
 });
-
-document.querySelectorAll('#mode .chip').forEach((b) => b.addEventListener('click', () => {
-  state.mode = b.dataset.mode;
-  state.selected = null;
-  if (state.mode === 'quiz') {
-    state.score = { right: 0, total: 0 };
-    const forces = state.scene.forces;
-    state.quiz = { target: forces[Math.floor(Math.random() * forces.length)].id, picked: null };
-  }
-  render();
-}));
 
 window.addEventListener('pk-theme', render);
 

@@ -39,7 +39,7 @@ const DEVICES = [
     improve: 'Some power stations use their waste heat to heat nearby homes, making better use of the fuel.' },
 ];
 const TIME = 10;   // seconds, for the energy version
-const state = { tab: 'device', dev: 2, units: 'energy', count: false };
+const state = { dev: 2, units: 'energy', count: false };
 
 function deviceValues() {
   const d = DEVICES[state.dev], power = state.units === 'power';
@@ -144,83 +144,36 @@ function checkDevice() {
 }
 
 // ---------- Practice questions ----------
+// Efficiency, useful output and total input come from Calculation practice (eff-e and eff-p). These
+// two are made here: reading a Sankey diagram, and finding the energy or power wasted.
 
-const CONTEXTS = [
-  ['An electric motor', 'the kinetic energy store of the load it lifts'], ['A light bulb', 'light'], ['A loudspeaker', 'sound'],
-  ['A hair dryer', 'heating and moving the air'], ['An electric heater', 'heating the room'], ['A television', 'light and sound'],
-  ['A wind turbine', 'electrical work'], ['A food mixer', 'the kinetic energy store of the blades'], ['A washing machine motor', 'turning the drum'],
-];
+const CONTEXTS = ['An electric motor', 'A light bulb', 'A loudspeaker', 'A hair dryer', 'An electric heater', 'A television', 'A wind turbine', 'A food mixer', 'A washing machine motor'];
 const TOTALS = [200, 400, 500, 800, 1000, 1200, 1500, 2000, 2500, 4000, 5000, 12000, 60000];
+const EFFS = [0.1, 0.2, 0.25, 0.3, 0.4, 0.45, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95];
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const P = { n: 0, right: 0, tried: 0, q: null, ...(PK.store.get('score.efficiency', null) || {}) };
+const which = (a) => Math.floor(Math.random() * a.length);
 
-function newPractice() {
-  const type = pick(['eff', 'eff', 'useful', 'total', 'wasted', 'sankey']);
-  const [who, use] = pick(CONTEXTS);
-  const power = Math.random() < 0.4 && type !== 'sankey';
-  const total = pick(TOTALS), eff = pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.45, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95].filter((x) => type !== 'sankey' || Math.abs(x * 10 - Math.round(x * 10)) < 1e-9));
-  const useful = total * eff, unit = power ? 'W' : 'J';
-  const inWord = power ? 'total power input' : 'total input energy', outWord = power ? 'useful power output' : 'useful output energy';
-  let text, label, ans, kind = 'num', u = unit;
-  if (type === 'eff') { text = `${who} has a ${inWord} of <b>${num(total)} ${unit}</b>. Its ${outWord} is <b>${num(useful)} ${unit}</b> (${use}). Calculate its efficiency.`; label = 'Efficiency ='; ans = eff; kind = 'eff'; u = ''; }
-  if (type === 'useful') text = `${who} has a ${inWord} of <b>${num(total)} ${unit}</b> and an efficiency of <b>${pct(eff)}</b>. Calculate its ${outWord}.`, label = `${outWord.charAt(0).toUpperCase()}${outWord.slice(1)} =`, ans = useful;
-  if (type === 'total') text = `${who} has an efficiency of <b>${pct(eff)}</b>. Its ${outWord} is <b>${num(useful)} ${unit}</b>. Calculate its ${inWord}.`, label = `${inWord.charAt(0).toUpperCase()}${inWord.slice(1)} =`, ans = total;
-  if (type === 'wasted') text = `${who} has a ${inWord} of <b>${num(total)} ${unit}</b> and an efficiency of <b>${pct(eff)}</b>. How much ${power ? 'power is' : 'energy is'} wasted?`, label = `Wasted ${power ? 'power' : 'energy'} =`, ans = total - useful;
-  if (type === 'sankey') { text = `The Sankey diagram shows the energy transferred by ${who.toLowerCase()}. Use the scale to calculate its efficiency.`; label = 'Efficiency ='; ans = eff; kind = 'eff'; u = ''; }
-  P.q = { type, total, useful, eff, unit, power, ans, kind, use, who };
-  P.n++;
-  $('p-num').textContent = P.n;
-  $('p-question').innerHTML = text;
-  $('p-label').textContent = label; $('p-unit').textContent = u;
-  $('p-answer').value = ''; $('p-answer').placeholder = kind === 'eff' ? 'e.g. 0.25 or 25%' : '';
-  $('p-feedback').textContent = ''; $('p-feedback').className = 'feedback';
-  $('p-method').open = false;
-  $('p-stage').hidden = type !== 'sankey';
-  if (type === 'sankey') { sizeCanvas($('psankey')); drawPracticeSankey(); }
-  renderPracticeSteps();
+function makeParams() {
+  const k = pick(['sankey', 'wasted']);
+  return { k, c: which(CONTEXTS), t: pick(TOTALS), ...(k === 'sankey' ? { n: 1 + which(Array(9)) } : { e: pick(EFFS), w: Math.random() < 0.4 ? 1 : 0 }) };
 }
-function drawPracticeSankey() {
-  const q = P.q;
-  drawSankey($('psankey'), { total: q.total, useful: q.useful, unit: 'J', usefulName: '', wastedName: 'heating', numbers: false });
-}
-function renderPracticeSteps() {
-  const q = P.q, U = q.unit, ew = q.power ? 'power' : 'energy';
-  const eqE = q.power ? 'efficiency = useful power output ÷ total power input' : 'efficiency = useful output energy transfer ÷ total input energy transfer';
-  let lines;
-  if (q.type === 'eff' || q.type === 'sankey') lines = [
-    `${v('total input', `${num(q.total)} ${U}`)}${v('useful output', `${num(q.useful)} ${U}`)}${v('efficiency', '?')}`,
-    q.type === 'sankey' ? `(10 squares × ${num(q.total / 10)} J = ${num(q.total)} J in; ${Math.round(q.eff * 10)} squares × ${num(q.total / 10)} J = ${num(q.useful)} J useful)` : null,
-    eqE, `efficiency = ${num(q.useful)} ÷ ${num(q.total)}`, `<span class="ans">efficiency = ${num(q.eff)} (or ${pct(q.eff)})</span>`];
-  if (q.type === 'useful') lines = [
-    `${v('total input', `${num(q.total)} ${U}`)}${v('efficiency', `${pct(q.eff)} = ${num(q.eff)}`)}${v(`useful ${ew}`, '?')}`,
-    eqE, `${num(q.eff)} = useful ÷ ${num(q.total)}`, `useful = ${num(q.eff)} × ${num(q.total)}`, `<span class="ans">useful output = ${num(q.useful)} ${U}</span>`];
-  if (q.type === 'total') lines = [
-    `${v('useful output', `${num(q.useful)} ${U}`)}${v('efficiency', `${pct(q.eff)} = ${num(q.eff)}`)}${v('total input', '?')}`,
-    eqE, `${num(q.eff)} = ${num(q.useful)} ÷ total`, `total = ${num(q.useful)} ÷ ${num(q.eff)}`, `<span class="ans">total input = ${num(q.total)} ${U}</span>`];
-  if (q.type === 'wasted') lines = [
-    `${v('total input', `${num(q.total)} ${U}`)}${v('efficiency', `${pct(q.eff)} = ${num(q.eff)}`)}${v('wasted', '?')}`,
-    eqE, `useful = ${num(q.eff)} × ${num(q.total)} = ${num(q.useful)} ${U}`, `wasted = total − useful = ${num(q.total)} − ${num(q.useful)}`, `<span class="ans">wasted = ${num(q.total - q.useful)} ${U}</span>`];
-  $('p-steps').innerHTML = lines.filter(Boolean).map((l) => `<div>${l}</div>`).join('');
-}
-function checkPractice() {
-  const q = P.q;
-  let k, msg;
-  if (q.kind === 'eff') [k, msg] = markEff($('p-answer').value, q.eff);
-  else {
-    const g = parseFloat(String($('p-answer').value).replace(/,/g, ''));
-    if (!Number.isFinite(g)) { k = 'bad'; msg = 'Type a number.'; }
-    else if (close(g, q.ans)) { k = 'ok'; msg = `Correct! ${num(q.ans)} ${q.unit}.`; }
-    else if (q.type === 'useful' && close(g, q.total - q.useful)) { k = 'bad'; msg = 'That’s the wasted part. Useful = efficiency × total.'; }
-    else if (q.type === 'wasted' && close(g, q.useful)) { k = 'bad'; msg = 'That’s the useful part. Now take it away from the total.'; }
-    else if (close(g, q.ans * 100) || close(g, q.ans / 100)) { k = 'bad'; msg = 'Check the efficiency: use it as a decimal (e.g. 25% = 0.25).'; }
-    else if (q.type === 'total' && close(g, q.useful * q.eff)) { k = 'bad'; msg = 'Divide, don’t multiply: total = useful ÷ efficiency.'; }
-    else { k = 'bad'; msg = 'Not quite. Have a look at the worked answer.'; }
+const validParams = (o) => Boolean(o) && Boolean(CONTEXTS[o.c]) && TOTALS.includes(o.t)
+  && ((o.k === 'sankey' && Number.isInteger(o.n) && o.n >= 1 && o.n <= 9) || (o.k === 'wasted' && EFFS.includes(o.e)));
+function buildQ(p) {
+  const base = { id: `gen-eff-${Object.values(p).join('-')}`, lv: 'both', topic: 'energy', tool: 'Efficiency', pg: 'efficiency', gen: true, p, type: 'num' };
+  const who = CONTEXTS[p.c], eff = p.k === 'sankey' ? p.n / 10 : p.e, useful = p.t * eff;
+  if (p.k === 'sankey') {
+    const sq = p.t / 10;
+    return { ...base, img: `sankey-${p.n}`, pct: true, num: eff, numText: `${num(eff)} (or ${pct(eff)})`,
+      q: `The Sankey diagram shows the energy transferred by ${who.toLowerCase()}. The height of each square stands for ${num(sq)} J. Calculate its efficiency.`,
+      exp: `Total input = 10 squares × ${num(sq)} J = ${num(p.t)} J. Useful output = ${p.n} square${p.n === 1 ? '' : 's'} × ${num(sq)} J = ${num(useful)} J. Efficiency = useful output ÷ total input = ${num(useful)} ÷ ${num(p.t)} = ${num(eff)} (or ${pct(eff)}).` };
   }
-  P.tried++; if (k === 'ok') P.right++;
-  $('p-feedback').textContent = msg; $('p-feedback').className = `feedback ${k}`;
-  PK.store.set('score.efficiency', { right: P.right, tried: P.tried });
-  $('p-score').textContent = `${P.right} right out of ${P.tried}`;
+  const U = p.w ? 'W' : 'J', what = p.w ? 'power' : 'energy', wasted = p.t - useful;
+  return { ...base, unit: U, num: Number(wasted.toPrecision(10)), numText: num(wasted),
+    q: `${who} has ${p.w ? 'a total power input' : 'a total input energy'} of ${num(p.t)} ${U} and an efficiency of ${pct(eff)}. How much ${what} is wasted?`,
+    exp: `Useful output = efficiency × total input = ${num(eff)} × ${num(p.t)} = ${num(useful)} ${U}. Wasted = total input − useful output = ${num(p.t)} − ${num(useful)} = ${num(wasted)} ${U}.` };
 }
+PK.practiceGen = { make: () => buildQ(makeParams()), encode: (q) => q.p, decode: (o) => (validParams(o) ? buildQ(o) : null), share: 0.35 };
 
 // ---------- Controls ----------
 
@@ -235,25 +188,11 @@ document.querySelectorAll('#units .chip').forEach((b) => b.addEventListener('cli
 $('count').addEventListener('change', (e) => { state.count = e.target.checked; renderDevice(); });
 $('d-check').addEventListener('click', checkDevice);
 $('d-answer').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkDevice(); });
-$('p-check').addEventListener('click', checkPractice);
-$('p-answer').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkPractice(); });
-$('p-next').addEventListener('click', newPractice);
-$('p-method').classList.add('hide-when-no-answers');
 
-function showTab(t) {
-  state.tab = t;
-  document.querySelectorAll('#tabs .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
-  document.querySelectorAll('[data-tab]').forEach((el) => { el.hidden = el.dataset.tab !== t; });
-  if (t === 'device') { sizeCanvas($('sankey')); drawDevice(); }
-  if (t === 'practice') { if (!P.q) newPractice(); else if (P.q.type === 'sankey') { sizeCanvas($('psankey')); drawPracticeSankey(); } }
-  window.history.replaceState(null, '', `#${t}`);
-}
-document.querySelectorAll('#tabs .chip').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.t)));
-const redraw = () => { if (state.tab === 'device') { sizeCanvas($('sankey')); drawDevice(); } else if (P.q && P.q.type === 'sankey') { sizeCanvas($('psankey')); drawPracticeSankey(); } };
+const redraw = () => { if (!$('sankey').clientWidth) return; sizeCanvas($('sankey')); drawDevice(); };
 window.addEventListener('resize', redraw);
 window.addEventListener('pk-theme', redraw);
-window.addEventListener('pk-answers', () => { renderDevice(); if (P.q) renderPracticeSteps(); redraw(); });
+window.addEventListener('pk-answers', renderDevice);
 
+sizeCanvas($('sankey'));
 renderDevice();
-showTab(location.hash.slice(1) === 'practice' ? 'practice' : 'device');
-if (P.tried) $('p-score').textContent = `${P.right} right out of ${P.tried}`;

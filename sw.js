@@ -4,9 +4,15 @@
 // copy is saved when it does arrive.
 // Bump VERSION when anything changes, and keep it the same as SITE.version in js/common.js.
 
-const VERSION = 'physkit-v92';
+const VERSION = 'physkit-v93';
 // Written by scripts/build-quiz-bank.js: the pages that have quiz questions for their Practice tab
 const QUIZ_PAGES = ['acceleration', 'atom', 'atom-history', 'background', 'black-body', 'bonding', 'brownian', 'circuits', 'colour', 'conductors', 'density', 'displacement', 'earth-field', 'echo', 'efficiency', 'electricity-cost', 'electrolysis', 'electromagnet', 'electromagnetism', 'em-spectrum', 'energy', 'first-law', 'fission', 'fluid-pressure', 'gas', 'generators', 'graph-plotter', 'grid', 'half-life', 'heat', 'infrared', 'insulation', 'ldr', 'levers', 'light-box', 'magnets', 'mains', 'moments', 'momentum', 'motion-graphs', 'nuclear', 'orbits', 'periodic-table', 'pinhole', 'planets', 'power', 'radiation', 'rates', 'reaction', 'reaction-profiles', 'redshift', 'resources', 'resultant-forces', 'ripple-tank', 'seismic', 'shc', 'sky', 'solid-pressure', 'solid-waves', 'sound', 'speed', 'speed-of-sound', 'springs', 'star-life', 'stars', 'states', 'static', 'stopping', 'terminal', 'third-law', 'transformers', 'uncertainty', 'units', 'uses', 'waves', 'weight', 'wire-resistance', 'work'];
+const FONTS = [
+  'bitter-latin', 'bitter-latin-ext', 'dm-sans-latin', 'dm-sans-latin-ext', 'open-sans-greek',
+  'open-sans-latin', 'open-sans-latin-ext', 'open-sans-math', 'open-sans-symbols', 'source-sans-3-greek',
+  'source-sans-3-italic-greek', 'source-sans-3-italic-latin', 'source-sans-3-italic-latin-ext',
+  'source-sans-3-latin', 'source-sans-3-latin-ext',
+];
 const PRECACHE = [
   './',
   'index.html',
@@ -170,7 +176,7 @@ const PRECACHE = [
   'icons/apple-touch-icon.png',
   'js/search.js',
   'js/search-words.js',
-].concat(QUIZ_PAGES.map((p) => `js/quiz-pages/${p}.js`));
+].concat(QUIZ_PAGES.map((p) => `js/quiz-pages/${p}.js`), FONTS.map((f) => `fonts/${f}.woff2`));
 // PRECACHE is the whole site. Only these few files, which every page needs, are fetched as soon as a
 // new version arrives. The rest is saved as it's used, and downloaded slowly in the background by
 // the page (see js/common.js), so a class of iPads opening the site after an update don't all
@@ -217,6 +223,14 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   const key = keyOf(req.url);
+  // Fonts never change, so a saved one is used straight away and the text doesn't flicker
+  if (new URL(req.url).pathname.includes('/fonts/')) {
+    event.respondWith(caches.match(key).then((saved) => saved || fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); event.waitUntil(caches.open(CACHE).then((cache) => cache.put(key, copy))); }
+      return res;
+    })));
+    return;
+  }
   // 'no-cache' asks the server whether the file has changed, so updates show straight away.
   // The copy for saving is taken straight away, before the page starts reading the file.
   let saving = null;

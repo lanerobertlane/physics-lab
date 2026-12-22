@@ -30,8 +30,6 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     #pie { aspect-ratio: 800 / 360; }
@@ -40,13 +38,6 @@
     .counter { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 10px; }
     .counter .digits { font-size: 2.4rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--answer, var(--text)); }
     .results p { margin: 4px 0; }
-    .sort { display: grid; gap: 10px; }
-    .sort .item { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
-    .sort .item p { margin: 0 0 8px; font-weight: 700; }
-    .sort .fb { font-weight: 400; margin: 8px 0 0; }
-    .sort .fb.ok { color: #2e7d32; } .sort .fb.bad { color: #c62828; }
-    table.compare { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    table.compare th, table.compare td { border-bottom: 1px solid var(--border); padding: 6px 4px; text-align: left; vertical-align: top; }
   </style>
 </head>
 <body>
@@ -59,7 +50,6 @@
     <div class="chip-group" id="tabs" style="margin-bottom:12px">
       <button class="chip" data-t="background" aria-pressed="true">Background radiation</button>
       <button class="chip" data-t="contamination" aria-pressed="false">Contamination or irradiation?</button>
-      <button class="chip" data-t="sort" aria-pressed="false">Sort them</button>
     </div>
 
     <div class="tool-layout">
@@ -100,13 +90,6 @@
           <h2>What happened?</h2>
           <p style="margin:0" id="c-text">Choose one of the walks.</p>
         </div>
-
-        <!-- Sort -->
-        <div class="panel" data-tab="sort" hidden>
-          <h2>Contamination or irradiation?</h2>
-          <div class="sort" id="sort"></div>
-          <p class="note" id="sort-score" style="margin-bottom:0"></p>
-        </div>
       </div>
 
       <aside>
@@ -117,14 +100,14 @@
           <p class="note">Background radiation comes from <b>natural</b> sources (rocks, radon gas, cosmic rays, food) and <b>man-made</b> sources (medical scans, fallout from nuclear weapons testing and nuclear accidents).</p>
         </div>
         <div class="panel" data-tab="contamination" hidden>
+          <h2>What’s the difference?</h2>
+          <p class="note" style="margin-top:0"><b>Irradiation</b>: being exposed to radiation from a source outside you. It stops when you move away, and you don’t become radioactive.</p>
+          <p class="note"><b>Contamination</b>: radioactive atoms get on or into something. They keep decaying and irradiating it until they are removed or decay away.</p>
+        </div>
+        <div class="panel" data-tab="contamination" hidden>
           <h2>Which is most dangerous?</h2>
           <table class="compare" id="danger"></table>
           <p class="note">To stay safe: keep sources in lead-lined boxes, handle them with tongs, keep your distance and keep the time short. People who work with radiation wear a dosimeter badge.</p>
-        </div>
-        <div class="panel" data-tab="sort" hidden>
-          <h2>Remember</h2>
-          <p class="note" style="margin-top:0"><b>Irradiation</b>: being exposed to radiation from a source outside you. It stops when you move away, and you don’t become radioactive.</p>
-          <p class="note"><b>Contamination</b>: radioactive atoms get on or into something. They keep decaying and irradiating it until they are removed or decay away.</p>
         </div>
       </aside>
     </div>

@@ -2189,6 +2189,150 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "A patient's tumour is treated with gamma rays from a machine. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    1
+   ],
+   "exp": "The source stays in the machine outside the patient, so the patient isn't radioactive afterwards.",
+   "id": "ato1vzz3",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Radioactive dust lands on a worker's overalls. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Radioactive material is now on the overalls and goes wherever they go.",
+   "id": "ato12z5d",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Radon gas is breathed into the lungs. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The radioactive gas is inside the body, so it irradiates the lungs from inside.",
+   "id": "atows9to",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Fruit is exposed to gamma rays to kill bacteria. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    1
+   ],
+   "exp": "The fruit is exposed to radiation but doesn't become radioactive, so it is safe to eat.",
+   "id": "atohj2ck",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "A radioactive tracer is injected into a patient's blood. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The radioactive material is inside the patient on purpose, which is why its half-life needs to be short.",
+   "id": "ato1qndn",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "A scientist stands near a sealed gamma source. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    1
+   ],
+   "exp": "The source stays sealed. The exposure stops when the scientist moves away.",
+   "id": "atodzm9z",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Water from a damaged nuclear power station leaks into the sea. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Radioactive material is now in the water and can get into fish and food.",
+   "id": "ato1k34v",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Surgical instruments in sealed packets are sterilised with gamma rays. Is this contamination or irradiation?",
+   "lv": "ks4",
+   "sp": "4.4.2.4",
+   "opts": [
+    "Contamination",
+    "Irradiation"
+   ],
+   "ans": [
+    1
+   ],
+   "exp": "The gamma rays pass through the packet and kill microbes, but nothing radioactive gets into the packet.",
+   "id": "ato98916",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
    "tool": "Uses of radiation",
    "q": "Which type of radiation is used in a smoke detector?",
    "lv": "ks4",
@@ -5782,6 +5926,180 @@ window.QUIZ_BANK = {
    "sp": "4.5.6.2.3",
    "model": "They act on the same object (the book) and are different types of force (gravitational and contact). A third law pair acts on two different objects and is the same type of force.",
    "id": "for110eg",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "A book rests on a table. The table pushes the book up with a normal contact force. Which force is the third law partner of this one?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "The book pushes the table down",
+    "The Earth pulls the book down",
+    "The book pulls the Earth up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The objects swap round: the table on the book, and the book on the table. Both are normal contact forces.",
+   "id": "for1609i",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "An apple is falling through the air. The Earth pulls the apple down. Which force is the third law partner of this one?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "The apple pulls the Earth up",
+    "The air pushes up on the apple",
+    "The apple pushes the air down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The objects swap round: the Earth on the apple, and the apple on the Earth. Both are gravitational forces.",
+   "id": "for1dv2k",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "An apple is falling through the air. The air pushes up on the apple. Which force is the third law partner of this one?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "The apple pushes the air down",
+    "The Earth pulls the apple down",
+    "The apple pulls the Earth up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Air resistance and weight both act on the apple and are different types of force, so they can never be a pair.",
+   "id": "fordgtfd",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "A person is walking. Their foot pushes the ground backwards with a friction force. Which force is the third law partner of this one?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "The ground pushes the person forwards",
+    "The ground pushes the person up",
+    "The person pulls the Earth up",
+    "The person pushes the ground down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both are friction forces, equal in size and opposite in direction. This is the force that moves the person forwards.",
+   "id": "for1vxid",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "A person stands still. The ground pushes them up with a normal contact force. Which force is the third law partner of this one?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "The person pushes the ground down",
+    "The Earth pulls the person down",
+    "The person pulls the Earth up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The person's weight is the same size, but it acts on the person too and is a gravitational force, so it isn't the partner.",
+   "id": "for1e4et",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "A rocket is taking off. The exhaust gas pushes the rocket up with a force of 30 kN. Which force is the third law partner of this one?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "The rocket pushes the gas down",
+    "The Earth pulls the rocket down",
+    "The rocket pulls the Earth up"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The objects swap round: the gas on the rocket, and the rocket on the gas. The two forces are the same size.",
+   "id": "for9g95o",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "The Earth pulls a rocket down with a force of 20 kN. What is the third law partner of this force?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "The rocket pulls the Earth up with 20 kN",
+    "The exhaust gas pushes the rocket up with 30 kN",
+    "The rocket pushes the exhaust gas down with 30 kN",
+    "The rocket pulls the Earth up with a much smaller force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The two forces are equal in size. The Earth hardly moves because its mass is so large.",
+   "id": "forwozhx",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "Skater A pushes skater B to the right with a force of 50 N. What force acts on skater A?",
+   "lv": "both",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "50 N to the left",
+    "50 N to the right",
+    "Less than 50 N to the left",
+    "No force, because skater B did not push"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Skater B exerts an equal and opposite force on skater A, so they both move apart.",
+   "id": "for1fn0q",
+   "pg": "third-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's third law pairs",
+   "q": "A small magnet pulls a big magnet with a force of 2 N. How hard does the big magnet pull the small magnet?",
+   "lv": "both",
+   "sp": "4.5.6.2.3",
+   "opts": [
+    "2 N",
+    "More than 2 N",
+    "Less than 2 N"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Non-contact forces come in equal and opposite pairs too, whatever the size of the magnets.",
+   "id": "forwsq6m",
    "pg": "third-law"
   },
   {

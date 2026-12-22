@@ -7,7 +7,10 @@
 // It adds an Explore / Practice questions switch to the introduction.
 // A tool can also make its own questions, new every time, in the question bank's format:
 //   PK.practiceGen = { make: () => question, encode: (q) => small object, decode: (o) => question or null, share: 0.75 }
-// They're mixed in with the bank's questions (share is roughly how often one comes up).
+// They're mixed in with the bank's questions (share is roughly how often one comes up). It can also have
+//   lv: 'ks4'                      only made at this level
+//   choice: { label, opts }        a menu of [value, name] in the Questions panel; make() is given the value
+//   see: (q) => …                  sets the tool up to show the question's answer ("See it in Explore")
 
 (() => {
   const me = document.currentScript;
@@ -16,6 +19,7 @@
   const page = location.pathname.split('/').pop().replace('.html', '');
   const bank = window.QZ && window.QUIZ_BANK ? window.QUIZ_BANK.questions.filter((q) => q.pg === page) : [];
   const gen = window.QZ && PK.practiceGen ? PK.practiceGen : null;
+  const genOn = () => gen && (!gen.lv || QZ.fitsLevel({ lv: gen.lv }, state.level));
   if (!eqs.length && !bank.length && !gen) return;
   const el = (id) => document.getElementById(`pq-${id}`);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -55,6 +59,10 @@
     .pq-present .p-q { font-size: clamp(1.35rem, 3vw, 2.6rem); line-height: 1.45; max-width: 80ch; margin-left: clamp(0px, 2.5vw, 48px); }
     .pq-present .p-q p { margin: 0 0 .9em; }
     .pq-present .p-opts { margin: 0; padding-left: 1.6em; list-style: upper-alpha; display: grid; gap: .3em; }
+    .pq-present .p-gaps { font-size: .72em; }
+    .pq-present .p-gap { display: inline-block; min-width: 6.6em; text-align: center; border-bottom: 3px solid currentColor; }
+    .pq-present .p-gap .ans { visibility: hidden; color: var(--answer, inherit); }
+    .pq-present:has(#pq-p-work:not([hidden])) .p-gap .ans { visibility: visible; }
     .pq-present .qz-img canvas, .pq-present .qz-img svg { width: min(100%, 520px); height: auto; }
     .pq-present .p-extra { font-size: clamp(1.1rem, 2.2vw, 1.9rem); margin: clamp(16px, 4vh, 40px) 0 0 clamp(0px, 2.5vw, 48px); max-width: 60ch; }
     .pq-present .p-extra .eq-show { font-size: 1em; text-align: left; display: inline-block; padding: 8px 18px; }
@@ -108,6 +116,7 @@
             <div id="pq-hint" hidden style="margin-top:10px"></div>
           </div>
           <div class="btn-row" style="margin-top:10px">
+            ${gen && gen.see ? '<button class="btn" id="pq-see" hidden>🔬 See it in Explore</button>' : ''}
             ${eqs.length ? '<button class="btn" id="pq-print-sheet">🖨 Print worksheet</button>' : ''}
             <button class="btn" id="pq-present-open" title="Show the question on its own, ready to put on the board">${presentIcon}Presentation view</button>
           </div>
@@ -124,6 +133,7 @@
         <div class="panel">
           <h2>Questions</h2>
           <label class="setting">Level<select class="select" id="pq-level"><option value="all">KS3 and GCSE</option><option value="ks3">KS3</option><option value="ks4">GCSE</option></select></label>
+          ${gen && gen.choice ? `<label class="setting">${gen.choice.label}<select class="select" id="pq-choice">${gen.choice.opts.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>` : ''}
           ${both ? '<label class="toggle"><input type="checkbox" id="pq-calcOnly"> Calculation questions only</label>' : ''}
           ${eqs.length ? `<div id="pq-calcopts">
             ${multi ? `<label class="setting" style="margin-top:8px">Equation<select class="select" id="pq-eq"><option value="any">Any of these</option>${eqs.map((e) => `<option value="${e.id}">${wordEquation(e).replace(/<[^>]+>/g, '')}</option>`).join('')}</select></label>` : `<p class="note">${wordEquation(eqs[0])}</p>`}
@@ -201,9 +211,11 @@
   // many there are (half at most), and the same bank question never comes up twice running.
   function next() {
     // A question the tool makes for itself, new every time
-    if (gen && !state.calcOnly && (Math.random() < (gen.share || 0.75) || (!bankPool().length && !eqs.length))) {
+    if (genOn() && !state.calcOnly && (Math.random() < (gen.share || 0.75) || (!bankPool().length && !eqs.length))) {
       if (tools) tools.clear();
-      state.b = gen.make(); state.bres = null;
+      const before = state.b && state.b.id;
+      for (let i = 0; i < 8; i++) { state.b = gen.make(el('choice') ? el('choice').value : undefined); if (state.b.id !== before) break; }
+      state.bres = null;
       shown.push('g');
       render();
       return;
@@ -230,6 +242,7 @@
     const isBank = Boolean(state.b);
     el('bank').hidden = !isBank; el('calc').hidden = isBank;
     el('working').hidden = true;
+    if (el('see')) el('see').hidden = !(isBank && state.b.gen);
     if (isBank) {
       const q = state.b;
       QZ.card(el('bank'), q, {
@@ -293,7 +306,7 @@
     if (!el('banknote')) return;
     const n = bankPool().length;
     el('banknote').textContent = state.calcOnly ? `${n} other question${n === 1 ? '' : 's'} on this topic are switched off.`
-      : gen ? `New questions every time${n ? `, mixed with ${n} from the question bank` : ''}.`
+      : genOn() ? `New questions every time${n ? `, mixed with ${n} from the question bank` : ''}.`
         : `${n} question${n === 1 ? '' : 's'} on this topic${eqs.length ? ', mixed with calculations' : ''}. Written answers have a model answer to mark yourself against.`;
   }
 
@@ -306,9 +319,10 @@
       let opts = '';
       if (b.type === 'mc' || b.type === 'multi') opts = `<ol class="p-opts">${b.opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ol>`;
       else if (b.type === 'tf') opts = '<p>True or false?</p>';
+      else if (b.type === 'gaps') opts = `<div class="p-gaps">${b.lines.map((l) => `<p>${l.map((x) => (typeof x === 'string' ? esc(x) : `<span class="p-gap"><b class="ans">${esc(x.a)}</b></span>`)).join('')}</p>`).join('')}</div>`;
       el('p-q').innerHTML = `<p>${esc(b.q)}</p>${QZ.imgHtml(b)}${opts}`;
       QZ.fillImgs(el('p-q'));
-      el('p-work').innerHTML = `<p><b>Answer:</b> <span class="ans">${esc(QZ.answerText(b))}</span></p>${b.exp ? `<p>${esc(b.exp)}</p>` : ''}`;
+      el('p-work').innerHTML = b.type === 'gaps' ? `<p>${esc(b.exp)}</p>` : `<p><b>Answer:</b> <span class="ans">${esc(QZ.answerText(b))}</span></p>${b.exp ? `<p>${esc(b.exp)}</p>` : ''}`;
       el('p-hint').hidden = true;
     } else {
       el('p-q').innerHTML = q ? PQ.presentationText(q) : '';
@@ -363,6 +377,7 @@
     el('calcOnly').checked = state.calcOnly;
     el('calcOnly').addEventListener('change', (e) => { state.calcOnly = e.target.checked; PK.store.set('practice.calcOnly', state.calcOnly); renderNotes(); next(); });
   }
+  if (el('choice')) el('choice').addEventListener('change', next);
   if (multi) el('eq').addEventListener('change', (e) => { state.eqId = e.target.value; next(); });
   for (const key of ['keep', 'rearrange', 'convert', 'showEq']) {
     if (!el(key)) continue;
@@ -390,6 +405,7 @@
     }
   }
   sw.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => show(b.dataset.v)));
+  if (el('see')) el('see').addEventListener('click', () => { gen.see(state.b); show('tool'); });
   renderScore();
   renderNotes();
   if (PK.initialHash === '#practice') show('practice');

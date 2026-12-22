@@ -214,32 +214,6 @@ function renderDanger() {
     <tr><th>Gamma</th><td>${PK.ans('<b>Most dangerous</b>: passes deep into the body')}</td><td>${PK.ans('Least dangerous: weakly ionising, and much of it passes out of the body')}</td></tr>`;
 }
 
-// ---------- Sort them ----------
-
-const ITEMS = [
-  ['A patient’s tumour is treated with gamma rays from a machine.', 'irr', 'The source stays in the machine outside the patient, so the patient isn’t radioactive afterwards.'],
-  ['Radioactive dust lands on a worker’s overalls.', 'con', 'Radioactive material is now on the overalls and goes wherever they go.'],
-  ['Radon gas is breathed into the lungs.', 'con', 'The radioactive gas is inside the body, irradiating the lungs from inside.'],
-  ['Fruit is sterilised with gamma rays to kill bacteria.', 'irr', 'The fruit is exposed to radiation but doesn’t become radioactive, so it is safe to eat.'],
-  ['A tracer is injected into a patient’s blood.', 'con', 'The radioactive material is inside the patient on purpose, which is why its half-life needs to be short.'],
-  ['A scientist stands near a sealed gamma source.', 'irr', 'The source stays sealed. The exposure stops when the scientist moves away.'],
-  ['Water from a damaged nuclear power station leaks into the sea.', 'con', 'Radioactive material is now in the water and can get into fish and food.'],
-  ['Surgical instruments are sterilised with gamma rays in sealed packets.', 'irr', 'The gamma rays pass through the packet and kill microbes, but nothing radioactive gets into the packet.'],
-];
-const sortState = ITEMS.map(() => null);
-function renderSort() {
-  $('sort').innerHTML = ITEMS.map(([q, ans, why], i) => {
-    const got = sortState[i];
-    const fb = got === null ? '' : `<p class="fb ${got === ans ? 'ok' : 'bad'}">${got === ans ? '✓ Right.' : `✗ It’s ${ans === 'con' ? 'contamination' : 'irradiation'}.`} ${why}</p>`;
-    return `<div class="item"><p>${q}</p><div class="btn-row">
-      <button class="btn${got === 'con' ? ' primary' : ''}" data-i="${i}" data-a="con">Contamination</button>
-      <button class="btn${got === 'irr' ? ' primary' : ''}" data-i="${i}" data-a="irr">Irradiation</button></div>${fb}</div>`;
-  }).join('');
-  document.querySelectorAll('#sort .btn').forEach((b) => b.addEventListener('click', () => { sortState[Number(b.dataset.i)] = b.dataset.a; renderSort(); }));
-  const done = sortState.filter((s) => s !== null).length, right = sortState.filter((s, i) => s === ITEMS[i][1]).length;
-  $('sort-score').textContent = done ? `${right} right out of ${done} answered.` : 'Choose an answer for each one.';
-}
-
 // ---------- Tabs and loop ----------
 
 function showTab(t) {
@@ -270,9 +244,9 @@ function frame(now) {
   if (tab === 'contamination') { stepWalk(dt); drawScene(); }
   requestAnimationFrame(frame);
 }
-const startTab = location.hash.slice(1);
-showTab(['background', 'contamination', 'sort'].includes(startTab) ? startTab : 'background');
-renderDose(); renderDanger(); renderSort();
+const startTab = location.hash.slice(1).replace('sort', 'contamination');   // there used to be a Sort them tab
+showTab(['background', 'contamination'].includes(startTab) ? startTab : 'background');
+renderDose(); renderDanger();
 requestAnimationFrame(frame);
 
 // Share: the counts already taken go with the link

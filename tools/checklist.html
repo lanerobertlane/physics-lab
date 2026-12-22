@@ -30,8 +30,6 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     .tool-page > .panel { margin: 0 0 14px; }
@@ -40,7 +38,12 @@
     .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
     .ck-bar .btn-row { margin: 0; }
     #ck-filenote { flex-basis: 100%; margin: 0; }
-    .ck-codebox { flex-basis: 100%; border-top: 1px solid var(--border); padding-top: 12px; }
+    /* A quiet link, as only some schools have these codes */
+    .ck-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; margin-bottom: 10px; }
+    .ck-head h2 { margin: 0; }
+    #ck-test { background: none; border: 0; padding: 12px 0; margin: -16px 0; font: inherit; font-size: .92rem; color: var(--accent-text, var(--accent)); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .ck-codebox { margin-bottom: 14px; }
+    #ck-codesaid { margin-bottom: 14px; }
     .ck-codebox label { display: block; margin-bottom: 8px; }
     .ck-codebox div { display: flex; gap: 8px; }
     .ck-codebox input { flex: 1 1 0; min-width: 0; max-width: 560px; }
@@ -106,18 +109,19 @@
     <div class="panel ck-bar" aria-label="Your course">
       <div class="ck-set"><span class="set-label">Course</span><div class="chip-group" id="ck-course" aria-label="Course"><button class="chip" data-v="combined" aria-pressed="false">Combined Science</button><button class="chip" data-v="physics" aria-pressed="true">GCSE Physics</button></div></div>
       <div class="ck-set"><span class="set-label">Tier</span><div class="chip-group" id="ck-tier" aria-label="Tier"><button class="chip" data-v="foundation" aria-pressed="false">Foundation</button><button class="chip" data-v="higher" aria-pressed="true">Higher</button></div></div>
-      <div class="ck-set"><span class="set-label">My marks</span><div class="btn-row"><button class="btn" id="ck-save">Save to a file</button><button class="btn" id="ck-load">Load a file</button><button class="btn" id="ck-test" aria-expanded="false" aria-controls="ck-codebox">Add test results</button></div><input type="file" id="ck-file" accept=".csv,text/csv,text/comma-separated-values" aria-label="Choose a file of marks" hidden></div>
+      <div class="ck-set"><span class="set-label">My marks</span><div class="btn-row"><button class="btn" id="ck-save">Save to a file</button><button class="btn" id="ck-load">Load a file</button></div><input type="file" id="ck-file" accept=".csv,text/csv,text/comma-separated-values" aria-label="Choose a file of marks" hidden></div>
       <p class="note" id="ck-filenote">Save a copy of your marks, or move them to another device. On an iPad, tap <b>Save to a file</b>, then choose <b>Save to Files</b>.<span id="ck-week" hidden> This browser can clear your marks if you don’t visit for a week. The Home Screen icon won’t, so save your marks here, then load them there.</span></p>
-      <form class="ck-codebox" id="ck-codebox" hidden>
-        <label for="ck-code">Copy the revision code from your test results sheet and paste it here.</label>
-        <div><input type="text" class="search" id="ck-code" placeholder="QLA…" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn primary">Add my results</button></div>
-      </form>
       <p class="ck-said" id="ck-said" role="status" hidden></p>
     </div>
 
     <div class="ck-top">
       <div class="panel">
-        <h2>My progress</h2>
+        <div class="ck-head"><h2>My progress</h2><button id="ck-test" aria-expanded="false" aria-controls="ck-codebox">Got a code starting with QLA?</button></div>
+        <form class="ck-codebox" id="ck-codebox" hidden>
+          <label for="ck-code">Copy the whole code from the bottom of your test results sheet and paste it here. Only some schools use these.</label>
+          <div><input type="text" class="search" id="ck-code" placeholder="QLA…" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn primary">Add my results</button></div>
+        </form>
+        <p class="ck-said" id="ck-codesaid" role="status" hidden></p>
         <div id="ck-total"></div>
         <div class="ck-topics" id="ck-topics"></div>
       </div>

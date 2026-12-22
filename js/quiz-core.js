@@ -33,12 +33,20 @@ window.QZ = (() => {
     return q.accept.find((a) => norm(a) === g) || q.accept.find((a) => { const n = norm(a); return n.length >= 5 && close1(g, n); }) || null;
   }
   function markNum(q, given) {
+    // An efficiency can be a decimal or a percentage: 0.25 or 25% (and 25, with a reminder about the % sign)
+    if (q.pct) {
+      const v = Number(String(given).replace(/[%\s]/g, '')), near = (x) => Math.abs(x - q.num) <= 0.005;
+      return Number.isFinite(v) && String(given).trim() !== '' && (near(v / 100) || (!/%/.test(given) && near(v)));
+    }
     // A calculation can be answered in standard form, as in Calculation practice
     const v = q.calc && typeof parseNum === 'function' ? parseNum(String(given).replace(/[a-zA-Z/²³\s]+$/, '')) : Number(String(given).replace(/[,\s£]/g, '').replace(/[a-zA-Z/]+$/, ''));
     if (!Number.isFinite(v)) return false;
     return Math.abs(v - q.num) <= Math.abs(q.num) * (q.calc ? 0.011 : 0.01) + 1e-9;
   }
+  // Fill in the gaps: q.lines is a list of lines, each made of text and gaps, { o: [choices], a: the right one }
+  const gapsOf = (q) => q.lines.flat().filter((x) => typeof x !== 'string');
   const answerText = (q) => {
+    if (q.type === 'gaps') return q.lines.map((l) => l.map((x) => (typeof x === 'string' ? x : x.a)).join('')).join(' ');
     if (q.type === 'mc' || q.type === 'multi') return q.ans.map((k) => q.opts[k]).join(', ');
     if (q.type === 'tf') return q.ans ? 'True' : 'False';
     if (q.type === 'short') return q.accept[0];
@@ -74,10 +82,12 @@ window.QZ = (() => {
       body += `<div class="qz-opts" role="group">${order.map((k) => `<button class="qz-opt" data-k="${k}" aria-pressed="false">${esc(q.opts[k])}</button>`).join('')}</div>`;
     } else if (q.type === 'tf') {
       body += '<div class="qz-opts qz-tf" role="group"><button class="qz-opt" data-k="1" aria-pressed="false">True</button><button class="qz-opt" data-k="0" aria-pressed="false">False</button></div>';
+    } else if (q.type === 'gaps') {
+      body += `<div class="qz-gaps">${q.lines.map((l) => `<p>${l.map((x) => (typeof x === 'string' ? esc(x) : `<select data-gap aria-label="Choose"><option value="">…</option>${x.o.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`)).join('')}</p>`).join('')}</div>`;
     } else if (q.type === 'short') {
       body += '<input class="qz-input" data-ans type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="Type your answer">';
     } else if (q.type === 'num') {
-      body += `<div class="qz-numrow"><input class="qz-input" data-ans type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${q.unit ? `<b>${esc(q.unit)}</b>` : ''}</div>`;
+      body += `<div class="qz-numrow"><input class="qz-input" data-ans type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="${q.pct ? 'e.g. 0.25 or 25%' : 'Your answer'}">${q.unit ? `<b>${esc(q.unit)}</b>` : ''}</div>`;
     } else {
       body += '<textarea class="qz-input qz-long" data-ans rows="3" aria-label="Your answer" placeholder="Write your answer, then check it against the model answer"></textarea>';
     }
@@ -87,6 +97,7 @@ window.QZ = (() => {
     const fb = box.querySelector('.qz-feedback');
     const actions = box.querySelector('.qz-actions');
     const input = box.querySelector('[data-ans]');
+    const picks = [...box.querySelectorAll('[data-gap]')];
     let res = opts.res || null;
     const save = () => { if (opts.onResult) opts.onResult(res); };
     const btn = (cls, text) => Object.assign(document.createElement('button'), { className: `btn qz-big ${cls}`, type: 'button', textContent: text });
@@ -102,6 +113,10 @@ window.QZ = (() => {
     };
     box.querySelectorAll('.qz-opt').forEach((b) => b.addEventListener('click', () => pick(b)));
     if (q.type === 'mc' || q.type === 'multi' || q.type === 'tf') check.disabled = true;
+    if (picks.length) {
+      check.disabled = true;
+      picks.forEach((s) => s.addEventListener('change', () => { check.disabled = picks.some((x) => !x.value); }));
+    }
     if (input && q.type !== 'open') {
       check.disabled = true;
       input.addEventListener('input', () => { check.disabled = !input.value.trim(); });
@@ -116,6 +131,9 @@ window.QZ = (() => {
       } else if (q.type === 'tf') {
         given = box.querySelector('.qz-opt[aria-pressed="true"]').dataset.k === '1';
         ok = given === q.ans;
+      } else if (q.type === 'gaps') {
+        given = picks.map((s) => s.value);
+        ok = gapsOf(q).every((g, i) => g.a === given[i]);
       } else {
         given = input.value;
         if (q.type === 'num') ok = markNum(q, given);
@@ -136,6 +154,14 @@ window.QZ = (() => {
         if (right) b.classList.add('right');
         else if (chosen) b.classList.add('wrong');
       });
+      // Each gap is marked, with the right answer beside a wrong one
+      let gapsRight = 0;
+      picks.forEach((s, i) => {
+        const g = gapsOf(q)[i], got = (res.given || [])[i];
+        s.value = got || ''; s.disabled = true;
+        if (got === g.a) { s.classList.add('right'); gapsRight++; } else { s.classList.add('wrong'); s.insertAdjacentHTML('afterend', ` <b class="qz-gap-ans">${esc(g.a)}</b>`); }
+      });
+      const noSign = q.pct && res.ok && Number(res.given) > 1 ? '<p>Remember the % sign when you give a percentage.</p>' : '';
       const exp = q.work ? `<div class="qz-work">${q.work}</div>` : q.exp ? `<p class="qz-exp">${esc(q.exp)}</p>` : '';
       actions.innerHTML = '';
       if (q.type === 'open') {
@@ -153,7 +179,8 @@ window.QZ = (() => {
       } else {
         fb.className = `qz-feedback ${res.ok ? 'good' : 'bad'}`;
         fb.innerHTML = res.ok
-          ? `<p class="qz-verdict">✓ Correct</p>${res.spelt ? `<p>Check the spelling: <b>${esc(res.spelt)}</b></p>` : ''}${exp}`
+          ? `<p class="qz-verdict">✓ Correct</p>${res.spelt ? `<p>Check the spelling: <b>${esc(res.spelt)}</b></p>` : ''}${noSign}${exp}`
+          : picks.length ? `<p class="qz-verdict">✗ ${gapsRight} of the ${picks.length} gaps right</p><p>The right answers are next to the red ones.</p>${exp}`
           : `<p class="qz-verdict">✗ Not quite</p><p>The answer is <b>${esc(answerText(q))}</b>.</p>${exp}`;
       }
       if (opts.onNext) {
@@ -167,5 +194,5 @@ window.QZ = (() => {
     else if (input && opts.focus !== false) setTimeout(() => input.focus({ preventScroll: true }), 50);
   }
 
-  return { esc, norm, markShort, markNum, answerText, levelName, fitsLevel, rng, shuffled, imgHtml, fillImgs, card };
+  return { esc, norm, markShort, markNum, answerText, gapsOf, levelName, fitsLevel, rng, shuffled, imgHtml, fillImgs, card };
 })();

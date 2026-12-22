@@ -5,7 +5,22 @@
   const axes = '<path d="M20 90H180M100 10V170" stroke-width="2"/><text x="186" y="94" font-size="14" fill="currentColor" stroke="none">V</text><text x="106" y="20" font-size="14" fill="currentColor" stroke="none">I</text>';
   const ball = (cx, cy, r = 12) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#e57373" stroke="#8e2b2b" stroke-width="1.5"/>`;
 
+  // Sankey diagrams on squared paper, 10 squares of input: sankey-1 has 1 square of useful output, up to sankey-9
+  const sankey = (n) => {
+    const s = 14, x0 = 104, y0 = 14, xs = 216, x1 = 372, hu = n * s, hw = (10 - n) * s, yb = 200, cy = y0 + 10 * s + 12, r = 12;
+    const lines = [...Array(32)].map((_, i) => `M${6 + i * s} 0V224`).concat([...Array(16)].map((_, i) => `M6 ${i * s}H440`)).join('');
+    const t = (x, y, a, col, words) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="13" font-weight="700" fill="${col}" stroke="none">${words}</text>`;
+    return S('0 0 446 226', 446, 'A Sankey diagram on squared paper, with arrows for the total input, the useful output and the wasted energy',
+      `<path d="${lines}" stroke-width=".7" opacity=".3"/>
+      <g stroke="none"><rect x="${x0}" y="${y0}" width="${xs - x0}" height="${10 * s}" fill="#90a4ae"/>
+      <path d="M${xs} ${y0}H${x1}V${y0 - 7}L${x1 + 22} ${y0 + hu / 2}L${x1} ${y0 + hu + 7}V${y0 + hu}H${xs}Z" fill="#43a047"/>
+      <path d="M${xs} ${y0 + hu}A${hw + r} ${hw + r} 0 0 1 ${xs + hw + r} ${cy}V${yb}h7L${xs + r + hw / 2} ${yb + 22}L${xs + r - 7} ${yb}h7V${cy}A${r} ${r} 0 0 0 ${xs} ${cy - r}Z" fill="#e53935"/></g>
+      ${t(x0 - 8, y0 + 5 * s - 4, 'end', 'currentColor', 'Total')}${t(x0 - 8, y0 + 5 * s + 12, 'end', 'currentColor', 'input')}
+      ${t(x1 + 28, y0 + hu / 2 + 4, 'start', 'currentColor', 'Useful')}${t(xs + r + hw + 16, yb + 4, 'start', 'currentColor', 'Wasted')}`);
+  };
+
   window.QUIZ_IMAGES = {
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [`sankey-${n}`, sankey(n)])),
   // Circuit symbols come from js/circuit-symbols.js, the same drawing code as the circuit builder
   ...(window.CircuitSymbols ? (() => {
     const C = window.CircuitSymbols;

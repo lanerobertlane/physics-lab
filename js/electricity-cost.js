@@ -253,10 +253,10 @@ const GEN = [
 ];
 function makeParams() {
   const k = pickOne(['kwh', 'cost', 'cost', 'meter', 'compare']);
-  if (k === 'meter') { const a = rint(10000, 89999); return { k, a, b: a + rint(25, 450), c: rint(20, 34) }; }
+  if (k === 'meter') { const a = rint(10000, 89999); return { k, a, b: a + rint(25, 450), c: rint(20, 36) }; }
   if (k === 'compare') return { k, i: rint(0, COMPARE.length - 1) };
   const g = rint(0, GEN.length - 1), [, lo, hi, u, ts] = GEN[g], step = hi >= 1000 ? 500 : 20;
-  return { k, g, p: Math.round(rint(lo, hi) / step) * step, u, t: pickOne(ts), c: rint(15, 34) };
+  return { k, g, p: Math.round(rint(lo, hi) / step) * step, u, t: pickOne(ts), c: rint(18, 36) };
 }
 // Each compare question puts a high power on for a short time against a low power for a long time.
 // Sometimes the low power costs more, sometimes not: you have to work out the energy.

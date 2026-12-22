@@ -30,8 +30,6 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -59,6 +57,10 @@
         <button class="chip" data-level="combined" aria-pressed="false">GCSE Combined</button>
         <button class="chip" data-level="physics" aria-pressed="false">GCSE Physics</button>
         <button class="chip" data-level="rp" aria-pressed="false">Required practicals</button>
+      </div>
+      <div class="chip-group" id="paper" aria-label="Exam paper">
+        <button class="chip" data-paper="1" aria-pressed="false" data-tip="Energy, electricity, particle model and atomic structure">Paper 1</button>
+        <button class="chip" data-paper="2" aria-pressed="false" data-tip="Forces, waves, magnetism and space">Paper 2</button>
       </div>
     </div>
 
@@ -90,6 +92,7 @@
       favs: PK.store.get('home.favs', []) || [],
       q: '',
       level: PK.store.get('home.level', 'all'),
+      paper: Number(PK.store.get('home.paper', 0)) || 0,   // 1, 2, or 0 for both
     };
 
     const levelOk = (t) => {
@@ -99,6 +102,14 @@
       if (state.level === 'rp') return t.rp;
       return true;
     };
+
+    // The exam paper comes from the section, or from the tool itself in Chemistry. KS3 has no papers.
+    const paperOn = () => (state.level === 'ks3' ? 0 : state.paper);
+    const papersOf = (t, topic) => {
+      const p = [t.paper || topic.paper || [1, 2]].flat();
+      return state.level === 'combined' && Array.isArray(t.paper) ? p.slice(0, 1) : p;
+    };
+    const paperOk = (t, topic) => !paperOn() || (t.gcse && papersOf(t, topic).includes(paperOn()));
 
     // Searches each tool's name, description, topic, spec points and extra words (js/search.js)
     const search = PKSearch.index(TOOLS, TOPICS, window.SPEC_INDEX, window.SEARCH_WORDS);
@@ -150,7 +161,7 @@
       const html = top + TOPICS.map((topic) => {
         const tools = TOOLS
           .filter((t) => t.topic === topic.id || (t.also || []).includes(topic.id))
-          .filter((t) => levelOk(t) && textOk(t, topic))
+          .filter((t) => levelOk(t) && paperOk(t, topic) && textOk(t, topic))
           // Ready tools first, then a section's own tools before ones listed under it from another section
           .sort((a, b) => Boolean(b.href) - Boolean(a.href) || (a.topic !== topic.id) - (b.topic !== topic.id));
         if (!tools.length) return '';
@@ -175,6 +186,21 @@
       state.level = b.dataset.level;
       PK.store.set('home.level', state.level);
       syncLevel();
+      syncPaper();
+      render();
+    }));
+
+    // Paper 1 or Paper 2: press the same one again for both
+    const paperBtns = document.querySelectorAll('#paper .chip');
+    const syncPaper = () => {
+      document.getElementById('paper').hidden = state.level === 'ks3';
+      paperBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.paper) === state.paper)));
+    };
+    paperBtns.forEach((b) => b.addEventListener('click', () => {
+      const p = Number(b.dataset.paper);
+      state.paper = state.paper === p ? 0 : p;
+      PK.store.set('home.paper', state.paper);
+      syncPaper();
       render();
     }));
 
@@ -192,6 +218,7 @@
     document.getElementById('topics').addEventListener('keydown', toggleFav);
 
     syncLevel();
+    syncPaper();
     render();
   </script>
 </body>

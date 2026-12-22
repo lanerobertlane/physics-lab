@@ -2,17 +2,20 @@
 // tools without one show as "coming soon".
 // Flags: ks3, gcse, po (GCSE Physics only, not Combined), ht (has Higher-tier content), rp (required practical).
 // also: other topics the tool is listed under as well, e.g. also: ['space'].
+// paper: which exam paper a topic is on, 1 or 2 (the same for GCSE Physics and Combined Science). Chemistry is on
+// both, so each chemistry tool has its own, and Transformers is [1, 2]:
+// Paper 1 (4.2.4.3), and Paper 2 for GCSE Physics only (4.7.3.4). Topics with no paper, such as Skills & reference, are for both papers.
 
 const TOPICS = [
   // Physics sections in AQA specification order, then Chemistry, then Skills & reference at the bottom
-  { id: 'energy', name: 'Energy', ref: 'AQA 4.1', colour: '--t-energy' },
-  { id: 'electricity', name: 'Electricity', ref: 'AQA 4.2', colour: '--t-electricity' },
-  { id: 'particles', name: 'Particle model of matter', ref: 'AQA 4.3', colour: '--t-particles' },
-  { id: 'atomic', name: 'Atomic structure', ref: 'AQA 4.4', colour: '--t-atomic' },
-  { id: 'forces', name: 'Forces', ref: 'AQA 4.5', colour: '--t-forces' },
-  { id: 'waves', name: 'Waves', ref: 'AQA 4.6', colour: '--t-waves' },
-  { id: 'magnetism', name: 'Magnetism & electromagnetism', ref: 'AQA 4.7', colour: '--t-magnetism' },
-  { id: 'space', name: 'Space physics', ref: 'AQA 4.8', colour: '--t-space' },
+  { id: 'energy', name: 'Energy', ref: 'AQA 4.1', paper: 1, colour: '--t-energy' },
+  { id: 'electricity', name: 'Electricity', ref: 'AQA 4.2', paper: 1, colour: '--t-electricity' },
+  { id: 'particles', name: 'Particle model of matter', ref: 'AQA 4.3', paper: 1, colour: '--t-particles' },
+  { id: 'atomic', name: 'Atomic structure', ref: 'AQA 4.4', paper: 1, colour: '--t-atomic' },
+  { id: 'forces', name: 'Forces', ref: 'AQA 4.5', paper: 2, colour: '--t-forces' },
+  { id: 'waves', name: 'Waves', ref: 'AQA 4.6', paper: 2, colour: '--t-waves' },
+  { id: 'magnetism', name: 'Magnetism & electromagnetism', ref: 'AQA 4.7', paper: 2, colour: '--t-magnetism' },
+  { id: 'space', name: 'Space physics', ref: 'AQA 4.8', paper: 2, colour: '--t-space' },
   { id: 'chemistry', name: 'Chemistry', ref: 'AQA Chemistry 4.1, 4.2, 4.4–4.6', colour: '--t-chemistry' },
   { id: 'reference', name: 'Skills & reference', ref: '', colour: '--t-reference' },
 ];
@@ -90,7 +93,7 @@ const TOOLS = [
     desc: 'Switch on appliances and watch the meter count the energy and the cost, then work out E = P t in joules and kWh.' },
   { topic: 'electricity', icon: 'pylon', name: 'The National Grid', href: 'tools/grid.html', gcse: true, ht: true,
     desc: 'See how step-up and step-down transformers work, and why sending power at a high voltage wastes less energy.' },
-  { topic: 'electricity', icon: 'transformer', name: 'Transformers', href: 'tools/transformers.html', gcse: true, ht: true,
+  { topic: 'electricity', paper: [1, 2], icon: 'transformer', name: 'Transformers', href: 'tools/transformers.html', gcse: true, ht: true,
     desc: 'Change the turns on each coil to step the p.d. up or down, and see why transformers only work with a.c.' },
   // 4.2.5 Static electricity
   { topic: 'electricity', icon: 'static', name: 'Static electricity & electric fields', href: 'tools/static.html', gcse: true, po: true, ks3: true,
@@ -214,15 +217,15 @@ const TOOLS = [
     desc: 'See how light from galaxies moving away from us gives evidence for the Big Bang.' },
 
   // Chemistry
-  { topic: 'chemistry', icon: 'ptable', name: 'Periodic table', href: 'tools/periodic-table.html', ks3: true, gcse: true,
+  { topic: 'chemistry', paper: 1, icon: 'ptable', name: 'Periodic table', href: 'tools/periodic-table.html', ks3: true, gcse: true,
     desc: 'Tap any element for its electron structure, atom diagram, group, period and the ion it forms.' },
-  { topic: 'chemistry', icon: 'bond', name: 'Bonding', href: 'tools/bonding.html', ks3: true, gcse: true,
+  { topic: 'chemistry', paper: 1, icon: 'bond', name: 'Bonding', href: 'tools/bonding.html', ks3: true, gcse: true,
     desc: 'Choose two elements to see ionic, covalent or metallic bonding as dot and cross diagrams, with the exam answer.' },
-  { topic: 'chemistry', icon: 'electrolysis', name: 'Electrolysis', href: 'tools/electrolysis.html', gcse: true, ht: true, rp: true,
+  { topic: 'chemistry', paper: 1, icon: 'electrolysis', name: 'Electrolysis', href: 'tools/electrolysis.html', gcse: true, ht: true, rp: true,
     desc: 'Watch ions move to the electrodes in molten compounds and solutions, predict and test the products, and see how aluminium is extracted.' },
-  { topic: 'chemistry', icon: 'profile', name: 'Reaction profiles & energy changes', href: 'tools/reaction-profiles.html', ks3: true, gcse: true, ht: true, rp: true,
+  { topic: 'chemistry', paper: 1, icon: 'profile', name: 'Reaction profiles & energy changes', href: 'tools/reaction-profiles.html', ks3: true, gcse: true, ht: true, rp: true,
     desc: 'Exothermic and endothermic reactions: drag a reaction profile, add a catalyst, measure the temperature change in a polystyrene cup, and use bond energies.' },
-  { topic: 'chemistry', icon: 'flask', name: 'Rates of reaction', href: 'tools/rates.html', gcse: true, ht: true, rp: true,
+  { topic: 'chemistry', paper: 2, icon: 'flask', name: 'Rates of reaction', href: 'tools/rates.html', gcse: true, ht: true, rp: true,
     desc: 'Collect gas in a syringe, time the disappearing cross and watch particles collide. Concentration, temperature, surface area and catalysts, and the rate from a tangent.' },
 
   // Skills and reference
