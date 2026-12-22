@@ -4,7 +4,7 @@
 const SITE = {
   name: "Mr Lane's Physics Lab",
   byline: 'KS3 & AQA GCSE Physics · Beta', // shown under the name in the header
-  version: 91,   // shown in the footer; keep it the same as VERSION in sw.js
+  version: 92,   // shown in the footer; keep it the same as VERSION in sw.js
   bugEmail: 'bug@lanerobertlane.space',
 };
 
@@ -16,12 +16,12 @@ const PK = (() => {
     pink: 'Pink Noise',
     light: 'Light',
     classroom: 'Class tracker',
-    sparx: 'Homework',
+    homework: 'Homework',
     dark: 'Dark',
   };
   const DEFAULT_THEME = 'lesson';
-  // An old saved choice (such as the removed 'auto') falls back to the default.
-  const savedTheme = () => { const t = store.get('theme', DEFAULT_THEME); return t in THEMES ? t : DEFAULT_THEME; };
+  // The removed 'auto' falls back to the default. Any other old name is the Homework theme's, from before it was renamed.
+  const savedTheme = () => { const t = store.get('theme', DEFAULT_THEME); return t in THEMES ? t : t === 'auto' ? DEFAULT_THEME : 'homework'; };
 
   const store = {
     get(key, fallback) {
@@ -41,7 +41,7 @@ const PK = (() => {
     cradle: '<svg viewBox="-1 -1 34 34" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 5h24" stroke-width="2.6"/><path d="M9.2 5L3.4 17.6M12.6 5v13.9M16 5v13.9M19.4 5v13.9M22.8 5v13.9" stroke-width="1.1"/><g fill="currentColor" stroke="none"><circle cx="2.65" cy="19.15" r="1.75"/><circle cx="12.6" cy="20.6" r="1.75"/><circle cx="16" cy="20.6" r="1.75"/><circle cx="19.4" cy="20.6" r="1.75"/><circle cx="22.8" cy="20.6" r="1.75"/></g></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     classroom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9-4 9 4-9 4z"/><path d="M7 8v5c0 1.5 2.2 3 5 3s5-1.5 5-3V8"/><path d="M21 6v6"/></svg>',
-    sparx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>',
+    homework: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
     fullscreen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -460,6 +460,17 @@ const PK = (() => {
     document.head.appendChild(beacon);
   }
 
+  // Ask the browser to hold on to what's saved here when it needs to free up space. Safari and Chrome
+  // decide for themselves without showing anything. Firefox would put a question on the screen, so it
+  // isn't asked. Safari may still clear a site that isn't opened for a week, unless it's opened from
+  // the Home Screen.
+  let askedToKeep = false;
+  async function keep() {
+    if (askedToKeep || !navigator.storage || !navigator.storage.persist || /firefox/i.test(navigator.userAgent)) return;
+    askedToKeep = true;
+    try { if (!(await navigator.storage.persisted())) await navigator.storage.persist(); } catch { /* not allowed here */ }
+  }
+
   // Questions answered wrong, kept on this device for Practise my mistakes (tools/quiz.html#mistakes),
   // the newest last. Each is { id } for a question in the bank. A question a tool made up is kept whole
   // as { id, q }, and a calculation as { id, c, pg } (see PQ.keepMistake), as it comes back with new numbers.
@@ -468,6 +479,7 @@ const PK = (() => {
     add(id, extra) {
       const l = mistakes.list(), old = l.find((m) => m.id === id);
       store.set('mistakes', [...l.filter((m) => m.id !== id), { ...old, id, ...extra }].slice(-300));
+      keep();
     },
     remove(id) { store.set('mistakes', mistakes.list().filter((m) => m.id !== id)); },
     clear() { store.set('mistakes', []); },
@@ -478,5 +490,5 @@ const PK = (() => {
   extras.src = `${root}js/extras.js`;
   document.head.appendChild(extras);
 
-  return { root, store, mistakes, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn, isWide, fitScene, fitGraph };
+  return { root, store, keep, mistakes, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn, isWide, fitScene, fitGraph };
 })();

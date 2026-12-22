@@ -445,7 +445,7 @@ window.PKCheck = (() => {
   const course = () => PK.store.get('check.course', PK.store.get('home.level', '') === 'combined' ? 'combined' : 'physics');
   const tier = () => (PK.store.get('check.tier', 'higher') === 'foundation' ? 'foundation' : 'higher');
   const marks = () => { const m = PK.store.get('check.rag', {}); return m && typeof m === 'object' ? m : {}; };
-  function mark(code, v) { const m = marks(); if (v) m[code] = v; else delete m[code]; PK.store.set('check.rag', m); }
+  function mark(code, v) { const m = marks(); if (v) m[code] = v; else delete m[code]; PK.store.set('check.rag', m); PK.keep(); }
   // Is something flagged Physics only or Higher in this student's course?
   const fits = (po, ht) => !(po && course() === 'combined') && !(ht && tier() === 'foundation');
   // A line of the checklist: { text, po, ht, rp }

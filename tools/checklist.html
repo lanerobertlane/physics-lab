@@ -38,6 +38,14 @@
     .ck-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 16px; }
     .ck-set { display: flex; align-items: center; gap: 10px; }
     .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .ck-bar .btn-row { margin: 0; }
+    #ck-filenote { flex-basis: 100%; margin: 0; }
+    .ck-codebox { flex-basis: 100%; border-top: 1px solid var(--border); padding-top: 12px; }
+    .ck-codebox label { display: block; margin-bottom: 8px; }
+    .ck-codebox div { display: flex; gap: 8px; }
+    .ck-codebox input { flex: 1 1 0; min-width: 0; max-width: 560px; }
+    .ck-said { flex-basis: 100%; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-weight: 700; }
+    .ck-said[hidden] { display: none; }
     .ck-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: .95rem; }
     .ck-key span { display: inline-flex; align-items: center; gap: 6px; }
     .ck-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; margin-bottom: 14px; }
@@ -92,12 +100,19 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Revision checklist</h1>
-      <p>Mark how sure you are of each point on the AQA GCSE Physics spec, then fill your gaps. Your marks are saved on this device only.</p>
+      <p>Mark how sure you are of each AQA GCSE Physics point, then fill your gaps. Marks stay on this device unless you save them to a file.</p>
     </div>
 
     <div class="panel ck-bar" aria-label="Your course">
       <div class="ck-set"><span class="set-label">Course</span><div class="chip-group" id="ck-course" aria-label="Course"><button class="chip" data-v="combined" aria-pressed="false">Combined Science</button><button class="chip" data-v="physics" aria-pressed="true">GCSE Physics</button></div></div>
       <div class="ck-set"><span class="set-label">Tier</span><div class="chip-group" id="ck-tier" aria-label="Tier"><button class="chip" data-v="foundation" aria-pressed="false">Foundation</button><button class="chip" data-v="higher" aria-pressed="true">Higher</button></div></div>
+      <div class="ck-set"><span class="set-label">My marks</span><div class="btn-row"><button class="btn" id="ck-save">Save to a file</button><button class="btn" id="ck-load">Load a file</button><button class="btn" id="ck-test" aria-expanded="false" aria-controls="ck-codebox">Add test results</button></div><input type="file" id="ck-file" accept=".csv,text/csv,text/comma-separated-values" aria-label="Choose a file of marks" hidden></div>
+      <p class="note" id="ck-filenote">Save a copy of your marks, or move them to another device. On an iPad, tap <b>Save to a file</b>, then choose <b>Save to Files</b>.<span id="ck-week" hidden> This browser can clear your marks if you don’t visit for a week. The Home Screen icon won’t, so save your marks here, then load them there.</span></p>
+      <form class="ck-codebox" id="ck-codebox" hidden>
+        <label for="ck-code">Copy the revision code from your test results sheet and paste it here.</label>
+        <div><input type="text" class="search" id="ck-code" placeholder="QLA…" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn primary">Add my results</button></div>
+      </form>
+      <p class="ck-said" id="ck-said" role="status" hidden></p>
     </div>
 
     <div class="ck-top">
