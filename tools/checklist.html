@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB" data-root="../" data-glossary="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revision checklist · AQA GCSE Physics · Mr Lane's Physics Lab</title>
+  <!-- About this page, for search engines and school web filters -->
+  <meta name="description" content="A free revision checklist for AQA GCSE Physics and Combined Science. Mark every specification point red, amber or green, then practise the ones you’re not sure of.">
+  <meta name="rating" content="general">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Robert Lane">
+  <meta name="keywords" content="revision checklist, RAG, red amber green, physics, combined science, education, school, GCSE, AQA, specification, revision, student">
+  <link rel="canonical" href="https://lanerobertlane.space/tools/checklist.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr Lane’s Physics Lab">
+  <meta property="og:title" content="Revision checklist">
+  <meta property="og:description" content="A free revision checklist for AQA GCSE Physics and Combined Science. Mark every specification point red, amber or green, then practise the ones you’re not sure of.">
+  <meta property="og:url" content="https://lanerobertlane.space/tools/checklist.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Revision checklist", "description": "A free revision checklist for AQA GCSE Physics and Combined Science. Mark every specification point red, amber or green, then practise the ones you’re not sure of.", "url": "https://lanerobertlane.space/tools/checklist.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 14–16) and their teachers"}, "educationalLevel": ["GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Physics Lab">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .tool-page > .panel { margin: 0 0 14px; }
+    .ck-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 16px; }
+    .ck-set { display: flex; align-items: center; gap: 10px; }
+    .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .ck-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: .95rem; }
+    .ck-key span { display: inline-flex; align-items: center; gap: 6px; }
+    .ck-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; margin-bottom: 14px; }
+    .ck-top > .panel { margin: 0; }
+    /* Bars showing how many points are green, amber, red and not marked yet */
+    .ck-stack { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--border); }
+    .ck-stack i { display: block; height: 100%; }
+    .ck-stack .g { background: var(--rag-g); } .ck-stack .a { background: var(--rag-a); } .ck-stack .r { background: var(--rag-r); }
+    #ck-total .ck-stack { height: 22px; border-radius: 11px; }
+    .ck-counts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 14px; }
+    .ck-counts span { display: inline-flex; align-items: center; gap: 6px; }
+    .ck-counts b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .ck-topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 18px; }
+    .ck-topics button { display: grid; gap: 5px; text-align: left; background: none; border: 0; padding: 6px 0; font: inherit; font-size: .92rem; color: var(--text); cursor: pointer; min-height: 44px; align-content: end; line-height: 1.25; }
+    .ck-topics button:hover { text-decoration: underline; }
+    #ck-gaps p { margin: 0 0 12px; }
+    #ck-gaps .btn { min-height: 48px; }
+    .ck-listbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .ck-topic { border-top: 1px solid var(--border); }
+    .ck-topic > summary { display: grid; grid-template-columns: 18px minmax(0, 1fr) 150px 120px; align-items: center; gap: 10px; min-height: 54px; cursor: pointer; list-style: none; }
+    .ck-topic > summary::-webkit-details-marker { display: none; }
+    .ck-topic > summary::before { content: '▸'; font-size: 1.1rem; color: var(--muted); transition: transform .15s; }
+    .ck-topic[open] > summary::before { transform: rotate(90deg); }
+    .ck-topic > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ck-topic > summary h3 { font-size: 1.2rem; border-left: 5px solid var(--c); padding-left: 10px; }
+    .ck-topic > summary .note { margin: 0; text-align: right; }
+    .ck-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: start; border-top: 1px solid var(--border); padding: 14px 0 14px 28px; }
+    .ck-row h4 { font-family: var(--font-body); font-size: 1.08rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+    .ck-code { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+    .ck-can { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+    .ck-row ul { margin: 2px 0 8px; padding-left: 1.2em; display: grid; gap: 3px; line-height: 1.4; }
+    .ck-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ck-links a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 700; font-size: .88rem; }
+    .ck-links a:hover { border-color: var(--accent); }
+    .ck-links a.quiz { background: var(--accent-soft); border-color: var(--accent); }
+    .ck-none { color: var(--muted); text-align: center; padding: 24px 0; margin: 0; border-top: 1px solid var(--border); }
+    .ck-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; }
+    .ck-foot .note { margin: 0; }
+    @media (max-width: 820px) {
+      .ck-top { grid-template-columns: minmax(0, 1fr); }
+      .ck-topics { grid-template-columns: 1fr 1fr; }
+      .ck-topic > summary { grid-template-columns: 18px minmax(0, 1fr) 100px 110px; }
+      .ck-row { padding-left: 6px; column-gap: 14px; }
+    }
+    @media (max-width: 600px) { .ck-row { grid-template-columns: minmax(0, 1fr); } .ck-topics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="tool-page">
+    <div class="tool-intro">
+      <h1>Revision checklist</h1>
+      <p>Every point on the AQA GCSE Physics spec. Mark how sure you are of each one, then use the tools and quizzes to fill your gaps. Your marks are saved on this device only.</p>
+    </div>
+
+    <div class="panel ck-bar" aria-label="Your course">
+      <div class="ck-set"><span class="set-label">Course</span><div class="chip-group" id="ck-course" aria-label="Course"><button class="chip" data-v="combined" aria-pressed="false">Combined Science</button><button class="chip" data-v="physics" aria-pressed="true">GCSE Physics</button></div></div>
+      <div class="ck-set"><span class="set-label">Tier</span><div class="chip-group" id="ck-tier" aria-label="Tier"><button class="chip" data-v="foundation" aria-pressed="false">Foundation</button><button class="chip" data-v="higher" aria-pressed="true">Higher</button></div></div>
+    </div>
+
+    <div class="ck-top">
+      <div class="panel">
+        <h2>My progress</h2>
+        <div id="ck-total"></div>
+        <div class="ck-topics" id="ck-topics"></div>
+      </div>
+      <div class="panel" id="ck-gaps">
+        <h2>Fill my gaps</h2>
+        <p id="ck-gaptext"></p>
+        <div class="btn-row">
+          <a class="btn primary" id="ck-red" href="quiz.html?play=gaps">Quiz me on my reds</a>
+          <a class="btn" id="ck-amber" href="quiz.html?play=gaps&amp;a=1">Reds and ambers</a>
+          <a class="btn" id="ck-wrong" href="quiz.html#mistakes">Practise my mistakes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="ck-main">
+      <div class="ck-listbar">
+        <div class="ck-set"><span class="set-label">Show</span><div class="chip-group" id="ck-show" aria-label="Show"><button class="chip" data-v="all" aria-pressed="true">All</button><button class="chip" data-v="none" aria-pressed="false">Not marked</button><button class="chip" data-v="r" aria-pressed="false">Red</button><button class="chip" data-v="a" aria-pressed="false">Amber</button><button class="chip" data-v="g" aria-pressed="false">Green</button></div></div>
+        <button class="btn" id="ck-openall">Open all</button>
+      </div>
+      <p class="ck-key" id="ck-key"></p>
+      <div id="ck-list" style="margin-top:12px"></div>
+      <div class="ck-foot"><p class="note">Spec points are from AQA GCSE Physics (8463), described in our own words. Combined Science (8464) has the same points, apart from the Physics only ones, with different numbers.</p><button class="btn" id="ck-clear">Clear my marks</button></div>
+    </div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/catalogue.js"></script>
+  <script src="../js/spec-index-data.js"></script>
+  <script src="../js/checklist-data.js"></script>
+  <script src="../js/checklist.js"></script>
+</body>
+</html>

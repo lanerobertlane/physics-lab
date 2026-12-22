@@ -9,6 +9,9 @@
 //        num (NUM: 1000 J), open (MODEL: a model answer, marked by the student).
 // In options, * marks a correct one. Square brackets [ ... ] are notes for the teacher
 // and are left out, except [img: ...], which names a picture.
+// In curly brackets: the key stage, {ks3} {ks4} or {both}, and the AQA spec points it tests, such as
+// {4.5.6.1.4 4.5.6.1.5h}. An h means Higher only and a p means Physics only, where the rest of that
+// point isn't. The Revision checklist and its quizzes use these (js/checklist-data.js).
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -31,6 +34,11 @@ const IMG = {
   'fixed resistor symbol': 'resistor',
   'three circuits. 1: one cell, one lamp, V1 across lamp. 2: two cells, one lamp, V2 across lamp. 3: three cells, two lamps in series, V3 across one lamp': 'voltmeters3',
 };
+
+// The spec points on the Revision checklist, to check each question's tags
+const ck = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, 'js', 'checklist-data.js'), 'utf8'), ck);
+const SPEC = new Set(ck.window.CHECKLIST.map((p) => p.c));
 
 const quizzes = [], questions = [], seen = new Map(), problems = [];
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -72,7 +80,14 @@ for (const file of fs.readdirSync(rawDir).filter((f) => f.endsWith('.txt')).sort
     let lv = /^Year\s*(7|8)(?!\d)/i.test(quiz.folder) ? 'ks3' : 'ks4'; // Y9 folders are GCSE units
     const lm = text.match(/\s*\{(ks3|ks4|both)\}/);
     if (lm) { lv = lm[1]; text = text.replace(lm[0], '').trim(); } else if (quiz.own) problems.push(`${where}: our own questions need a level: {ks3}, {ks4} or {both}`);
+    let sp;
+    const sm = text.match(/\s*\{(4\.[\d. hp]+)\}/);
+    if (sm) {
+      sp = sm[1].trim(); text = text.replace(sm[0], '').trim();
+      for (const c of sp.split(/\s+/)) if (!SPEC.has(c.replace(/[hp]+$/, ''))) problems.push(`${where}: ${c} is not on the Revision checklist`);
+    }
     const q = { type, topic, tool, q: text, lv };
+    if (sp) q.sp = sp;
     if (img) q.img = img;
     const b = stripNotes(body || '');
     if (type === 'mc' || type === 'multi') {
@@ -127,7 +142,7 @@ fs.mkdirSync(pagesDir, { recursive: true });
 for (const f of fs.readdirSync(pagesDir)) fs.unlinkSync(path.join(pagesDir, f));
 const byPage = new Map();
 for (const q of questions) if (q.pg) { if (!byPage.has(q.pg)) byPage.set(q.pg, []); byPage.get(q.pg).push(q); }
-for (const [pg, qs] of byPage) fs.writeFileSync(path.join(pagesDir, `${pg}.js`), `${head}window.QUIZ_BANK = ${JSON.stringify({ quizzes: [], questions: qs })};\n`);
+for (const [pg, qs] of byPage) fs.writeFileSync(path.join(pagesDir, `${pg}.js`), `${head}window.QUIZ_BANK = ${JSON.stringify({ quizzes: [], questions: qs.map(({ sp, ...q }) => q) })};\n`);
 
 // Make sure each of those tool pages loads what its Practice tab needs, in this order
 const NEEDS = ['equations-data.js', 'practice-core.js', 'circuit-symbols.js', 'quiz-images.js', 'quiz-core.js', 'quiz-pages/PG.js'];
@@ -152,5 +167,11 @@ const swFile = path.join(root, 'sw.js');
 const sw = fs.readFileSync(swFile, 'utf8');
 fs.writeFileSync(swFile, sw.replace(/const QUIZ_PAGES = \[.*\];/, `const QUIZ_PAGES = [${[...byPage.keys()].sort().map((p) => `'${p}'`).join(', ')}];`));
 if (added.length) console.log(`Practice tab scripts added to: ${added.join(', ')}`);
+// How many GCSE Physics questions there are for each point on the checklist
+const onPoint = (c) => questions.filter((q) => (q.sp || '').split(' ').some((s) => s.replace(/[hp]+$/, '') === c)).length;
+const few = [...SPEC].filter((c) => onPoint(c) < 4);
+if (few.length) console.log(`Fewer than 4 questions on: ${few.join(', ')}`);
+const untagged = questions.filter((q) => q.lv !== 'ks3' && !q.sp && !['chemistry', 'reference'].includes(q.topic));
+if (untagged.length) console.log(`${untagged.length} GCSE questions have no spec point`);
 const unlinked = questions.filter((q) => !q.pg).length;
 console.log(`${quizzes.length} quizzes, ${questions.length} questions on ${byPage.size} tool pages${unlinked ? ` (${unlinked} on tools not built yet)` : ''}`);

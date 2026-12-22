@@ -85,6 +85,8 @@ window.SEARCH_WORDS = {
   'Practical graph plotter': 'graph, plot, line of best fit, gradient, anomaly, axes, results',
   'Calculation practice': 'calculations, maths, equations, practice, questions, rearranging, units',
   'Quick quizzes': 'quiz, quizzes, questions, test, revision, multiple choice',
+  'Revision checklist': 'checklist, RAG, rag rating, traffic lights, red, amber, green, revision, revise, spec, specification, syllabus, gaps, progress, exam, personalised learning checklist, PLC',
+  'Practise my mistakes': 'mistakes, wrong answers, corrections, revision, revise, quiz, retry, try again, practice, gaps',
   'Key words & flashcards': 'key words, keywords, glossary, definitions, definition, meaning, meanings, vocabulary, flashcards, flash cards, revision, revise, learn, dictionary, terms, word list',
   'Spec index': 'specification, spec, AQA, spec points, syllabus',
   'Units, prefixes & standard form': 'units, prefixes, standard form, kilo, mega, milli, micro, nano, conversion, SI units, scientific notation',

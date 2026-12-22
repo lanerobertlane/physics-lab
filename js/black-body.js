@@ -10,7 +10,7 @@ PK.header({
     { code: '4.6.3.1', text: 'All bodies emit and absorb infrared radiation. The hotter the body, the more infrared radiation it emits in a given time', po: true },
     { code: '4.6.3.2', text: 'A perfect black body absorbs all the radiation that falls on it, and is the best possible emitter', po: true },
     { code: '4.6.3.2', text: 'The intensity and wavelength distribution of the radiation a body emits depends on its temperature', po: true },
-    { code: '4.6.3.2', text: 'A body at a constant temperature absorbs radiation at the same rate as it emits it. Its temperature rises when it absorbs radiation faster than it emits it', po: true },
+    { code: '4.6.3.2', text: 'A body at a constant temperature absorbs radiation at the same rate as it emits it. Its temperature rises when it absorbs radiation faster than it emits it', po: true, ht: true },
     { code: '4.6.3.2', text: 'The temperature of the Earth depends on the rates of absorption and emission of radiation, and the reflection of radiation into space', po: true, ht: true },
     { code: 'Chem 4.9.2.1', text: 'Greenhouse gases (carbon dioxide, water vapour and methane) keep the Earth warm enough to support life by absorbing infrared radiation' },
     { code: 'Chem 4.9.2.2', text: 'Human activities that increase the amount of greenhouse gases in the atmosphere' },

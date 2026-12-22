@@ -4,7 +4,7 @@
 const SITE = {
   name: "Mr Lane's Physics Lab",
   byline: 'KS3 & AQA GCSE Physics · Beta', // shown under the name in the header
-  version: 88,   // shown in the footer; keep it the same as VERSION in sw.js
+  version: 89,   // shown in the footer; keep it the same as VERSION in sw.js
   bugEmail: 'bug@lanerobertlane.space',
 };
 
@@ -98,9 +98,10 @@ const PK = (() => {
     if (!document.title.includes(SITE.name)) document.title = title ? `${title} · ${SITE.name}` : SITE.name;
     // Link home as / (not /index.html), the address search engines are told is the home page
     const home = root;
-    // Opened from a Revise link on a quiz's score screen: the back button returns to the score
-    const fromQuiz = new URLSearchParams(location.search).has('fromquiz');
-    if (fromQuiz) back = { href: `${root}tools/quiz.html`, label: 'Back to my score' };
+    // Opened from a Revise link on a quiz's score screen, the list of mistakes or the Revision
+    // checklist: the back button returns there
+    const from = new URLSearchParams(location.search).get('fromquiz'), fromQuiz = from !== null;
+    if (fromQuiz) back = { mistakes: { href: `${root}tools/quiz.html#mistakes`, label: 'My mistakes' }, checklist: { href: `${root}tools/checklist.html`, label: 'My checklist' } }[from] || { href: `${root}tools/quiz.html`, label: 'Back to my score' };
 
     const el = document.createElement('header');
     el.className = isHome ? 'site-header' : 'site-header tool';
@@ -433,10 +434,23 @@ const PK = (() => {
     document.head.appendChild(beacon);
   }
 
+  // Questions answered wrong, kept on this device for Practise my mistakes (tools/quiz.html#mistakes),
+  // the newest last. Each is { id } for a question in the bank. A question a tool made up is kept whole
+  // as { id, q }, and a calculation as { id, c, pg } (see PQ.keepMistake), as it comes back with new numbers.
+  const mistakes = {
+    list() { const l = store.get('mistakes', []); return Array.isArray(l) ? l.filter((m) => m && m.id) : []; },
+    add(id, extra) {
+      const l = mistakes.list(), old = l.find((m) => m.id === id);
+      store.set('mistakes', [...l.filter((m) => m.id !== id), { ...old, id, ...extra }].slice(-300));
+    },
+    remove(id) { store.set('mistakes', mistakes.list().filter((m) => m.id !== id)); },
+    clear() { store.set('mistakes', []); },
+  };
+
   // Tooltips, Copy picture, Share, glossary and recently used (see extras.js)
   const extras = document.createElement('script');
   extras.src = `${root}js/extras.js`;
   document.head.appendChild(extras);
 
-  return { root, store, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn, isWide, fitScene, fitGraph };
+  return { root, store, mistakes, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn, isWide, fitScene, fitGraph };
 })();

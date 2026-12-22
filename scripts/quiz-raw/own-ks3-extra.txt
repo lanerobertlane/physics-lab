@@ -2,7 +2,7 @@ SOURCE OWN
 
 ## KS3 top-up
 mc | forces | Newton's third law pairs | When you sit on a chair, you push down on it. What does the chair do? {ks3} | *Pushes up on you with the same force; Pushes up on you with a smaller force; Does nothing; Pulls you down
-tf | forces | Newton's third law pairs | When a rocket pushes gas out of the back, the gas pushes the rocket forwards. {both} | TRUE
+tf | forces | Newton's third law pairs | When a rocket pushes gas out of the back, the gas pushes the rocket forwards. {both} {4.5.6.2.3} | TRUE
 mc | forces | Springs & Hooke's law | What happens to the extension of a spring if you hang more mass on it? {ks3} | *It increases; It decreases; It stays the same
 open | forces | Springs & Hooke's law | Give two examples of everyday objects that use springs. {ks3} | MODEL: Any two of: trampolines, mattresses, car suspension, pens, newtonmeters, door closers, pogo sticks.
 open | electricity | Mains electricity | Name something you should never put into a plug socket, and say why. {ks3} | MODEL: Anything except a proper plug, especially fingers or metal objects (like a knife or fork). Metal and your body conduct electricity, so you could get an electric shock.

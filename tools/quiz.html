@@ -61,6 +61,11 @@
     .qz-tag { border-left: 4px solid var(--c); }
     .qz-topic { border: 1px solid var(--border); border-left: 5px solid var(--c); border-radius: var(--radius-sm); padding: 6px 12px 10px; margin: 0 0 10px; }
     .qz-topic legend { padding: 0 4px; font-weight: 700; }
+    #qz-mine { margin-top: 16px; }
+    .qz-topic h3 { margin: 6px 0 4px; font-size: 1.1rem; }
+    .qz-mine-list { list-style: none; margin: 0; padding: 0; }
+    .qz-mine-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+    .qz-mine-list .note { margin: 0; }
     .qz-tools { display: flex; flex-wrap: wrap; gap: 4px 18px; }
     .qz-tools .note { margin: 0; }
     .qz-title { all: unset; cursor: pointer; font-weight: 700; color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
@@ -121,13 +126,20 @@
       <div class="chip-group" id="qz-tabs" style="margin-bottom:12px">
         <button class="chip" data-t="list" aria-pressed="true">Department quizzes</button>
         <button class="chip" data-t="build" aria-pressed="false">Build a quiz by topic</button>
+        <button class="chip" data-t="mistakes" aria-pressed="false">My mistakes<span id="qz-mine-n"></span></button>
       </div>
       <div class="chip-group" id="qz-level" aria-label="Level" style="margin-bottom:12px">
         <button class="chip" data-lv="all" aria-pressed="true">KS3 and GCSE</button>
         <button class="chip" data-lv="ks3" aria-pressed="false">KS3</button>
         <button class="chip" data-lv="ks4" aria-pressed="false">GCSE</button>
       </div>
-      <div class="tool-layout">
+      <div class="panel" id="qz-pane-mine" hidden>
+        <h2>Practise my mistakes</h2>
+        <p style="margin-top:0">When you get a question wrong in a quiz, in a tool’s Practice questions or in Calculation practice, it’s kept here. Get it right here and it comes off the list. Your list is saved on this device only.</p>
+        <div class="btn-row qz-actions"><button class="btn primary qz-big" id="qz-mine-go"></button><button class="btn qz-big" id="qz-mine-clear">Clear the list</button></div>
+        <div id="qz-mine"></div>
+      </div>
+      <div class="tool-layout" id="qz-class">
         <div class="main-col">
           <div class="panel" id="qz-pane-list">
             <h2>Department quizzes</h2>
@@ -168,7 +180,9 @@
   <script src="../js/circuit-symbols.js"></script>
   <script src="../js/quiz-images.js"></script>
   <script src="../js/quiz-core.js"></script>
+  <script src="../js/equations-data.js"></script>
   <script src="../js/practice-core.js"></script>
+  <script src="../js/checklist-data.js"></script>
   <script src="../js/quiz.js"></script>
 </body>
 </html>

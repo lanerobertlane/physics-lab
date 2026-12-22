@@ -9,7 +9,7 @@ for (const file of fs.readdirSync(path.join(root, 'tools')).filter((f) => f.ends
   const jsFile = path.join(root, 'js', `${page}.js`);
   if (!fs.existsSync(jsFile)) continue;
   const src = fs.readFileSync(jsFile, 'utf8');
-  const m = src.match(/PK\.header\(\{([\s\S]*?)\n\}\);/);
+  const m = src.match(/PK\.header\(\{\s*\n([\s\S]*?)\n\}\);/);
   if (!m) continue;
   let header;
   try { header = Function(`return {${m[1]}};`)(); } catch (e) { console.warn(`Skipped ${page}: ${e.message}`); continue; }

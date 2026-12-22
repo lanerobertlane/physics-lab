@@ -35,8 +35,8 @@ short | space | Earth, Sun & Moon | How long does it take the Earth to orbit the
 mc | forces | Resultant forces | Which of these is a contact force? | *Air resistance; Weight; Magnetism; Electrostatic force
 
 ## Heating at an angle   (Q4 repeats an earlier question)
-short | waves | Light box & lenses | Which piece of equipment measures angles? {both} | ACCEPT: protractor; a protractor
-mc | waves | Light box & lenses | Which word describes lines at 90° to each other? {both} | *Perpendicular; Parallel | EXP: In ray diagrams, the normal is drawn perpendicular to the surface.
-open | particles | Density | What is the equation for density? {both} | MODEL: Density = mass ÷ volume (ρ = m ÷ V).
-short | particles | States of matter | Which state of matter is usually the most dense? {both} | ACCEPT: solid; solids; a solid | EXP: The particles in a solid are packed closest together. (Ice is an unusual exception: it is less dense than water.)
-open | particles | States of matter | Challenge: describe the difference between how particles move in a solid and in a gas. {both} | MODEL: In a solid the particles vibrate about fixed positions. In a gas they move quickly and randomly in all directions, far apart from each other.
+short | waves | Light box & lenses | Which piece of equipment measures angles? {both} {4.6.1.3} | ACCEPT: protractor; a protractor
+mc | waves | Light box & lenses | Which word describes lines at 90° to each other? {both} {4.6.1.3} | *Perpendicular; Parallel | EXP: In ray diagrams, the normal is drawn perpendicular to the surface.
+open | particles | Density | What is the equation for density? {both} {4.3.1.1} | MODEL: Density = mass ÷ volume (ρ = m ÷ V).
+short | particles | States of matter | Which state of matter is usually the most dense? {both} {4.3.1.1} | ACCEPT: solid; solids; a solid | EXP: The particles in a solid are packed closest together. (Ice is an unusual exception: it is less dense than water.)
+open | particles | States of matter | Challenge: describe the difference between how particles move in a solid and in a gas. {both} {4.3.1.1} | MODEL: In a solid the particles vibrate about fixed positions. In a gas they move quickly and randomly in all directions, far apart from each other.

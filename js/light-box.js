@@ -5,7 +5,7 @@ PK.header({
   title: 'Light box & lenses',
   answers: true,
   spec: [
-    { code: '4.6.2.2', text: 'Refraction at a boundary, shown with ray diagrams', ht: true },
+    { code: '4.6.2.2', text: 'Refraction at a boundary, shown with ray diagrams' },
     { code: '4.6.1.3', text: 'Required practical: reflection of light by surfaces and refraction by different substances', po: true },
     { code: '4.6.2.5', text: 'Lenses: convex and concave, principal focus, real and virtual images, ray diagrams, magnification = image height ÷ object height', po: true },
     { code: '4.6.2.6', text: 'Visible light: white light is a mixture of colours (prism)', po: true },

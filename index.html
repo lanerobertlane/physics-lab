@@ -35,6 +35,16 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Under the header until it's closed (the script below) -->
+  <div class="new-banner" id="new-banner" hidden>
+    <a class="nb-link" href="tools/checklist.html">
+      <span class="nb-new">New</span>
+      <span><b>Revision checklist:</b> find your gaps, then fill them</span>
+      <span class="nb-rag" aria-hidden="true"><span class="rag-dot r"></span><span class="rag-dot a"></span><span class="rag-dot g"></span></span>
+      <span class="nb-go">Start mine →</span>
+    </a>
+    <button class="nb-close" type="button" aria-label="Close this message">✕</button>
+  </div>
   <main class="page">
     <section class="hero">
       <h1>Interactive physics</h1>
@@ -69,6 +79,12 @@
   <script src="js/search.js"></script>
   <script>
     PK.header({ isHome: true });
+
+    // The banner for the Revision checklist stays closed on this device once it's been closed.
+    // For a new banner later, change its name here.
+    const BANNER = 'checklist', banner = document.getElementById('new-banner');
+    banner.hidden = PK.store.get('home.banner', '') === BANNER;
+    banner.querySelector('.nb-close').addEventListener('click', () => { banner.hidden = true; PK.store.set('home.banner', BANNER); });
 
     const state = {
       favs: PK.store.get('home.favs', []) || [],

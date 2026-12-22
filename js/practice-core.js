@@ -644,7 +644,21 @@ const PQ = (() => {
     return { eq, subject, given, x, shown, answer, ctx: ctx.ctx, ci: SETUPS[eq.id].contexts.indexOf(ctx), ks3: Boolean(o.k) };
   }
 
+  // ---------- Practise my mistakes ----------
+  // A calculation answered wrong is kept on this device; pg is the page of the tool that teaches it
+  const keepMistake = (q, pg) => PK.mistakes.add(`calc-${q.eq.id}-${q.subject}-${q.ci}`, { c: encodeQ(q), ...(pg ? { pg } : {}) });
+  const TOPIC_IDS = { Forces: 'forces', Energy: 'energy', Electricity: 'electricity', 'Particle model': 'particles', Waves: 'waves', Magnetism: 'magnetism' };
+  const plainText = (html) => html.replace(/<sup>(.*?)<\/sup>/g, (_, e) => [...e].map((k) => (k === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[k] || k)).join('')).replace(/<[^>]+>/g, ' ').replace(/[ \n]+/g, ' ').trim();
+  // The same calculation with new numbers, in the question bank's format (for QZ.card)
+  function mistakeCard(m) {
+    const old = decodeQ(m.c);
+    if (!old) return null;
+    const q = make([old.eq], { keep: old, ks3: old.ks3, convert: old.given.some((id) => old.shown[id].f !== 1) }) || old;
+    return { id: m.id, type: 'num', calc: true, topic: TOPIC_IDS[old.eq.topic] || 'reference', lv: q.ks3 ? 'ks3' : 'ks4', q: plainText(presentationText(q)),
+      num: q.answer, numText: PK.sigText(q.answer, 3), unit: unitOf(q.subject), work: vesrauHtml(q), ...(m.pg ? { pg: m.pg } : {}) };
+  }
+
   // Equations used at KS3 (Calculation practice's KS3 option)
   const KS3 = ['weight', 'work', 'hooke', 'moment', 'pressure', 'speed', 'density', 'ohm', 'power-e', 'energy-pt', 'eff-e', 'eff-p', 'wave'];
-  return { SETUPS, CONVERT, KS3, make, encodeQ, decodeQ, presentTools, worksheetDialog, loadScore, saveScore, questionHtml, hintHtml, workingHtml, vesrauHtml, presentationText, mark, writtenFormula, plainName, unitOf, unitText };
+  return { SETUPS, CONVERT, KS3, make, encodeQ, decodeQ, keepMistake, mistakeCard, presentTools, worksheetDialog, loadScore, saveScore, questionHtml, hintHtml, workingHtml, vesrauHtml, presentationText, mark, writtenFormula, plainName, unitOf, unitText };
 })();

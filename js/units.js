@@ -273,7 +273,7 @@ function buildQ(p) {
   }
   if (p.k === 'time') {
     const mult = p.from === 'min' ? 60 : 3600, n = parse(String(Number(p.v) * mult));
-    return { ...base, type: 'num', q: `How many seconds are there in ${p.v} ${p.from === 'min' ? 'minutes' : 'hours'}?`, num: valueOf(n), numText: plain(n), unit: 's',
+    return { ...base, type: 'num', q: `How many seconds are there in ${p.v} ${p.from === 'min' ? 'minute' : 'hour'}${Number(p.v) === 1 ? '' : 's'}?`, num: valueOf(n), numText: plain(n), unit: 's',
       exp: p.from === 'min' ? `There are 60 seconds in a minute: ${p.v} × 60 = ${plain(n)} s.` : `There are 60 × 60 = 3600 seconds in an hour: ${p.v} × 3600 = ${plain(n)} s.` };
   }
   const v = Number(p.v), n = parse(String(p.to === 'ms' ? (v * 10) / 36 : (v * 36) / 10)), unit = p.to === 'ms' ? 'm/s' : 'km/h';

@@ -143,7 +143,7 @@ function check() {
     fb.innerHTML = `✔ Correct: ${PK.sig(q.answer, 3)}${PQ.unitText(PQ.unitOf(q.subject))}.${first ? '' : ' (Second try, so it doesn’t count towards your score.)'}`;
     $('next').focus();
   } else {
-    if (first) { state.score.total++; state.score.streak = 0; }
+    if (first) { state.score.total++; state.score.streak = 0; PQ.keepMistake(q, ((TOOL_FOR[q.eq.id] || [''])[0]).split('.html')[0]); }
     fb.className = 'feedback bad';
     fb.innerHTML = `✘ ${m.tip}`;
   }

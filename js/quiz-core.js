@@ -33,9 +33,10 @@ window.QZ = (() => {
     return q.accept.find((a) => norm(a) === g) || q.accept.find((a) => { const n = norm(a); return n.length >= 5 && close1(g, n); }) || null;
   }
   function markNum(q, given) {
-    const v = Number(String(given).replace(/[,\s£]/g, '').replace(/[a-zA-Z/]+$/, ''));
+    // A calculation can be answered in standard form, as in Calculation practice
+    const v = q.calc && typeof parseNum === 'function' ? parseNum(String(given).replace(/[a-zA-Z/²³\s]+$/, '')) : Number(String(given).replace(/[,\s£]/g, '').replace(/[a-zA-Z/]+$/, ''));
     if (!Number.isFinite(v)) return false;
-    return Math.abs(v - q.num) <= Math.abs(q.num) * 0.01 + 1e-9;
+    return Math.abs(v - q.num) <= Math.abs(q.num) * (q.calc ? 0.011 : 0.01) + 1e-9;
   }
   const answerText = (q) => {
     if (q.type === 'mc' || q.type === 'multi') return q.ans.map((k) => q.opts[k]).join(', ');
@@ -135,7 +136,7 @@ window.QZ = (() => {
         if (right) b.classList.add('right');
         else if (chosen) b.classList.add('wrong');
       });
-      const exp = q.exp ? `<p class="qz-exp">${esc(q.exp)}</p>` : '';
+      const exp = q.work ? `<div class="qz-work">${q.work}</div>` : q.exp ? `<p class="qz-exp">${esc(q.exp)}</p>` : '';
       actions.innerHTML = '';
       if (q.type === 'open') {
         fb.className = 'qz-feedback model';

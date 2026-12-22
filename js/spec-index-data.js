@@ -96,6 +96,7 @@ window.SPEC_INDEX = [
    {
     "code": "4.6.3.2",
     "text": "A body at a constant temperature absorbs radiation at the same rate as it emits it. Its temperature rises when it absorbs radiation faster than it emits it",
+    "ht": 1,
     "po": 1
    },
    {
@@ -943,8 +944,7 @@ window.SPEC_INDEX = [
   "spec": [
    {
     "code": "4.6.2.2",
-    "text": "Refraction at a boundary, shown with ray diagrams",
-    "ht": 1
+    "text": "Refraction at a boundary, shown with ray diagrams"
    },
    {
     "code": "4.6.1.3",

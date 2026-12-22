@@ -120,6 +120,7 @@
           <h2>Score</h2>
           <p id="pq-score" style="margin:0"></p>
           <div class="btn-row" style="margin-top:8px"><button class="btn" id="pq-reset">Reset score</button></div>
+          <p class="note" style="margin-top:10px">Questions you get wrong are kept in <a href="${PK.root}tools/quiz.html#mistakes">Practise my mistakes</a>.</p>
         </div>
         <div class="panel">
           <h2>Questions</h2>
@@ -263,7 +264,7 @@
     if (!res || res.ok === null || state.bres) return;
     state.bres = res;
     state.score.total++;
-    if (res.ok) { state.score.right++; state.score.streak++; } else state.score.streak = 0;
+    if (res.ok) { state.score.right++; state.score.streak++; } else { state.score.streak = 0; PK.mistakes.add(state.b.id, state.b.gen ? { q: state.b } : {}); }
     renderScore();
   }
   function check() {
@@ -278,7 +279,7 @@
       fb.innerHTML = `✔ Correct: ${PK.sig(q.answer, 3)}${PQ.unitText(PQ.unitOf(q.subject))}.${first ? '' : ' (Second try, so it doesn’t count towards your score.)'}`;
       el('next').focus();
     } else {
-      if (first) { state.score.total++; state.score.streak = 0; }
+      if (first) { state.score.total++; state.score.streak = 0; PQ.keepMistake(q, page); }
       fb.className = 'pq-feedback bad'; fb.innerHTML = `✘ ${m.tip}`;
     }
     renderScore();

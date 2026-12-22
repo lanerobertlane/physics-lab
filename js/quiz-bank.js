@@ -1766,6 +1766,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear fission & fusion",
    "q": "What is nuclear fission?",
    "lv": "ks4",
+   "sp": "4.4.4.1",
    "opts": [
     "A large nucleus splitting into two smaller nuclei",
     "Two small nuclei joining together",
@@ -1784,6 +1785,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear fission & fusion",
    "q": "What is nuclear fusion?",
    "lv": "ks4",
+   "sp": "4.4.4.2",
    "opts": [
     "A large nucleus splitting",
     "Two light nuclei joining to make a heavier nucleus",
@@ -1802,6 +1804,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear fission & fusion",
    "q": "Which particle is absorbed by a uranium-235 nucleus to start fission?",
    "lv": "ks4",
+   "sp": "4.4.4.1",
    "accept": [
     "neutron",
     "a neutron",
@@ -1816,6 +1819,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear fission & fusion",
    "q": "Fission releases two or three neutrons, which can cause more fissions.",
    "lv": "ks4",
+   "sp": "4.4.4.1",
    "ans": true,
    "exp": "This is a chain reaction.",
    "id": "ato10ptv",
@@ -1827,6 +1831,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear fission & fusion",
    "q": "What do the control rods in a nuclear reactor do?",
    "lv": "ks4",
+   "sp": "4.4.4.1",
    "opts": [
     "Speed up the neutrons",
     "Absorb neutrons to slow down the chain reaction",
@@ -1846,6 +1851,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear fission & fusion",
    "q": "Where does nuclear fusion happen naturally?",
    "lv": "ks4",
+   "sp": "4.4.4.2",
    "opts": [
     "In nuclear power stations",
     "In stars, such as the Sun",
@@ -1864,6 +1870,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear fission & fusion",
    "q": "Why is fusion not yet used in power stations?",
    "lv": "ks4",
+   "sp": "4.4.4.2",
    "model": "Fusion needs extremely high temperatures and pressures to force the nuclei together. It's very hard to reach and contain these conditions, so far it has used more energy than it gives out.",
    "id": "atognf4k",
    "pg": "fission"
@@ -1874,6 +1881,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "Which model of the atom described a ball of positive charge with electrons stuck in it?",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "opts": [
     "The plum pudding model",
     "The nuclear model",
@@ -1892,6 +1900,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "In Rutherford's alpha scattering experiment, most alpha particles went straight through the gold foil. What did this show?",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "opts": [
     "The atom is solid",
     "Most of the atom is empty space",
@@ -1910,6 +1919,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "Some alpha particles bounced back, which showed the atom has a small, dense, positive nucleus.",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "ans": true,
    "id": "ato1dddz",
    "pg": "atom-history"
@@ -1920,6 +1930,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "Which scientist suggested that electrons orbit the nucleus at fixed distances (in shells)?",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "accept": [
     "bohr",
     "niels bohr",
@@ -1934,6 +1945,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "Which particle was discovered by James Chadwick, about 20 years after the nucleus?",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "opts": [
     "Proton",
     "Electron",
@@ -1952,6 +1964,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "Why was the plum pudding model replaced by the nuclear model?",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "model": "Rutherford's alpha scattering experiment showed that some alpha particles were deflected through large angles. This could only happen if the positive charge and mass were concentrated in a tiny nucleus, which the plum pudding model couldn't explain.",
    "id": "atobjfrf",
    "pg": "atom-history"
@@ -1962,6 +1975,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "Who discovered the electron, leading to the plum pudding model?",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "opts": [
     "J. J. Thomson",
     "Ernest Rutherford",
@@ -1980,6 +1994,7 @@ window.QUIZ_BANK = {
    "tool": "Half-life",
    "q": "What is the half-life of a radioactive isotope?",
    "lv": "ks4",
+   "sp": "4.4.2.3",
    "opts": [
     "The time it takes for half the unstable nuclei to decay",
     "Half the time it takes for all the nuclei to decay",
@@ -1998,6 +2013,7 @@ window.QUIZ_BANK = {
    "tool": "Half-life",
    "q": "A sample has an activity of 800 Bq. Its half-life is 2 hours. What is its activity after 4 hours?",
    "lv": "ks4",
+   "sp": "4.4.2.3",
    "num": 200,
    "unit": "Bq",
    "exp": "4 hours is 2 half-lives: 800 → 400 → 200 Bq.",
@@ -2010,6 +2026,7 @@ window.QUIZ_BANK = {
    "tool": "Half-life",
    "q": "An isotope's activity falls from 600 Bq to 75 Bq in 15 days. What is its half-life in days?",
    "lv": "ks4",
+   "sp": "4.4.2.3",
    "num": 5,
    "unit": "days",
    "exp": "600 → 300 → 150 → 75 is 3 half-lives, so 15 ÷ 3 = 5 days.",
@@ -2022,6 +2039,7 @@ window.QUIZ_BANK = {
    "tool": "Half-life",
    "q": "We can predict exactly when a particular nucleus will decay.",
    "lv": "ks4",
+   "sp": "4.4.2.3 4.4.2.1",
    "ans": false,
    "exp": "Radioactive decay is random. Half-life only tells us about large numbers of nuclei.",
    "id": "ato6b8jb",
@@ -2033,6 +2051,7 @@ window.QUIZ_BANK = {
    "tool": "Half-life",
    "q": "What is the unit of activity?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "accept": [
     "becquerel",
     "becquerels",
@@ -2047,6 +2066,7 @@ window.QUIZ_BANK = {
    "tool": "Half-life",
    "q": "Why is a short half-life better for a medical tracer injected into the body?",
    "lv": "ks4",
+   "sp": "4.4.3.2 4.4.3.3",
    "model": "It stays radioactive long enough to do the scan, but then decays quickly, so the patient isn't exposed to radiation for long.",
    "id": "ato1ftoo",
    "pg": "half-life"
@@ -2057,6 +2077,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "What is irradiation?",
    "lv": "ks4",
+   "sp": "4.4.2.4",
    "opts": [
     "Being exposed to radiation from a source outside the body",
     "Getting radioactive atoms on or in your body",
@@ -2075,6 +2096,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "What is radioactive contamination?",
    "lv": "ks4",
+   "sp": "4.4.2.4",
    "opts": [
     "Being near a radioactive source",
     "Unwanted radioactive atoms getting on or into an object or person",
@@ -2093,6 +2115,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "An object that has been irradiated becomes radioactive.",
    "lv": "ks4",
+   "sp": "4.4.2.4",
    "ans": false,
    "exp": "Irradiation doesn't make things radioactive. Contamination does, because the radioactive atoms are still there.",
    "id": "atothne7",
@@ -2104,6 +2127,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "Which of these are natural sources of background radiation? (tick 3)",
    "lv": "ks4",
+   "sp": "4.4.3.1",
    "opts": [
     "Radon gas from rocks",
     "Cosmic rays from space",
@@ -2124,6 +2148,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "Name the radioactive gas from rocks that is the biggest source of background radiation in the UK.",
    "lv": "ks4",
+   "sp": "4.4.3.1",
    "accept": [
     "radon",
     "radon gas"
@@ -2137,6 +2162,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "Give two ways people who work with radioactive sources protect themselves.",
    "lv": "ks4",
+   "sp": "4.4.2.4",
    "model": "Any two of: wear gloves and protective clothing, handle sources with tongs, keep sources in lead-lined boxes, stand behind shielding, keep the time of exposure short, wear a radiation badge (dosimeter).",
    "id": "ato3vlcs",
    "pg": "background"
@@ -2147,6 +2173,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "Why is a source inside the body that gives out alpha particles the most dangerous?",
    "lv": "ks4",
+   "sp": "4.4.2.4",
    "opts": [
     "Alpha is the most penetrating",
     "Alpha is the most ionising, and inside the body it can reach living cells",
@@ -2165,6 +2192,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which type of radiation is used in a smoke detector?",
    "lv": "ks4",
+   "sp": "4.4.3.3 4.4.2.1",
    "opts": [
     "Alpha",
     "Beta",
@@ -2183,6 +2211,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which radiation is used to check the thickness of paper in a factory?",
    "lv": "ks4",
+   "sp": "4.4.3.3 4.4.2.1",
    "opts": [
     "Alpha",
     "Beta",
@@ -2201,6 +2230,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which radiation is used as a medical tracer that is detected outside the body?",
    "lv": "ks4",
+   "sp": "4.4.3.3",
    "opts": [
     "Alpha",
     "Beta",
@@ -2219,6 +2249,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which type of radiation is used to kill bacteria on surgical instruments?",
    "lv": "ks4",
+   "sp": "4.4.3.3",
    "accept": [
     "gamma",
     "gamma rays",
@@ -2233,6 +2264,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Why should a source used in a smoke detector have a long half-life?",
    "lv": "ks4",
+   "sp": "4.4.3.2",
    "model": "So it keeps giving out radiation at a steady rate for many years, and doesn't need replacing.",
    "id": "atoseb3t",
    "pg": "uses"
@@ -2243,6 +2275,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Radiotherapy uses radiation to kill cancer cells.",
    "lv": "ks4",
+   "sp": "4.4.3.3",
    "ans": true,
    "id": "ato13vhz",
    "pg": "uses"
@@ -2253,6 +2286,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "What happens to the mass number when a nucleus gives out an alpha particle?",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "opts": [
     "It goes down by 4",
     "It goes down by 2",
@@ -2271,6 +2305,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "What happens to the atomic number in beta decay?",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "opts": [
     "It goes down by 1",
     "It goes up by 1",
@@ -2290,6 +2325,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "Gamma emission changes the mass number and atomic number of the nucleus.",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "ans": false,
    "exp": "Gamma is a wave, so neither number changes. The nucleus just loses energy.",
    "id": "ato1qtkn",
@@ -2301,6 +2337,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "Radium-226 (atomic number 88) emits an alpha particle. What is the mass number of the new nucleus?",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "num": 222,
    "unit": "",
    "exp": "226 − 4 = 222. (Its atomic number is 88 − 2 = 86: radon.)",
@@ -2313,6 +2350,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "What is red-shift?",
    "lv": "ks4",
+   "sp": "4.8.2",
    "opts": [
     "Light from a galaxy moving away has a longer wavelength than expected",
     "Light turning red when it hits dust",
@@ -2331,6 +2369,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "More distant galaxies show a bigger red-shift.",
    "lv": "ks4",
+   "sp": "4.8.2",
    "ans": true,
    "exp": "This means more distant galaxies are moving away faster, which shows the universe is expanding.",
    "id": "spa1i9tj",
@@ -2342,6 +2381,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "What does red-shift tell us about the universe?",
    "lv": "ks4",
+   "sp": "4.8.2",
    "opts": [
     "It is shrinking",
     "It is expanding",
@@ -2360,6 +2400,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "What is the theory that the universe began from a very small, very hot, very dense region?",
    "lv": "ks4",
+   "sp": "4.8.2",
    "accept": [
     "big bang",
     "the big bang",
@@ -2375,6 +2416,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "Give two pieces of evidence for the Big Bang theory.",
    "lv": "ks4",
+   "sp": "4.8.2",
    "model": "Red-shift of light from distant galaxies (the further away, the bigger the red-shift) and the cosmic microwave background radiation (CMBR) that fills the universe.",
    "id": "spayd1i9",
    "pg": "redshift"
@@ -2385,6 +2427,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "What happens to the wavelength of light from a galaxy that is moving away from us?",
    "lv": "ks4",
+   "sp": "4.8.2",
    "opts": [
     "It gets longer",
     "It gets shorter",
@@ -2402,6 +2445,7 @@ window.QUIZ_BANK = {
    "tool": "Orbits",
    "q": "What force keeps the Moon in orbit around the Earth?",
    "lv": "both",
+   "sp": "4.8.1.3",
    "opts": [
     "Magnetism",
     "Friction",
@@ -2420,6 +2464,7 @@ window.QUIZ_BANK = {
    "tool": "Orbits",
    "q": "A satellite in a circular orbit has a constant speed but a changing velocity.",
    "lv": "ks4",
+   "sp": "4.8.1.3h",
    "ans": true,
    "exp": "Its direction keeps changing, and velocity includes direction.",
    "id": "spa1shxb",
@@ -2431,6 +2476,7 @@ window.QUIZ_BANK = {
    "tool": "Orbits",
    "q": "If a satellite moves into a smaller orbit, what must happen to its speed to stay in orbit?",
    "lv": "ks4",
+   "sp": "4.8.1.3h",
    "opts": [
     "It must increase",
     "It must decrease",
@@ -2448,6 +2494,7 @@ window.QUIZ_BANK = {
    "tool": "Orbits",
    "q": "What do we call an object that orbits a planet, such as the Moon?",
    "lv": "both",
+   "sp": "4.8.1.1",
    "accept": [
     "satellite",
     "a satellite",
@@ -2463,6 +2510,7 @@ window.QUIZ_BANK = {
    "tool": "Orbits",
    "q": "Why doesn't a satellite in orbit fall to the Earth?",
    "lv": "ks4",
+   "sp": "4.8.1.3h",
    "model": "It is falling towards the Earth because of gravity, but it is moving sideways so fast that the Earth's surface curves away beneath it. It keeps falling round the Earth instead of into it.",
    "id": "spawte4p",
    "pg": "orbits"
@@ -2473,6 +2521,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "What is a star formed from?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "opts": [
     "A cloud of dust and gas (a nebula)",
     "A black hole",
@@ -2491,6 +2540,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "What will our Sun become at the end of its life?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "opts": [
     "A black hole",
     "A neutron star",
@@ -2509,6 +2559,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "A star stays stable while the outward pressure from fusion balances the inward pull of gravity.",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "ans": true,
    "exp": "This is the main sequence stage.",
    "id": "spauzh9j",
@@ -2520,6 +2571,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "What do we call the huge explosion at the end of a very massive star's life?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "accept": [
     "supernova",
     "a supernova"
@@ -2533,6 +2585,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "Where do elements heavier than iron come from?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "model": "They are made in supernova explosions, which also spread them out through the universe.",
    "id": "spau5x9r",
    "pg": "star-life"
@@ -3246,6 +3299,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "Why does a balloon get bigger when you blow more air into it?",
    "lv": "both",
+   "sp": "4.3.3.1",
    "opts": [
     "More particles hit the inside of the rubber every second, so the pressure inside increases",
     "The particles inside get bigger",
@@ -3284,6 +3338,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "A weather balloon gets bigger as it rises, because the air pressure outside it gets lower.",
    "lv": "both",
+   "sp": "4.3.3.2",
    "ans": true,
    "exp": "Higher up there is less air above, so fewer air particles hit the outside of the balloon. The air inside pushes the rubber further out, until it bursts.",
    "id": "par5n3xl",
@@ -3295,9 +3350,1194 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "Use the particle model to explain why a blown-up balloon stays the same size.",
    "lv": "both",
+   "sp": "4.3.3.1",
    "model": "The air particles inside move fast in random directions and keep hitting the inside of the rubber, pushing it outwards. Air particles outside hit the outside and push inwards. The balloon stays at the size where the push from inside balances the push from outside and the squeeze of the stretched rubber.",
    "id": "paru1zss",
    "pg": "gas"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A lamp has a potential difference of 12 V across it and a current of 2.0 A through it. What is its power?",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "num": 24,
+   "unit": "W",
+   "exp": "P = V I = 12 × 2.0 = 24 W.",
+   "id": "ele1iiay",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "A current of 3.0 A flows through a 10 Ω resistor. What is the power of the resistor?",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "num": 90,
+   "unit": "W",
+   "exp": "P = I² R = 3.0² × 10 = 9.0 × 10 = 90 W.",
+   "id": "ele1stux",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "The National Grid",
+   "q": "The current in a cable is doubled. Its resistance doesn't change. What happens to the power wasted in the cable?",
+   "lv": "ks4",
+   "sp": "4.2.4.1 4.2.4.3",
+   "opts": [
+    "It becomes 4 times as big",
+    "It doubles",
+    "It halves",
+    "It stays the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "P = I² R. Doubling the current makes I² four times as big, which is why the National Grid uses a low current.",
+   "id": "ele6qrod",
+   "pg": "grid"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "Which equation gives the power of a component from its current and its resistance?",
+   "lv": "ks4",
+   "sp": "4.2.4.1",
+   "opts": [
+    "P = I² R",
+    "P = I R",
+    "P = V² I",
+    "P = R ÷ I"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "P = V I and V = I R. Put them together and you get P = I² R.",
+   "id": "elec0qi8",
+   "pg": "circuits"
+  },
+  {
+   "type": "num",
+   "topic": "electricity",
+   "tool": "Paying for electricity",
+   "q": "A charge of 20 C flows through a component with a potential difference of 6.0 V across it. How much energy is transferred?",
+   "lv": "ks4",
+   "sp": "4.2.4.2",
+   "num": 120,
+   "unit": "J",
+   "exp": "E = Q V = 20 × 6.0 = 120 J.",
+   "id": "elesheos",
+   "pg": "electricity-cost"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "Where is the electric field around a charged sphere strongest?",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "opts": [
+    "Close to the sphere",
+    "Far away from the sphere",
+    "It's the same everywhere",
+    "Halfway between the sphere and the ground"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The field gets weaker as you move away from the charged object.",
+   "id": "eleswm3w",
+   "pg": "static"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "What do the field lines look like around an isolated, positively charged sphere?",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "opts": [
+    "Straight lines pointing outwards, at right angles to the surface",
+    "Straight lines pointing inwards, at right angles to the surface",
+    "Circles around the sphere",
+    "Parallel lines all pointing the same way"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The lines show the direction of the force on a positive charge, which is pushed away from a positive sphere.",
+   "id": "ele1f46k",
+   "pg": "static"
+  },
+  {
+   "type": "tf",
+   "topic": "electricity",
+   "tool": "Static electricity & electric fields",
+   "q": "A charged object placed in an electric field feels a force, even though nothing is touching it.",
+   "lv": "ks4",
+   "sp": "4.2.5.2",
+   "ans": true,
+   "exp": "The electric force is a non-contact force. It gets stronger as the two charged objects get closer.",
+   "id": "ele7d55s",
+   "pg": "static"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "How much energy is needed to melt 0.50 kg of ice at 0 °C? The specific latent heat of fusion of water is 334 000 J/kg.",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "num": 167000,
+   "unit": "J",
+   "exp": "E = m L = 0.50 × 334 000 = 167 000 J.",
+   "id": "pary9jd4",
+   "pg": "states"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "A pure solid is heated steadily. Its temperature–time graph has a flat section in the middle. What is happening during the flat section?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "opts": [
+    "The solid is melting",
+    "The solid is getting hotter",
+    "The heater has been switched off",
+    "The substance is losing energy"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The energy supplied is changing the state, so the internal energy goes up but the temperature stays the same.",
+   "id": "paro3dtw",
+   "pg": "states"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "States of matter",
+   "q": "What does the specific latent heat of vaporisation tell you?",
+   "lv": "ks4",
+   "sp": "4.3.2.3",
+   "opts": [
+    "The energy needed to change 1 kg of a liquid into a vapour, with no change in temperature",
+    "The energy needed to raise the temperature of 1 kg by 1 °C",
+    "The energy needed to change 1 kg of a solid into a liquid, with no change in temperature",
+    "The temperature at which a liquid boils"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Fusion is solid to liquid. Vaporisation is liquid to vapour.",
+   "id": "par1tkzw",
+   "pg": "states"
+  },
+  {
+   "type": "tf",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "Doing work on a gas increases its internal energy.",
+   "lv": "ks4",
+   "sp": "4.3.3.3",
+   "ans": true,
+   "exp": "Work transfers energy to the gas particles, so they move faster. This can make the gas hotter.",
+   "id": "parg24ay",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A cyclist pushes the handle of a bicycle pump in quickly. Why does the air inside get hotter?",
+   "lv": "ks4",
+   "sp": "4.3.3.3",
+   "opts": [
+    "The moving piston does work on the air, so its particles move faster",
+    "The particles of air get bigger",
+    "The air particles rub against each other",
+    "More air particles are made"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The force on the piston does work on the enclosed gas. Its internal energy goes up, and so does its temperature.",
+   "id": "par5zaer",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "How is energy transferred to the air in a bicycle pump when the piston is pushed in?",
+   "lv": "ks4",
+   "sp": "4.3.3.3",
+   "opts": [
+    "By a force doing work on the gas",
+    "By heating from the surroundings",
+    "By electrical work",
+    "By radiation"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Work is done when a force moves something through a distance. Here the force pushes the piston in against the gas.",
+   "id": "parvys48",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Uses of radiation",
+   "q": "Isotope A has a half-life of 6 hours. Isotope B has a half-life of 30 years. Which one stays hazardous for longer?",
+   "lv": "ks4",
+   "sp": "4.4.3.2",
+   "opts": [
+    "Isotope B, because its activity takes much longer to fall",
+    "Isotope A, because it decays more quickly",
+    "They are hazardous for the same time",
+    "Neither, because half-life doesn't affect the hazard"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "After 30 years, half of isotope B's nuclei are still left. Isotope A has almost all gone within a few days.",
+   "id": "atofotj8",
+   "pg": "uses"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Uses of radiation",
+   "q": "Every radioactive isotope has the same half-life.",
+   "lv": "ks4",
+   "sp": "4.4.3.2",
+   "ans": false,
+   "exp": "Half-lives range from a tiny fraction of a second to billions of years.",
+   "id": "atoyiki2",
+   "pg": "uses"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Uses of radiation",
+   "q": "Two samples have the same number of unstable nuclei. One has a short half-life and the other a long half-life. Which has the higher activity at the start?",
+   "lv": "ks4",
+   "sp": "4.4.3.2",
+   "opts": [
+    "The one with the short half-life",
+    "The one with the long half-life",
+    "They are the same",
+    "It depends on the temperature"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "With a short half-life, the nuclei decay in a shorter time, so there are more decays each second at first.",
+   "id": "atostuq0",
+   "pg": "uses"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Half-life",
+   "q": "Nuclear waste can contain isotopes with very long half-lives. Explain why this makes it difficult to store.",
+   "lv": "ks4",
+   "sp": "4.4.3.2",
+   "model": "Its activity falls very slowly, so it stays hazardous for thousands of years. It has to be kept sealed away from people and from water supplies for all of that time.",
+   "exp": "Isotopes with short half-lives are more active at first, but soon become safe.",
+   "id": "ato12pa5",
+   "pg": "half-life"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "Which of these lists only has scalar quantities?",
+   "lv": "ks4",
+   "sp": "4.5.1.1",
+   "opts": [
+    "Mass, speed, temperature",
+    "Force, mass, time",
+    "Velocity, distance, energy",
+    "Displacement, acceleration, weight"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Scalars have a size only. Force, velocity, displacement, acceleration and weight all have a direction too, so they are vectors.",
+   "id": "forv0b0g",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "A force is drawn as an arrow. What does the length of the arrow show?",
+   "lv": "ks4",
+   "sp": "4.5.1.1",
+   "opts": [
+    "The size of the force",
+    "The direction of the force",
+    "How long the force acts for",
+    "The mass of the object"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The length shows the size (magnitude) and the way the arrow points shows the direction.",
+   "id": "for16rbg",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "Two people pull a box to the right with forces of 150 N and 200 N. Friction is 80 N to the left. What is the size of the resultant force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4",
+   "num": 270,
+   "unit": "N",
+   "exp": "Right: 150 + 200 = 350 N. Then 350 − 80 = 270 N to the right.",
+   "id": "for188xc",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "A boat moves at a steady speed in a straight line. The driving force is 500 N. What is the total resistive force?",
+   "lv": "ks4",
+   "sp": "4.5.1.4 4.5.6.2.1",
+   "opts": [
+    "500 N",
+    "0 N",
+    "More than 500 N",
+    "Less than 500 N, but not zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The speed is steady, so the resultant force is zero and the forces are balanced.",
+   "id": "formymqu",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Resultant forces",
+   "q": "What is a free body diagram?",
+   "lv": "ks4",
+   "sp": "4.5.1.4",
+   "opts": [
+    "A diagram showing all the forces acting on one object",
+    "A diagram showing the forces an object puts on everything around it",
+    "A drawing of an object falling freely",
+    "A graph of force against time"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The arrows show the size and direction of every force on that one object.",
+   "id": "for1ofog",
+   "pg": "resultant-forces"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A car speeds up from 5 m/s to 20 m/s in 6 s. What is its acceleration?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 2.5,
+   "unit": "m/s²",
+   "exp": "a = Δv ÷ t = (20 − 5) ÷ 6 = 15 ÷ 6 = 2.5 m/s².",
+   "id": "for11lkj",
+   "pg": "acceleration"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "What does the gradient of a velocity–time graph give?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "Acceleration",
+    "Distance travelled",
+    "Speed",
+    "Force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Gradient = change in velocity ÷ time, which is the acceleration.",
+   "id": "for100jn",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "What does a horizontal line above zero on a velocity–time graph show?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "A constant velocity",
+    "The object is stationary",
+    "A constant acceleration",
+    "The object is slowing down"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The velocity isn't changing, so the acceleration is zero. A stationary object would be a line along zero.",
+   "id": "fordokt3",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "How do you find the distance travelled from a velocity–time graph?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5h",
+   "opts": [
+    "Work out the area under the line",
+    "Work out the gradient of the line",
+    "Read off the highest velocity",
+    "Read off the total time"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Area = velocity × time, which is distance. For a curved line you can count squares.",
+   "id": "for16rb9",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Motion graphs",
+   "q": "A car starts from rest and accelerates at 2.0 m/s² over a distance of 100 m. What is its final velocity?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 20,
+   "unit": "m/s",
+   "exp": "v² − u² = 2 a s, so v² = 2 × 2.0 × 100 = 400 and v = 20 m/s.",
+   "id": "formw4bh",
+   "pg": "motion-graphs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Terminal velocity",
+   "q": "A skydiver falls at terminal velocity. What is the resultant force on them?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "Zero",
+    "Equal to their weight",
+    "Equal to the air resistance",
+    "Equal to their mass"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The air resistance has grown until it balances the weight, so they stop accelerating.",
+   "id": "forr6cky",
+   "pg": "terminal"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "A car's thinking distance is 9 m and its braking distance is 14 m. What is its stopping distance?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.1",
+   "num": 23,
+   "unit": "m",
+   "exp": "Stopping distance = thinking distance + braking distance = 9 + 14 = 23 m.",
+   "id": "for1p5i6",
+   "pg": "stopping"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Which of these increases the braking distance but not the thinking distance?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.3",
+   "opts": [
+    "Worn tyres",
+    "A tired driver",
+    "Using a phone",
+    "Alcohol"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Worn tyres have less grip on the road. The other three make the driver's reaction time longer.",
+   "id": "for41i9u",
+   "pg": "stopping"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Why does a wet road increase the braking distance?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.3",
+   "opts": [
+    "There is less friction between the tyres and the road",
+    "The driver takes longer to react",
+    "The car has more mass",
+    "The brakes stop working"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "With less friction, the braking force that can be used without skidding is smaller, so the car takes longer to stop.",
+   "id": "for14uhj",
+   "pg": "stopping"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "A driver sets off on a wet, icy morning. Explain why they should leave a bigger gap behind the car in front.",
+   "lv": "ks4",
+   "sp": "4.5.6.3.3",
+   "model": "There is less friction between the tyres and the road, so the braking distance is longer. The stopping distance is longer too, so a bigger gap is needed to stop safely.",
+   "exp": "The thinking distance is the same, unless the driver is tired or distracted.",
+   "id": "for19gre",
+   "pg": "stopping"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "What happens to the kinetic energy of a car when it brakes?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4",
+   "opts": [
+    "The brakes do work, and energy is transferred to the thermal store of the brakes",
+    "It is destroyed",
+    "It is transferred to the chemical store of the fuel",
+    "It is transferred to the gravitational potential store of the car"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The friction force in the brakes does work. The car slows down and the brakes get hot.",
+   "id": "for43xf5",
+   "pg": "stopping"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "A car has 200 000 J of kinetic energy. The brakes stop it in a distance of 40 m. What is the average braking force?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4h",
+   "num": 5000,
+   "unit": "N",
+   "exp": "The work done by the brakes equals the kinetic energy: F = W ÷ s = 200 000 ÷ 40 = 5000 N.",
+   "id": "for1fnlc",
+   "pg": "stopping"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Two identical cars must stop in the same distance. Car A is going faster than car B. What does car A need?",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4",
+   "opts": [
+    "A bigger braking force",
+    "A smaller braking force",
+    "The same braking force",
+    "No braking force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Car A has more kinetic energy, so more work must be done in the same distance.",
+   "id": "for1t4a4",
+   "pg": "stopping"
+  },
+  {
+   "type": "multi",
+   "topic": "forces",
+   "tool": "Stopping distances",
+   "q": "Which of these can be caused by a very large deceleration? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.5.6.3.4",
+   "opts": [
+    "The brakes overheating",
+    "The driver losing control",
+    "The thinking distance getting longer",
+    "The car gaining mass"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Large braking forces transfer energy quickly, so the brakes can overheat, and the tyres can skid.",
+   "id": "for1iapl",
+   "pg": "stopping"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "What is the range of normal human hearing?",
+   "lv": "ks4",
+   "sp": "4.6.1.4",
+   "opts": [
+    "20 Hz to 20 000 Hz",
+    "2 Hz to 200 Hz",
+    "200 Hz to 2 000 000 Hz",
+    "0 Hz to 1000 Hz"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "That's 20 Hz to 20 kHz. Sound above 20 kHz is called ultrasound.",
+   "id": "wav1c9yv",
+   "pg": "sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "What does a sound wave do when it reaches the ear drum?",
+   "lv": "ks4",
+   "sp": "4.6.1.4",
+   "opts": [
+    "It makes the ear drum vibrate",
+    "It makes the ear drum give out light",
+    "It passes straight through without changing anything",
+    "It makes the ear drum hotter"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The vibrations pass on to other parts of the ear, and this gives the sensation of sound.",
+   "id": "wav1syg5",
+   "pg": "sound"
+  },
+  {
+   "type": "open",
+   "topic": "waves",
+   "tool": "Sound on an oscilloscope",
+   "q": "Explain why a human can't hear a sound with a frequency of 40 kHz.",
+   "lv": "ks4",
+   "sp": "4.6.1.4",
+   "model": "40 kHz is above the range of normal human hearing, which is 20 Hz to 20 kHz. The parts of the ear only turn sound waves into vibrations over a limited range of frequencies.",
+   "exp": "Some animals, such as bats and dogs, can hear higher frequencies than people.",
+   "id": "wav120j1",
+   "pg": "sound"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Light box & lenses",
+   "q": "A light ray hits a smooth, flat mirror. The angle of incidence is increased by 10°. What happens to the angle of reflection?",
+   "lv": "ks4",
+   "sp": "4.6.1.3",
+   "opts": [
+    "It increases by 10°",
+    "It decreases by 10°",
+    "It stays the same",
+    "It increases by 20°"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The angle of reflection always equals the angle of incidence. Both are measured from the normal.",
+   "id": "wavpd9uc",
+   "pg": "light-box"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "In Fleming's left-hand rule, what does the first finger show?",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "opts": [
+    "The direction of the magnetic field",
+    "The direction of the current",
+    "The direction of the force",
+    "The direction the electrons move"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "First finger = field, second finger = current, thumb = thrust (the force).",
+   "id": "mag3vn9c",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "num",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "A wire 0.20 m long carries a current of 5.0 A at right angles to a magnetic field of 0.30 T. What is the force on the wire?",
+   "lv": "ks4",
+   "sp": "4.7.2.2",
+   "num": 0.3,
+   "unit": "N",
+   "exp": "F = B I l = 0.30 × 5.0 × 0.20 = 0.30 N.",
+   "id": "mag24ua7",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Why does the coil of an electric motor turn?",
+   "lv": "ks4",
+   "sp": "4.7.2.3",
+   "opts": [
+    "The forces on its two sides are in opposite directions",
+    "Both sides are pushed the same way",
+    "The coil is attracted to the battery",
+    "The magnets move past each other"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The current flows in opposite directions in the two sides, so one is pushed up and the other is pushed down.",
+   "id": "mag1ws9j",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "multi",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Which of these would make an electric motor turn faster? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.7.2.3",
+   "opts": [
+    "A bigger current",
+    "Stronger magnets",
+    "Reversing the current",
+    "Using a longer connecting wire"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "Both make the force on the coil bigger. Reversing the current makes it turn the other way.",
+   "id": "mag1dtc3",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Reversing the current in an electric motor makes it turn the other way.",
+   "lv": "ks4",
+   "sp": "4.7.2.3",
+   "ans": true,
+   "exp": "The force on each side of the coil changes direction. Swapping the poles of the magnet does the same.",
+   "id": "mag1o5vj",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "What makes the coil in a moving-coil microphone vibrate?",
+   "lv": "ks4",
+   "sp": "4.7.3.3",
+   "opts": [
+    "Sound waves moving the diaphragm",
+    "An alternating current from the amplifier",
+    "A battery inside the microphone",
+    "The magnet spinning round"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The pressure variations in the sound waves push the diaphragm in and out, and the coil is attached to it.",
+   "id": "mageneyn",
+   "pg": "generators"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "What does a microphone convert?",
+   "lv": "ks4",
+   "sp": "4.7.3.3",
+   "opts": [
+    "Pressure variations in sound waves into variations in current",
+    "Variations in current into pressure variations in sound waves",
+    "Direct current into alternating current",
+    "Light into variations in current"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A loudspeaker does the opposite: it uses the motor effect to turn variations in current into sound.",
+   "id": "magob2oe",
+   "pg": "generators"
+  },
+  {
+   "type": "tf",
+   "topic": "magnetism",
+   "tool": "Generators, loudspeakers & microphones",
+   "q": "In a moving-coil microphone, a potential difference is induced because the coil moves in a magnetic field.",
+   "lv": "ks4",
+   "sp": "4.7.3.3",
+   "ans": true,
+   "exp": "This is the generator effect. The coil moves back and forth, so the p.d. alternates at the same frequency as the sound.",
+   "id": "mag1dh03",
+   "pg": "generators"
+  },
+  {
+   "type": "num",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A gas has a volume of 0.60 m³ at a pressure of 100 kPa. It is squashed until the pressure is 300 kPa, at the same temperature. What is its new volume?",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "num": 0.2,
+   "unit": "m³",
+   "exp": "p V = constant, so 100 × 0.60 = 300 × V and V = 60 ÷ 300 = 0.20 m³.",
+   "id": "parg5c0z",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "particles",
+   "tool": "Gas pressure",
+   "q": "A gas expands at a constant temperature. Why does its pressure fall?",
+   "lv": "ks4",
+   "sp": "4.3.3.2",
+   "opts": [
+    "The particles hit the walls less often",
+    "The particles move more slowly",
+    "The particles get smaller",
+    "There are fewer particles"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The temperature hasn't changed, so the particles move at the same average speed. They have further to travel between collisions with the walls.",
+   "id": "par13p1c",
+   "pg": "gas"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Atom builder",
+   "q": "A sodium atom has an atomic number of 11 and a mass number of 23. How many neutrons does it have?",
+   "lv": "ks4",
+   "sp": "4.4.1.2",
+   "opts": [
+    "12",
+    "11",
+    "23",
+    "34"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Neutrons = mass number − atomic number = 23 − 11 = 12.",
+   "id": "atow1tfc",
+   "pg": "atom"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "Which of these is a man-made source of background radiation?",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "opts": [
+    "Fallout from testing nuclear weapons",
+    "Cosmic rays",
+    "Radon gas",
+    "Granite rocks"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Fallout from weapons tests and nuclear accidents is man-made. Cosmic rays, radon and rocks are natural.",
+   "id": "atofhtmc",
+   "pg": "background"
+  },
+  {
+   "type": "open",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "A pilot gets a bigger dose of background radiation each year than an office worker. Suggest why.",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "model": "Cosmic rays come from space. There is less atmosphere above an aeroplane to absorb them, so people who fly often receive a bigger dose.",
+   "exp": "This is an example of how the work someone does affects their radiation dose.",
+   "id": "ato18bpu",
+   "pg": "background"
+  },
+  {
+   "type": "tf",
+   "topic": "atomic",
+   "tool": "Contamination, irradiation & background",
+   "q": "The level of background radiation is the same everywhere in the UK.",
+   "lv": "ks4",
+   "sp": "4.4.3.1",
+   "ans": false,
+   "exp": "It depends on where you are. It's higher in places with rocks that give out radon gas, such as Cornwall.",
+   "id": "aton9kwu",
+   "pg": "background"
+  },
+  {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Nuclear fission & fusion",
+   "q": "What happens to some of the mass when two light nuclei fuse?",
+   "lv": "ks4",
+   "sp": "4.4.4.2",
+   "opts": [
+    "It is converted into energy",
+    "It turns into electrons",
+    "It is stored in the nucleus as heat",
+    "Nothing, because the mass can't change"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The new nucleus has slightly less mass than the two that joined. The difference is converted into the energy of radiation.",
+   "id": "atobz8e2",
+   "pg": "fission"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "Which of these describes a velocity?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.3",
+   "opts": [
+    "12 m/s due north",
+    "12 m/s",
+    "12 m due north",
+    "12 m/s²"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Velocity is a speed in a given direction, so it needs both.",
+   "id": "forff4bu",
+   "pg": "displacement"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Distance, displacement, speed & velocity",
+   "q": "Two cyclists both ride at 6 m/s. One goes east and the other goes west. What is the same for both?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.3",
+   "opts": [
+    "Their speed",
+    "Their velocity",
+    "Their displacement",
+    "Their direction"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Their speeds are the same size. Their velocities are different, because the directions are different.",
+   "id": "foren15h",
+   "pg": "displacement"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A runner has a mass of 60 kg and a velocity of 4.0 m/s. What is the runner's momentum?",
+   "lv": "ks4",
+   "sp": "4.5.7.1",
+   "num": 240,
+   "unit": "kg m/s",
+   "exp": "p = m v = 60 × 4.0 = 240 kg m/s.",
+   "id": "forrb0p1",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A 0.16 kg ball has a momentum of 4.8 kg m/s. How fast is it moving?",
+   "lv": "ks4",
+   "sp": "4.5.7.1",
+   "num": 30,
+   "unit": "m/s",
+   "exp": "v = p ÷ m = 4.8 ÷ 0.16 = 30 m/s.",
+   "id": "for1j6uq",
+   "pg": "momentum"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "A skater standing still throws a heavy ball forwards. What happens to the skater?",
+   "lv": "ks4",
+   "sp": "4.5.7.2",
+   "opts": [
+    "They move backwards",
+    "They move forwards",
+    "They stay still",
+    "They move forwards, then backwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The total momentum was zero, so it must still be zero. The ball has momentum forwards, so the skater has the same amount backwards.",
+   "id": "for17b80",
+   "pg": "momentum"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Momentum & collisions",
+   "q": "The momentum of a ball changes by 6.0 kg m/s in 0.050 s. What force acts on it?",
+   "lv": "ks4",
+   "sp": "4.5.7.3",
+   "num": 120,
+   "unit": "N",
+   "exp": "Force = change in momentum ÷ time = 6.0 ÷ 0.050 = 120 N.",
+   "id": "for13ogg",
+   "pg": "momentum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "What can ultraviolet waves do to skin?",
+   "lv": "ks4",
+   "sp": "4.6.2.3",
+   "opts": [
+    "Make it age too soon and increase the risk of skin cancer",
+    "Make it radioactive",
+    "Break bones",
+    "Nothing at all"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "X-rays and gamma rays are ionising too, and can cause mutations in genes and cancer.",
+   "id": "wavnxxkm",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Where do gamma rays come from?",
+   "lv": "ks4",
+   "sp": "4.6.2.3",
+   "opts": [
+    "Changes in the nucleus of an atom",
+    "Electrons moving to a higher energy level",
+    "Vibrations in a solid",
+    "An alternating current in an aerial"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Changes in atoms can produce other electromagnetic waves, but gamma rays come from the nucleus.",
+   "id": "wav1mxb4",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which type of electromagnetic wave does a thermal imaging camera detect?",
+   "lv": "ks4",
+   "sp": "4.6.2.4",
+   "opts": [
+    "Infrared",
+    "Ultraviolet",
+    "Radio waves",
+    "X-rays"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Warm objects give out more infrared than cooler ones, so they show up brighter.",
+   "id": "wavgso30",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Which type of electromagnetic wave carries signals along optical fibres?",
+   "lv": "ks4",
+   "sp": "4.6.2.4",
+   "opts": [
+    "Visible light",
+    "Gamma rays",
+    "Ultraviolet",
+    "X-rays"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Visible light is used for fibre optic communications. The light reflects off the inside of the glass all the way along.",
+   "id": "wavbd2pe",
+   "pg": "em-spectrum"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "A star looks blue and another looks red. Which has the hotter surface?",
+   "lv": "ks4",
+   "sp": "4.6.3.2",
+   "opts": [
+    "The blue star",
+    "The red star",
+    "They are the same",
+    "You can't tell anything from the colour"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The hotter an object is, the more short-wavelength radiation it gives out. Blue light has a shorter wavelength than red.",
+   "id": "wavt7zki",
+   "pg": "black-body"
+  },
+  {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "An object gets hotter. What happens to the wavelength at which it gives out most radiation?",
+   "lv": "ks4",
+   "sp": "4.6.3.2",
+   "opts": [
+    "It gets shorter",
+    "It gets longer",
+    "It stays the same",
+    "It becomes zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The peak moves to shorter wavelengths, and the intensity goes up at every wavelength.",
+   "id": "wav1r7en",
+   "pg": "black-body"
   },
   {
    "type": "mc",
@@ -3441,6 +4681,7 @@ window.QUIZ_BANK = {
    "tool": "Conductors & insulators",
    "q": "In a wire, which way do the electrons flow?",
    "lv": "ks4",
+   "sp": "4.2.1.2",
    "opts": [
     "From the negative terminal of the cell, round the circuit, to the positive terminal",
     "From the positive terminal, round the circuit, to the negative terminal",
@@ -3470,6 +4711,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Which change makes an electromagnet pick up more paperclips?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "Winding more turns of wire round the nail",
     "Winding fewer turns of wire round the nail",
@@ -3489,6 +4731,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Why does the electromagnet drop the paperclips when the current is switched off?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "The iron nail stops being a magnet when there's no current",
     "The paperclips get heavier",
@@ -3508,6 +4751,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Why must the wire wound round the nail be insulated?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "So the current goes round every turn of the coil instead of taking a short cut through the nail",
     "So the wire doesn't get hot",
@@ -3527,6 +4771,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "A student changes the number of turns on an electromagnet and counts how many paperclips it picks up. What is the independent variable?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "The number of turns",
     "The number of paperclips picked up",
@@ -3546,6 +4791,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "A student investigates how the number of turns affects how many paperclips an electromagnet picks up. Which variable must they keep the same?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "The current",
     "The number of turns",
@@ -3565,6 +4811,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Why should you repeat each reading and work out a mean?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "The number of paperclips varies a little each time, and a mean reduces the effect of this",
     "It makes the electromagnet stronger",
@@ -3584,6 +4831,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "An electromagnet picked up 2, 3 and 2 paperclips in three trials. What is the mean, to 1 decimal place?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "2.3",
     "2.0",
@@ -3603,6 +4851,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Increasing the current through the coil makes an electromagnet stronger.",
    "lv": "both",
+   "sp": "4.7.2.1",
    "ans": true,
    "exp": "A bigger current makes a stronger magnetic field, so the electromagnet picks up more paperclips.",
    "id": "mag14it1",
@@ -3614,6 +4863,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "The paperclips held by an electromagnet can hold up more paperclips, because they become induced magnets too.",
    "lv": "both",
+   "sp": "4.7.2.1",
    "ans": true,
    "exp": "Each paperclip is magnetised by the electromagnet's field, so it attracts the next paperclip. That's why they hang in a clump.",
    "id": "magtp81t",
@@ -3625,6 +4875,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Which metal is the core of an electromagnet usually made from?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "accept": [
     "iron",
     "soft iron"
@@ -3638,6 +4889,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Why should you switch off the current between readings?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "opts": [
     "The coil gets hot when a large current flows through it",
     "It saves paperclips",
@@ -3657,6 +4909,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Describe how you could investigate how the number of turns on an electromagnet affects how many paperclips it picks up.",
    "lv": "both",
+   "sp": "4.7.2.1",
    "model": "Wind insulated wire round an iron nail, for example 10 turns. Connect it to a low-voltage d.c. power supply with an ammeter in series, and keep the current the same each time. Lower the nail into a dish of paperclips, lift it out and count how many it holds. Repeat three times and work out the mean. Then change the number of turns (20, 30, 40, 50) and repeat. Plot the mean number of paperclips against the number of turns.",
    "id": "mag1hhky",
    "pg": "electromagnet"
@@ -3667,6 +4920,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A box is pushed across a carpet and let go. Why does it slow down and stop?",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "opts": [
     "Friction acts backwards on it, so there is a resultant force against its motion",
     "The push runs out",
@@ -3686,6 +4940,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A space probe is moving through deep space, far from any star or planet, with its engines off. What happens to its motion?",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "opts": [
     "It keeps moving at the same speed in the same direction",
     "It slowly comes to a stop",
@@ -3705,6 +4960,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A puck slides further on ice than on a wooden floor because there is less friction on the ice.",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "ans": true,
    "exp": "The smaller the friction, the smaller the resultant force slowing it down, so it takes longer to stop.",
    "id": "for1g699",
@@ -3716,6 +4972,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A coin sits on a card on top of a glass. The card is flicked away quickly. Why does the coin drop into the glass?",
    "lv": "both",
+   "sp": "4.5.6.2.1h",
    "opts": [
     "Its inertia keeps it where it was, because friction acts on it for only a very short time",
     "The card pushes it into the glass",
@@ -3735,6 +4992,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "What is inertia?",
    "lv": "ks4",
+   "sp": "4.5.6.2.1h",
    "opts": [
     "The tendency of an object to stay at rest or to keep moving at a steady velocity",
     "The force that keeps an object moving",
@@ -3754,6 +5012,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A passenger in a bus lurches forwards when the bus brakes suddenly. Why?",
    "lv": "both",
+   "sp": "4.5.6.2.1h",
    "opts": [
     "The passenger's body tends to keep moving forwards while the bus slows down",
     "The brakes push the passenger forwards",
@@ -3773,6 +5032,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A force of 12 N gives an object an acceleration of 4 m/s². What is its inertial mass, in kg?",
    "lv": "ks4",
+   "sp": "4.5.6.2.2h",
    "num": 3,
    "unit": "kg",
    "exp": "Inertial mass = force ÷ acceleration = 12 N ÷ 4 m/s² = 3 kg.",
@@ -3785,6 +5045,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A bowling ball is taken to the Moon. What happens to its inertial mass and its weight?",
    "lv": "ks4",
+   "sp": "4.5.6.2.2h",
    "opts": [
     "Its inertial mass stays the same, but its weight gets smaller",
     "Both get smaller",
@@ -3804,6 +5065,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "An object moving at a constant velocity must have a resultant force acting on it.",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "ans": false,
    "exp": "Newton's first law: if the resultant force is zero, a moving object keeps moving at the same speed in the same direction.",
    "id": "for1hbd0",
@@ -3815,6 +5077,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "Explain why it is harder to start a full shopping trolley moving than an empty one, even on a smooth floor.",
    "lv": "ks4",
+   "sp": "4.5.6.2.2h",
    "model": "The full trolley has a bigger (inertial) mass. Inertial mass is a measure of how difficult it is to change an object's velocity, so the same push gives it a smaller acceleration (a = F ÷ m).",
    "id": "for157l0",
    "pg": "first-law"
@@ -3825,6 +5088,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "In the acceleration required practical, what is the independent variable when you investigate the effect of force?",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "opts": [
     "The force pulling the trolley",
     "The acceleration of the trolley",
@@ -3844,6 +5108,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "Why are the masses moved from the trolley to the hanger, rather than taken off, when the force is increased?",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "opts": [
     "To keep the total mass being accelerated the same",
     "To make the trolley go faster",
@@ -3863,6 +5128,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "What does a light gate measure as the card on the trolley passes through it?",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "accept": [
     "time",
     "the time",
@@ -3880,6 +5146,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "If the mass stays the same, doubling the resultant force doubles the acceleration.",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "ans": true,
    "exp": "a = F ÷ m, so acceleration is directly proportional to the resultant force.",
    "id": "forvq3v7",
@@ -3891,6 +5158,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "Using the same force, what happens to the acceleration if the mass of the trolley is doubled?",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "opts": [
     "It doubles",
     "It halves",
@@ -3910,6 +5178,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "A resultant force of 1.2 N acts on a trolley of mass 0.8 kg. What is its acceleration?",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "num": 1.5,
    "unit": "m/s²",
    "exp": "a = F ÷ m = 1.2 ÷ 0.8 = 1.5 m/s².",
@@ -3922,6 +5191,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "Give one reason why the measured acceleration is often less than the value calculated from F = m a.",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "model": "Friction (and air resistance) act against the motion, so the resultant force is less than the weight of the hanging masses.",
    "id": "for2ikeq",
    "pg": "acceleration"
@@ -3932,6 +5202,7 @@ window.QUIZ_BANK = {
    "tool": "Acceleration",
    "q": "Which of these make the results more accurate? (tick 2)",
    "lv": "ks4",
+   "sp": "4.5.6.2.2",
    "opts": [
     "Using light gates instead of a stopwatch",
     "Tilting the runway slightly to balance out friction",
@@ -3952,6 +5223,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "What is the unit of momentum?",
    "lv": "ks4",
+   "sp": "4.5.7.1",
    "opts": [
     "kg m/s",
     "N",
@@ -3971,6 +5243,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "A 0.5 kg glider moves at 0.6 m/s. What is its momentum?",
    "lv": "ks4",
+   "sp": "4.5.7.1",
    "num": 0.3,
    "unit": "kg m/s",
    "exp": "p = m v = 0.5 × 0.6 = 0.3 kg m/s.",
@@ -3983,6 +5256,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "Momentum has a direction as well as a size.",
    "lv": "ks4",
+   "sp": "4.5.7.1",
    "ans": true,
    "exp": "Momentum is a vector, because velocity is a vector. Motion one way is positive and the other way is negative.",
    "id": "forv1d1t",
@@ -3994,6 +5268,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "In a closed system, what happens to the total momentum in a collision?",
    "lv": "ks4",
+   "sp": "4.5.7.2",
    "opts": [
     "It stays the same",
     "It always increases",
@@ -4013,6 +5288,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "A 0.4 kg glider moving at 0.8 m/s hits a 0.4 kg glider at rest and they stick together. How fast do they move afterwards?",
    "lv": "ks4",
+   "sp": "4.5.7.2p",
    "num": 0.4,
    "unit": "m/s",
    "exp": "Momentum before = 0.4 × 0.8 = 0.32 kg m/s. Afterwards 0.32 = 0.8 × v, so v = 0.4 m/s.",
@@ -4025,6 +5301,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "Two gliders at rest are pushed apart by a spring. What is their total momentum afterwards?",
    "lv": "ks4",
+   "sp": "4.5.7.2",
    "opts": [
     "Zero",
     "Equal to the energy in the spring",
@@ -4044,6 +5321,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "A gun recoils when it fires a bullet. Why does the gun move more slowly than the bullet?",
    "lv": "ks4",
+   "sp": "4.5.7.2",
    "opts": [
     "The gun has much more mass, but the same size of momentum",
     "The gun has less momentum",
@@ -4063,6 +5341,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "Use ideas about momentum to explain how a crumple zone protects people in a car crash.",
    "lv": "ks4",
+   "sp": "4.5.7.3",
    "model": "The crumple zone increases the time it takes the car to stop. The change in momentum is the same, so the rate of change of momentum is smaller, which means a smaller force on the people.",
    "id": "formr1a1",
    "pg": "momentum"
@@ -4073,6 +5352,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "Which of these reduce the force on a person in a collision by increasing the time taken to stop? (tick 3)",
    "lv": "ks4",
+   "sp": "4.5.7.3",
    "opts": [
     "Air bags",
     "Seat belts",
@@ -4094,6 +5374,7 @@ window.QUIZ_BANK = {
    "tool": "Momentum & collisions",
    "q": "A 1200 kg car travelling at 15 m/s stops in 0.12 s in a crash. What is the average force on the car?",
    "lv": "ks4",
+   "sp": "4.5.7.3",
    "num": 150000,
    "unit": "N",
    "exp": "F = m Δv ÷ Δt = 1200 × 15 ÷ 0.12 = 150 000 N.",
@@ -4117,6 +5398,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "What is the point that a lever turns about called?",
    "lv": "both",
+   "sp": "4.5.4",
    "accept": [
     "pivot",
     "the pivot",
@@ -4132,6 +5414,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "Where should you push on a crowbar to lift a heavy rock with the smallest force?",
    "lv": "both",
+   "sp": "4.5.4",
    "opts": [
     "As far from the pivot as you can",
     "As close to the pivot as you can",
@@ -4151,6 +5434,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "Which of these are levers? (tick 3)",
    "lv": "both",
+   "sp": "4.5.4",
    "opts": [
     "A crowbar",
     "A wheelbarrow",
@@ -4172,6 +5456,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "A 600 N load is 0.2 m from the pivot of a lever. The effort is 1.2 m from the pivot. What effort balances the load?",
    "lv": "ks4",
+   "sp": "4.5.4",
    "num": 100,
    "unit": "N",
    "exp": "Moment of the load = 600 × 0.2 = 120 N m. Effort = 120 ÷ 1.2 = 100 N.",
@@ -4184,6 +5469,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "A lever that lets you use a smaller force also means the effort has to move further.",
    "lv": "both",
+   "sp": "4.5.4",
    "ans": true,
    "exp": "You get a bigger force at the expense of a smaller movement of the load.",
    "id": "forn782c",
@@ -4195,6 +5481,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "Explain how a long spanner makes it easier to undo a tight nut.",
    "lv": "ks4",
+   "sp": "4.5.4",
    "model": "The moment is force × perpendicular distance from the pivot. A longer spanner has a bigger distance, so the same moment can be produced with a smaller force.",
    "id": "for1t2gx",
    "pg": "levers"
@@ -4205,6 +5492,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "Two gears that are meshed together turn in opposite directions.",
    "lv": "ks4",
+   "sp": "4.5.4",
    "ans": true,
    "id": "for1mwbk",
    "pg": "levers"
@@ -4215,6 +5503,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "A gear with 10 teeth drives a gear with 30 teeth. How does the driven gear turn compared with the driver?",
    "lv": "ks4",
+   "sp": "4.5.4",
    "opts": [
     "More slowly, with a bigger moment",
     "Faster, with a bigger moment",
@@ -4234,6 +5523,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "A moment of 5 N m turns a gear with 10 teeth. It drives a gear with 40 teeth. What is the moment on the bigger gear?",
    "lv": "ks4",
+   "sp": "4.5.4",
    "num": 20,
    "unit": "N m",
    "exp": "The driven gear has 4 times the teeth, so it has 4 times the radius and 4 times the moment: 5 × 4 = 20 N m.",
@@ -4246,6 +5536,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "Why is an extra gear sometimes put between two gears?",
    "lv": "ks4",
+   "sp": "4.5.4",
    "opts": [
     "To make the last gear turn the same way as the first",
     "To increase the moment",
@@ -4265,6 +5556,7 @@ window.QUIZ_BANK = {
    "tool": "Levers & gears",
    "q": "Explain how gears pass on the turning effect of a force.",
    "lv": "ks4",
+   "sp": "4.5.4",
    "model": "The teeth of the driving gear push on the teeth of the next gear, so a force is passed on. The moment on each gear is that force × its radius, so a bigger gear has a bigger moment but turns more slowly.",
    "id": "for19il1",
    "pg": "levers"
@@ -4275,6 +5567,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "Stopping distance is...",
    "lv": "ks4",
+   "sp": "4.5.6.3.1",
    "opts": [
     "Thinking distance × braking distance",
     "Thinking distance + braking distance",
@@ -4293,6 +5586,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "Which of these increases the thinking distance?",
    "lv": "ks4",
+   "sp": "4.5.6.3.2",
    "opts": [
     "Wet roads",
     "Worn tyres",
@@ -4312,6 +5606,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "Which of these increase the braking distance? (tick 3)",
    "lv": "ks4",
+   "sp": "4.5.6.3.3",
    "opts": [
     "Icy roads",
     "Worn tyres",
@@ -4333,6 +5628,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "If a car's speed doubles, its thinking distance doubles.",
    "lv": "ks4",
+   "sp": "4.5.6.3.1",
    "ans": true,
    "exp": "Thinking distance = speed × reaction time, so it's proportional to speed.",
    "id": "for1ex0p",
@@ -4344,6 +5640,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "If a car's speed doubles, its braking distance doubles.",
    "lv": "ks4",
+   "sp": "4.5.6.3.1",
    "ans": false,
    "exp": "Braking distance goes up four times, because the kinetic energy (½ m v²) goes up four times.",
    "id": "forcoi4b",
@@ -4355,6 +5652,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "A driver's reaction time is 0.7 s and the car is travelling at 20 m/s. What is the thinking distance?",
    "lv": "ks4",
+   "sp": "4.5.6.3.1 4.5.6.3.2",
    "num": 14,
    "unit": "m",
    "exp": "Thinking distance = speed × reaction time = 20 × 0.7 = 14 m.",
@@ -4367,6 +5665,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "Explain why it is dangerous to brake very hard at high speed.",
    "lv": "ks4",
+   "sp": "4.5.6.3.4",
    "model": "Braking hard needs a large decelerating force. The brakes can overheat, and the tyres can skid if the friction between them and the road isn't enough, so the driver can lose control.",
    "id": "for2kjra",
    "pg": "stopping"
@@ -4377,6 +5676,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "What do we call the time between a driver seeing a hazard and pressing the brake?",
    "lv": "ks4",
+   "sp": "4.5.6.3.2",
    "accept": [
     "reaction time",
     "the reaction time",
@@ -4391,6 +5691,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "The two forces in a Newton's third law pair act on the same object.",
    "lv": "both",
+   "sp": "4.5.6.2.3",
    "ans": false,
    "exp": "They act on two different objects. That's why they never cancel out.",
    "id": "for10ybi",
@@ -4402,6 +5703,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "You push on a wall with a force of 50 N. What force does the wall push on you?",
    "lv": "both",
+   "sp": "4.5.6.2.3",
    "opts": [
     "50 N towards you",
     "50 N away from you",
@@ -4420,6 +5722,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "The Earth pulls a book down with its weight. What is the third law partner of this force?",
    "lv": "ks4",
+   "sp": "4.5.6.2.3",
    "opts": [
     "The table pushing the book up",
     "The book pulling the Earth up",
@@ -4439,6 +5742,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "Which of these are true for a Newton's third law pair? (tick 3)",
    "lv": "ks4",
+   "sp": "4.5.6.2.3",
    "opts": [
     "Equal in size",
     "Opposite in direction",
@@ -4459,6 +5763,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "A swimmer pushes the water backwards. Which way does the water push the swimmer?",
    "lv": "both",
+   "sp": "4.5.6.2.3",
    "accept": [
     "forwards",
     "forward",
@@ -4474,6 +5779,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "A book rests on a table. Its weight and the normal contact force are equal and opposite. Explain why they are NOT a third law pair.",
    "lv": "ks4",
+   "sp": "4.5.6.2.3",
    "model": "They act on the same object (the book) and are different types of force (gravitational and contact). A third law pair acts on two different objects and is the same type of force.",
    "id": "for110eg",
    "pg": "third-law"
@@ -4484,6 +5790,7 @@ window.QUIZ_BANK = {
    "tool": "Moments",
    "q": "A force of 20 N acts 0.5 m from a pivot. What is the moment?",
    "lv": "both",
+   "sp": "4.5.4",
    "num": 10,
    "unit": "N m",
    "exp": "Moment = force × perpendicular distance = 20 × 0.5 = 10 N m.",
@@ -4496,6 +5803,7 @@ window.QUIZ_BANK = {
    "tool": "Moments",
    "q": "What is the unit of a moment?",
    "lv": "both",
+   "sp": "4.5.4",
    "accept": [
     "N m",
     "Nm",
@@ -4513,6 +5821,7 @@ window.QUIZ_BANK = {
    "tool": "Moments",
    "q": "A see-saw is balanced. What do you know about the moments?",
    "lv": "both",
+   "sp": "4.5.4",
    "opts": [
     "The clockwise moment equals the anticlockwise moment",
     "The clockwise moment is bigger",
@@ -4532,6 +5841,7 @@ window.QUIZ_BANK = {
    "tool": "Moments",
    "q": "A 400 N child sits 1.5 m from the pivot of a see-saw. How far from the pivot must a 600 N adult sit to balance it?",
    "lv": "both",
+   "sp": "4.5.4",
    "num": 1,
    "unit": "m",
    "exp": "400 × 1.5 = 600 × d, so d = 600 ÷ 600 = 1 m.",
@@ -4562,6 +5872,7 @@ window.QUIZ_BANK = {
    "tool": "Moments",
    "q": "Explain why a long spanner makes it easier to undo a tight nut.",
    "lv": "both",
+   "sp": "4.5.4",
    "model": "The longer spanner increases the distance from the pivot (the nut). Moment = force × distance, so the same moment can be made with a smaller force.",
    "id": "for11bsm",
    "pg": "moments"
@@ -4572,6 +5883,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "What do we call the increase in length of a spring when it is stretched?",
    "lv": "both",
+   "sp": "4.5.3",
    "accept": [
     "extension",
     "the extension"
@@ -4585,6 +5897,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "Up to the limit of proportionality, the extension of a spring is directly proportional to the force on it.",
    "lv": "both",
+   "sp": "4.5.3",
    "ans": true,
    "exp": "That's Hooke's law: F = k e.",
    "id": "for16cjy",
@@ -4608,6 +5921,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "On a force–extension graph, what does a straight line through the origin show?",
    "lv": "both",
+   "sp": "4.5.3",
    "opts": [
     "Extension is directly proportional to force",
     "The spring has broken",
@@ -4626,6 +5940,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "Which spring is the stiffest?",
    "lv": "ks4",
+   "sp": "4.5.3",
    "opts": [
     "k = 10 N/m",
     "k = 25 N/m",
@@ -4645,6 +5960,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "What is the difference between elastic and inelastic (plastic) deformation?",
    "lv": "ks4",
+   "sp": "4.5.3",
    "model": "After elastic deformation the object goes back to its original shape when the force is removed. After inelastic deformation it stays permanently stretched or bent.",
    "id": "forj9ky2",
    "pg": "springs"
@@ -4655,6 +5971,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "What does a step-up transformer do in the National Grid?",
    "lv": "ks4",
+   "sp": "4.2.4.3",
    "opts": [
     "Increases the p.d. and reduces the current",
     "Increases the current and reduces the p.d.",
@@ -4673,6 +5990,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "Why is electricity sent across the National Grid at a very high potential difference?",
    "lv": "ks4",
+   "sp": "4.2.4.3",
    "model": "For the same power, a high p.d. means a low current. A lower current wastes less energy heating the cables, so the grid is more efficient.",
    "id": "eled09ak",
    "pg": "grid"
@@ -4683,6 +6001,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "Where are step-down transformers used?",
    "lv": "ks4",
+   "sp": "4.2.4.3",
    "opts": [
     "Next to the power station",
     "Near homes, before electricity is used",
@@ -4702,6 +6021,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "What is the network of cables and transformers that links power stations to homes called?",
    "lv": "ks4",
+   "sp": "4.2.4.3",
    "accept": [
     "the national grid",
     "national grid",
@@ -4717,6 +6037,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "Transformers in the National Grid only work with alternating current.",
    "lv": "ks4",
+   "sp": "4.7.3.4",
    "ans": true,
    "exp": "A changing current is needed to make a changing magnetic field, which induces a p.d. in the other coil.",
    "id": "eleu7mjn",
@@ -4728,6 +6049,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "What is the p.d. of the mains supply to UK homes?",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "opts": [
     "12 V",
     "110 V",
@@ -4746,6 +6068,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "A transformer has an input power of 2000 W. Assuming it is 100% efficient, what is its output power?",
    "lv": "ks4",
+   "sp": "4.7.3.4",
    "num": 2000,
    "unit": "W",
    "exp": "A 100% efficient transformer gives out all the power it takes in: V_p I_p = V_s I_s.",
@@ -4758,6 +6081,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A transformer has more turns on its secondary coil than on its primary coil. What type is it?",
    "lv": "ks4",
+   "sp": "4.7.3.4 4.2.4.3",
    "opts": [
     "Step-up",
     "Step-down",
@@ -4776,6 +6100,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "What is the core of a transformer made of?",
    "lv": "ks4",
+   "sp": "4.7.3.4",
    "opts": [
     "Copper",
     "Plastic",
@@ -4795,6 +6120,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A transformer has 100 turns on the primary coil and 500 on the secondary. The input p.d. is 12 V. What is the output p.d.?",
    "lv": "ks4",
+   "sp": "4.7.3.4",
    "num": 60,
    "unit": "V",
    "exp": "V_s ÷ V_p = n_s ÷ n_p, so V_s = 12 × 500 ÷ 100 = 60 V.",
@@ -4807,6 +6133,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A step-down transformer changes 230 V to 23 V. The primary coil has 2000 turns. How many turns are on the secondary coil?",
    "lv": "ks4",
+   "sp": "4.7.3.4",
    "num": 200,
    "unit": "",
    "exp": "n_s = n_p × V_s ÷ V_p = 2000 × 23 ÷ 230 = 200.",
@@ -4819,6 +6146,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A transformer will work with a d.c. supply.",
    "lv": "ks4",
+   "sp": "4.7.3.4",
    "ans": false,
    "exp": "Direct current makes a steady magnetic field, which doesn't induce a p.d. in the secondary coil.",
    "id": "ele10m7z",
@@ -4830,6 +6158,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "Explain how a transformer produces a p.d. in its secondary coil.",
    "lv": "ks4",
+   "sp": "4.7.3.4",
    "model": "An alternating current in the primary coil makes a changing magnetic field in the iron core. This changing field passes through the secondary coil and induces an alternating p.d. across it.",
    "id": "ele8p9h1",
    "pg": "transformers"
@@ -4840,6 +6169,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A step-up transformer increases the p.d. What happens to the current?",
    "lv": "ks4",
+   "sp": "4.7.3.4 4.2.4.3",
    "opts": [
     "It increases",
     "It decreases",
@@ -4858,6 +6188,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "Which of these is a typical human reaction time?",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "opts": [
     "0.002 s",
     "0.02 s",
@@ -4877,6 +6208,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "Which of these can make a driver's reaction time longer? (tick 3)",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "opts": [
     "Being tired",
     "Drinking alcohol",
@@ -4898,6 +6230,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "Reaction times are the same for everybody.",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "ans": false,
    "exp": "Reaction times vary from person to person.",
    "id": "forfysoq",
@@ -4909,6 +6242,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "In a ruler drop test, what does a shorter distance fallen tell you?",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "opts": [
     "The person has a shorter reaction time",
     "The person has a longer reaction time",
@@ -4927,6 +6261,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "Why must the ruler be dropped without any warning?",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "opts": [
     "So that the catcher can't predict when it will fall",
     "So that the ruler falls faster",
@@ -4945,6 +6280,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "Describe how to use a ruler to measure someone's reaction time.",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "model": "One person holds a ruler upright with the zero mark level with the other person's thumb. They let go without warning, and the other person catches it as quickly as they can. Read the distance the ruler fell, and use a conversion table to find the time. Repeat several times and work out a mean.",
    "id": "forx2hpl",
    "pg": "reaction"
@@ -4955,6 +6291,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "Five reaction times are 0.30 s, 0.32 s, 0.28 s, 0.31 s and 0.29 s. What is the mean?",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "num": 0.3,
    "unit": "s",
    "exp": "(0.30 + 0.32 + 0.28 + 0.31 + 0.29) ÷ 5 = 0.30 s",
@@ -4967,6 +6304,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "A student's ruler drop readings are 20 cm, 19 cm, 38 cm and 21 cm. Which reading is an anomaly?",
    "lv": "both",
+   "sp": "4.5.6.3.2",
    "opts": [
     "19 cm",
     "20 cm",
@@ -4986,6 +6324,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "A car travels at 30 m/s and the driver's reaction time is 0.5 s. What is the thinking distance?",
    "lv": "ks4",
+   "sp": "4.5.6.3.2 4.5.6.3.1",
    "num": 15,
    "unit": "m",
    "exp": "Thinking distance = speed × reaction time = 30 × 0.5 = 15 m",
@@ -4998,6 +6337,7 @@ window.QUIZ_BANK = {
    "tool": "Reaction time test",
    "q": "A driver starts using a phone. What happens to the stopping distance, and why?",
    "lv": "ks4",
+   "sp": "4.5.6.3.2",
    "opts": [
     "It increases, because the thinking distance increases",
     "It increases, because the braking distance increases",
@@ -5017,6 +6357,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "What happens to the resistance of a wire when its length is doubled?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "It doubles",
     "It halves",
@@ -5036,6 +6377,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "When investigating how length affects the resistance of a wire, what is the independent variable?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "The length of the wire",
     "The resistance of the wire",
@@ -5055,6 +6397,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "Which of these should be kept the same in this investigation? (tick 2)",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "The material of the wire",
     "The thickness of the wire",
@@ -5074,6 +6417,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "How should the voltmeter be connected in this investigation?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "In parallel with the length of wire being tested",
     "In series with the wire",
@@ -5092,6 +6436,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "The p.d. across a length of wire is 3.0 V and the current is 0.6 A. What is its resistance?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "num": 5,
    "unit": "Ω",
    "exp": "Resistance = p.d. ÷ current = 3.0 ÷ 0.6 = 5 Ω",
@@ -5104,6 +6449,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "A 50 cm length of wire has a resistance of 4 Ω. What is the resistance of 25 cm of the same wire?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "num": 2,
    "unit": "Ω",
    "exp": "Half the length has half the resistance.",
@@ -5116,6 +6462,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "Why should the switch be opened between readings?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "model": "The current heats the wire, and this increases its resistance. Opening the switch lets the wire cool, so the temperature stays the same for each reading.",
    "id": "eleg7gky",
    "pg": "wire-resistance"
@@ -5126,6 +6473,7 @@ window.QUIZ_BANK = {
    "tool": "Resistance of a wire",
    "q": "A graph of resistance against length does not go through the origin. Suggest why.",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "model": "There is a zero error. The first clip may not be exactly at 0 cm, or the clips and their connections have some resistance of their own.",
    "id": "elehdv7o",
    "pg": "wire-resistance"
@@ -5136,6 +6484,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "A Van de Graaff generator's belt carries electrons up to the dome. What charge does the dome build up?",
    "lv": "both",
+   "sp": "4.2.5.1",
    "opts": [
     "Negative",
     "Positive",
@@ -5155,6 +6504,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "How does the belt of a Van de Graaff generator pick up electrons?",
    "lv": "both",
+   "sp": "4.2.5.1",
    "opts": [
     "By rubbing against the bottom roller",
     "From the mains supply",
@@ -5174,6 +6524,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "Why does a person's hair stand on end when they touch the charged dome of a Van de Graaff generator?",
    "lv": "both",
+   "sp": "4.2.5.1",
    "model": "Electrons spread from the dome onto the person and into each hair. Every hair has the same negative charge, so the hairs repel each other and stand up.",
    "id": "ele1f1ol",
    "pg": "static"
@@ -5184,6 +6535,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "Why does the person touching the dome stand on an insulating mat?",
    "lv": "both",
+   "sp": "4.2.5.1",
    "opts": [
     "So the charge can't flow away to earth through their feet",
     "So their feet don't get hot",
@@ -5203,6 +6555,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "Moving an earthed sphere closer to a charged dome makes a spark jump with less charge on the dome.",
    "lv": "both",
+   "sp": "4.2.5.1",
    "ans": true,
    "exp": "The electric field across a smaller gap is stronger, so it is strong enough to make a spark sooner.",
    "id": "elerx2o9",
@@ -5214,6 +6567,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "Explain why a spark jumps from a charged Van de Graaff dome to an earthed sphere held close to it.",
    "lv": "ks4",
+   "sp": "4.2.5.1 4.2.5.2",
    "model": "The charged dome has an electric field around it, which is strongest in the small gap. When the field is strong enough it pulls electrons off air particles, so the air conducts and electrons jump across to the sphere and away to earth.",
    "id": "ele1k94p",
    "pg": "static"
@@ -5224,6 +6578,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "Which way do the electric field lines point around the negatively charged dome?",
    "lv": "ks4",
+   "sp": "4.2.5.2",
    "opts": [
     "Towards the dome",
     "Away from the dome",
@@ -5243,6 +6598,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Why is a dam built much thicker at the bottom than at the top?",
    "lv": "both",
+   "sp": "4.5.5.1.2",
    "model": "The pressure in water increases with depth, because there is a taller column of water above pushing down. The water pushes hardest at the bottom, so the dam needs to be strongest there.",
    "id": "for1i776",
    "pg": "fluid-pressure"
@@ -5253,6 +6609,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Water squirts out of three holes in the side of a tall can. Which jet goes furthest?",
    "lv": "both",
+   "sp": "4.5.5.1.2",
    "opts": [
     "The top one",
     "The middle one",
@@ -5272,6 +6629,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "In which direction does the water push on the face of a dam?",
    "lv": "ks4",
+   "sp": "4.5.5.1.1",
    "opts": [
     "At right angles to the face",
     "Straight down",
@@ -5291,6 +6649,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Calculate the pressure due to the water 20 m below the surface of a lake. The density of water is 1000 kg/m³ and g = 9.8 N/kg.",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "num": 196000,
    "unit": "Pa",
    "exp": "p = h ρ g = 20 × 1000 × 9.8 = 196 000 Pa",
@@ -5303,6 +6662,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "How much bigger is the pressure 30 m down in water than 10 m down? The density of water is 1000 kg/m³ and g = 9.8 N/kg.",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "num": 196000,
    "unit": "Pa",
    "exp": "Difference = Δh × ρ × g = 20 × 1000 × 9.8 = 196 000 Pa",
@@ -5315,6 +6675,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "An egg sinks in tap water but floats in very salty water. Why?",
    "lv": "both",
+   "sp": "4.5.5.1.2",
    "opts": [
     "The salty water is denser than the egg",
     "The salty water is less dense than the egg",
@@ -5334,6 +6695,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "A floating block of wood is still. How does the upthrust compare with its weight?",
    "lv": "both",
+   "sp": "4.5.5.1.2",
    "opts": [
     "It is equal to the weight",
     "It is bigger than the weight",
@@ -5353,6 +6715,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Explain why an object in water has an upthrust on it.",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "model": "The bottom of the object is deeper than its top, so the water pressure on the bottom is greater than on the top. This gives a resultant force upwards, which is the upthrust.",
    "id": "for1cvfj",
    "pg": "fluid-pressure"
@@ -5363,6 +6726,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Why does atmospheric pressure decrease as you go higher?",
    "lv": "both",
+   "sp": "4.5.5.2",
    "opts": [
     "There is less air above, so less weight of air pushing down",
     "The air gets warmer higher up",
@@ -5382,6 +6746,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Atmospheric pressure is caused by air molecules colliding with surfaces.",
    "lv": "both",
+   "sp": "4.5.5.2",
    "ans": true,
    "exp": "Each collision pushes on the surface. Together they make a pressure that acts at right angles to the surface.",
    "id": "for3xtsp",
@@ -5393,6 +6758,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "A sealed crisp packet is carried from sea level to the top of a mountain. What happens to it?",
    "lv": "both",
+   "sp": "4.5.5.2",
    "opts": [
     "It swells, because the air pressure outside is lower",
     "It gets crushed, because the air pressure outside is higher",
@@ -5412,6 +6778,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "The atmosphere gets less dense as the height above the ground increases.",
    "lv": "ks4",
+   "sp": "4.5.5.2",
    "ans": true,
    "exp": "There are fewer air molecules in each cubic metre higher up, which is one reason the pressure is lower.",
    "id": "for1bwt1",
@@ -5423,6 +6790,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Atmospheric pressure is about 100 000 Pa. What force does the air exert on a table top with an area of 2 m²?",
    "lv": "ks4",
+   "sp": "4.5.5.1.1 4.5.5.2",
    "num": 200000,
    "unit": "N",
    "exp": "F = p × A = 100 000 × 2 = 200 000 N. The air pushes up from underneath too, so the forces balance.",
@@ -5435,6 +6803,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Explain why atmospheric pressure is lower at the top of a mountain than at sea level.",
    "lv": "ks4",
+   "sp": "4.5.5.2",
    "model": "Atmospheric pressure is caused by air molecules colliding with surfaces. At the top of the mountain there is less air above, so less weight of air pushing down. The air is also less dense, so there are fewer collisions each second on each square metre.",
    "id": "for1395e",
    "pg": "fluid-pressure"
@@ -5445,6 +6814,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "A person weighing 600 N steps on one stiletto heel with an area of 1 cm². What is the pressure under the heel?",
    "lv": "both",
+   "sp": "4.5.5.1.1",
    "num": 600,
    "unit": "N/cm²",
    "exp": "Pressure = force ÷ area = 600 ÷ 1 = 600 N/cm²",
@@ -5457,6 +6827,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "The same 600 N person stands on one snowshoe with an area of 1500 cm². What is the pressure on the snow?",
    "lv": "both",
+   "sp": "4.5.5.1.1",
    "num": 0.4,
    "unit": "N/cm²",
    "exp": "Pressure = force ÷ area = 600 ÷ 1500 = 0.4 N/cm²",
@@ -5469,6 +6840,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "When you push in a drawing pin, why does the point go into the board but the head doesn't hurt your thumb?",
    "lv": "both",
+   "sp": "4.5.5.1.1",
    "model": "The force is the same at both ends. The head has a large area, so the pressure on your thumb is small. The point has a tiny area, so the pressure there is very large, big enough to push into the board.",
    "id": "for1fxop",
    "pg": "solid-pressure"
@@ -5479,6 +6851,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "Why does a sharp knife cut more easily than a blunt one?",
    "lv": "both",
+   "sp": "4.5.5.1.1",
    "opts": [
     "Its edge has a smaller area, so the same force gives a bigger pressure",
     "Its edge has a bigger area",
@@ -5497,6 +6870,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "What does it mean to resolve a force?",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "opts": [
     "Split it into two forces at right angles that together have the same effect",
     "Add several forces together to find the resultant",
@@ -5516,6 +6890,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "The two components of a resolved force are at right angles to each other.",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "ans": true,
    "exp": "A force is split into two components at 90° to each other, such as horizontal and vertical.",
    "id": "for1bnvi",
@@ -5527,6 +6902,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "On a scale drawing, 1 square represents 5 N. The horizontal component of a force is 6 squares long. What is the horizontal component?",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "num": 30,
    "unit": "N",
    "exp": "6 squares × 5 N = 30 N.",
@@ -5539,6 +6915,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "A 10 N force is resolved into two components at right angles. The horizontal component is 8 N. What is the vertical component?",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "num": 6,
    "unit": "N",
    "exp": "The force and its two components make a right-angled triangle: √(10² − 8²) = √36 = 6 N.",
@@ -5551,6 +6928,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "A rope pulls a sledge at 30° above the horizontal. Which part of the pull moves the sledge along the snow?",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "opts": [
     "The horizontal component",
     "The vertical component",
@@ -5570,6 +6948,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "Explain why it is easier to pull a sledge along with the rope nearly horizontal than with the rope at a steep angle.",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "model": "Only the horizontal component of the pull moves the sledge forward. With the rope nearly horizontal, more of the force is horizontal, so the forward component is bigger for the same pull.",
    "id": "for1awui",
    "pg": "resultant-forces"
@@ -5580,6 +6959,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "A box rests on a slope. What does the component of its weight down the slope tend to do?",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "opts": [
     "Make the box slide down the slope",
     "Press the box into the slope",
@@ -5599,6 +6979,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "The slope under a box is made steeper. What happens to the component of the box's weight down the slope?",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "opts": [
     "It gets bigger",
     "It gets smaller",
@@ -5618,6 +6999,7 @@ window.QUIZ_BANK = {
    "tool": "Resolving forces",
    "q": "Which two steps find the components of a force with a scale drawing? (tick 2)",
    "lv": "ks4",
+   "sp": "4.5.1.4h",
    "opts": [
     "Draw the force to scale, at the right angle",
     "Draw lines from the tip across to the horizontal and vertical, then measure them and use the scale",
@@ -5638,6 +7020,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "Which of these is a vector quantity?",
    "lv": "ks4",
+   "sp": "4.5.1.1 4.5.6.1.1",
    "opts": [
     "Displacement",
     "Distance",
@@ -5657,6 +7040,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "A runner completes one 400 m lap of a track and finishes where they started. What is their displacement?",
    "lv": "ks4",
+   "sp": "4.5.6.1.1",
    "opts": [
     "0 m",
     "400 m",
@@ -5676,6 +7060,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "A student walks 40 m east, then 30 m north. What is the size of their displacement?",
    "lv": "ks4",
+   "sp": "4.5.6.1.1",
    "num": 50,
    "unit": "m",
    "exp": "√(40² + 30²) = √2500 = 50 m. The distance they travelled is 70 m.",
@@ -5688,6 +7073,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "A dog runs 50 m east to fetch a ball, then 30 m back west. What distance does it travel?",
    "lv": "ks4",
+   "sp": "4.5.6.1.1",
    "num": 80,
    "unit": "m",
    "exp": "Distance doesn't depend on direction: 50 + 30 = 80 m. Its displacement is only 20 m east.",
@@ -5700,6 +7086,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "A dog runs 50 m east, then 30 m back west. What is its displacement? Give the size and the direction.",
    "lv": "ks4",
+   "sp": "4.5.6.1.1",
    "accept": [
     "20 m east",
     "20m east",
@@ -5717,6 +7104,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "Two cars travelling at 20 m/s in opposite directions have the same velocity.",
    "lv": "ks4",
+   "sp": "4.5.6.1.3",
    "ans": false,
    "exp": "They have the same speed, but velocity includes direction, so their velocities are different.",
    "id": "for1gq7d",
@@ -5728,6 +7116,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "A car goes round a roundabout at a steady 10 m/s. Which statement is true?",
    "lv": "ks4",
+   "sp": "4.5.6.1.3h",
    "opts": [
     "Its speed is constant but its velocity is changing",
     "Its speed and velocity are both constant",
@@ -5747,6 +7136,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "Explain the difference between speed and velocity.",
    "lv": "ks4",
+   "sp": "4.5.6.1.3",
    "model": "Speed is how fast something moves: a scalar, with a size only. Velocity is speed in a given direction: a vector, with a size and a direction.",
    "id": "foraeb56",
    "pg": "displacement"
@@ -5757,6 +7147,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "What does the gradient of a distance–time graph give?",
    "lv": "ks4",
+   "sp": "4.5.6.1.4",
    "opts": [
     "Speed",
     "Acceleration",
@@ -5776,6 +7167,7 @@ window.QUIZ_BANK = {
    "tool": "Tangents on distance–time graphs",
    "q": "What does a curved line on a distance–time graph show?",
    "lv": "ks4",
+   "sp": "4.5.6.1.4",
    "opts": [
     "The speed is changing",
     "The object is stationary",
@@ -5795,6 +7187,7 @@ window.QUIZ_BANK = {
    "tool": "Tangents on distance–time graphs",
    "q": "How do you find the speed at one instant from a curved distance–time graph?",
    "lv": "ks4",
+   "sp": "4.5.6.1.4h",
    "opts": [
     "Draw a tangent at that time and find its gradient",
     "Read the distance at that time",
@@ -5814,6 +7207,7 @@ window.QUIZ_BANK = {
    "tool": "Tangents on distance–time graphs",
    "q": "A tangent drawn on a distance–time graph rises 40 m over 4 s. What is the speed at that point?",
    "lv": "ks4",
+   "sp": "4.5.6.1.4h",
    "num": 10,
    "unit": "m/s",
    "exp": "Gradient = 40 ÷ 4 = 10 m/s.",
@@ -5826,6 +7220,7 @@ window.QUIZ_BANK = {
    "tool": "Tangents on distance–time graphs",
    "q": "On a distance–time graph, a curve that gets steeper shows an object speeding up.",
    "lv": "ks4",
+   "sp": "4.5.6.1.4",
    "ans": true,
    "exp": "A steeper gradient means a higher speed.",
    "id": "for11pnt",
@@ -5837,6 +7232,7 @@ window.QUIZ_BANK = {
    "tool": "Tangents on distance–time graphs",
    "q": "Describe how to find the speed at 5 s from a curved distance–time graph.",
    "lv": "ks4",
+   "sp": "4.5.6.1.4h",
    "model": "Put a ruler against the curve at 5 s so it just touches it there and is as steep as the curve, and draw the tangent. Draw a large right-angled triangle on the tangent, then divide the change in distance by the change in time.",
    "id": "for1mrj9",
    "pg": "displacement"
@@ -5847,6 +7243,7 @@ window.QUIZ_BANK = {
    "tool": "Tangents on distance–time graphs",
    "q": "Why should you draw a large triangle to find the gradient of a tangent?",
    "lv": "ks4",
+   "sp": "4.5.6.1.4h",
    "opts": [
     "It makes the readings more accurate",
     "It makes the speed bigger",
@@ -5866,6 +7263,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "Which part lets an alternator produce alternating current?",
    "lv": "ks4",
+   "sp": "4.7.3.2",
    "opts": [
     "Slip rings",
     "A split-ring commutator",
@@ -5885,6 +7283,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "What does the split-ring commutator do in a dynamo?",
    "lv": "ks4",
+   "sp": "4.7.3.2",
    "opts": [
     "It swaps the coil's connections every half turn, so the output is d.c.",
     "It makes the coil turn faster",
@@ -5904,6 +7303,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "The coil in an alternator is turned faster. What happens to its output?",
    "lv": "ks4",
+   "sp": "4.7.3.2",
    "opts": [
     "The peak p.d. gets bigger and the frequency gets higher",
     "Only the peak p.d. gets bigger",
@@ -5923,6 +7323,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "The p.d. from a dynamo always has the same direction, but its size rises and falls.",
    "lv": "ks4",
+   "sp": "4.7.3.2",
    "ans": true,
    "exp": "The commutator stops it reversing, but the coil still moves at different angles to the field as it turns.",
    "id": "mag1pwso",
@@ -5934,6 +7335,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "When is the p.d. induced in a turning coil at its biggest?",
    "lv": "ks4",
+   "sp": "4.7.3.2",
    "opts": [
     "When its sides are moving straight across the magnetic field",
     "When its sides are moving along the magnetic field",
@@ -5953,6 +7355,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "Which effect does a microphone use?",
    "lv": "ks4",
+   "sp": "4.7.3.3",
    "opts": [
     "The generator effect",
     "The motor effect",
@@ -5972,6 +7375,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "In a loudspeaker, what makes the cone vibrate?",
    "lv": "ks4",
+   "sp": "4.7.2.4",
    "opts": [
     "An alternating current in a coil in a magnetic field, so the force on the coil keeps reversing",
     "A steady current in the coil",
@@ -5991,6 +7395,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "Explain how a moving-coil loudspeaker produces a sound.",
    "lv": "ks4",
+   "sp": "4.7.2.4",
    "model": "An alternating current passes through a coil in the field of a permanent magnet. A current in a magnetic field feels a force (the motor effect), and as the current reverses so does the force, so the coil vibrates. The coil is attached to a cone, which vibrates too and makes compressions and rarefactions in the air: a sound wave.",
    "id": "mag10e0o",
    "pg": "generators"
@@ -6001,6 +7406,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "Explain how a microphone turns sound into an electrical signal.",
    "lv": "ks4",
+   "sp": "4.7.3.3",
    "model": "The pressure variations in a sound wave make the diaphragm vibrate. The diaphragm is attached to a coil in a magnetic field, so the coil moves through the field and a p.d. is induced across it (the generator effect). The p.d. varies in the same way as the pressure of the sound.",
    "id": "mage7e9c",
    "pg": "generators"
@@ -6029,6 +7435,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "When a rocket pushes gas out of the back, the gas pushes the rocket forwards.",
    "lv": "both",
+   "sp": "4.5.6.2.3",
    "ans": true,
    "id": "formpclh",
    "pg": "third-law"
@@ -6656,6 +8063,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "What happens to the resistance of an LDR when the light intensity on it increases?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "It decreases",
     "It increases",
@@ -6675,6 +8083,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "In a dark room, an LDR is moved further away from a lamp. What happens to its resistance?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "It increases, because less light reaches it",
     "It decreases, because less light reaches it",
@@ -6694,6 +8103,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "The p.d. across an LDR is 3.0 V and the current through it is 0.0020 A. What is its resistance, in Ω?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "num": 1500,
    "unit": "Ω",
    "exp": "Resistance = p.d. ÷ current = 3.0 V ÷ 0.0020 A = 1500 Ω.",
@@ -6706,6 +8116,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "The voltmeter across an LDR reads 3.0 V and the ammeter reads 1.5 mA. What is the resistance of the LDR, in Ω?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "num": 2000,
    "unit": "Ω",
    "exp": "1.5 mA = 0.0015 A. Resistance = 3.0 V ÷ 0.0015 A = 2000 Ω.",
@@ -6718,6 +8129,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "How should the meters be connected to measure the resistance of an LDR?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "The ammeter in series with the LDR, and the voltmeter in parallel with it",
     "Both meters in series with the LDR",
@@ -6737,6 +8149,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "Why is an LDR investigation done in a darkened room?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "So that the only light reaching the LDR comes from the lamp",
     "So that the lamp doesn't get too hot",
@@ -6756,6 +8169,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "A student measures the resistance of an LDR at different distances from a lamp. What is the independent variable?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "The distance between the lamp and the LDR",
     "The resistance of the LDR",
@@ -6775,6 +8189,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "The resistance of an LDR is directly proportional to its distance from a lamp.",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "ans": false,
    "exp": "The graph of resistance against distance is a curve, not a straight line through the origin.",
    "id": "eleisy68",
@@ -6786,6 +8201,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "Which of these would use an LDR?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "A circuit that switches a street light on when it gets dark",
     "A circuit that switches a heater on when it gets cold",
@@ -6805,6 +8221,7 @@ window.QUIZ_BANK = {
    "tool": "Light-dependent resistors (LDRs)",
    "q": "Describe how you would set up a circuit to find the resistance of an LDR.",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "model": "Connect the LDR in series with a cell (or power supply) and an ammeter, to measure the current through it. Connect a voltmeter in parallel with the LDR, to measure the p.d. across it. Then resistance = p.d. ÷ current.",
    "id": "ele3jc3w",
    "pg": "ldr"
@@ -6815,6 +8232,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "How do the electrons move in a wire that's connected to the mains?",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "opts": [
     "They move back and forth about the same place",
     "They flow one way, all the way round the circuit",
@@ -6834,6 +8252,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "How do the electrons move in a wire that's connected to a battery?",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "opts": [
     "They flow one way round the circuit",
     "They move back and forth about the same place",
@@ -6853,6 +8272,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "The electrons in a kettle's heating element have travelled there from the power station.",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "ans": false,
    "exp": "The electrons were already in the metal. The alternating p.d. makes them move back and forth, and that's how the energy is transferred.",
    "id": "ele1deyr",
@@ -6864,6 +8284,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "A graph of p.d. against time for a supply is a straight, horizontal line above zero. What type of supply is it?",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "opts": [
     "A direct supply, such as a battery",
     "An alternating supply, such as the mains",
@@ -6883,6 +8304,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "One cycle of the UK mains supply takes 0.02 s. Work out its frequency.",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "num": 50,
    "unit": "Hz",
    "exp": "Frequency = 1 ÷ time for one cycle = 1 ÷ 0.02 = 50 Hz.",
@@ -6895,6 +8317,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "Why can the live wire in an appliance still be dangerous when the appliance is switched off?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "opts": [
     "It's still at about 230 V, all the way to the switch",
     "It still has a large current in it",
@@ -6914,6 +8337,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "Why is the fuse connected in the live wire and not in the neutral wire?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "opts": [
     "When it melts, it cuts the appliance off from the 230 V supply",
     "The current is bigger in the live wire",
@@ -6933,6 +8357,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "When does a current flow in the earth wire?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "opts": [
     "Only when there's a fault",
     "Whenever the appliance is switched on",
@@ -6952,6 +8377,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "A fan heater has a power of 2.8 kW. The mains is 230 V. Which fuse should be in its plug?",
    "lv": "ks4",
+   "sp": "4.2.4.1",
    "opts": [
     "13 A",
     "3 A",
@@ -6971,6 +8397,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "A lamp is connected to the mains. The electrons only move back and forth, so how can the lamp light?",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "model": "The electrons transfer energy to the lamp's filament whichever way they are moving, so it stays hot and glows. They don't need to travel round the circuit.",
    "id": "ele12gyo",
    "pg": "mains"
@@ -6981,6 +8408,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "What is a moon?",
    "lv": "both",
+   "sp": "4.8.1.1",
    "opts": [
     "A natural satellite that orbits a planet",
     "An object that orbits the Sun",
@@ -7000,6 +8428,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Why is Pluto called a dwarf planet, not a planet?",
    "lv": "both",
+   "sp": "4.8.1.1",
    "opts": [
     "It hasn't cleared other objects out of its path round the Sun",
     "It doesn't orbit the Sun",
@@ -7019,6 +8448,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "What provides the force that keeps the planets in their orbits round the Sun?",
    "lv": "both",
+   "sp": "4.8.1.3",
    "opts": [
     "The Sun's gravity",
     "Magnetism",
@@ -7038,6 +8468,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Ganymede is bigger than the planet Mercury, so it is a planet, not a moon.",
    "lv": "both",
+   "sp": "4.8.1.1",
    "ans": false,
    "exp": "Ganymede orbits Jupiter, so it's a moon. Whether something is a planet or a moon depends on what it orbits, not on its size.",
    "id": "spa1naqc",
@@ -7049,6 +8480,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "A geostationary satellite stays above the same place on the Earth. How long does it take to go round the Earth once?",
    "lv": "ks4",
+   "sp": "4.8.1.3",
    "opts": [
     "About 24 hours (one day)",
     "About 90 minutes",
@@ -7068,6 +8500,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Which kind of orbit lets a satellite see every part of the Earth's surface as the Earth turns?",
    "lv": "ks4",
+   "sp": "4.8.1.3",
    "opts": [
     "A polar orbit",
     "A geostationary orbit",
@@ -7087,6 +8520,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Which of these are artificial satellites? (tick 2)",
    "lv": "both",
+   "sp": "4.8.1.3",
    "opts": [
     "The International Space Station",
     "The Hubble Space Telescope",
@@ -7107,6 +8541,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Satellite A orbits 400 km above the Earth. Satellite B orbits 36 000 km above it. Which is true?",
    "lv": "ks4",
+   "sp": "4.8.1.3",
    "opts": [
     "B moves more slowly and takes longer to go round",
     "A moves more slowly and takes longer to go round",
@@ -7126,6 +8561,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Which list is in the right order, starting nearest the Sun?",
    "lv": "both",
+   "sp": "4.8.1.1",
    "opts": [
     "Mercury, Venus, Earth, Mars",
     "Venus, Mercury, Earth, Mars",
@@ -7144,6 +8580,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Our solar system is a small part of the Milky Way galaxy.",
    "lv": "both",
+   "sp": "4.8.1.1",
    "ans": true,
    "exp": "The Milky Way has hundreds of billions of stars. The Sun is just one of them.",
    "id": "spa1aj2c",
@@ -7155,6 +8592,7 @@ window.QUIZ_BANK = {
    "tool": "Planets, moons & satellites",
    "q": "Give two similarities and two differences between the Moon and an artificial satellite.",
    "lv": "both",
+   "sp": "4.8.1.3",
    "model": "Similarities: both orbit the Earth, and both are kept in orbit by the Earth's gravity. Differences: the Moon is natural but artificial satellites are made by people; the Moon is much bigger; the Moon is much further away and takes about 27 days to go round, while artificial satellites take between about 90 minutes and a day.",
    "id": "spai9ojo",
    "pg": "planets"
@@ -7495,6 +8933,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "Two motors lift the same load through the same height. Motor A takes 4 s and motor B takes 8 s. Which is true?",
    "lv": "both",
+   "sp": "4.1.1.4",
    "opts": [
     "Motor A has the greater power",
     "Motor B has the greater power",
@@ -7514,6 +8953,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "A motor transfers 600 J of energy in 20 s. What is its power?",
    "lv": "both",
+   "sp": "4.1.1.4",
    "num": 30,
    "unit": "W",
    "exp": "P = E ÷ t = 600 ÷ 20 = 30 W.",
@@ -7526,6 +8966,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "What does a power of 1 watt mean?",
    "lv": "both",
+   "sp": "4.1.1.4",
    "opts": [
     "1 joule of energy is transferred every second",
     "A force of 1 newton for every metre",
@@ -7545,6 +8986,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "A motor lifts a 5 kg load through 3 m. Gravitational field strength is 9.8 N/kg. How much energy is transferred to the load's gravitational potential energy store?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "num": 147,
    "unit": "J",
    "exp": "Ep = m g h = 5 × 9.8 × 3 = 147 J.",
@@ -7557,6 +8999,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "A motor lifts a 2 kg load through 5 m in 4 s. Gravitational field strength is 9.8 N/kg. What is its useful power output?",
    "lv": "ks4",
+   "sp": "4.1.1.4",
    "num": 24.5,
    "unit": "W",
    "exp": "E = m g h = 2 × 9.8 × 5 = 98 J. P = E ÷ t = 98 ÷ 4 = 24.5 W.",
@@ -7569,6 +9012,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "A motor that takes longer to do a job always has less power.",
    "lv": "ks4",
+   "sp": "4.1.1.4",
    "ans": false,
    "exp": "Only if the jobs are the same. A motor lifting a much heavier load can take longer and still transfer more energy every second.",
    "id": "enetj8r5",
@@ -7580,6 +9024,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "A 50 W motor runs for 2 minutes. How much energy does it transfer?",
    "lv": "ks4",
+   "sp": "4.1.1.4",
    "num": 6000,
    "unit": "J",
    "exp": "t = 2 × 60 = 120 s. E = P t = 50 × 120 = 6000 J.",
@@ -7592,6 +9037,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "Motor X transfers 400 J in 10 s. Motor Y transfers 600 J in 20 s. Which has the greater power?",
    "lv": "ks4",
+   "sp": "4.1.1.4",
    "opts": [
     "Motor X",
     "Motor Y",
@@ -7610,6 +9056,7 @@ window.QUIZ_BANK = {
    "tool": "Power: comparing two motors",
    "q": "Describe how you could compare the power of two electric motors.",
    "lv": "ks4",
+   "sp": "4.1.1.4",
    "model": "Use each motor to lift the same load through the same measured height, and time each one with a stopwatch. Work out the energy transferred, E = m g h, then the power, P = E ÷ t. The motor that takes less time has the greater power.",
    "id": "ene1dk9a",
    "pg": "power"
@@ -7620,6 +9067,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "A 2 kW heater is switched on for 3 hours. How much energy does it transfer, in kilowatt-hours?",
    "lv": "both",
+   "sp": "4.2.4.2",
    "num": 6,
    "unit": "kWh",
    "exp": "E = P t = 2 kW × 3 h = 6 kWh.",
@@ -7644,6 +9092,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "A 3000 W kettle is switched on for 2 minutes. How much energy does it transfer, in joules?",
    "lv": "ks4",
+   "sp": "4.2.4.2",
    "num": 360000,
    "unit": "J",
    "exp": "t = 2 × 60 = 120 s. E = P t = 3000 × 120 = 360 000 J.",
@@ -7656,6 +9105,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "Which of these transfers the most energy?",
    "lv": "both",
+   "sp": "4.2.4.2",
    "opts": [
     "A 3 kW kettle used for 5 minutes",
     "A 100 W television used for 4 hours",
@@ -7687,6 +9137,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "A kettle has a much greater power than a fridge, but a fridge can cost more to run over a year. Explain why.",
    "lv": "both",
+   "sp": "4.2.4.2",
    "model": "The energy transferred depends on the power and how long the appliance is switched on. The kettle is only on for a few minutes a day, but the fridge is on all day, every day, so it can transfer more energy in total. The cost depends on the energy transferred.",
    "id": "eleh326p",
    "pg": "electricity-cost"
@@ -7697,6 +9148,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "The energy an appliance transfers depends on its power and how long it is switched on for.",
    "lv": "ks4",
+   "sp": "4.2.4.2",
    "ans": true,
    "exp": "E = P t.",
    "id": "ele11mgm",
@@ -7708,6 +9160,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "What type of wave is a P wave?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "Longitudinal",
     "Transverse",
@@ -7726,6 +9179,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "What type of wave is an S wave?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "Transverse",
     "Longitudinal",
@@ -7744,6 +9198,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "S waves can travel through liquids.",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "ans": false,
    "exp": "S waves are transverse and can only travel through solids.",
    "id": "wav1u54n",
@@ -7755,6 +9210,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "Which seismic waves arrive first at a seismometer?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "P waves, because they travel faster",
     "S waves, because they travel faster",
@@ -7773,6 +9229,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "What does the S-wave shadow zone tell us about the Earth?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "The outer core is liquid",
     "The inner core is liquid",
@@ -7792,6 +9249,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "Why is there a P-wave shadow zone?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "P waves refract (change direction) when they change speed at the boundaries of the core",
     "P waves can't travel through liquids",
@@ -7811,6 +9269,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "Explain how seismic waves give evidence that the Earth's outer core is liquid.",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "model": "S waves are transverse and cannot travel through a liquid. Seismometers on the far side of the Earth from an earthquake do not detect any S waves (the S-wave shadow zone), so something must be stopping them: the outer core must be liquid.",
    "id": "wav1nha5",
    "pg": "seismic"
@@ -7821,6 +9280,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "What does a green filter do to white light?",
    "lv": "both",
+   "sp": "4.6.2.6",
    "opts": [
     "Transmits green light and absorbs the other colours",
     "Turns all the light green",
@@ -7840,6 +9300,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "A red card is lit by blue light. What colour does it look?",
    "lv": "both",
+   "sp": "4.6.2.6",
    "opts": [
     "Black",
     "Red",
@@ -7859,6 +9320,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "A white card is lit by red light. What colour does it look?",
    "lv": "both",
+   "sp": "4.6.2.6",
    "opts": [
     "Red",
     "White",
@@ -7878,6 +9340,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "Which colour of visible light has the longest wavelength?",
    "lv": "ks4",
+   "sp": "4.6.2.6",
    "opts": [
     "Red",
     "Violet",
@@ -7897,6 +9360,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "What is diffuse reflection?",
    "lv": "ks4",
+   "sp": "4.6.2.6",
    "opts": [
     "Light scattered in all directions by a rough surface",
     "Light reflected in one direction by a smooth surface",
@@ -7916,6 +9380,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "What is specular reflection?",
    "lv": "ks4",
+   "sp": "4.6.2.6",
    "opts": [
     "Reflection in a single direction from a smooth surface",
     "Reflection in all directions from a rough surface",
@@ -7935,6 +9400,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "Frosted glass lets light through but you can't see clearly through it. What do we call a material like this?",
    "lv": "both",
+   "sp": "4.6.2.6",
    "opts": [
     "Translucent",
     "Transparent",
@@ -7954,6 +9420,7 @@ window.QUIZ_BANK = {
    "tool": "Colour & filters",
    "q": "A black object absorbs all the colours of light that fall on it.",
    "lv": "both",
+   "sp": "4.6.2.6",
    "ans": true,
    "exp": "That's why it looks black: it reflects no light.",
    "id": "waviunw2",
@@ -8103,6 +9570,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "In the vibrating string practical, what does one loop of the standing wave show?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "Half a wavelength",
     "One wavelength",
@@ -8122,6 +9590,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "A string 1.2 m long vibrates with 3 loops. What is the wavelength?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "num": 0.8,
    "unit": "m",
    "exp": "One loop is 1.2 ÷ 3 = 0.4 m. Each loop is half a wavelength, so λ = 2 × 0.4 = 0.8 m.",
@@ -8134,6 +9603,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "The signal generator is set to 50 Hz and the wavelength of the waves on the string is 0.8 m. What is the wave speed?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "num": 40,
    "unit": "m/s",
    "exp": "v = f λ = 50 × 0.8 = 40 m/s.",
@@ -8146,6 +9616,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "Why should you measure the length of several loops, rather than just one?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "It makes the wavelength measurement more accurate",
     "It makes the waves faster",
@@ -8165,6 +9636,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "In the vibrating string practical, what sets the frequency of the waves?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "The signal generator",
     "The hanging mass",
@@ -8184,6 +9656,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "Doubling the frequency on the signal generator doubles the speed of the waves on the string.",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "ans": false,
    "exp": "The wave speed depends on the string and how tight it is. Doubling the frequency halves the wavelength, so v = f λ stays the same.",
    "id": "wav1nsqz",
@@ -8195,6 +9668,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "A steel rod 1.0 m long is held at its middle and tapped. Its length is half a wavelength. A phone app measures the frequency of the note as 2500 Hz. What is the speed of sound in the steel?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "num": 5000,
    "unit": "m/s",
    "exp": "λ = 2 × 1.0 = 2.0 m. v = f λ = 2500 × 2.0 = 5000 m/s.",
@@ -8207,6 +9681,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "What kind of wave is sound travelling along a metal rod?",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "opts": [
     "Longitudinal",
     "Transverse",
@@ -8225,6 +9700,7 @@ window.QUIZ_BANK = {
    "tool": "Waves in a solid",
    "q": "Describe how to use a vibration generator and a string to find the speed of waves on the string.",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "model": "Stretch the string over a pulley with a mass hanging on the end, and attach the other end to a vibration generator connected to a signal generator. Change the frequency until a clear pattern of still loops forms. Measure the length of string across all the loops, divide by the number of loops and double it to get the wavelength. Read the frequency from the signal generator and calculate the wave speed with v = f λ.",
    "id": "wavnsfj8",
    "pg": "solid-waves"
@@ -8235,6 +9711,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "Which surface of a Leslie cube emits the most infrared?",
    "lv": "ks4",
+   "sp": "4.6.2.2 4.6.3.1",
    "opts": [
     "Shiny silver",
     "Shiny white",
@@ -8253,6 +9730,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "Which surface is the best absorber of infrared?",
    "lv": "ks4",
+   "sp": "4.6.2.2 4.6.3.1",
    "opts": [
     "Shiny silver",
     "Matt black",
@@ -8272,6 +9750,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "Shiny, light-coloured surfaces are good reflectors of infrared.",
    "lv": "ks4",
+   "sp": "4.6.2.2 4.6.3.1",
    "ans": true,
    "id": "wav1kicq",
    "pg": "infrared"
@@ -8282,6 +9761,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "What instrument measures the infrared from each face of a Leslie cube?",
    "lv": "ks4",
+   "sp": "4.6.2.2",
    "accept": [
     "infrared detector",
     "ir detector",
@@ -8298,6 +9778,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "Why must the detector be the same distance from each face of the Leslie cube?",
    "lv": "ks4",
+   "sp": "4.6.2.2",
    "model": "The infrared reaching the detector depends on the distance, so keeping it the same makes it a fair test. Only the type of surface should change.",
    "id": "wav1xrk5",
    "pg": "infrared"
@@ -8308,6 +9789,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "Why do people in hot countries often wear white clothes?",
    "lv": "both",
+   "sp": "4.6.2.2 4.6.3.1",
    "opts": [
     "White reflects infrared, so they absorb less",
     "White emits more infrared",
@@ -8326,6 +9808,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "Explain why the inside of a vacuum flask is silvered.",
    "lv": "ks4",
+   "sp": "4.6.3.1",
    "model": "Shiny silver surfaces are poor emitters and good reflectors of infrared, so less energy is transferred by radiation into or out of the drink.",
    "id": "wavt09qm",
    "pg": "infrared"
@@ -8336,6 +9819,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "In a ripple tank, what does the distance between two neighbouring bright lines show?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "The amplitude",
     "The wavelength",
@@ -8354,6 +9838,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "Waves in a ripple tank have a frequency of 4 Hz and a wavelength of 0.05 m. What is their speed?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "num": 0.2,
    "unit": "m/s",
    "exp": "v = f λ = 4 × 0.05 = 0.2 m/s.",
@@ -8366,6 +9851,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "Water waves slow down when they go into shallower water.",
    "lv": "ks4",
+   "sp": "4.6.2.2h",
    "ans": true,
    "exp": "When they slow down, their wavelength gets shorter and they can change direction (refract).",
    "id": "wavsq5ay",
@@ -8377,6 +9863,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "Why is a strobe light used with a ripple tank?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "To make the water warmer",
     "To make the waves look still, so they can be measured",
@@ -8396,6 +9883,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "What do we call a wave changing direction when it goes from deep to shallow water?",
    "lv": "both",
+   "sp": "4.6.2.2",
    "accept": [
     "refraction",
     "refracting",
@@ -8410,6 +9898,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "How could you measure the frequency of the water waves in a ripple tank?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "model": "Count the number of waves passing a point in a measured time (for example 10 seconds), then divide the number of waves by the time.",
    "id": "wavpcfp8",
    "pg": "ripple-tank"
@@ -8420,6 +9909,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "What is the normal?",
    "lv": "both",
+   "sp": "4.6.2.2",
    "opts": [
     "A line at 90° to the surface where the ray hits it",
     "The ray that bounces off",
@@ -8438,6 +9928,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "When light goes from air into glass, it bends towards the normal.",
    "lv": "ks4",
+   "sp": "4.6.2.2",
    "ans": true,
    "exp": "It slows down in the glass, so it bends towards the normal.",
    "id": "wav1s412",
@@ -8449,6 +9940,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "A ray hits a mirror with an angle of incidence of 35°. What is the angle of reflection?",
    "lv": "both",
+   "sp": "4.6.1.3",
    "num": 35,
    "unit": "°",
    "exp": "The angle of incidence equals the angle of reflection.",
@@ -8461,6 +9953,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "What does a convex (converging) lens do to parallel rays of light?",
    "lv": "ks4",
+   "sp": "4.6.2.5",
    "opts": [
     "Spreads them out",
     "Brings them together at the principal focus",
@@ -8479,6 +9972,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "What do we call light changing direction as it goes from one material into another?",
    "lv": "both",
+   "sp": "4.6.2.2",
    "accept": [
     "refraction",
     "refracting",
@@ -8521,6 +10015,7 @@ window.QUIZ_BANK = {
    "tool": "Conduction, convection & radiation",
    "q": "Why are metals good thermal conductors?",
    "lv": "ks4",
+   "sp": "4.1.2.1",
    "opts": [
     "They are shiny",
     "They have free (delocalised) electrons that carry energy quickly",
@@ -8539,6 +10034,7 @@ window.QUIZ_BANK = {
    "tool": "Conduction, convection & radiation",
    "q": "Which of these are good thermal insulators? (tick 3)",
    "lv": "both",
+   "sp": "4.1.2.1",
    "opts": [
     "Air",
     "Wool",
@@ -8570,6 +10066,7 @@ window.QUIZ_BANK = {
    "tool": "Thermal insulation",
    "q": "In the insulation practical, what is the dependent variable?",
    "lv": "ks4",
+   "sp": "4.1.2.1p",
    "opts": [
     "The type of insulating material",
     "The temperature of the water (or how fast it cools)",
@@ -8588,6 +10085,7 @@ window.QUIZ_BANK = {
    "tool": "Thermal insulation",
    "q": "Which of these must be kept the same for a fair test? (tick 3)",
    "lv": "ks4",
+   "sp": "4.1.2.1p",
    "opts": [
     "The starting temperature of the water",
     "The volume of water",
@@ -8609,6 +10107,7 @@ window.QUIZ_BANK = {
    "tool": "Thermal insulation",
    "q": "The best insulator is the material that makes the water cool down most slowly.",
    "lv": "both",
+   "sp": "4.1.2.1p",
    "ans": true,
    "id": "eneali11",
    "pg": "insulation"
@@ -8619,6 +10118,7 @@ window.QUIZ_BANK = {
    "tool": "Thermal insulation",
    "q": "Which piece of equipment measures the temperature of the water?",
    "lv": "both",
+   "sp": "4.1.2.1p",
    "accept": [
     "thermometer",
     "a thermometer",
@@ -8635,6 +10135,7 @@ window.QUIZ_BANK = {
    "tool": "Thermal insulation",
    "q": "Why should you put a lid on the beaker in the insulation practical?",
    "lv": "ks4",
+   "sp": "4.1.2.1p",
    "model": "A lid reduces energy lost by evaporation and convection from the top of the water, so the results mainly depend on the insulating material.",
    "id": "ene1rz22",
    "pg": "insulation"
@@ -8645,6 +10146,7 @@ window.QUIZ_BANK = {
    "tool": "Thermal insulation",
    "q": "How does double glazing reduce energy loss from a house?",
    "lv": "both",
+   "sp": "4.1.2.1",
    "opts": [
     "It reflects all light",
     "The gap between the panes reduces conduction and convection",
@@ -8675,6 +10177,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "What causes gas pressure on the walls of a container?",
    "lv": "both",
+   "sp": "4.3.3.1",
    "opts": [
     "The particles colliding with the walls",
     "The particles sticking to the walls",
@@ -8693,6 +10196,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "What happens to the pressure of a gas if it is squashed into a smaller volume at the same temperature?",
    "lv": "both",
+   "sp": "4.3.3.2",
    "opts": [
     "It increases",
     "It decreases",
@@ -8711,6 +10215,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "A gas at 100 kPa is squashed from 2.0 m³ to 1.0 m³ at constant temperature. What is the new pressure?",
    "lv": "ks4",
+   "sp": "4.3.3.2",
    "num": 200,
    "unit": "kPa",
    "exp": "p V = constant, so p = 100 × 2.0 ÷ 1.0 = 200 kPa.",
@@ -8723,6 +10228,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "Heating a gas in a sealed container makes its particles move faster.",
    "lv": "both",
+   "sp": "4.3.3.1",
    "ans": true,
    "exp": "Their average kinetic energy increases, so they hit the walls harder and more often, and the pressure rises.",
    "id": "par19x2v",
@@ -8734,6 +10240,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "Explain why a bike pump gets warm when you pump it quickly.",
    "lv": "ks4",
+   "sp": "4.3.3.3",
    "model": "You do work on the gas by pushing the piston. This energy is transferred to the gas particles, increasing their kinetic energy, so the temperature rises.",
    "id": "par1afgf",
    "pg": "gas"
@@ -8744,6 +10251,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "Why might an aerosol can explode if it is put on a fire?",
    "lv": "both",
+   "sp": "4.3.3.1",
    "model": "The heat makes the gas particles move faster, so they hit the walls harder and more often. The pressure increases until the can bursts.",
    "id": "pary40ne",
    "pg": "gas"
@@ -8754,6 +10262,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "What happens when a magnet is pushed into a coil of wire connected to a meter?",
    "lv": "ks4",
+   "sp": "4.7.3.1",
    "opts": [
     "Nothing",
     "A potential difference is induced and a current flows",
@@ -8772,6 +10281,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "Which of these would increase the induced p.d.? (tick 3)",
    "lv": "ks4",
+   "sp": "4.7.3.1",
    "opts": [
     "Moving the magnet faster",
     "Using a stronger magnet",
@@ -8792,6 +10302,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "Holding a magnet still inside a coil induces a p.d.",
    "lv": "ks4",
+   "sp": "4.7.3.1",
    "ans": false,
    "exp": "There must be movement (or a changing magnetic field) to induce a p.d.",
    "id": "magphvaj",
@@ -8803,6 +10314,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "What do we call the effect of making a p.d. by moving a wire in a magnetic field?",
    "lv": "ks4",
+   "sp": "4.7.3.1",
    "accept": [
     "the generator effect",
     "generator effect",
@@ -8818,6 +10330,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "What happens to the induced current if you pull the magnet out instead of pushing it in?",
    "lv": "ks4",
+   "sp": "4.7.3.1",
    "opts": [
     "It stops",
     "It flows the other way",
@@ -8836,6 +10349,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "Why does a generator produce an alternating current?",
    "lv": "ks4",
+   "sp": "4.7.3.2",
    "model": "As the coil turns, each side moves up through the magnetic field and then down, so the induced p.d. keeps reversing direction.",
    "id": "mag1qawx",
    "pg": "electromagnetism"
@@ -8846,6 +10360,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "A ship sends a pulse of sound down to the sea bed. The echo comes back after 4 s. Sound travels at 1500 m/s in sea water. How deep is the water?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "num": 3000,
    "unit": "m",
    "exp": "There and back: s = v × t = 1500 × 4 = 6000 m. The depth is half of that, 3000 m.",
@@ -8858,6 +10373,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "An ultrasound pulse travels through soft tissue at 1500 m/s. An echo returns after 0.00008 s. How deep is the boundary, in metres?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "num": 0.06,
    "unit": "m",
    "exp": "There and back: s = 1500 × 0.00008 = 0.12 m. The depth is half of that, 0.06 m (6 cm).",
@@ -8870,6 +10386,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "Why do you halve the distance worked out from the time of an echo?",
    "lv": "both",
+   "sp": "4.6.1.5",
    "opts": [
     "The pulse travels to the boundary and back",
     "The sound slows down on the way back",
@@ -8888,6 +10405,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "What happens to an ultrasound pulse when it meets a boundary between two different materials?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "Part is reflected and the rest carries on",
     "All of it is reflected",
@@ -8906,6 +10424,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "A ship’s echo sounder picks up a weak echo before the echo from the sea bed. What could have caused it?",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "A shoal of fish below the ship",
     "The sea bed being very deep",
@@ -8924,6 +10443,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "Explain how ultrasound can be used to find a crack inside a metal block.",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "model": "A pulse of ultrasound is sent into the metal. Part of it reflects from the crack and comes back before the echo from the far side of the block. The time of the early echo gives the depth of the crack: depth = speed × time ÷ 2.",
    "id": "wav1idaa",
    "pg": "echo"
@@ -8934,6 +10454,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "People can hear ultrasound.",
    "lv": "both",
+   "sp": "4.6.1.5 4.6.1.4",
    "ans": false,
    "exp": "Ultrasound has a frequency above 20 kHz, which is the upper limit of human hearing.",
    "id": "wav1opwl",
@@ -8945,6 +10466,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "You shout at a cliff 170 m away and hear the echo. How far has the sound travelled?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "num": 340,
    "unit": "m",
    "exp": "It goes to the cliff and back: 2 × 170 = 340 m.",
@@ -8957,6 +10479,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "Two students measure the speed of sound across a field. When should the student with the stopwatch start timing?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "When they see the blocks hit",
     "When they hear the sound",
@@ -8976,6 +10499,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "Two students stand 495 m apart. The sound of two blocks banging takes 1.5 s to reach one of them. What is the speed of sound?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "num": 330,
    "unit": "m/s",
    "exp": "speed = distance ÷ time = 495 ÷ 1.5 = 330 m/s.",
@@ -8988,6 +10512,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "What is the biggest cause of error when timing a bang across a field with a stopwatch?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "Human reaction time",
     "The colour of the blocks",
@@ -9006,6 +10531,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "How can you reduce the effect of reaction time when timing a bang across a field?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "Use a longer distance and repeat the readings",
     "Use a shorter distance",
@@ -9024,6 +10550,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "A student stands 66 m from a wall and claps in step with the echo. The time between claps is 0.4 s. What is the speed of sound?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "num": 330,
    "unit": "m/s",
    "exp": "The sound goes there and back: 2 × 66 = 132 m in 0.4 s. speed = 132 ÷ 0.4 = 330 m/s.",
@@ -9036,6 +10563,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "Two microphones are 0.99 m apart. An oscilloscope shows the sound takes 0.003 s to travel from one to the other. What is the speed of sound?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "num": 330,
    "unit": "m/s",
    "exp": "speed = distance ÷ time = 0.99 ÷ 0.003 = 330 m/s.",
@@ -9048,6 +10576,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "Describe a method to measure the speed of sound in air.",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "model": "Measure a long distance (at least 100 m) with a trundle wheel. One person bangs two blocks together. Another starts a stopwatch on seeing the blocks hit and stops it on hearing the bang. Repeat and find a mean time. Speed = distance ÷ time.",
    "id": "wav1m9p3",
    "pg": "speed-of-sound"
@@ -9058,6 +10587,7 @@ window.QUIZ_BANK = {
    "tool": "Measuring the speed of sound",
    "q": "A typical value for the speed of sound in air is about 330 m/s.",
    "lv": "both",
+   "sp": "4.6.1.2 4.5.6.1.2",
    "ans": true,
    "id": "wav1noj4",
    "pg": "speed-of-sound"
@@ -9068,6 +10598,7 @@ window.QUIZ_BANK = {
    "tool": "Earth’s magnetic field",
    "q": "What does a magnetic compass contain?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "A small bar magnet",
     "A small electric motor",
@@ -9086,6 +10617,7 @@ window.QUIZ_BANK = {
    "tool": "Earth’s magnetic field",
    "q": "A compass needle can be moved by a bar magnet held close to it.",
    "lv": "both",
+   "sp": "4.7.1.2",
    "ans": true,
    "exp": "Close to a magnet, the magnet's field is much stronger than the Earth's.",
    "id": "magcxqj2",
@@ -9097,6 +10629,7 @@ window.QUIZ_BANK = {
    "tool": "Earth’s magnetic field",
    "q": "The Earth's magnetic field has the same shape as the field around...",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "A bar magnet",
     "A single straight wire",
@@ -9115,6 +10648,7 @@ window.QUIZ_BANK = {
    "tool": "Earth’s magnetic field",
    "q": "A compass case is turned around on a table, far from any magnets. What happens to the needle?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "It keeps pointing the same way",
     "It turns with the case",
@@ -9133,6 +10667,7 @@ window.QUIZ_BANK = {
    "tool": "Earth’s magnetic field",
    "q": "The north pole of a compass points towards the Arctic. What kind of magnetic pole must be there?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "A magnetic south pole",
     "A magnetic north pole",
@@ -9152,6 +10687,7 @@ window.QUIZ_BANK = {
    "tool": "Earth’s magnetic field",
    "q": "Explain how the behaviour of a magnetic compass is evidence that the core of the Earth must be magnetic.",
    "lv": "ks4",
+   "sp": "4.7.1.2",
    "model": "A compass needle is a small magnet that lines up with a magnetic field. With no magnet nearby it still points north, wherever you are on the Earth. So the Earth must have a magnetic field, with the same shape as the field around a bar magnet. This means that the core of the Earth must be magnetic.",
    "id": "mag1qnyn",
    "pg": "earth-field"
@@ -9172,6 +10708,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "What is a perfect black body?",
    "lv": "ks4",
+   "sp": "4.6.3.2 4.6.3.1",
    "opts": [
     "An object that absorbs all the radiation that falls on it",
     "An object that reflects all the radiation that falls on it",
@@ -9191,6 +10728,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "All objects give out infrared radiation, whatever their temperature.",
    "lv": "both",
+   "sp": "4.6.3.1",
    "ans": true,
    "exp": "Every object emits and absorbs infrared radiation. The hotter it is, the more it emits each second.",
    "id": "wavz0mmm",
@@ -9202,6 +10740,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "A piece of metal is heated until it glows. What happens to the radiation as it gets hotter?",
    "lv": "ks4",
+   "sp": "4.6.3.2 4.6.3.1",
    "opts": [
     "It gives out more radiation, and the peak moves to shorter wavelengths",
     "It gives out less radiation",
@@ -9221,6 +10760,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "An object’s temperature is not changing. What does that tell you?",
    "lv": "ks4",
+   "sp": "4.6.3.2h",
    "opts": [
     "It is absorbing and emitting radiation at the same rate",
     "It is not absorbing any radiation",
@@ -9261,6 +10801,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "Explain how greenhouse gases keep the Earth warm.",
    "lv": "both",
+   "sp": "4.6.3.2h",
    "model": "Short-wavelength radiation from the Sun passes through the atmosphere and warms the Earth. The Earth gives out longer-wavelength infrared radiation. Greenhouse gases absorb some of this and give it out again in all directions, including back towards the Earth, so less energy escapes to space.",
    "id": "wavpr3gg",
    "pg": "black-body"
@@ -9271,6 +10812,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "Higher: which of these would make the Earth’s temperature settle at a higher value?",
    "lv": "ks4",
+   "sp": "4.6.3.2h",
    "opts": [
     "Less ice and cloud reflecting sunlight",
     "More ice and cloud reflecting sunlight",
@@ -9319,6 +10861,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What is the name for the change from a solid to a liquid?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "accept": [
     "melting",
     "melt",
@@ -9343,6 +10886,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Current is the flow of...",
    "lv": "both",
+   "sp": "4.2.1.2",
    "accept": [
     "charge",
     "electrons",
@@ -9359,6 +10903,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "Mass and weight are the same thing.",
    "lv": "both",
+   "sp": "4.5.1.3",
    "ans": false,
    "exp": "Mass is the amount of matter (kg). Weight is the force of gravity on that mass (N).",
    "id": "for14ey3",
@@ -9464,6 +11009,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "What happens when two rods with the same (like) charge are placed near each other?",
    "lv": "both",
+   "sp": "4.2.5.1",
    "accept": [
     "repel",
     "they repel",
@@ -9483,6 +11029,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "What happens when two rods with opposite charges are placed near each other?",
    "lv": "both",
+   "sp": "4.2.5.1",
    "accept": [
     "attract",
     "they attract",
@@ -9587,6 +11134,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Name this component.",
    "lv": "both",
+   "sp": "4.2.1.1",
    "img": "cell",
    "opts": [
     "Cell",
@@ -9692,6 +11240,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What is the unit of energy?",
    "lv": "both",
+   "sp": "4.1.1.2",
    "opts": [
     "Joules (J)",
     "Newtons (N)",
@@ -9709,6 +11258,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "The charged particles that move around an electrical circuit are called...",
    "lv": "both",
+   "sp": "4.2.1.2",
    "opts": [
     "Rate",
     "Neutrons",
@@ -9726,6 +11276,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Ammeters are always connected in series.",
    "lv": "both",
+   "sp": "4.2.1.3",
    "ans": true,
    "exp": "An ammeter measures the current through a component, so it goes in the same loop as it.",
    "id": "elezs5o9",
@@ -9747,6 +11298,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the unit of current?",
    "lv": "both",
+   "sp": "4.2.1.2",
    "accept": [
     "amps",
     "amp",
@@ -9773,6 +11325,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "Give an example of a fossil fuel.",
    "lv": "both",
+   "sp": "4.1.3",
    "accept": [
     "coal",
     "oil",
@@ -9820,6 +11373,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "How many watts are in 2 kilowatts?",
    "lv": "both",
+   "sp": "4.1.1.4",
    "num": 2000,
    "unit": "W",
    "exp": "Kilo means 1000, so 2 kW = 2 × 1000 = 2000 W.",
@@ -9832,6 +11386,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the unit of potential difference?",
    "lv": "both",
+   "sp": "4.2.1.3",
    "opts": [
     "Amps",
     "Volts"
@@ -9848,6 +11403,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "How are voltmeters connected in a circuit?",
    "lv": "both",
+   "sp": "4.2.1.3",
    "opts": [
     "Series",
     "Parallel"
@@ -10236,6 +11792,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Give an example of a longitudinal wave.",
    "lv": "both",
+   "sp": "4.6.1.1",
    "accept": [
     "sound",
     "sound waves",
@@ -10300,6 +11857,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "Write 12 000 W in kilowatts.",
    "lv": "both",
+   "sp": "4.1.1.4",
    "num": 12,
    "unit": "kW",
    "exp": "Divide by 1000: 12 000 ÷ 1000 = 12 kW.",
@@ -10369,6 +11927,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the amplitude of a wave?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "The time taken for one complete wave",
     "The maximum displacement from the rest position",
@@ -10388,6 +11947,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "What type of wave is a sound wave?",
    "lv": "both",
+   "sp": "4.6.1.1",
    "accept": [
     "longitudinal",
     "a longitudinal wave",
@@ -10412,6 +11972,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "In which state of matter does sound travel fastest?",
    "lv": "both",
+   "sp": "4.6.1.2p",
    "accept": [
     "solid",
     "solids",
@@ -10427,6 +11988,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "Ultrasound is sound above what frequency?",
    "lv": "both",
+   "sp": "4.6.1.5 4.6.1.4",
    "num": 20000,
    "unit": "Hz",
    "exp": "Humans can hear up to about 20 000 Hz (20 kHz). Ultrasound is higher than that.",
@@ -10439,6 +12001,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "What do we use ultrasound for?",
    "lv": "both",
+   "sp": "4.6.1.5",
    "model": "Scanning unborn babies (pre-natal scans). Also: scanning organs, cleaning jewellery, and echo sounding to find the depth of the sea.",
    "id": "wavf4yht",
    "pg": "echo"
@@ -10513,6 +12076,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "What type of force is gravity?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Contact force",
     "Non-contact force"
@@ -10529,6 +12093,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "What type of force is friction?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Contact force",
     "Non-contact force"
@@ -10545,6 +12110,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "What type of force is magnetism?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Contact force",
     "Non-contact force"
@@ -10591,6 +12157,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "Which equation gives weight?",
    "lv": "both",
+   "sp": "4.5.1.3",
    "opts": [
     "Mass × gravitational field strength",
     "Mass + gravitational field strength",
@@ -10610,6 +12177,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "What is the gravitational field strength on Earth, in N/kg?",
    "lv": "both",
+   "sp": "4.5.1.3",
    "accept": [
     "10",
     "9.8",
@@ -10655,6 +12223,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "In which direction does friction act?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Same direction as the motion",
     "Opposite direction to the motion",
@@ -10673,6 +12242,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "If a person travelled to the Moon, their weight would stay the same but their mass would change.",
    "lv": "both",
+   "sp": "4.5.1.3",
    "ans": false,
    "exp": "It's the other way round: mass stays the same, but weight is smaller on the Moon because its gravitational field is weaker.",
    "id": "fortg0yq",
@@ -10684,6 +12254,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Name two non-contact forces.",
    "lv": "both",
+   "sp": "4.5.1.2",
    "model": "Any two of: weight (gravity), magnetic force, electrostatic force.",
    "id": "forpirmf",
    "pg": "resultant-forces"
@@ -10694,6 +12265,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What unit is used to measure the frequency of a wave?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "Joules",
     "Hertz",
@@ -10712,6 +12284,7 @@ window.QUIZ_BANK = {
    "tool": "Terminal velocity",
    "q": "As an object moves faster, the air resistance on it gets bigger.",
    "lv": "both",
+   "sp": "4.5.6.1.5",
    "ans": true,
    "exp": "That's why a falling object eventually stops speeding up: air resistance grows until it balances the weight.",
    "id": "forcq857",
@@ -10776,6 +12349,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "What causes sound waves?",
    "lv": "both",
+   "sp": "4.6.1.1",
    "accept": [
     "vibrations",
     "vibration",
@@ -10810,6 +12384,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the lowest point of a wave called?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "accept": [
     "trough",
     "a trough",
@@ -10824,6 +12399,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the distance from the middle line to a peak called?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "accept": [
     "amplitude",
     "the amplitude"
@@ -10837,6 +12413,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "What happens to a sound if the amplitude increases?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "Pitch gets higher",
     "Sound gets quieter",
@@ -10855,6 +12432,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "If the frequency of a wave increases, what happens to the wavelength?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "accept": [
     "it decreases",
     "decreases",
@@ -10876,6 +12454,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "What happens to a sound if the frequency increases?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "Pitch gets lower",
     "Sound gets louder",
@@ -10922,6 +12501,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "Sound cannot travel through a vacuum.",
    "lv": "both",
+   "sp": "4.6.1.1",
    "ans": true,
    "exp": "Sound needs particles (a solid, liquid or gas) to pass the vibrations along. A vacuum has no particles.",
    "id": "wav7gcy6",
@@ -10933,6 +12513,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "Describe the structure of an atom.",
    "lv": "both",
+   "sp": "4.4.1.1",
    "model": "A tiny, positively charged nucleus in the middle, made of protons and neutrons, with negatively charged electrons moving around it in shells. Most of the atom is empty space.",
    "id": "atolxwok",
    "pg": "atom"
@@ -10943,6 +12524,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "A wave transfers energy.",
    "lv": "both",
+   "sp": "4.6.1.1",
    "ans": true,
    "id": "wav6mgvq",
    "pg": "waves"
@@ -11038,6 +12620,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "Sound is an example of a longitudinal wave.",
    "lv": "both",
+   "sp": "4.6.1.1",
    "ans": true,
    "id": "wav1tauc",
    "pg": "sound"
@@ -11473,6 +13056,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "Which piece of equipment measures angles?",
    "lv": "both",
+   "sp": "4.6.1.3",
    "accept": [
     "protractor",
     "a protractor"
@@ -11486,6 +13070,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "Which word describes lines at 90° to each other?",
    "lv": "both",
+   "sp": "4.6.1.3",
    "opts": [
     "Perpendicular",
     "Parallel"
@@ -11503,6 +13088,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "What is the equation for density?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "model": "Density = mass ÷ volume (ρ = m ÷ V).",
    "id": "par1dvm3",
    "pg": "density"
@@ -11513,6 +13099,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Which state of matter is usually the most dense?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "accept": [
     "solid",
     "solids",
@@ -11528,6 +13115,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Challenge: describe the difference between how particles move in a solid and in a gas.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "model": "In a solid the particles vibrate about fixed positions. In a gas they move quickly and randomly in all directions, far apart from each other.",
    "id": "paryxdlk",
    "pg": "states"
@@ -12121,6 +13709,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "What is an induced magnet?",
    "lv": "both",
+   "sp": "4.7.1.1",
    "model": "A material that becomes a magnet only when it is placed in a magnetic field. It loses most of its magnetism when taken out.",
    "id": "mag1swoi",
    "pg": "magnets"
@@ -12131,6 +13720,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "A permanent magnet produces its own magnetic field.",
    "lv": "both",
+   "sp": "4.7.1.1",
    "ans": true,
    "id": "magdbyqv",
    "pg": "magnets"
@@ -12141,6 +13731,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "An induced magnet can attract and repel.",
    "lv": "both",
+   "sp": "4.7.1.1",
    "ans": false,
    "exp": "An induced magnet is always attracted, never repelled.",
    "id": "magk7i6s",
@@ -12178,6 +13769,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Where is the magnetic field of a bar magnet strongest?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "accept": [
     "at the poles",
     "the poles",
@@ -12211,6 +13803,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "When an electric current flows through a wire, what does it produce around the wire?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "accept": [
     "magnetic field",
     "a magnetic field",
@@ -12226,6 +13819,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "How can you make the magnetic field around a wire stronger?",
    "lv": "both",
+   "sp": "4.7.2.1",
    "model": "Wind the wire into a coil (more turns), put an iron core inside the coil, or increase the current.",
    "id": "mag5ktv9",
    "pg": "electromagnetism"
@@ -12236,6 +13830,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Which way do magnetic field lines point?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "From north to south",
     "From south to north"
@@ -13439,6 +15034,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "In which state of matter do the particles have the most kinetic energy?",
    "lv": "both",
+   "sp": "4.3.2.1",
    "accept": [
     "gas",
     "a gas",
@@ -13454,6 +15050,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store does a book on a high shelf have?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "accept": [
     "gravitational potential",
     "gravitational",
@@ -13470,6 +15067,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What are two or more cells joined together called?",
    "lv": "both",
+   "sp": "4.2.1.1",
    "accept": [
     "battery",
     "a battery"
@@ -13483,6 +15081,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "What happens when two negatively charged objects are placed next to each other?",
    "lv": "both",
+   "sp": "4.2.5.1",
    "model": "They repel (push each other apart), because like charges repel.",
    "id": "ele8no2f",
    "pg": "static"
@@ -13493,6 +15092,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Name a way that energy can be transferred.",
    "lv": "both",
+   "sp": "4.1.1.1",
    "model": "Any one of: mechanically (by a force doing work), electrically, by heating, or by radiation (light or sound waves).",
    "id": "enefg81c",
    "pg": "energy"
@@ -13503,6 +15103,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Name two rules for drawing circuit diagrams.",
    "lv": "both",
+   "sp": "4.2.1.1",
    "model": "Any two of: use a ruler for straight lines, only horizontal and vertical lines, no gaps in the wires, use the correct symbols, don't draw wires through symbols.",
    "id": "ele16qzj",
    "pg": "circuits"
@@ -13513,6 +15114,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "How do we draw the circuit symbol for a bulb (lamp)?",
    "lv": "both",
+   "sp": "4.2.1.1",
    "model": "A circle with a cross (X) inside it, with a wire on each side.",
    "id": "ele1qjyb",
    "pg": "circuits"
@@ -13523,6 +15125,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is a flow of charged particles called?",
    "lv": "both",
+   "sp": "4.2.1.2",
    "accept": [
     "current",
     "electric current",
@@ -13538,6 +15141,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What equation links current, charge and time?",
    "lv": "ks4",
+   "sp": "4.2.1.2",
    "model": "Charge = current × time (Q = I t).",
    "id": "ele2l2qk",
    "pg": "circuits"
@@ -13548,6 +15152,7 @@ window.QUIZ_BANK = {
    "tool": "Work done",
    "q": "When work is done, energy is transferred.",
    "lv": "both",
+   "sp": "4.5.2",
    "ans": true,
    "id": "forl2pv6",
    "pg": "work"
@@ -13558,6 +15163,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Waves transfer...",
    "lv": "both",
+   "sp": "4.6.1.1",
    "accept": [
     "energy",
     "energy and information",
@@ -13573,6 +15179,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store is associated with a stretched rubber band?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "Elastic potential",
     "Chemical",
@@ -13591,6 +15198,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Gas particles have fixed positions.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "ans": false,
    "exp": "Gas particles move randomly and quickly, so they spread out to fill their container.",
    "id": "parrxvev",
@@ -13602,6 +15210,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What is the main feature of the particle arrangement in a gas?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Particles are tightly packed",
     "Particles have fixed positions",
@@ -13620,6 +15229,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the unit of resistance?",
    "lv": "both",
+   "sp": "4.2.1.3",
    "accept": [
     "ohms",
     "ohm",
@@ -13634,6 +15244,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What does a variable resistor do?",
    "lv": "both",
+   "sp": "4.2.1.3",
    "model": "Its resistance can be changed, so it can be used to change the current in a circuit (for example, to dim a lamp).",
    "id": "elerz7xx",
    "pg": "circuits"
@@ -13644,6 +15255,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "To increase the pressure a solid applies, you should... (tick 2)",
    "lv": "both",
+   "sp": "4.5.5.1.1",
    "opts": [
     "Increase the surface area",
     "Decrease the surface area",
@@ -13663,6 +15275,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "In which direction does pressure in a liquid act?",
    "lv": "ks4",
+   "sp": "4.5.5.1.1",
    "accept": [
     "all directions",
     "in all directions",
@@ -13679,6 +15292,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "What name is given to a wave bouncing off a surface?",
    "lv": "both",
+   "sp": "4.6.1.3",
    "opts": [
     "Reflection",
     "Refraction",
@@ -13697,6 +15311,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Name one energy store.",
    "lv": "both",
+   "sp": "4.1.1.1",
    "accept": [
     "kinetic",
     "gravitational potential",
@@ -13719,6 +15334,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "A car is driving along. Which energy store does the car have because it is moving?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "Chemical",
     "Gravitational",
@@ -13776,6 +15392,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "An echo is caused when a sound wave...",
    "lv": "both",
+   "sp": "4.6.1.3",
    "opts": [
     "Reflects",
     "Refracts",
@@ -13794,6 +15411,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is transferred by a wave? (tick 2)",
    "lv": "both",
+   "sp": "4.6.1.1",
    "opts": [
     "Energy",
     "Information",
@@ -13814,6 +15432,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Energy transferred by a force is transferred through...",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "Radiation",
     "A mechanical pathway",
@@ -13832,6 +15451,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "When a slingshot is released, energy in the ___ store is transferred to the kinetic store.",
    "lv": "both",
+   "sp": "4.1.1.1",
    "accept": [
     "elastic",
     "elastic potential",
@@ -13864,6 +15484,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "All energy transfers are useful.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "ans": false,
    "exp": "Some energy is always wasted, usually by heating the surroundings.",
    "id": "ene1h7xg",
@@ -13875,6 +15496,7 @@ window.QUIZ_BANK = {
    "tool": "Ripple tank",
    "q": "A wave changing direction when it goes into water is an example of...",
    "lv": "both",
+   "sp": "4.6.2.2",
    "opts": [
     "Reflection",
     "Refraction",
@@ -13893,6 +15515,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Energy cannot be created or destroyed. This is known as the ___ of energy.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "accept": [
     "conservation",
     "law of conservation",
@@ -13907,6 +15530,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "A light bulb has 200 J of electrical energy going in and gives out 50 J of light. How much energy is wasted by heating?",
    "lv": "both",
+   "sp": "4.1.2.2",
    "num": 150,
    "unit": "J",
    "exp": "Energy in = useful out + wasted, so wasted = 200 − 50 = 150 J.",
@@ -13936,6 +15560,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Energy can be created but not destroyed.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "ans": false,
    "exp": "Energy can't be created or destroyed, only transferred between stores.",
    "id": "ene10td1",
@@ -13947,6 +15572,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "The frequency of a wave is...",
    "lv": "both",
+   "sp": "4.6.1.2",
    "opts": [
     "The number of waves per second",
     "The length of a wave",
@@ -13965,6 +15591,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "A radio gives out 100 J of sound and 20 J by heating. How much energy goes into the radio?",
    "lv": "both",
+   "sp": "4.1.2.2",
    "num": 120,
    "unit": "J",
    "exp": "Energy in = 100 + 20 = 120 J.",
@@ -13977,6 +15604,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "Name one wasted energy transfer from a television.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "model": "Energy is wasted by heating the surroundings (the TV gets warm). Sound from the fan or speakers that nobody wants is also wasted.",
    "exp": "The useful transfers are light and sound for the programme.",
    "id": "eneg2l7t",
@@ -13988,6 +15616,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "Wasted energy usually ends up in which store?",
    "lv": "both",
+   "sp": "4.1.2.1",
    "opts": [
     "Thermal",
     "Light",
@@ -14007,6 +15636,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "Efficiency is...",
    "lv": "both",
+   "sp": "4.1.2.2",
    "opts": [
     "The amount of energy wasted",
     "The percentage of energy used usefully",
@@ -14026,6 +15656,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Describe the law of conservation of energy.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "model": "Energy cannot be created or destroyed. It can only be transferred from one store to another, so the total energy stays the same.",
    "id": "enem9d4x",
    "pg": "energy"
@@ -14036,6 +15667,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "Which of these would increase the pressure of a gas?",
    "lv": "ks4",
+   "sp": "4.3.3.1",
    "opts": [
     "Increasing the temperature",
     "Increasing the volume",
@@ -14054,6 +15686,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "Explain why tractors have tyres with a large surface area.",
    "lv": "both",
+   "sp": "4.5.5.1.1",
    "model": "The large area spreads the tractor's weight out, so the pressure on the ground is lower and the tractor doesn't sink into soft mud.",
    "exp": "pressure = force ÷ area, so a bigger area gives a smaller pressure.",
    "id": "for19evz",
@@ -14065,6 +15698,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What is the main difference between particles in a liquid and a gas?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Particles in a gas are far apart and move freely",
     "Particles in a liquid are far apart",
@@ -14083,6 +15717,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What happens to the particles in a solid when it is heated?",
    "lv": "both",
+   "sp": "4.3.2.1",
    "opts": [
     "They stop moving",
     "They vibrate more",
@@ -14102,6 +15737,7 @@ window.QUIZ_BANK = {
    "tool": "Work done",
    "q": "Explain why you add oil to a bike chain.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "model": "Oil reduces the friction between the moving parts. Less energy is wasted by heating, so the bike is more efficient and the chain wears less.",
    "id": "foriaepn",
    "pg": "work"
@@ -14112,6 +15748,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store is filled when you stretch a rubber band?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "Chemical",
     "Thermal",
@@ -14131,6 +15768,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which of these transfers energy from a chemical store to a kinetic store?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "A solar panel generating electricity",
     "A battery lighting a torch",
@@ -14150,6 +15788,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Energy can be created or destroyed.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "ans": false,
    "exp": "The law of conservation of energy: energy can only be transferred from one store to another.",
    "id": "ene170az",
@@ -14161,6 +15800,7 @@ window.QUIZ_BANK = {
    "tool": "Terminal velocity",
    "q": "How does air resistance affect the motion of a falling object?",
    "lv": "both",
+   "sp": "4.5.6.1.5",
    "model": "Air resistance acts upwards, against the motion. It gets bigger as the object speeds up, so the object's acceleration gets smaller. When air resistance equals the weight, the object falls at a steady speed (terminal velocity).",
    "id": "for1tft1",
    "pg": "terminal"
@@ -14171,6 +15811,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "Power is the rate at which energy is transferred.",
    "lv": "both",
+   "sp": "4.1.1.4",
    "ans": true,
    "exp": "Power = energy transferred ÷ time.",
    "id": "elev94iu",
@@ -14182,6 +15823,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "Which equation gives power?",
    "lv": "both",
+   "sp": "4.1.1.4",
    "opts": [
     "Power = speed ÷ time",
     "Power = force ÷ distance",
@@ -14201,6 +15843,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What are the four ways energy can be transferred between stores?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "model": "Mechanically (by a force doing work), electrically (by a current), by heating, and by radiation (such as light or sound waves).",
    "id": "ene1uufd",
    "pg": "energy"
@@ -14211,6 +15854,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A moving object needs a resultant force to keep it moving at a steady speed.",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "ans": false,
    "exp": "With no resultant force, a moving object keeps moving at the same speed in the same direction. A resultant force changes its speed or direction.",
    "id": "for1u36w",
@@ -14222,6 +15866,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "What is the unit of mass?",
    "lv": "both",
+   "sp": "4.5.1.3",
    "accept": [
     "kilograms",
     "kilogram",
@@ -14236,6 +15881,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "What happens to a moving car when the resultant force on it is zero?",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "opts": [
     "It stops",
     "It slows down",
@@ -14254,6 +15900,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "What is the unit of weight?",
    "lv": "both",
+   "sp": "4.5.1.3",
    "opts": [
     "Kilograms (kg)",
     "Newtons (N)",
@@ -14273,6 +15920,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Friction is a non-contact force.",
    "lv": "both",
+   "sp": "4.5.1.2",
    "ans": false,
    "exp": "Friction only acts when surfaces touch, so it is a contact force.",
    "id": "forq9yn2",
@@ -14284,6 +15932,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Air resistance is a...",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Contact force",
     "Non-contact force"
@@ -14301,6 +15950,7 @@ window.QUIZ_BANK = {
    "tool": "Work done",
    "q": "Challenge: describe the energy transfers when you lift an object up.",
    "lv": "both",
+   "sp": "4.5.2 4.1.1.1",
    "model": "Energy is transferred from the chemical store of your muscles, mechanically (by the force doing work), to the gravitational potential store of the object. Some is wasted by heating your body and the surroundings.",
    "id": "for1iszf",
    "pg": "work"
@@ -14311,6 +15961,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store is found in food?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "accept": [
     "chemical",
     "chemical store",
@@ -14325,6 +15976,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "Which three subatomic particles are found in an atom?",
    "lv": "both",
+   "sp": "4.4.1.1",
    "model": "Protons, neutrons and electrons.",
    "id": "atosw0mk",
    "pg": "atom"
@@ -14335,6 +15987,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "Which particle has a negative charge?",
    "lv": "both",
+   "sp": "4.4.1.1",
    "opts": [
     "Proton",
     "Neutron",
@@ -14353,6 +16006,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "Which particle has a positive charge?",
    "lv": "both",
+   "sp": "4.4.1.1",
    "opts": [
     "Proton",
     "Neutron",
@@ -14371,6 +16025,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Which forces always act in the opposite direction to the motion?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "model": "Friction, air resistance and water resistance (drag).",
    "id": "for1m7nh",
    "pg": "resultant-forces"
@@ -14381,6 +16036,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "What are the ends of a magnet called?",
    "lv": "both",
+   "sp": "4.7.1.1",
    "opts": [
     "Poles",
     "Points",
@@ -14399,6 +16055,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "All metals are magnetic.",
    "lv": "both",
+   "sp": "4.7.1.2",
    "ans": false,
    "exp": "Only iron, nickel and cobalt (and steel, which contains iron) are magnetic.",
    "id": "mag1vjsv",
@@ -14410,6 +16067,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Describe the energy transfers when a ball is dropped from a height.",
    "lv": "both",
+   "sp": "4.1.1.1",
    "model": "As the ball falls, energy is transferred from its gravitational potential store to its kinetic store. When it hits the ground, some energy is transferred to the thermal store of the surroundings and carried away by sound.",
    "id": "ene1at6e",
    "pg": "energy"
@@ -14420,6 +16078,7 @@ window.QUIZ_BANK = {
    "tool": "Paying for electricity",
    "q": "What is the definition of power?",
    "lv": "both",
+   "sp": "4.1.1.4",
    "opts": [
     "How quickly something happens",
     "The amount of energy transferred per second",
@@ -14438,6 +16097,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnet strength",
    "q": "Describe how to make an electromagnet.",
    "lv": "both",
+   "sp": "4.7.2.1",
    "model": "Wrap a coil of insulated wire around an iron core (such as a nail) and pass a current through the wire. More turns or a bigger current make it stronger.",
    "id": "mag1jueg",
    "pg": "electromagnet"
@@ -14448,6 +16108,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Describe the arrangement of particles in a solid.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Vibrate",
     "Regular",
@@ -14467,6 +16128,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Describe the movement of particles in a solid.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Vibrate in a fixed position",
     "No spaces between them",
@@ -14485,6 +16147,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Why are there spaces between the particles in a gas?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "They spread out to fill the room",
     "The forces between the particles are very weak",
@@ -14503,6 +16166,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "You can compress (squash) a liquid.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "ans": false,
    "exp": "The particles in a liquid are already touching, so there's almost no space to squash them into.",
    "id": "pardyz3o",
@@ -14514,6 +16178,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Name a magnetic metal.",
    "lv": "both",
+   "sp": "4.7.1.2",
    "accept": [
     "iron",
     "nickel",
@@ -14529,6 +16194,7 @@ window.QUIZ_BANK = {
    "tool": "Earth’s magnetic field",
    "q": "Why does a compass point north?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "The weight pulls the bottom of the compass down",
     "The compass needle lines up with the Earth's magnetic field",
@@ -14546,6 +16212,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "Which of these is a correct unit for density?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "cm³/g",
     "g/cm³",
@@ -14565,6 +16232,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "What is meant by density?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "How heavy something is",
     "How big something is",
@@ -14584,6 +16252,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "The particles are all touching, but they can move around each other. Which state is this?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Solid",
     "Liquid",
@@ -14601,6 +16270,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "Give one advantage of an electromagnet over a permanent magnet.",
    "lv": "both",
+   "sp": "4.7.2.1",
    "model": "It can be switched on and off. (Also: its strength can be changed by changing the current.)",
    "id": "mag7sf1a",
    "pg": "electromagnetism"
@@ -14611,6 +16281,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store does a log of wood have?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "Thermal",
     "Chemical",
@@ -14630,6 +16301,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "Which pieces of equipment do you need to find the volume of an irregular shape? (tick 2)",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Displacement (eureka) can",
     "Measuring cylinder",
@@ -14650,6 +16322,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "Which is the correct equation for density?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Density = mass × volume",
     "Density = mass ÷ volume",
@@ -14667,6 +16340,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Which of these properties does a gas have? (tick 2)",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Fixed shape",
     "Can be compressed",
@@ -14686,6 +16360,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "A light bulb has 100 J of energy going in. 20 J is given out as light. How much energy is transferred by heating?",
    "lv": "both",
+   "sp": "4.1.2.2",
    "num": 80,
    "unit": "J",
    "exp": "100 − 20 = 80 J is wasted by heating the surroundings.",
@@ -14698,6 +16373,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Describe the energy transfers when a catapult is stretched back and released.",
    "lv": "both",
+   "sp": "4.1.1.1",
    "model": "Stretching the catapult transfers energy to its elastic potential store. When it is released, energy is transferred from the elastic potential store to the kinetic store of the stone.",
    "id": "enev2671",
    "pg": "energy"
@@ -14708,6 +16384,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What is the name for a gas turning into a liquid?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "opts": [
     "Condensation",
     "Freezing",
@@ -14726,6 +16403,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What is the name for the change of state from a solid straight to a gas?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "accept": [
     "sublimation",
     "subliming",
@@ -14740,6 +16418,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "Which is the most suitable way to measure the sides of a 5 cm block?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Ruler",
     "Tape measure",
@@ -14759,6 +16438,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Which of these are properties of a liquid? (tick 2)",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Cannot be compressed",
     "Spreads out to fill a container",
@@ -14777,6 +16457,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Which of these metals are magnetic? (tick 2)",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "Copper",
     "Iron",
@@ -14797,6 +16478,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Describe the arrangement of particles in a gas.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "model": "The particles are far apart and randomly arranged, with lots of space between them.",
    "id": "par1ghqj",
    "pg": "states"
@@ -14807,6 +16489,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "Why does ice float on water?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Ice is less dense than water",
     "Ice is solid",
@@ -14826,6 +16509,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Which state of matter has a fixed shape and a fixed volume?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Solid",
     "Liquid",
@@ -14843,6 +16527,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Explain how the energy of the particles changes when the temperature of a substance goes up.",
    "lv": "ks4",
+   "sp": "4.3.2.1",
    "model": "The particles gain kinetic energy and move (or vibrate) faster. Temperature goes up because the average kinetic energy of the particles goes up, so the internal energy goes up.",
    "id": "par1ij8d",
    "pg": "states"
@@ -14853,6 +16538,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Explain how the energy of the particles changes when a substance changes state.",
    "lv": "ks4",
+   "sp": "4.3.2.1 4.3.2.3",
    "model": "The energy goes into breaking (or weakening) the bonds between the particles, so their potential energy changes, not their kinetic energy. The temperature stays the same while the state changes, but the internal energy still goes up.",
    "id": "par1tfs3",
    "pg": "states"
@@ -14863,6 +16549,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the unit for current?",
    "lv": "ks4",
+   "sp": "4.2.1.2",
    "accept": [
     "amp",
     "amps",
@@ -14880,6 +16567,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the unit for potential difference?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "Joules",
     "Amps",
@@ -14898,6 +16586,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "Power is measured in watts.",
    "lv": "ks4",
+   "sp": "4.2.4.1",
    "ans": true,
    "id": "ele1974m",
    "pg": "mains"
@@ -14908,6 +16597,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "Name a non-renewable energy resource.",
    "lv": "ks4",
+   "sp": "4.1.3",
    "model": "Coal, oil, natural gas or nuclear fuel (uranium).",
    "id": "ene1mcxq",
    "pg": "resources"
@@ -14918,6 +16608,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "In the equation Ee = ½ × k × e², what does k stand for?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "accept": [
     "spring constant",
     "the spring constant",
@@ -14932,6 +16623,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Potential difference is measured in amps.",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "ans": false,
    "exp": "Potential difference is measured in volts (V). Current is measured in amps.",
    "id": "ele1i557",
@@ -14943,6 +16635,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "When drawing a circuit diagram, which of the following rules apply?",
    "lv": "ks4",
+   "sp": "4.2.1.1",
    "opts": [
     "Lines have to be straight",
     "Lines can only be horizontal or vertical",
@@ -14961,6 +16654,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Components are in series when...",
    "lv": "ks4",
+   "sp": "4.2.2",
    "opts": [
     "Charge flows through one component and then the next",
     "Charge flows through one component or the other",
@@ -14978,6 +16672,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Components are in parallel when...",
    "lv": "ks4",
+   "sp": "4.2.2",
    "opts": [
     "Charge flows through one component and then the next",
     "Charge flows through one component or the other",
@@ -14995,6 +16690,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the definition of current?",
    "lv": "ks4",
+   "sp": "4.2.1.2",
    "model": "Current is the rate of flow of electrical charge.",
    "id": "ele1wyeg",
    "pg": "circuits"
@@ -15005,6 +16701,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store does a battery have?",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "accept": [
     "chemical",
     "chemical store",
@@ -15019,6 +16716,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What store of energy does a candle contain?",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "opts": [
     "Thermal",
     "Chemical",
@@ -15037,6 +16735,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What happens to the brightness of a bulb when the current increases?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "model": "The bulb gets brighter.",
    "id": "ele1k4ik",
    "pg": "circuits"
@@ -15047,6 +16746,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "A current is a flow of...",
    "lv": "ks4",
+   "sp": "4.2.1.2",
    "opts": [
     "Electricity",
     "Metal",
@@ -15065,6 +16765,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Resistance is measured in watts (W).",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "ans": false,
    "exp": "Watts are the unit of power. Resistance is measured in ohms (Ω).",
    "id": "ele1ywy9",
@@ -15076,6 +16777,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "Positive and negative charges...",
    "lv": "ks4",
+   "sp": "4.2.5.1",
    "opts": [
     "Repel",
     "Attract"
@@ -15092,6 +16794,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the equation linking resistance, potential difference and current?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "model": "Potential difference = current × resistance (V = I R).",
    "id": "ele1khqp",
    "pg": "circuits"
@@ -15102,6 +16805,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "Which component does this I–V graph represent?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "img": "iv-ohmic",
    "opts": [
     "Diode",
@@ -15121,6 +16825,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Using V = I R, calculate the resistance when the potential difference is 4 V and the current is 0.1 A.",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "num": 40,
    "unit": "Ω",
    "exp": "R = V ÷ I = 4 ÷ 0.1 = 40 Ω",
@@ -15133,6 +16838,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "The relationship between current and potential difference for an ohmic resistor is directly proportional.",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "ans": true,
    "exp": "At a constant temperature the I–V graph is a straight line through the origin.",
    "id": "ele1pv1w",
@@ -15144,6 +16850,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "A battery powering a motor in a remote-controlled car transfers energy from the chemical store to the ______ store.",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "accept": [
     "kinetic",
     "kinetic energy",
@@ -15158,6 +16865,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Increasing the resistance causes the current to...",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "accept": [
     "decrease",
     "go down",
@@ -15175,6 +16883,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "What happens to the fuse if the current exceeds the fuse rating?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "model": "The fuse wire heats up and melts, breaking the circuit.",
    "id": "elestnvt",
    "pg": "mains"
@@ -15185,6 +16894,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "What is the role of the live wire?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "model": "The live wire carries the alternating potential difference (about 230 V) from the supply to the appliance.",
    "id": "ele2hpr9",
    "pg": "mains"
@@ -15195,6 +16905,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "What colour is the neutral wire?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "opts": [
     "Red",
     "Brown",
@@ -15213,6 +16924,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "What colour is the live wire?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "opts": [
     "Red",
     "Brown",
@@ -15231,6 +16943,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "Describe how the earth wire and fuse protect you if the live wire touches the metal casing of an appliance.",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "model": "A large current flows from the live wire through the casing and down the earth wire. This large current melts the fuse, which breaks the circuit, so the casing is no longer live.",
    "id": "eleuf8td",
    "pg": "mains"
@@ -15241,6 +16954,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What equation links current, potential difference and resistance?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "V = I × R",
     "Q = I × t",
@@ -15259,6 +16973,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "An electric current is the ______ of flow of ______.",
    "lv": "ks4",
+   "sp": "4.2.1.2",
    "model": "An electric current is the rate of flow of charge.",
    "id": "elebvle3",
    "pg": "circuits"
@@ -15269,6 +16984,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "What is meant by the power of an appliance?",
    "lv": "ks4",
+   "sp": "4.2.4.1",
    "model": "The energy it transfers per second (the rate of energy transfer).",
    "id": "ele1l85s",
    "pg": "mains"
@@ -15279,6 +16995,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "Recall the potential difference of the UK mains supply.",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "num": 230,
    "unit": "V",
    "id": "eleg09es",
@@ -15290,6 +17007,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "Describe what is meant by alternating current.",
    "lv": "ks4",
+   "sp": "4.2.3.1",
    "model": "A current that keeps changing direction (in the UK mains, 50 times a second: 50 Hz).",
    "id": "elead08q",
    "pg": "mains"
@@ -15300,6 +17018,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "What colour is the live wire and where in the plug does it connect?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "model": "Brown. It connects to the fuse, at the bottom right when you look into the open plug with the cable at the bottom.",
    "id": "elesqvni",
    "pg": "mains"
@@ -15310,6 +17029,7 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "What effect does a high current have on a wire or cable?",
    "lv": "ks4",
+   "sp": "4.2.4.3 4.2.4.1",
    "model": "It heats the wire, so energy is wasted (dissipated to the surroundings). This is why the National Grid transmits at high p.d. and low current.",
    "id": "ele3tot8",
    "pg": "grid"
@@ -15320,6 +17040,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "For a resistor with a higher resistance, how does the slope of its I–V graph (current on the y-axis) appear?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "No slope",
     "Steeper slope",
@@ -15339,6 +17060,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "What happens to the resistance of a filament bulb as its temperature increases?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "Resistance increases",
     "Resistance remains constant",
@@ -15358,6 +17080,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "Explain why the I–V characteristic of a diode is not linear.",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "model": "A diode lets current flow in one direction only: it has a very high resistance in the reverse direction. In the forward direction, once the p.d. passes about 0.7 V the resistance drops and the current rises steeply.",
    "id": "elepsl5v",
    "pg": "circuits"
@@ -15368,6 +17091,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "Which device has a linear I–V characteristic?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "Diode",
     "Ohmic resistor",
@@ -15387,6 +17111,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "The I–V characteristic for a filament bulb is a straight line.",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "ans": false,
    "exp": "It curves, because the resistance increases as the filament gets hotter.",
    "id": "ele1tfuj",
@@ -15398,6 +17123,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "How would you find the I–V characteristic of a filament bulb in an experiment?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "model": "Put the bulb in series with an ammeter and a variable resistor (or variable supply), with a voltmeter in parallel across the bulb. Change the p.d. in steps and record the current each time. Reverse the supply connections and repeat for negative values. Plot current against p.d.",
    "id": "elew093j",
    "pg": "circuits"
@@ -15408,6 +17134,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "What causes the resistance of a filament bulb to increase as the current increases?",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "opts": [
     "Lower voltage leading to more resistance",
     "Defective filament structure",
@@ -15427,6 +17154,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "Explain the effect of temperature on the resistance of a filament bulb.",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "model": "As the temperature increases, the ions in the metal vibrate more, so electrons collide with them more often. The resistance increases.",
    "id": "ele1pecw",
    "pg": "circuits"
@@ -15437,6 +17165,7 @@ window.QUIZ_BANK = {
    "tool": "I–V characteristics",
    "q": "The resistance of a filament bulb decreases as the potential difference increases.",
    "lv": "ks4",
+   "sp": "4.2.1.4",
    "ans": false,
    "exp": "As the p.d. increases the filament heats up, so its resistance increases.",
    "id": "ele9a69m",
@@ -15448,6 +17177,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Light, ripples on water and sound are all examples of...",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "accept": [
     "waves",
     "wave"
@@ -15461,6 +17191,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What are the two types of wave called?",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "model": "Transverse and longitudinal.",
    "id": "wav196j6",
    "pg": "waves"
@@ -15471,6 +17202,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What is the name of the energy store related to the height of an object?",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "opts": [
     "Kinetic",
     "Elastic potential",
@@ -15489,6 +17221,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Power is measured in joules (J).",
    "lv": "ks4",
+   "sp": "4.1.1.4",
    "ans": false,
    "exp": "Power is measured in watts (W). Energy is measured in joules.",
    "id": "eneorflj",
@@ -15500,6 +17233,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "When you rub your hands together as fast as you can, energy is transferred from the kinetic store to the ______ store.",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "accept": [
     "thermal",
     "thermal energy",
@@ -15515,6 +17249,7 @@ window.QUIZ_BANK = {
    "tool": "Work done",
    "q": "Which force always heats surfaces when they move past one another?",
    "lv": "ks4",
+   "sp": "4.5.2",
    "opts": [
     "Upthrust",
     "Air resistance",
@@ -15534,6 +17269,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What is the unit of energy?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "accept": [
     "joules",
     "joule",
@@ -15548,6 +17284,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which describes the energy transfer when a catapult is released?",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "opts": [
     "Kinetic → air resistance",
     "Elastic potential → kinetic",
@@ -15566,6 +17303,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the name for the part of the wave labelled D?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "img": "wave-labels",
    "accept": [
     "wavelength",
@@ -15580,6 +17318,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "Pressure = force area",
    "lv": "ks4",
+   "sp": "4.5.5.1.1",
    "opts": [
     "+",
     "−",
@@ -15598,6 +17337,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "What is the unit of pressure?",
    "lv": "ks4",
+   "sp": "4.5.5.1.1",
    "accept": [
     "pascals",
     "pascal",
@@ -15618,6 +17358,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store is found in petrol?",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "opts": [
     "Electrical",
     "Chemical",
@@ -15636,6 +17377,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What is the unit of power?",
    "lv": "ks4",
+   "sp": "4.1.1.4",
    "accept": [
     "watts",
     "watt",
@@ -15650,6 +17392,7 @@ window.QUIZ_BANK = {
    "tool": "Work done",
    "q": "Friction always transfers energy to the thermal store.",
    "lv": "ks4",
+   "sp": "4.5.2",
    "ans": true,
    "exp": "Work done against friction heats the surfaces.",
    "id": "for1c4zr",
@@ -15661,6 +17404,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "What is the name for the force that a liquid or gas exerts on a floating object?",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "opts": [
     "Gravity",
     "Air resistance",
@@ -15679,6 +17423,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which equation links speed, kinetic energy and mass?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "opts": [
     "Ek = ½ m v²",
     "Ep = m g h",
@@ -15697,6 +17442,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which of these is the equation for gravitational potential energy?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "opts": [
     "Ek = ½ m v²",
     "Ep = ½ m v²",
@@ -15715,6 +17461,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "E = m × g × h can be rearranged into m = g ÷ (E × h).",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "ans": false,
    "exp": "The correct rearrangement is m = E ÷ (g × h).",
    "id": "eneu6cj0",
@@ -15745,6 +17492,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "An object of mass 5 kg is raised 2 m. The gravitational field strength is 10 N/kg. What is the gain in gravitational potential energy?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "num": 100,
    "unit": "J",
    "exp": "Ep = m g h = 5 × 10 × 2 = 100 J",
@@ -15768,6 +17516,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What is the equation for gravitational potential energy?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "opts": [
     "E = m ÷ g ÷ h",
     "E = m g h",
@@ -15786,6 +17535,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Give an example of a chemical energy store.",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "model": "Food, fuels (such as petrol, coal or wood) or batteries.",
    "id": "ene3mlzv",
    "pg": "energy"
@@ -15796,6 +17546,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What is the law of conservation of energy?",
    "lv": "ks4",
+   "sp": "4.1.2.1",
    "model": "Energy cannot be created or destroyed. It can only be transferred usefully, stored or dissipated.",
    "id": "enecmlq4",
    "pg": "energy"
@@ -15806,6 +17557,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Describe the difference between series and parallel circuits.",
    "lv": "ks4",
+   "sp": "4.2.2",
    "model": "In a series circuit the components are in one loop, so the current is the same everywhere and the p.d. is shared. In a parallel circuit there are separate branches, so the current splits and each branch has the same p.d. as the supply.",
    "id": "ele11atz",
    "pg": "circuits"
@@ -15816,6 +17568,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "Electric charge can flow easily through insulators.",
    "lv": "ks4",
+   "sp": "4.2.5.1",
    "ans": false,
    "exp": "Electrons cannot move freely through insulators, so they don't conduct. This is why charge can build up on them.",
    "id": "ele1cikz",
@@ -15827,6 +17580,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What factors determine the gravitational potential energy of an object?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "model": "Its mass, its height above the ground and the gravitational field strength (Ep = m g h).",
    "id": "ene1ht2v",
    "pg": "energy"
@@ -15837,6 +17591,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What component do you use to measure the current in a circuit?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "accept": [
     "ammeter",
     "an ammeter"
@@ -15850,6 +17605,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What type of wave is visible light?",
    "lv": "ks4",
+   "sp": "4.6.1.1 4.6.2.1",
    "opts": [
     "Transverse",
     "Longitudinal"
@@ -15866,6 +17622,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "Name three fossil fuels.",
    "lv": "ks4",
+   "sp": "4.1.3",
    "model": "Coal, oil and natural gas.",
    "id": "enexdpf7",
    "pg": "resources"
@@ -15876,6 +17633,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "What is a major disadvantage of using non-renewable energy resources?",
    "lv": "ks4",
+   "sp": "4.1.3",
    "opts": [
     "They are always available",
     "They are cost-effective",
@@ -15895,6 +17653,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Pressure in a liquid increases with depth.",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "ans": true,
    "exp": "The deeper you go, the greater the weight of liquid above pushing down.",
    "id": "fory7lbt",
@@ -15906,6 +17665,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "Increasing the area over which a force is applied increases the pressure.",
    "lv": "ks4",
+   "sp": "4.5.5.1.1",
    "ans": false,
    "exp": "Pressure = force ÷ area, so a bigger area gives a smaller pressure.",
    "id": "for1d3wb",
@@ -15917,6 +17677,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Which property of a wave is measured in hertz?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "Amplitude",
     "Frequency",
@@ -15936,6 +17697,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "Explain why nuclear power is a non-renewable energy resource.",
    "lv": "ks4",
+   "sp": "4.1.3",
    "model": "Its fuel (uranium or plutonium) is mined and will run out. It is not replaced as fast as we use it.",
    "id": "ene1fctb",
    "pg": "resources"
@@ -15946,6 +17708,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "What unit is used to measure forces?",
    "lv": "ks4",
+   "sp": "4.5.1.2",
    "accept": [
     "newtons",
     "newton",
@@ -15960,6 +17723,7 @@ window.QUIZ_BANK = {
    "tool": "Terminal velocity",
    "q": "As an object's speed increases, the resistive forces acting on it also increase.",
    "lv": "ks4",
+   "sp": "4.5.6.1.5",
    "ans": true,
    "exp": "Air resistance and drag get bigger as the object moves faster, which is why falling objects reach terminal velocity.",
    "id": "forkz13j",
@@ -15971,6 +17735,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A resultant force is always needed to keep an object moving.",
    "lv": "ks4",
+   "sp": "4.5.6.2.1",
    "ans": false,
    "exp": "With no resultant force, a moving object keeps moving at a constant velocity (Newton's first law). A resultant force changes its speed or direction.",
    "id": "forw7q8g",
@@ -15982,6 +17747,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Forces are...",
    "lv": "ks4",
+   "sp": "4.5.1.1",
    "opts": [
     "Vectors",
     "Scalars",
@@ -16000,6 +17766,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "What happens to a moving car with zero resultant force acting on it?",
    "lv": "ks4",
+   "sp": "4.5.6.2.1",
    "opts": [
     "It stops",
     "Slows down",
@@ -16018,6 +17785,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Objects under water have a force pushing up on them. What is the name of this force?",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "accept": [
     "upthrust",
     "up thrust",
@@ -16032,6 +17800,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure on solids",
    "q": "The unit of pressure can be written as N/m².",
    "lv": "ks4",
+   "sp": "4.5.5.1.1",
    "ans": true,
    "exp": "1 N/m² is 1 pascal (Pa).",
    "id": "fornp3a9",
@@ -16060,6 +17829,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Give one example of something that travels as a wave.",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "model": "Light, sound, water ripples, radio waves, microwaves or seismic waves (any one).",
    "id": "wav1nkdd",
    "pg": "waves"
@@ -16070,6 +17840,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "Explain the difference between mass and weight.",
    "lv": "ks4",
+   "sp": "4.5.1.3",
    "model": "Mass is the amount of matter in an object, measured in kg, and is the same everywhere. Weight is the force of gravity on the mass, measured in N. It depends on the gravitational field strength (W = m g).",
    "id": "for1q7mo",
    "pg": "weight"
@@ -16080,6 +17851,7 @@ window.QUIZ_BANK = {
    "tool": "Speed & distance–time",
    "q": "What equation links speed, distance and time?",
    "lv": "ks4",
+   "sp": "4.5.6.1.2",
    "model": "Speed = distance ÷ time (or distance = speed × time).",
    "id": "forihdhs",
    "pg": "speed"
@@ -16090,6 +17862,7 @@ window.QUIZ_BANK = {
    "tool": "Speed & distance–time",
    "q": "What is the standard unit of speed?",
    "lv": "ks4",
+   "sp": "4.5.6.1.2",
    "accept": [
     "m/s",
     "metres per second",
@@ -16106,6 +17879,7 @@ window.QUIZ_BANK = {
    "tool": "Speed & distance–time",
    "q": "A car travels 200 metres in 10 seconds. Calculate the speed of the car.",
    "lv": "ks4",
+   "sp": "4.5.6.1.2",
    "num": 20,
    "unit": "m/s",
    "exp": "Speed = distance ÷ time = 200 ÷ 10 = 20 m/s",
@@ -16118,6 +17892,7 @@ window.QUIZ_BANK = {
    "tool": "Speed & distance–time",
    "q": "A road has lampposts every 20 metres. Explain how you could calculate the speed of a car travelling along the road.",
    "lv": "ks4",
+   "sp": "4.5.6.1.2",
    "model": "Use a stopwatch to time how long the car takes to travel between two lampposts (or several, for a longer distance). Divide the distance (20 m per gap) by the time.",
    "id": "for1ds4p",
    "pg": "speed"
@@ -16128,6 +17903,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "The normal contact force acts perpendicular (at 90°) to a surface.",
    "lv": "ks4",
+   "sp": "4.5.1.2",
    "ans": true,
    "exp": "A surface pushes back on an object resting on it, at right angles to the surface.",
    "id": "for8qtk1",
@@ -16139,6 +17915,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Which of the following is a contact force?",
    "lv": "ks4",
+   "sp": "4.5.1.2",
    "opts": [
     "Friction",
     "Electrostatic force",
@@ -16157,6 +17934,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "Which energy resource generates the most electricity worldwide?",
    "lv": "ks4",
+   "sp": "4.1.3",
    "opts": [
     "Coal",
     "Solar power",
@@ -16176,6 +17954,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "What does elastic deformation mean?",
    "lv": "ks4",
+   "sp": "4.5.3",
    "model": "The object goes back to its original shape and length when the force is removed.",
    "id": "for1mqbf",
    "pg": "springs"
@@ -16186,6 +17965,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "What does plastic (inelastic) deformation mean?",
    "lv": "ks4",
+   "sp": "4.5.3",
    "model": "The object does not go back to its original shape and length when the force is removed.",
    "id": "for1lqta",
    "pg": "springs"
@@ -16196,6 +17976,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "State two energy stores.",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "model": "Any two of: kinetic, gravitational potential, elastic potential, chemical, thermal (internal), magnetic, electrostatic, nuclear.",
    "id": "ene1gqae",
    "pg": "energy"
@@ -16206,6 +17987,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "What is the unit of extension?",
    "lv": "ks4",
+   "sp": "4.5.3",
    "accept": [
     "metres",
     "metre",
@@ -16222,6 +18004,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "A parallel circuit has only one path for the current to flow.",
    "lv": "ks4",
+   "sp": "4.2.2",
    "ans": false,
    "exp": "A parallel circuit has two or more branches, so there is more than one path.",
    "id": "elefyqy1",
@@ -16233,6 +18016,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "In a series circuit, the current is the same at all points.",
    "lv": "ks4",
+   "sp": "4.2.1.2 4.2.2",
    "ans": true,
    "id": "elev0uzh",
    "pg": "circuits"
@@ -16243,6 +18027,7 @@ window.QUIZ_BANK = {
    "tool": "Work done",
    "q": "Which equation links work done, force and distance?",
    "lv": "ks4",
+   "sp": "4.5.2",
    "opts": [
     "Work done = force ÷ distance",
     "Work done = force × distance (along the line of the force)"
@@ -16259,6 +18044,7 @@ window.QUIZ_BANK = {
    "tool": "Work done",
    "q": "Work is done when energy is transferred by a force moving an object.",
    "lv": "ks4",
+   "sp": "4.5.2",
    "ans": true,
    "exp": "Work done (J) = force (N) × distance moved along the line of the force (m).",
    "id": "for19wjf",
@@ -16270,6 +18056,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Which equation calculates the current?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "Current = p.d. × resistance",
     "Current = p.d. + resistance",
@@ -16288,6 +18075,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the unit of frequency?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "Period",
     "Amplitude",
@@ -16306,6 +18094,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "In a longitudinal wave, the oscillations are parallel to the direction of energy transfer.",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "ans": true,
    "exp": "Sound waves are longitudinal: the air particles move backwards and forwards along the direction the wave travels.",
    "id": "wav4q931",
@@ -16317,6 +18106,7 @@ window.QUIZ_BANK = {
    "tool": "Springs & Hooke's law",
    "q": "Recall the equation that links force, extension and spring constant.",
    "lv": "ks4",
+   "sp": "4.5.3",
    "model": "Force = spring constant × extension (F = k e).",
    "id": "for43ms2",
    "pg": "springs"
@@ -16327,6 +18117,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "What unit do we measure elastic potential energy in?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "accept": [
     "joules",
     "joule",
@@ -16341,6 +18132,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is the effect of increasing the potential difference across a resistor?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "The current increases",
     "The resistance decreases",
@@ -16359,6 +18151,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What happens to the current in a circuit if the resistance is increased?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "The current decreases",
     "The current fluctuates",
@@ -16377,6 +18170,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Which of the following is an example of a non-contact force?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Friction",
     "Normal contact force",
@@ -16396,6 +18190,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "The weight of an object is the same as its mass.",
    "lv": "both",
+   "sp": "4.5.1.3",
    "ans": false,
    "exp": "Weight is the force of gravity on an object (N). Mass is the amount of matter (kg). On Earth, a 5 kg mass weighs about 49 N.",
    "id": "fordz83a",
@@ -16407,6 +18202,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Which of the following is an example of a contact force?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Gravity",
     "Magnetic force",
@@ -16425,6 +18221,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "An object in equilibrium has no resultant force acting on it.",
    "lv": "ks4",
+   "sp": "4.5.1.4 4.5.6.2.1",
    "ans": true,
    "exp": "The forces are balanced, so the object stays at rest or keeps moving at a constant velocity.",
    "id": "for1vtvy",
@@ -16436,6 +18233,7 @@ window.QUIZ_BANK = {
    "tool": "Speed & distance–time",
    "q": "What is the equation for speed?",
    "lv": "both",
+   "sp": "4.5.6.1.2",
    "opts": [
     "Time divided by distance",
     "Distance divided by time",
@@ -16454,6 +18252,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "Speed is a scalar quantity.",
    "lv": "ks4",
+   "sp": "4.5.1.1 4.5.6.1.2",
    "ans": true,
    "exp": "Speed has a size only. Velocity is a vector: it has a size and a direction.",
    "id": "for1inkr",
@@ -16465,6 +18264,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "Velocity is a scalar quantity.",
    "lv": "ks4",
+   "sp": "4.5.1.1 4.5.6.1.3",
    "ans": false,
    "exp": "Velocity is a vector: it has a size (speed) and a direction.",
    "id": "for34hnr",
@@ -16476,6 +18276,7 @@ window.QUIZ_BANK = {
    "tool": "Motion graphs",
    "q": "What does a horizontal line on a distance–time graph tell you?",
    "lv": "both",
+   "sp": "4.5.6.1.4",
    "model": "The object is stationary (not moving).",
    "id": "forv0bwv",
    "pg": "motion-graphs"
@@ -16486,6 +18287,7 @@ window.QUIZ_BANK = {
    "tool": "Motion graphs",
    "q": "How do you calculate speed from a distance–time graph?",
    "lv": "ks4",
+   "sp": "4.5.6.1.4",
    "model": "Find the gradient: change in distance ÷ change in time.",
    "id": "forlu2rl",
    "pg": "motion-graphs"
@@ -16496,6 +18298,7 @@ window.QUIZ_BANK = {
    "tool": "Motion graphs",
    "q": "What does a line sloping downwards on a distance–time graph tell you?",
    "lv": "ks4",
+   "sp": "4.5.6.1.4",
    "model": "The object is moving back towards its starting point.",
    "id": "for1mtye",
    "pg": "motion-graphs"
@@ -16506,6 +18309,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "What happens to a stationary object if there is no resultant force acting on it?",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "model": "It stays stationary.",
    "id": "forv2rmj",
    "pg": "resultant-forces"
@@ -16516,6 +18320,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "What happens to a moving object if a resultant force acts on it?",
    "lv": "ks4",
+   "sp": "4.5.6.2.1",
    "model": "It accelerates: it speeds up, slows down or changes direction, depending on the direction of the force.",
    "id": "fordc10x",
    "pg": "resultant-forces"
@@ -16526,6 +18331,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "A car has a driving force of 1200 N and a resistive force of 800 N. Calculate the resultant force on the car.",
    "lv": "both",
+   "sp": "4.5.1.4",
    "num": 400,
    "unit": "N",
    "exp": "The forces act in opposite directions, so subtract: 1200 − 800 = 400 N forwards.",
@@ -16538,6 +18344,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What instrument is used to measure potential difference (voltage)?",
    "lv": "both",
+   "sp": "4.2.1.3",
    "opts": [
     "Ammeter",
     "Voltmeter",
@@ -16556,6 +18363,7 @@ window.QUIZ_BANK = {
    "tool": "Speed & distance–time",
    "q": "What units do we measure distance and time in?",
    "lv": "both",
+   "sp": "4.5.6.1.2",
    "model": "Distance in metres (m), time in seconds (s).",
    "id": "for1f6yt",
    "pg": "speed"
@@ -16582,6 +18390,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "All radiation is harmful to humans.",
    "lv": "ks4",
+   "sp": "4.6.2.3",
    "ans": false,
    "exp": "Low-energy radiation such as radio waves and visible light is not harmful at normal levels. Ionising radiation (UV, X-rays, gamma, alpha and beta) can damage cells.",
    "id": "wavkqpzx",
@@ -16593,6 +18402,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which type of radiation is used in household smoke detectors?",
    "lv": "ks4",
+   "sp": "4.4.3.3",
    "opts": [
     "X-rays",
     "Gamma rays",
@@ -16612,6 +18422,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "Gamma radiation is a type of electromagnetic radiation.",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "ans": true,
    "exp": "Gamma rays are high-frequency electromagnetic waves emitted from the nucleus.",
    "id": "ato1q8ip",
@@ -16623,6 +18434,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "What safety precautions should be taken when working with radioactive materials?",
    "lv": "ks4",
+   "sp": "4.4.2.4",
    "model": "Handle sources with tongs, keep them at a distance and pointing away from people, minimise the time of exposure, store them in lead-lined boxes, and wear protective clothing or shielding.",
    "id": "atoal92f",
    "pg": "background"
@@ -16633,6 +18445,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "What do like poles of a magnet do?",
    "lv": "both",
+   "sp": "4.7.1.1",
    "opts": [
     "Attract",
     "Repel"
@@ -16649,6 +18462,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Where is the magnetic field of a bar magnet strongest?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "model": "At the poles (the ends of the magnet), where the field lines are closest together.",
    "id": "mag1vpzx",
    "pg": "magnets"
@@ -16659,6 +18473,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "What happens when a piece of iron is placed near a permanent magnet?",
    "lv": "ks4",
+   "sp": "4.7.1.1",
    "model": "It becomes an induced magnet and is attracted to the permanent magnet. It loses most of its magnetism when it is taken away.",
    "id": "magp4bu3",
    "pg": "magnets"
@@ -16669,6 +18484,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "What are the three magnetic metal elements?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "model": "Iron, nickel and cobalt.",
    "id": "mag13mwh",
    "pg": "magnets"
@@ -16679,6 +18495,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Which of the following is a non-contact force?",
    "lv": "both",
+   "sp": "4.5.1.2",
    "opts": [
     "Friction",
     "Electrostatic force",
@@ -16696,6 +18513,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "State three forces.",
    "lv": "both",
+   "sp": "4.5.1.2",
    "model": "Any three of: weight (gravity), friction, air resistance, drag, upthrust, tension, normal contact force, magnetic force, electrostatic force, thrust.",
    "id": "for1daxn",
    "pg": "resultant-forces"
@@ -16706,6 +18524,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "Name a non-contact force.",
    "lv": "both",
+   "sp": "4.5.1.2",
    "accept": [
     "gravity",
     "weight",
@@ -16727,6 +18546,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Which of these materials are magnetic?",
    "lv": "both",
+   "sp": "4.7.1.2",
    "opts": [
     "Nickel",
     "Copper",
@@ -16746,6 +18566,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What type of wave is sound?",
    "lv": "both",
+   "sp": "4.6.1.1",
    "opts": [
     "Transverse",
     "Longitudinal"
@@ -16762,6 +18583,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "An object's gravitational potential energy store decreases as the object moves higher.",
    "lv": "both",
+   "sp": "4.1.1.2",
    "ans": false,
    "exp": "Ep = m g h, so the higher it goes, the more energy is in its gravitational potential store.",
    "id": "ene10aki",
@@ -16773,6 +18595,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Describe the energy transfer in an electric fan.",
    "lv": "both",
+   "sp": "4.1.1.1",
    "model": "Energy is transferred electrically from the mains to the kinetic store of the fan blades (and the air). Some is wasted, dissipated to the thermal store of the surroundings and as sound.",
    "id": "ene15vv0",
    "pg": "energy"
@@ -16783,6 +18606,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "In a transverse wave, the oscillations are ______ to the direction of energy transfer.",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "opts": [
     "Parallel",
     "Perpendicular"
@@ -16799,6 +18623,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Which is an example of a longitudinal wave?",
    "lv": "both",
+   "sp": "4.6.1.1",
    "opts": [
     "Sound",
     "Light",
@@ -16816,6 +18641,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What subatomic particles are found in the nucleus of an atom?",
    "lv": "both",
+   "sp": "4.4.1.1",
    "model": "Protons and neutrons.",
    "id": "ato18jul",
    "pg": "atom"
@@ -16826,6 +18652,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What is the charge of an electron?",
    "lv": "both",
+   "sp": "4.4.1.1",
    "accept": [
     "negative",
     "-1",
@@ -16843,6 +18670,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the name for the part of the wave labelled A?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "img": "wave-labels",
    "accept": [
     "peak",
@@ -16870,6 +18698,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What subatomic particle is found outside the nucleus of an atom?",
    "lv": "both",
+   "sp": "4.4.1.1",
    "opts": [
     "Proton",
     "Electron",
@@ -16887,6 +18716,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What does this circuit symbol represent?",
    "lv": "both",
+   "sp": "4.2.1.1",
    "img": "battery",
    "accept": [
     "battery",
@@ -16903,6 +18733,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What is the relative mass of a proton?",
    "lv": "ks4",
+   "sp": "4.4.1.2",
    "opts": [
     "1",
     "0",
@@ -16921,6 +18752,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What is an isotope?",
    "lv": "ks4",
+   "sp": "4.4.1.2",
    "opts": [
     "An atom which has gained or lost protons",
     "An atom which has gained or lost electrons",
@@ -16938,6 +18770,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What is an ion?",
    "lv": "both",
+   "sp": "4.4.1.2",
    "opts": [
     "An atom which has gained or lost protons",
     "An atom which has gained or lost electrons",
@@ -16955,6 +18788,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "Which part of an atom does radioactive decay happen in?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "accept": [
     "nucleus",
     "the nucleus"
@@ -16968,6 +18802,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "An alpha particle is a helium atom.",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "ans": false,
    "exp": "An alpha particle is a helium nucleus: 2 protons and 2 neutrons, with no electrons.",
    "id": "ato1h26e",
@@ -16979,6 +18814,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Which letter shows the wavelength of the wave?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "img": "wave-labels",
    "accept": [
     "D",
@@ -16993,6 +18829,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "During alpha decay, the mass number of the nucleus...",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "opts": [
     "Increases by 1",
     "Decreases by 1",
@@ -17015,6 +18852,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "During beta decay, the mass number of the nucleus...",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "opts": [
     "Increases by 1",
     "Decreases by 1",
@@ -17037,6 +18875,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "Electricity generated from fossil fuels or nuclear fuel comes from which kind of energy resource?",
    "lv": "ks4",
+   "sp": "4.1.3",
    "accept": [
     "non-renewable",
     "non renewable",
@@ -17051,6 +18890,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "During beta decay, the atomic number of the nucleus...",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "accept": [
     "increases by 1",
     "goes up by 1",
@@ -17067,6 +18907,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "During alpha decay, the atomic number of the nucleus...",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "opts": [
     "Increases by 1",
     "Decreases by 1",
@@ -17088,6 +18929,7 @@ window.QUIZ_BANK = {
    "tool": "Nuclear equations",
    "q": "During gamma decay, the atomic number of the nucleus doesn't change.",
    "lv": "ks4",
+   "sp": "4.4.2.2",
    "ans": true,
    "exp": "Gamma rays are electromagnetic waves with no mass or charge, so neither number changes.",
    "id": "ato12yqq",
@@ -17099,6 +18941,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What is the relative charge of a proton?",
    "lv": "both",
+   "sp": "4.4.1.2",
    "accept": [
     "+1",
     "1",
@@ -17116,6 +18959,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "What is the structure of an alpha particle?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "model": "Two protons and two neutrons (the same as a helium nucleus).",
    "id": "ato1ihch",
    "pg": "radiation"
@@ -17126,6 +18970,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "What is a beta particle?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "model": "A high-speed electron emitted from the nucleus when a neutron turns into a proton.",
    "id": "atog81jr",
    "pg": "radiation"
@@ -17136,6 +18981,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What charged particle moves around a circuit to carry the current?",
    "lv": "both",
+   "sp": "4.2.1.2",
    "accept": [
     "electron",
     "electrons",
@@ -17150,6 +18996,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Describe the energy changes when a book falls off a shelf.",
    "lv": "both",
+   "sp": "4.1.1.1",
    "model": "Energy is transferred from the book's gravitational potential store to its kinetic store as it falls. When it hits the floor, the energy is dissipated to the thermal store of the surroundings and as sound.",
    "id": "ene181yz",
    "pg": "energy"
@@ -17160,6 +19007,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "What is the equation for density?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Density = mass ÷ volume",
     "Density = volume ÷ mass",
@@ -17177,6 +19025,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Liquids usually have a higher density than solids of the same substance.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "ans": false,
    "exp": "The particles in a solid are usually packed more closely, so the solid is denser. (Water is an unusual exception: ice floats.)",
    "id": "parxazha",
@@ -17188,6 +19037,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "What piece of equipment do you use to measure the mass of an object?",
    "lv": "both",
+   "sp": "4.3.1.1",
    "accept": [
     "balance",
     "a balance",
@@ -17206,6 +19056,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "How is a voltmeter connected in a circuit?",
    "lv": "both",
+   "sp": "4.2.1.3",
    "opts": [
     "Series",
     "Parallel"
@@ -17223,6 +19074,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "Which type of radiation is made of the nucleus of a helium atom?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "opts": [
     "Alpha",
     "Beta",
@@ -17240,6 +19092,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "Gamma radiation has a low frequency.",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "ans": false,
    "exp": "Gamma rays have the highest frequency (and shortest wavelength) in the electromagnetic spectrum.",
    "id": "atob0wpa",
@@ -17251,6 +19104,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "Which type of radiation is the most penetrating?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "opts": [
     "Alpha",
     "Beta",
@@ -17268,6 +19122,7 @@ window.QUIZ_BANK = {
    "tool": "Half-life",
    "q": "What is meant by the half-life of a radioactive isotope?",
    "lv": "ks4",
+   "sp": "4.4.2.3",
    "model": "The time it takes for the number of unstable nuclei in a sample (or the count rate) to halve.",
    "id": "ato8jztt",
    "pg": "half-life"
@@ -17278,6 +19133,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "Which type of radiation has a negative charge?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "accept": [
     "beta",
     "beta radiation",
@@ -17294,6 +19150,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What change of state happens when a solid turns into a liquid?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "accept": [
     "melting",
     "melt",
@@ -17308,6 +19165,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What change of state happens when a liquid turns into a gas?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "accept": [
     "evaporation",
     "evaporating",
@@ -17324,6 +19182,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What change of state happens when a gas turns into a liquid?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "accept": [
     "condensation",
     "condensing",
@@ -17338,6 +19197,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What change of state happens when a liquid turns into a solid?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "accept": [
     "freezing",
     "freeze",
@@ -17353,6 +19213,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What circuit symbol is shown?",
    "lv": "both",
+   "sp": "4.2.1.1",
    "img": "variable-resistor",
    "opts": [
     "LDR",
@@ -17372,6 +19233,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "The amplitude is the part of the wave labelled A.",
    "lv": "both",
+   "sp": "4.6.1.2",
    "img": "wave-labels",
    "ans": false,
    "exp": "C is the amplitude. A points to a peak (crest).",
@@ -17384,6 +19246,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "What is meant by the melting point of a substance?",
    "lv": "both",
+   "sp": "4.3.1.2",
    "opts": [
     "The temperature at which it changes from a solid to a gas",
     "The temperature at which it changes from a solid to a liquid",
@@ -17402,6 +19265,7 @@ window.QUIZ_BANK = {
    "tool": "Specific heat capacity",
    "q": "Which takes longer to boil on the same hob?",
    "lv": "both",
+   "sp": "4.1.1.3 4.3.2.2",
    "opts": [
     "A large saucepan of water",
     "A small saucepan of water"
@@ -17419,6 +19283,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "The diagram shows the arrangement of particles in a...",
    "lv": "both",
+   "sp": "4.3.1.1",
    "img": "particles-solid",
    "accept": [
     "solid",
@@ -17433,6 +19298,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Particles in a gas are...",
    "lv": "both",
+   "sp": "4.3.1.1",
    "opts": [
     "Tightly spaced and regularly arranged",
     "Tightly spaced and randomly arranged",
@@ -17451,6 +19317,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "The particles in a liquid are arranged randomly and are close together, touching their neighbours, so liquids cannot usually be compressed.",
    "lv": "both",
+   "sp": "4.3.1.1",
    "ans": true,
    "id": "par713l4",
    "pg": "states"
@@ -17461,6 +19328,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "A box is sliding down a slope. What should the arrow pointing up the slope be labelled?",
    "lv": "both",
+   "sp": "4.5.1.2 4.5.1.4",
    "img": "slope-friction",
    "accept": [
     "friction",
@@ -17476,6 +19344,7 @@ window.QUIZ_BANK = {
    "tool": "Specific heat capacity",
    "q": "The specific heat capacity of a substance is the energy needed to...",
    "lv": "ks4",
+   "sp": "4.1.1.3 4.3.2.2",
    "opts": [
     "raise the temperature of 1 kg of the substance by 1 °C",
     "lower the temperature of 1 kg of the substance by 1 °C",
@@ -17494,6 +19363,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Complete the sentence: energy cannot be ______ or destroyed.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "accept": [
     "created",
     "made"
@@ -17507,6 +19377,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Energy is measured in newtons.",
    "lv": "both",
+   "sp": "4.1.1.2",
    "ans": false,
    "exp": "Energy is measured in joules (J). Newtons are the unit of force.",
    "id": "ene5lrww",
@@ -17518,6 +19389,7 @@ window.QUIZ_BANK = {
    "tool": "Specific heat capacity",
    "q": "Which is the correct rearrangement of E = m c Δθ to make c the subject?",
    "lv": "ks4",
+   "sp": "4.1.1.3 4.3.2.2",
    "opts": [
     "c = m × E × Δθ",
     "c = E ÷ (m × Δθ)",
@@ -17536,6 +19408,7 @@ window.QUIZ_BANK = {
    "tool": "Specific heat capacity",
    "q": "In the equation E = m c Δθ, what does m represent?",
    "lv": "ks4",
+   "sp": "4.1.1.3 4.3.2.2",
    "accept": [
     "mass",
     "the mass",
@@ -17561,6 +19434,7 @@ window.QUIZ_BANK = {
    "tool": "Specific heat capacity",
    "q": "In the specific heat capacity practical, explain why a student's value of specific heat capacity was higher than expected.",
    "lv": "ks4",
+   "sp": "4.1.1.3",
    "model": "Some of the energy supplied was dissipated to the surroundings (the block was not fully insulated), so the temperature rise was smaller than it should have been. A smaller Δθ in c = E ÷ (m Δθ) gives a larger c.",
    "id": "eneelh7w",
    "pg": "shc"
@@ -17571,6 +19445,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Name an example of a transverse wave.",
    "lv": "both",
+   "sp": "4.6.1.1",
    "accept": [
     "light",
     "water waves",
@@ -17598,6 +19473,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "The oscillations in a longitudinal wave are perpendicular to the direction of energy transfer.",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "ans": false,
    "exp": "In a longitudinal wave they are parallel. Perpendicular oscillations make a transverse wave.",
    "id": "wavi7snv",
@@ -17609,6 +19485,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's first law & inertia",
    "q": "A stationary object with balanced forces will...",
    "lv": "both",
+   "sp": "4.5.6.2.1",
    "model": "stay stationary (remain at rest).",
    "id": "for1tu3r",
    "pg": "first-law"
@@ -17619,6 +19496,7 @@ window.QUIZ_BANK = {
    "tool": "Stopping distances",
    "q": "Name a factor that can affect braking distance.",
    "lv": "ks4",
+   "sp": "4.5.6.3.3",
    "model": "Any one of: speed, wet or icy roads, worn brakes, worn tyres, the mass of the vehicle.",
    "id": "for16l2d",
    "pg": "stopping"
@@ -17629,6 +19507,7 @@ window.QUIZ_BANK = {
    "tool": "Thermal insulation",
    "q": "Describe how a building can be adapted to lose less energy.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "model": "Any of: loft insulation, cavity wall insulation, double or triple glazing, draught excluders, thicker walls or walls with a lower thermal conductivity. These reduce the rate of energy transfer to the surroundings.",
    "id": "ene1751r",
    "pg": "insulation"
@@ -17639,6 +19518,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "Describe the energy transfers in a light bulb.",
    "lv": "both",
+   "sp": "4.1.2.1",
    "model": "Energy is transferred electrically to the bulb. The useful output is light. Some energy is wasted, dissipated to the thermal store of the surroundings.",
    "id": "enetg97c",
    "pg": "efficiency"
@@ -17649,6 +19529,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Explain what happens to the current in a series circuit if one component breaks.",
    "lv": "both",
+   "sp": "4.2.2",
    "model": "The current stops everywhere in the circuit, because there is only one path and it is now broken.",
    "id": "ele1jlbb",
    "pg": "circuits"
@@ -17659,6 +19540,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store is associated with the motion of an object?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "Potential",
     "Kinetic",
@@ -17677,6 +19559,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Waves transfer matter from one place to another.",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "ans": false,
    "exp": "Waves transfer energy, not matter. The particles oscillate about fixed positions.",
    "id": "wav1u7da",
@@ -17688,6 +19571,7 @@ window.QUIZ_BANK = {
    "tool": "Energy resources",
    "q": "What is the main source of energy for the Earth?",
    "lv": "both",
+   "sp": "4.1.3",
    "opts": [
     "Wind",
     "Geothermal",
@@ -17706,6 +19590,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "What happens when a sound wave reflects?",
    "lv": "both",
+   "sp": "4.6.1.3",
    "model": "It bounces back off a surface and we hear an echo.",
    "id": "wavolmh2",
    "pg": "echo"
@@ -17716,6 +19601,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the frequency of a wave?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "model": "The number of waves passing a point each second, measured in hertz (Hz).",
    "id": "wav1qjeu",
    "pg": "waves"
@@ -17726,6 +19612,7 @@ window.QUIZ_BANK = {
    "tool": "Sound on an oscilloscope",
    "q": "What happens to a sound if you increase the amplitude?",
    "lv": "both",
+   "sp": "4.6.1.2",
    "model": "It gets louder.",
    "id": "wavip4ks",
    "pg": "sound"
@@ -17736,6 +19623,7 @@ window.QUIZ_BANK = {
    "tool": "Echo sounding & ultrasound scans",
    "q": "Why do cinemas have materials on the walls that absorb sound?",
    "lv": "both",
+   "sp": "4.6.1.3",
    "model": "Soft materials absorb sound rather than reflecting it, so there are fewer echoes and the sound is clearer.",
    "id": "wavbwwh4",
    "pg": "echo"
@@ -17746,6 +19634,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "In which direction do the air particles move when a sound wave travels through air?",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "opts": [
     "In random directions",
     "Perpendicular to the wave direction",
@@ -17764,6 +19653,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Sound waves are an example of transverse waves.",
    "lv": "both",
+   "sp": "4.6.1.1",
    "ans": false,
    "exp": "Sound waves are longitudinal: the particles vibrate parallel to the direction the wave travels.",
    "id": "wav7b9kj",
@@ -17775,6 +19665,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "In which direction do the particles vibrate in a transverse wave?",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "opts": [
     "Perpendicular to the wave direction",
     "In a circular motion",
@@ -17793,6 +19684,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which of the following is not an energy store?",
    "lv": "both",
+   "sp": "4.1.1.1",
    "opts": [
     "Temperature",
     "Gravitational",
@@ -17812,6 +19704,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What is this electrical component?",
    "lv": "ks4",
+   "sp": "4.2.1.1",
    "img": "resistor",
    "opts": [
     "Filament lamp",
@@ -17831,6 +19724,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Which electromagnetic wave has the highest frequency?",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "opts": [
     "Gamma",
     "Radio",
@@ -17849,6 +19743,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "An alpha particle is made of...",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "opts": [
     "A fast moving electron",
     "2 protons and 2 neutrons",
@@ -17867,6 +19762,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "How can alpha radiation be stopped?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "model": "A sheet of paper (or a few centimetres of air, or skin) stops alpha radiation.",
    "id": "atogf30z",
    "pg": "radiation"
@@ -17877,6 +19773,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "To find the density of an irregular object I would need (tick all correct answers)",
    "lv": "ks4",
+   "sp": "4.3.1.1",
    "opts": [
     "Ruler",
     "Digital balance",
@@ -17896,6 +19793,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "How does increasing the resistance in a circuit affect the brightness of a bulb?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "model": "The current decreases, so the bulb gets dimmer.",
    "id": "elebn00d",
    "pg": "circuits"
@@ -17906,6 +19804,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "What name is given to the ends of a magnet?",
    "lv": "ks4",
+   "sp": "4.7.1.1",
    "accept": [
     "poles",
     "pole"
@@ -17919,6 +19818,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Which of these are magnetic? (tick all correct answers)",
    "lv": "ks4",
+   "sp": "4.7.1.2",
    "opts": [
     "Aluminium",
     "Copper",
@@ -17938,6 +19838,7 @@ window.QUIZ_BANK = {
    "tool": "Bar magnet fields",
    "q": "Which of these laws are correct?",
    "lv": "ks4",
+   "sp": "4.7.1.1",
    "opts": [
     "Like poles attract",
     "Like poles repel",
@@ -17957,6 +19858,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "The motor effect occurs when a current-carrying conductor is placed in a magnetic field.",
    "lv": "ks4",
+   "sp": "4.7.2.2",
    "ans": true,
    "exp": "The motor effect is the force experienced by a current-carrying conductor in a magnetic field.",
    "id": "mags00bf",
@@ -17968,6 +19870,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Internal energy of a system is the sum of its kinetic and potential energy.",
    "lv": "ks4",
+   "sp": "4.3.2.1",
    "ans": true,
    "exp": "Internal energy is the total kinetic and potential energy of all the particles in a system.",
    "id": "par1ip5k",
@@ -17979,6 +19882,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "Explain the relationship between internal energy and temperature in a substance.",
    "lv": "ks4",
+   "sp": "4.3.2.1",
    "model": "Heating increases the internal energy. If the kinetic energy of the particles increases, the temperature rises (unless the substance is changing state, when the potential energy increases instead).",
    "id": "par1ra5f",
    "pg": "states"
@@ -17989,6 +19893,7 @@ window.QUIZ_BANK = {
    "tool": "Gas pressure",
    "q": "What happens to the internal energy of a gas when it is compressed?",
    "lv": "ks4",
+   "sp": "4.3.3.3",
    "opts": [
     "It decreases",
     "It increases",
@@ -18008,6 +19913,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "A generator uses the motor effect to produce electricity.",
    "lv": "ks4",
+   "sp": "4.7.3.2",
    "ans": false,
    "exp": "A generator uses electromagnetic induction, not the motor effect, to produce electricity.",
    "id": "magvbv89",
@@ -18019,6 +19925,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "How does the direction of induced current change when the direction of the magnetic field changes?",
    "lv": "ks4",
+   "sp": "4.7.3.1",
    "model": "The induced current reverses direction.",
    "id": "mag103v3",
    "pg": "electromagnetism"
@@ -18029,6 +19936,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic induction",
    "q": "Which factor does NOT affect the magnitude of induced potential difference?",
    "lv": "ks4",
+   "sp": "4.7.3.1",
    "opts": [
     "Speed of movement",
     "Polarity of the magnet",
@@ -18048,6 +19956,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "What is the main principle behind the operation of an electric motor?",
    "lv": "ks4",
+   "sp": "4.7.2.3",
    "opts": [
     "Gravitational force",
     "Thermal expansion",
@@ -18067,6 +19976,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "The motor effect is responsible for the operation of loudspeakers.",
    "lv": "ks4",
+   "sp": "4.7.2.4",
    "ans": true,
    "exp": "Loudspeakers use the motor effect to convert electrical signals into sound by moving a diaphragm.",
    "id": "magus9a2",
@@ -18078,6 +19988,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "Which of the following is a result of Newton's 3rd law?",
    "lv": "ks4",
+   "sp": "4.5.6.2.3",
    "opts": [
     "Gravitational pull",
     "Action and reaction forces",
@@ -18097,6 +20008,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "In a loudspeaker, the diaphragm moves due to the interaction of magnetic fields.",
    "lv": "ks4",
+   "sp": "4.7.2.4",
    "ans": true,
    "exp": "The diaphragm in a loudspeaker moves because of the interaction between the magnetic field of the coil and the permanent magnet.",
    "id": "magj13xg",
@@ -18108,6 +20020,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "Describe the role of a commutator in an electric motor.",
    "lv": "ks4",
+   "sp": "4.7.2.3",
    "model": "The split-ring commutator reverses the current in the coil every half turn, so the coil keeps turning in the same direction.",
    "id": "mag105o6",
    "pg": "electromagnetism"
@@ -18118,6 +20031,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "What happens when a current-carrying conductor is placed in a magnetic field?",
    "lv": "ks4",
+   "sp": "4.7.2.2",
    "opts": [
     "It becomes a magnet",
     "It loses resistance",
@@ -18137,6 +20051,7 @@ window.QUIZ_BANK = {
    "tool": "Newton's third law pairs",
    "q": "Newton's 3rd law implies that forces always occur in pairs.",
    "lv": "ks4",
+   "sp": "4.5.6.2.3",
    "ans": true,
    "exp": "Newton's 3rd law pairs are equal in size, opposite in direction, the same type of force, and act on different objects.",
    "id": "forq6tef",
@@ -18148,6 +20063,7 @@ window.QUIZ_BANK = {
    "tool": "Generators, loudspeakers & microphones",
    "q": "Which component in a loudspeaker is directly responsible for producing sound?",
    "lv": "ks4",
+   "sp": "4.7.2.4",
    "opts": [
     "The casing",
     "The diaphragm",
@@ -18167,6 +20083,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "What force keeps electrons in orbit around the nucleus?",
    "lv": "ks4",
+   "sp": "4.4.1.1",
    "opts": [
     "Gravitational",
     "Strong",
@@ -18185,6 +20102,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "What happens to a light wave as the wavelength changes?",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "model": "If the wavelength increases, the frequency decreases (the speed stays the same). For visible light the colour shifts towards red.",
    "id": "wavg9pet",
    "pg": "em-spectrum"
@@ -18195,6 +20113,7 @@ window.QUIZ_BANK = {
    "tool": "Motion graphs",
    "q": "What measurement describes the rate of change in velocity?",
    "lv": "ks4",
+   "sp": "4.5.6.1.5",
    "accept": [
     "acceleration"
    ],
@@ -18207,6 +20126,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "Which of these DO NOT affect the pressure applied by a fluid?",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "opts": [
     "Density of a fluid",
     "Height of the column of fluid above them",
@@ -18225,6 +20145,7 @@ window.QUIZ_BANK = {
    "tool": "Pressure in fluids & upthrust",
    "q": "What causes upthrust?",
    "lv": "ks4",
+   "sp": "4.5.5.1.2",
    "opts": [
     "A difference in pressure between the top and bottom of an object",
     "Water having a higher density than the object",
@@ -18243,6 +20164,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "Which of these stages will our Sun not go through (or has not been through)?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "opts": [
     "Nebula",
     "Main sequence",
@@ -18262,6 +20184,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "What is the heaviest element produced by fusion in a star?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "accept": [
     "iron",
     "Fe"
@@ -18276,6 +20199,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "Which process releases energy in stars?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "accept": [
     "nuclear fusion",
     "fusion",
@@ -18290,6 +20214,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Why does adding a resistor in parallel reduce the total resistance?",
    "lv": "ks4",
+   "sp": "4.2.2",
    "opts": [
     "It gives the current another path to flow through",
     "It makes the p.d. bigger",
@@ -18309,6 +20234,7 @@ window.QUIZ_BANK = {
    "tool": "Mains electricity",
    "q": "What component can be added to break a circuit if the current is too high?",
    "lv": "ks4",
+   "sp": "4.2.3.2",
    "accept": [
     "fuse",
     "a fuse",
@@ -18324,6 +20250,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "What happens to the wavelength of light if an object is moving towards us?",
    "lv": "ks4",
+   "sp": "4.8.2",
    "opts": [
     "The wavelength increases making it appear more red",
     "The wavelength increases making it appear more blue",
@@ -18342,6 +20269,7 @@ window.QUIZ_BANK = {
    "tool": "Red-shift",
    "q": "Which of these give evidence for the Big Bang?",
    "lv": "ks4",
+   "sp": "4.8.2",
    "opts": [
     "All stars emit the same light",
     "There are elements heavier than iron on Earth",
@@ -18360,6 +20288,7 @@ window.QUIZ_BANK = {
    "tool": "Life cycle of a star",
    "q": "What will the Sun eventually end up as?",
    "lv": "ks4",
+   "sp": "4.8.1.2",
    "opts": [
     "Black dwarf",
     "Black hole",
@@ -18379,6 +20308,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "When a wire carrying a current is placed in a magnetic field it experiences a force. This is called the ______ effect.",
    "lv": "ks4",
+   "sp": "4.7.2.2",
    "accept": [
     "motor",
     "motor effect",
@@ -18393,6 +20323,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnets & the motor effect",
    "q": "What is produced around a wire when a current flows through it?",
    "lv": "ks4",
+   "sp": "4.7.2.1",
    "model": "A magnetic field (in circles around the wire).",
    "id": "magtxu83",
    "pg": "electromagnetism"
@@ -18403,6 +20334,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What name is given to the number of waves passing a point per second?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "Wavelength",
     "Frequency",
@@ -18421,6 +20353,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What name is given to the time it takes for one complete wave to move past a stationary point?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "accept": [
     "period",
     "time period",
@@ -18436,6 +20369,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "All types of energy are measured in joules.",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "ans": true,
    "id": "enep3k6a",
    "pg": "energy"
@@ -18446,6 +20380,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "The conservation of energy tells us energy cannot be created or ______.",
    "lv": "ks4",
+   "sp": "4.1.2.1",
    "accept": [
     "destroyed"
    ],
@@ -18475,6 +20410,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the scientific name for the back-and-forth movements that make a wave?",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "opts": [
     "Fluctuations",
     "Oscillations",
@@ -18493,6 +20429,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Describe the difference between a transverse and a longitudinal wave.",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "model": "In a transverse wave the oscillations are perpendicular to the direction of energy transfer. In a longitudinal wave the oscillations are parallel to the direction of energy transfer.",
    "id": "wav1j5eb",
    "pg": "waves"
@@ -18503,6 +20440,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "What needs to happen to radio waves when they hit a receiver in order to produce an electrical signal?",
    "lv": "ks4",
+   "sp": "4.6.2.3h",
    "opts": [
     "Reflected",
     "Transmitted",
@@ -18521,6 +20459,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What piece of equipment would you use to measure potential difference?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "accept": [
     "voltmeter",
     "a voltmeter"
@@ -18534,6 +20473,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "How are radio waves produced?",
    "lv": "ks4",
+   "sp": "4.6.2.3h",
    "opts": [
     "Alternating currents",
     "Radio transmitters",
@@ -18553,6 +20493,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Explain why microwaves are used for satellite communication.",
    "lv": "ks4",
+   "sp": "4.6.2.4h",
    "model": "Microwaves can pass through the Earth's atmosphere (they are not absorbed or reflected by it), so they can reach satellites in space.",
    "id": "wav4cm5h",
    "pg": "em-spectrum"
@@ -18563,6 +20504,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Explain why gamma waves are hazardous to humans. (3 marks)",
    "lv": "ks4",
+   "sp": "4.6.2.3",
    "model": "Gamma rays are ionising radiation. They can penetrate the body and ionise atoms in cells. This can damage DNA, causing mutations that may lead to cancer.",
    "id": "wav4fuda",
    "pg": "em-spectrum"
@@ -18573,6 +20515,7 @@ window.QUIZ_BANK = {
    "tool": "Infrared radiation",
    "q": "How does increasing the temperature of an object affect it?",
    "lv": "ks4",
+   "sp": "4.6.3.1",
    "opts": [
     "Increases potential energy",
     "Particles spread out",
@@ -18592,6 +20535,7 @@ window.QUIZ_BANK = {
    "tool": "Atom builder",
    "q": "A version of the same element with a different number of neutrons is called...",
    "lv": "ks4",
+   "sp": "4.4.1.2",
    "opts": [
     "An ion",
     "An isotope",
@@ -18609,6 +20553,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Which type of wave is used for satellite communication?",
    "lv": "ks4",
+   "sp": "4.6.2.4",
    "accept": [
     "microwaves",
     "microwave",
@@ -18623,6 +20568,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "Describe a transverse wave.",
    "lv": "ks4",
+   "sp": "4.6.1.1",
    "model": "The oscillations are perpendicular (at right angles) to the direction of energy transfer, e.g. ripples on water or any electromagnetic wave.",
    "id": "wav18wtv",
    "pg": "waves"
@@ -18633,6 +20579,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which of the following are stores of energy? (Tick all that apply)",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "opts": [
     "Internal",
     "Friction",
@@ -18652,6 +20599,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Which of these statements is true for all EM waves?",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "opts": [
     "They are all transverse",
     "They all travel at the same speed through air",
@@ -18671,6 +20619,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "What piece of equipment is used to measure the volume of an irregular object?",
    "lv": "ks4",
+   "sp": "4.3.1.1",
    "accept": [
     "displacement can",
     "eureka can",
@@ -18687,6 +20636,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "Which voltmeter would have the highest reading?",
    "lv": "ks4",
+   "sp": "4.2.2",
    "img": "voltmeters3",
    "opts": [
     "V1",
@@ -18707,6 +20657,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Which type of electromagnetic wave has the highest frequency?",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "accept": [
     "gamma",
     "gamma rays",
@@ -18721,6 +20672,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "How does increasing the resistance in a variable resistor affect the current?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "Current increases",
     "Current decreases",
@@ -18738,6 +20690,7 @@ window.QUIZ_BANK = {
    "tool": "Density",
    "q": "Which of these could be used to measure the volume of a regular shape?",
    "lv": "ks4",
+   "sp": "4.3.1.1",
    "opts": [
     "Ruler",
     "Vernier callipers",
@@ -18757,6 +20710,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Name an ionising electromagnetic wave.",
    "lv": "ks4",
+   "sp": "4.6.2.3",
    "accept": [
     "UV",
     "ultraviolet",
@@ -18777,6 +20731,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Which EM waves have the longest wavelength?",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "opts": [
     "Gamma",
     "Visible",
@@ -18795,6 +20750,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "All EM waves are transverse and travel at the same speed through a vacuum.",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "ans": true,
    "id": "wavg59fy",
    "pg": "em-spectrum"
@@ -18805,6 +20761,7 @@ window.QUIZ_BANK = {
    "tool": "Resultant forces",
    "q": "A moving object has a resultant force of zero acting on it. What will happen to this object?",
    "lv": "ks4",
+   "sp": "4.5.6.2.1",
    "model": "It will keep moving at the same speed in the same direction (constant velocity).",
    "id": "for1snbb",
    "pg": "resultant-forces"
@@ -18815,6 +20772,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "What happens to a microwave when it reaches the edge of the atmosphere?",
    "lv": "ks4",
+   "sp": "4.6.2.4",
    "opts": [
     "Passes through it",
     "Is absorbed by it",
@@ -18832,6 +20790,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "Which type of radiation is most ionising?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "opts": [
     "Alpha",
     "Beta",
@@ -18849,6 +20808,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "What is required to stop beta radiation?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "model": "A few millimetres of aluminium.",
    "id": "ato1m30t",
    "pg": "radiation"
@@ -18859,6 +20819,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "What causes a wave to refract?",
    "lv": "ks4",
+   "sp": "4.6.2.2h",
    "opts": [
     "A change in wavelength",
     "A change in frequency",
@@ -18878,6 +20839,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Which EM wave has the lowest frequency?",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "accept": [
     "radio",
     "radio wave",
@@ -18893,6 +20855,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy store does a battery contain?",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "opts": [
     "Chemical",
     "Electrical",
@@ -18911,6 +20874,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "A bungee jumper has 1 000 000 J of gravitational potential energy. If their mass is 100 kg, what is the maximum kinetic energy they could have when they fall?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "num": 1000000,
    "unit": "J",
    "exp": "Energy is conserved, so all the GPE could become kinetic energy. The mass is not needed.",
@@ -18939,6 +20903,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "When do all EM waves travel at the same speed?",
    "lv": "ks4",
+   "sp": "4.6.2.1",
    "accept": [
     "vacuum",
     "in a vacuum",
@@ -18954,6 +20919,7 @@ window.QUIZ_BANK = {
    "tool": "Alpha, beta & gamma",
    "q": "What term describes radiation that can mutate cells?",
    "lv": "ks4",
+   "sp": "4.4.2.1",
    "accept": [
     "ionising",
     "ionizing",
@@ -18969,6 +20935,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Suggest why gamma radiation cannot be used for an x-ray medical image.",
    "lv": "ks4",
+   "sp": "4.6.2.4h",
    "model": "Gamma rays pass through bone as well as soft tissue, so there would be no contrast (no shadow of the bone).",
    "id": "wavoxhrj",
    "pg": "em-spectrum"
@@ -18979,6 +20946,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "A catapult has 150 J in its elastic potential store. The ball has a mass of 100 g. What is the maximum kinetic energy the ball can gain?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "num": 150,
    "unit": "J",
    "exp": "Energy is conserved, so at most all 150 J can be transferred to the kinetic store. The mass is not needed.",
@@ -18991,6 +20959,7 @@ window.QUIZ_BANK = {
    "tool": "Specific heat capacity",
    "q": "Which factor determines the energy required to raise the temperature of 1 kg of a substance by 1 °C?",
    "lv": "ks4",
+   "sp": "4.1.1.3 4.3.2.2",
    "opts": [
     "Latent heat",
     "Specific heat capacity",
@@ -19070,6 +21039,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "The point where parallel rays of light converge after passing through a lens is called the...",
    "lv": "ks4",
+   "sp": "4.6.2.5",
    "opts": [
     "Convergence point",
     "Principal focus",
@@ -19088,6 +21058,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "If an image forms on the same side of the lens as the object, it is a...",
    "lv": "ks4",
+   "sp": "4.6.2.5",
    "opts": [
     "Real image",
     "Virtual image"
@@ -19104,6 +21075,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Which EM wave is used for satellite communication and why?",
    "lv": "ks4",
+   "sp": "4.6.2.4h",
    "model": "Microwaves, because they pass through the atmosphere to reach the satellite.",
    "id": "wav1lcug",
    "pg": "em-spectrum"
@@ -19114,6 +21086,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "Which energy transfers occur when a bungee jumper falls from a bridge, then returns to the top of the bounce? ___ → ___ → ___",
    "lv": "ks4",
+   "sp": "4.1.1.1",
    "model": "Gravitational potential → kinetic → elastic potential (then back to kinetic and gravitational potential as they bounce up).",
    "id": "ene3htmq",
    "pg": "energy"
@@ -19124,6 +21097,7 @@ window.QUIZ_BANK = {
    "tool": "Light box & lenses",
    "q": "What type of images can a concave lens produce? (Tick all that apply)",
    "lv": "ks4",
+   "sp": "4.6.2.5",
    "opts": [
     "Real",
     "Virtual",
@@ -19143,6 +21117,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Give one use of microwaves other than cooking.",
    "lv": "ks4",
+   "sp": "4.6.2.4",
    "model": "Satellite communications (also mobile phones, Wi-Fi or radar).",
    "id": "wavf0l54",
    "pg": "em-spectrum"
@@ -19153,6 +21128,7 @@ window.QUIZ_BANK = {
    "tool": "States of matter",
    "q": "The energy required to change the state of 1 kg of a substance is the...",
    "lv": "ks4",
+   "sp": "4.3.2.3",
    "opts": [
     "Specific heat capacity",
     "Thermal energy",
@@ -19171,6 +21147,7 @@ window.QUIZ_BANK = {
    "tool": "Energy stores",
    "q": "A bungee jumper has 200 000 J in their gravitational potential store at the top of a bridge. What is the maximum kinetic energy they could have when they fall?",
    "lv": "ks4",
+   "sp": "4.1.1.2",
    "num": 200000,
    "unit": "J",
    "id": "enei3400",
@@ -19182,6 +21159,7 @@ window.QUIZ_BANK = {
    "tool": "Static electricity & electric fields",
    "q": "How does an object become positively charged?",
    "lv": "ks4",
+   "sp": "4.2.5.1",
    "opts": [
     "It gains protons",
     "It loses protons",
@@ -19200,6 +21178,7 @@ window.QUIZ_BANK = {
    "tool": "Seismic waves",
    "q": "Which of these statements about seismic waves are correct? (tick 3)",
    "lv": "ks4",
+   "sp": "4.6.1.5",
    "opts": [
     "Both P waves and S waves are transverse",
     "P waves can travel through solids and liquids",
@@ -19221,6 +21200,7 @@ window.QUIZ_BANK = {
    "tool": "Specific heat capacity",
    "q": "To calculate the energy needed to heat up and fully boil a saucepan of water at 20 °C, what information would we need about the water? (Tick all that apply)",
    "lv": "ks4",
+   "sp": "4.3.2.3",
    "opts": [
     "Volume",
     "Mass",
@@ -19242,6 +21222,7 @@ window.QUIZ_BANK = {
    "tool": "Transverse & longitudinal waves",
    "q": "What is the relationship between the frequency and wavelength of a wave?",
    "lv": "ks4",
+   "sp": "4.6.1.2",
    "opts": [
     "Directly proportional",
     "Indirectly proportional",
@@ -19262,6 +21243,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "A radioactive source is placed inside a tumour to destroy the cancer cells. Why is an alpha or beta source a good choice?",
    "lv": "ks4",
+   "sp": "4.4.3.3",
    "model": "Alpha and beta are very ionising, so they damage the cancer cells, but they only travel a short distance in the body, so they don't reach much healthy tissue. (Gamma from outside the body is also used, aimed at the tumour from different directions.)",
    "id": "ato1psb0",
    "pg": "uses"
@@ -19272,6 +21254,7 @@ window.QUIZ_BANK = {
    "tool": "History of the atom",
    "q": "During the Rutherford scattering experiment most alpha particles passed straight through the gold foil. Why?",
    "lv": "ks4",
+   "sp": "4.4.1.3",
    "model": "Most of the atom is empty space.",
    "id": "ato1sehz",
    "pg": "atom-history"
@@ -19282,6 +21265,7 @@ window.QUIZ_BANK = {
    "tool": "Weight on other planets",
    "q": "Which force causes objects to fall towards the ground?",
    "lv": "ks4",
+   "sp": "4.5.1.3",
    "accept": [
     "weight",
     "gravity",
@@ -19298,6 +21282,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Why are microwaves, not long-wavelength radio waves, used to communicate with satellites?",
    "lv": "ks4",
+   "sp": "4.6.2.4h",
    "opts": [
     "Radio waves have a short range",
     "Radio waves don't carry enough energy",
@@ -19317,6 +21302,7 @@ window.QUIZ_BANK = {
    "tool": "Electromagnetic spectrum",
    "q": "Why shouldn't we use gamma rays for an image of bones?",
    "lv": "ks4",
+   "sp": "4.6.2.4h",
    "model": "Gamma rays pass through bone as well as soft tissue, so no shadow of the bone forms (and they are highly ionising).",
    "id": "wavqi4qb",
    "pg": "em-spectrum"
@@ -19327,6 +21313,7 @@ window.QUIZ_BANK = {
    "tool": "Efficiency",
    "q": "A tennis ball has 28 J of gravitational potential energy. Explain why the kinetic energy of the ball will be less than 28 J when it reaches the floor.",
    "lv": "ks4",
+   "sp": "4.1.2.1",
    "model": "Some energy is dissipated by air resistance (work done against air resistance), heating the ball and the surroundings, so not all 28 J is transferred to the kinetic store.",
    "id": "ene14fid",
    "pg": "efficiency"
@@ -19337,6 +21324,7 @@ window.QUIZ_BANK = {
    "tool": "Circuit builder",
    "q": "What component can be added to a circuit to vary the potential difference across a lamp?",
    "lv": "ks4",
+   "sp": "4.2.1.3",
    "opts": [
     "Voltmeter",
     "Battery",
