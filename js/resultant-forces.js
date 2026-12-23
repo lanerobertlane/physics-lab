@@ -6,6 +6,7 @@ PK.header({
   answers: true,
   spec: [
     { code: '4.5.1.1', text: 'Scalar and vector quantities — forces drawn as arrows' },
+    { code: '4.5.1.2', text: 'Contact forces (friction, air resistance, normal contact force) and non-contact forces (weight), drawn as vectors' },
     { code: '4.5.1.4', text: 'Resultant forces: calculating the resultant of forces in a line' },
     { code: '4.5.1.4', text: 'Scale vector diagrams to find the resultant of forces at angles', ht: true },
     { code: '4.5.1.4', text: 'Resolving a single force into two components at right angles, using scale drawings', ht: true },
@@ -52,6 +53,7 @@ const PRESETS = [
   { id: '345', name: 'Two forces at right angles (scale drawing)', m: 2, f: { E: 6, N: 8 } },
   { id: 'diag', name: 'A force at 45° (Higher)', m: 2, diag: true, f: { NE: 10, W: 4 } },
 ];
+const FORCE_NAMES = new Set(PRESETS.flatMap((p) => Object.values(p.l || {})));
 
 // Each shape fits inside a 64 × 64 square centred on (0, 0), so the arrows start at its edges.
 const SHAPES = {
@@ -155,6 +157,14 @@ function labelAnchor(d) {
 
 // ---------- Arena ----------
 
+// The space a label takes up: [left, top, right, bottom]
+const pen = document.createElement('canvas').getContext('2d');
+function textBox(text, x, y, anchor, size) {
+  pen.font = `800 ${size}px ${getComputedStyle(document.body).fontFamily}`;
+  const w = pen.measureText(text).width + 4, x0 = anchor === 'start' ? x - 2 : anchor === 'end' ? x - w + 2 : x - w / 2;
+  return [x0, y - size * 0.8, x0 + w, y + size * 0.25];
+}
+
 function drawArena() {
   const c = (n) => PK.cssVar(n);
   const stroke = parseFloat(PK.cssVar('--stroke')) || 1;
@@ -182,6 +192,7 @@ function drawArena() {
   s += `<text x="16" y="28" font-size="16" font-weight="700" fill="${c('--muted')}">${SHAPES[state.shape].name} · mass ${fmt(state.m)} kg</text>`;
 
   s += `<g transform="translate(${ox} ${oy})">`;
+  const boxes = [];   // where the forces' labels are, so the resultant's label can keep clear of them
   s += SHAPES[state.shape].svg(c, 2.5 * stroke);
 
   for (const d of activeDirs()) {
@@ -195,13 +206,17 @@ function drawArena() {
       const lx = tx + d.ux * 16, ly = ty - d.uy * 16 + (d.uy < -0.1 ? 14 : d.uy > 0.1 ? -4 : 5);
       const anchor = labelAnchor(d);
       s += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="16" font-weight="800" fill="${col}">${fmt(mag)} N</text>`;
+      boxes.push(textBox(`${fmt(mag)} N`, lx, ly, anchor, 16));
       if (state.l[d.id]) {
         const ly2 = d.uy > 0.1 ? ly - 18 : ly + 17;
+        boxes.push(textBox(state.l[d.id], lx, ly2, anchor, 13));
         s += `<text x="${lx}" y="${ly2}" text-anchor="${anchor}" font-size="13" font-weight="600" fill="${c('--muted')}">${escapeHtml(state.l[d.id])}</text>`;
       }
     }
     // Drag handle: at the arrow tip, or a dashed "+" ring when the force is zero.
     const hx = mag > 0 ? tx : st.x + d.ux * 14, hy = mag > 0 ? ty : st.y - d.uy * 14;
+    boxes.push([hx - 10, hy - 10, hx + 10, hy + 10]);
+    for (let n = 0; n < len; n += 6) boxes.push([st.x + d.ux * n - 3, st.y - d.uy * n - 3, st.x + d.ux * n + 3, st.y - d.uy * n + 3]);
     if (!sim.running) {
       s += `<g class="handle" data-dir="${d.id}">
         <circle cx="${hx}" cy="${hy}" r="22" fill="transparent"/>
@@ -228,10 +243,15 @@ function drawArena() {
     const sx = ux * off + px * shift, sy = uy * off + py * shift;
     const ex = sx + ux * len, ey = sy + uy * len;
     s += resultantArrow(sx, sy, ex, ey, stroke);
-    // Label just beyond the arrow tip.
-    const lx = ex + ux * 10, ly = ey + uy * 12 + (uy > 0.3 ? 12 : uy < -0.3 ? -2 : 5);
+    // Label just beyond the arrow tip, or a line or two up or down if something else is there.
+    // An arrow shifted to the right of an upright force has its label on its right.
+    const x0 = ex + ux * 10, y0 = ey + uy * 12 + (uy > 0.3 ? 12 : uy < -0.3 ? -2 : 5);
     const anchor = ux > 0.3 ? 'start' : ux < -0.3 ? 'end' : 'middle';
-    s += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="15" font-weight="700" fill="${c('--resultant')}" stroke="${c('--surface')}" stroke-width="4" paint-order="stroke" pointer-events="none">Resultant ${fmt(r.mag)} N</text>`;
+    const free = ([x, y, a]) => { const t = textBox(`Resultant ${fmt(r.mag)} N`, x, y, a, 15); return !boxes.some((b) => t[0] < b[2] && t[2] > b[0] && t[1] < b[3] && t[3] > b[1]); };
+    const way = uy > 0.3 ? 1 : -1, places = [0, 9, 18, 36, -18, -36, 54, -54].map((n) => [x0, y0 + way * n, anchor]);
+    if (shift && Math.abs(ux) < 0.3) places.unshift(...[[14, 0.5], [14, 0.2], [14, 0.8], [32, 0.5], [32, 1], [52, 0.5]].map(([dx, n]) => [ex + dx, sy + uy * len * n + 5, 'start']));
+    const [lx, ly, side] = places.find(free) || places[0];
+    s += `<text x="${lx}" y="${ly}" text-anchor="${side}" font-size="15" font-weight="700" fill="${c('--resultant')}" stroke="${c('--surface')}" stroke-width="4" paint-order="stroke" pointer-events="none">Resultant ${fmt(r.mag)} N</text>`;
   }
 
   s += '</g>';
@@ -327,6 +347,12 @@ function renderPanel() {
   $('vector-panel').hidden = !state.showVector;
   $('start').value = state.start;
   $('preset').value = state.preset;
+  // Which of the example's forces are contact forces (a name from a shared link might not be one we know)
+  const named = [...new Set(Object.values(state.l).filter(Boolean))], contact = named.filter((n) => n !== 'Weight');
+  $('contact-note').hidden = !named.length || !named.every((n) => FORCE_NAMES.has(n));
+  $('contact-note').innerHTML = named.includes('Weight')
+    ? `<b>Non-contact force:</b> weight<br><b>Contact force${contact.length > 1 ? 's' : ''}:</b> ${contact.join(', ').toLowerCase()}`
+    : 'Both teams pull the rope with a <b>contact force</b>.';
   $('vec-scale').value = String(state.perSq);
 
   const r = resultant();

@@ -140,7 +140,7 @@ function render() {
     <p>Step-down: ${fmtV(state.Vt)} → 230 V, so the secondary coil has <b>${PK.ans(PK.big(turnsDown))}</b> times fewer turns. <span class="tag ht">Higher</span></p>`;
   $('verdict').innerHTML = stepped
     ? `Raising the p.d. to ${fmtV(state.Vt)} makes the current ${PK.ans(`${parseFloat((state.Vt / V_GEN).toPrecision(3))} times`)} smaller, so the power wasted is ${PK.ans(`${Math.round((state.Vt / V_GEN) ** 2)} times`)} smaller (it depends on I²).`
-    : 'Without a step-up transformer the current is huge, so the cables get very hot and much of the energy is wasted.';
+    : `Without a step-up transformer the current is huge, so the cables get hot and ${PK.ans(`${(f.fraction * 100).toPrecision(2)}%`)} of the power is wasted. Choose a higher p.d. and compare.`;
 }
 
 document.querySelectorAll('#volts .chip').forEach((b) => b.addEventListener('click', () => { state.Vt = Number(b.dataset.v); render(); }));

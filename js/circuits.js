@@ -11,6 +11,7 @@ PK.header({
     { code: '4.2.1.4', text: 'Resistors, filament lamps, diodes, LDRs and thermistors (required practicals: resistance and I–V characteristics)' },
     { code: '4.2.2', text: 'Series and parallel circuits' },
     { code: '4.2.4.1', text: 'Power: P = V I and P = I² R' },
+    { code: '4.2.4.2', text: 'Work is done when charge flows in a circuit: energy transferred = charge flow × potential difference (E = Q V)' },
     { code: 'KS3', text: 'Electric current, potential difference and resistance in series and parallel circuits' },
   ],
 });
@@ -656,7 +657,7 @@ function readoutHtml(key) {
   if (c.type !== 'wire') {
     rows.push(['Potential difference (V)', fmtV(rd.V)]);
     if (R != null && !['ammeter', 'switch', 'fuse'].includes(c.type)) rows.push(['Resistance (R)', c.type === 'resistor' ? fmtR(R) : PK.ans(fmtR(R))]);
-    if (!['ammeter', 'voltmeter', 'switch', 'fuse'].includes(c.type)) rows.push(['Power (P = V I)', PK.ans(`${fmtNum(rd.V * rd.I)} W`)]);
+    if (!['ammeter', 'voltmeter', 'switch', 'fuse'].includes(c.type)) rows.push(['Power (P = V I)', PK.ans(`${fmtNum(rd.V * rd.I)} W`)], ['Energy per coulomb', PK.ans(`${fmtNum(Math.abs(rd.V))} J`)]);
   }
   return rows.map(([k, v]) => `<dt>${k}</dt><dd style="color: var(--answer, inherit)">${v}</dd>`).join('');
 }

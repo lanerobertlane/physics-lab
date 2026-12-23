@@ -13,7 +13,7 @@ mc | forces | Work done | Which force always heats surfaces when they move past 
 short | energy | Energy stores | What is the unit of energy? {4.1.1.2} | ACCEPT: joules; joule; J
 mc | energy | Energy stores | Which describes the energy transfer when a catapult is released? {4.1.1.1} | Kinetic → air resistance; *Elastic potential → kinetic; Gravitational potential → kinetic; Elastic potential → gravitational potential
 short | waves | Transverse & longitudinal waves | What is the name for the part of the wave labelled D? [img: wave-labels] {4.6.1.2} | ACCEPT: wavelength; the wavelength
-mc | forces | Pressure on solids | Pressure = force [ ? ] area {4.5.5.1.1} | +; −; ×; *÷
+mc | forces | Pressure on solids | Which symbol goes in the gap? Pressure = force ___ area {id:forut1wm} {4.5.5.1.1} | +; −; ×; *÷
 short | forces | Pressure on solids | What is the unit of pressure? {4.5.5.1.1} | ACCEPT: pascals; pascal; Pa; N/m2; N/m^2; newtons per metre squared; N/cm2; N/cm^2; newtons per centimetre squared
 
 ## 3. Kinetic Energy   (Q4 units of energy, Q5 pressure equation: duplicates, skip)
@@ -28,11 +28,11 @@ mc | energy | Energy stores | Which equation links speed, kinetic energy and mas
 mc | energy | Energy stores | Which of these is the equation for gravitational potential energy? {4.1.1.2} | Ek = ½ m v²; Ep = ½ m v²; *Ep = m g h; Ee = ½ k e²
 tf | energy | Energy stores | E = m × g × h can be rearranged into m = g ÷ (E × h). {4.1.1.2} | FALSE | EXP: The correct rearrangement is m = E ÷ (g × h).
 mc | reference | Units, prefixes & standard form | If v² = 100, then... | v = 100; v = 100 000; v = 200; *v = 10 | EXP: Take the square root: √100 = 10.
-num | energy | Energy stores | An object of mass 5 kg is raised 2 m. The gravitational field strength is 10 N/kg. What is the gain in gravitational potential energy? {4.1.1.2} | NUM: 100 J | EXP: Ep = m g h = 5 × 10 × 2 = 100 J
+num | energy | Energy stores | An object of mass 5 kg is raised 2 m. The gravitational field strength is 9.8 N/kg. What is the gain in gravitational potential energy? {id:enelyphy} {4.1.1.2} | NUM: 98 J | EXP: Ep = m g h = 5 × 9.8 × 2 = 98 J
 num | reference | Units, prefixes & standard form | Express 0.1 kg in grams. | NUM: 100 g
 
 ## Elastic Energy   (Q5 unit of current: duplicate, skip)
-mc | energy | Energy stores | What is the equation for gravitational potential energy? {4.1.1.2} | E = m ÷ g ÷ h; *E = m g h; E = m + g + h; E = m ÷ (g h)
+mc | energy | Energy stores | Which of these is the equation for gravitational potential energy? {4.1.1.2} | Ek = ½ m v²; Ep = ½ m v²; *Ep = m g h; Ee = ½ k e²
 open | energy | Energy stores | Give an example of a chemical energy store. {4.1.1.1} | MODEL: Food, fuels (such as petrol, coal or wood) or batteries.
 open | energy | Energy stores | What is the law of conservation of energy? {4.1.2.1} | MODEL: Energy cannot be created or destroyed. It can only be transferred usefully, stored or dissipated.
 open | electricity | Circuit builder | Describe the difference between series and parallel circuits. {4.2.2} | MODEL: In a series circuit the components are in one loop, so the current is the same everywhere and the p.d. is shared. In a parallel circuit there are separate branches, so the current splits and each branch has the same p.d. as the supply.

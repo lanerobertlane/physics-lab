@@ -121,7 +121,7 @@
       if (t.gcse) tags.push('<span class="tag">GCSE</span>');
       if (t.po) tags.push('<span class="tag po">Physics only</span>');
       if (t.ht) tags.push('<span class="tag ht">Higher</span>');
-      if (t.rp) tags.push('<span class="tag rp">Required practical</span>');
+      if (t.rp && !(t.rpPo && state.level === 'combined')) tags.push(`<span class="tag rp">Required practical${t.rpPo ? ' (Physics only)' : ''}</span>`);
       if (!t.href) tags.push('<span class="tag soon">Coming soon</span>');
       return tags.join('');
     }

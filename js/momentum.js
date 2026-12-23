@@ -172,7 +172,7 @@ function arrow(x, y, len, col, label, font) {
   ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y); ctx.stroke();
   const d = Math.sign(len);
   ctx.beginPath(); ctx.moveTo(x + len, y); ctx.lineTo(x + len - d * 10, y - 6); ctx.lineTo(x + len - d * 10, y + 6); ctx.closePath(); ctx.fill();
-  if (label) { ctx.font = `700 12px ${font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(label, x + len / 2, y - 6); }
+  if (label) { ctx.font = `700 12px ${font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; const half = ctx.measureText(label).width / 2 + 4; ctx.fillText(label, x > -40 && x < W + 40 ? Math.max(half, Math.min(W - half, x + len / 2)) : x + len / 2, y - 6); }
 }
 
 const canSetVelocity = () => state.tab === 'collide' && sim.phase === 'ready';

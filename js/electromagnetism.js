@@ -1,4 +1,4 @@
-// Electromagnets & the motor effect: the field around a wire, solenoids and electromagnets, the motor effect
+// Electromagnets & the motor effect: the field around a wire, solenoids and electromagnets, the electric bell, the motor effect
 // (F = B I l and Fleming's left-hand rule), the DC motor, and electromagnetic induction.
 // Everything is a 3D picture (js/scene3d.js) that turns when it's dragged, with a left hand (js/hand3d.js)
 // that twists to match. The current is orange dots flowing from + to −; there are no dots and crosses.
@@ -9,6 +9,7 @@ PK.header({
   answers: true,
   spec: [
     { code: '4.7.2.1', text: 'Electromagnetism: the field around a wire and a solenoid; electromagnets and iron cores' },
+    { code: '4.7.2.1', text: 'Interpreting diagrams of electromagnetic devices, such as an electric bell, to explain how they work', po: true },
     { code: '4.7.2.2', text: "Fleming's left-hand rule and F = B I l", ht: true },
     { code: '4.7.2.3', text: 'Electric motors: a coil of wire carrying a current in a magnetic field tends to rotate', ht: true },
     { code: '4.7.3.1', text: 'Induced potential: a p.d. is induced when a conductor moves relative to a magnetic field', po: true, ht: true },
@@ -34,6 +35,7 @@ const S = {
   sol: { dir: 1, compasses: [[-3.9, 1.1], [3.9, -1], [0.3, 2.6]] },
   motor: { flipI: false, flipB: false, lift: 0 },
   dc: { dir: 1, flipB: false, theta: 0.35, omega: 0, held: false, goal: null },
+  bell: { on: false, p: 0, ring: 0, goal: null, wait: false, shown: -1 },   // goal: where Next step stops; wait: stopped there
   ind: { mx: -3.4, flip: false, phase: 0, lastFlux: null, emf: 0, needle: 0, t: 0, trace: [], pole: null },
 };
 let flow = 0, flowCoil = 0;   // how far the dots of current have moved
@@ -346,11 +348,157 @@ const solenoidMode = {
       <li>The field <b>outside</b> has the same shape as a <b>bar magnet’s</b>, with a north pole at one end and a south pole at the other. Reversing the current swaps the poles.</li>
       <li>A solenoid with an <b>iron core</b> is an <b>electromagnet</b>. The iron makes it much stronger.</li>
       <li>To make it stronger: a <b>bigger current</b>, <b>more turns</b> or an <b>iron core</b>.</li>
-      <li>It can be switched off, so electromagnets are used in scrapyard cranes, door locks and relays.</li>
+      <li>It can be switched off, so electromagnets are used in electric bells, scrapyard cranes, door locks and relays.</li>
     </ul>`,
 };
 
-// ---------- 3. The motor effect ----------
+// ---------- 3. Electric bell ----------
+// The current goes from the battery, through the switch, both coils, the springy strip and the armature, then
+// across the contact to the screw and back. p is how far through one ring it is (0 to 1), and bend is how far
+// the armature has swung: 0 when the contact is closed, and 1 when the hammer is on the gong.
+const PIVOT = [-0.45, 2.6, 0], SWING = 0.2, BREAK = 0.35, BRASS = '#d6a92e', IRON = '#5b6671';
+const STAGES = [0.24, 0.44, 0.62, 0.95];   // where each of the four steps ends
+const bellMode = {
+  intro: 'Push the switch and the electromagnet makes the hammer hit the gong over and over. Go one step at a time to see how.',
+  flat: ['From the front', 0, 0], start: [0.3, 0.16],
+  label: 'An electric bell: a battery, a switch, an electromagnet, an iron armature on a springy strip with a hammer, a contact and a gong',
+  cam: (view) => V.camera({ ...view, at: [0.05, 0.02, 0], half: [5.6, 3.85], rect: { x: 0, y: 0, w: W, h: H } }),
+  fast: () => pressed('b-speed') === 'fast',
+  bend() {
+    const p = S.bell.p, [a, b, c, d] = STAGES, u = clamp((p - a) / (b - a), 0, 1), v = clamp((p - c) / (d - c), 0, 1);
+    return p < c ? u * u : 1 - v * v * (3 - 2 * v);
+  },
+  current() { return S.bell.on && this.bend() <= BREAK; },
+  stage: () => (S.bell.p >= STAGES[3] ? 3 : STAGES.findIndex((s) => S.bell.p <= s + 1e-6)),
+  move(dt) {
+    const s = S.bell, was = s.p, fast = this.fast();
+    if (s.on || s.p > 0) {
+      s.p += dt / (fast ? 0.14 : 6);
+      if (s.goal != null && s.p >= s.goal) { s.p = s.goal; s.goal = null; s.wait = true; }
+      if (was < STAGES[1] && s.p >= STAGES[1]) { s.ring = 1; ding(); }
+      if (s.p >= 1) s.p = s.on ? s.p % 1 : 0;
+      if (!s.on && was < STAGES[0]) s.p = 0;   // let go before the armature moved
+    }
+    s.ring = Math.max(0, s.ring - dt / 1.2);
+    const st = s.on ? this.stage() : -1;
+    if (st !== s.shown) { s.shown = st; if (!fast) renderInfo(); }
+  },
+  // The parts of the circuit that don't move: from + of the battery to the strip, and from the screw back to −
+  coil(y, back) {
+    const pts = [], N = 8 * 24;
+    for (let i = 0; i <= N; i++) { const f = i / N, a = f * 16 * Math.PI; pts.push([-3 + 1.6 * f, y + 0.47 * Math.cos(a), 0.47 * Math.sin(a)]); }
+    return back ? pts.reverse() : pts;
+  },
+  wires() {
+    return R3.keepPath('bellWires', 1, () => {
+      const z = -0.3;
+      return {
+        a: V.bend([[3.75, -2.5, 0], [4.3, -2.5, z], [4.3, -0.05, z]], 0.2),
+        b: [...V.bend([[4.3, 1.45, z], [4.3, 3.2, z], [-4.25, 3.2, z], [-4.25, 0.42, z], [-3.25, 0.42, z]], 0.2), ...this.coil(-0.05, false), ...this.coil(1.15, true), ...V.bend([[-3.1, 1.62, z], [-3.1, 2.75, z], [-0.7, 2.75, z]], 0.2)],
+        c: V.bend([[1.35, 0.2, 0], [1.65, 0.2, z], [1.65, -2.5, z], [1.95, -2.5, 0]], 0.2),
+      };
+    });
+  },
+  shapes(c, dt) {
+    const s = S.bell;
+    if (!s.wait) this.move(dt);
+    const th = this.bend() * SWING, on = this.fast() ? s.on : this.current(), w = this.wires(), out = [], z = -0.55;
+    const m = V.mul(V.move(...PIVOT), V.turn('z', -th), V.move(-PIVOT[0], -PIVOT[1], 0)), at = (p) => V.apply(m, p);
+    const wood = FIG.made().wood;
+    out.push({ g: R3.keep('bellBoard', 1, () => V.block(10.1, 7.1, 0.2, 0.08)), m: V.move(0.05, 0, z), col: wood, flat: true });
+    // Battery: two cells, with + on the right
+    for (const x of [1.95, 2.85]) out.push(V.rod([x, -2.5, 0], [x + 0.5, -2.5, 0], 0.36, '#1b1e24'), V.rod([x + 0.5, -2.5, 0], [x + 0.84, -2.5, 0], 0.36, BRASS), V.rod([x + 0.84, -2.5, 0], [x + 0.92, -2.5, 0], 0.12, '#bfc5cf'));
+    // Wires, the switch, and the coils on their iron cores
+    for (const [k, path] of Object.entries(w)) out.push({ g: R3.keep(`bell-${k}`, 1, () => V.tube(path, 0.062, 8)), col: COPPER, shine: 0.3 });
+    const open = s.on ? 0 : 0.6, tip = [4.3 - 1.5 * Math.sin(open), -0.05 + 1.5 * Math.cos(open), z + 0.3];
+    out.push(V.rod([4.3, -0.05, z + 0.1], [4.3, -0.05, z + 0.45], 0.16, BRASS), V.rod([4.3, 1.45, z + 0.1], [4.3, 1.45, z + 0.3], 0.16, BRASS), V.rod([4.3, -0.05, z + 0.35], tip, 0.09, STEEL), V.dotAt(V.add(tip, [0, 0, 0.1]), 0.2, PLUS));
+    for (const y of [1.15, -0.05]) out.push(V.rod([-3.2, y, 0], [-1.12, y, 0], 0.33, STEEL, { shine: 0.4 }));
+    out.push({ g: R3.keep('yoke', 1, () => V.block(0.34, 2, 0.8, 0.05)), m: V.move(-3.3, 0.55, 0), col: STEEL, shine: 0.3 });
+    // The gong, and the block that holds the top of the strip
+    out.push({ g: R3.keep('gong', 1, () => V.ball(40)), m: V.mul(V.move(-2.86, -2.3, -0.15), V.scale(1.14, 1.14, 0.42)), col: BRASS, shine: 0.6 }, V.dotAt([-2.86, -2.3, 0.26], 0.12, STEEL));
+    out.push({ g: R3.keep('holder', 1, () => V.block(0.6, 0.45, 0.7, 0.05)), m: V.move(PIVOT[0], PIVOT[1] + 0.15, -0.1), col: BRASS, shine: 0.3 });
+    // The strip, armature and hammer swing together
+    out.push({ g: R3.keep('strip', 1, () => V.block(0.07, 1.1, 0.5, 0.02)), m: V.mul(m, V.move(-0.45, 2.05, 0)), col: '#c3cad6', shine: 0.5 },
+      { g: R3.keep('armature', 1, () => V.block(0.26, 2, 0.7, 0.05)), m: V.mul(m, V.move(-0.45, 0.55, 0)), col: IRON, shine: 0.3 },
+      V.rod(at([-0.45, -0.45, 0]), at([-0.45, -2.1, 0]), 0.055, STEEL), V.dotAt(at([-0.45, -2.3, 0]), 0.26, IRON, { shine: 0.3 }));
+    // A thin springy contact on the armature. It keeps touching the screw until the armature is part of the way over
+    const face = at([-0.32, 0.2, 0]), touch = [Math.min(0, face[0] + 0.32 + BREAK * 2.4 * SWING), 0.2, 0], top = at([-0.32, 1.1, 0]);
+    out.push(V.rod(top, touch, 0.05, BRASS), V.dotAt(touch, 0.11, '#e9edf1'));
+    out.push(V.rod([0.1, 0.2, 0], [1.35, 0.2, 0], 0.11, BRASS, { shine: 0.3 }), { g: V.CONE, m: V.between([0.12, 0.2, 0], [0, 0.2, 0], 0.11), col: BRASS }, { g: R3.keep('post', 1, () => V.block(0.32, 0.75, 0.9, 0.05)), m: V.move(0.85, 0.2, -0.1), col: BRASS, shine: 0.3 });
+    if (on) {
+      const f = 0.42;
+      const path = [...w.a, [4.3, -0.05, 0], [4.3, 1.45, 0], ...w.b, [-0.45, 2.75, f], ...[[-0.45, 2.3, f], [-0.45, 1.1, f]].map(at), [touch[0], 0.2, 0.12], [0.2, 0.2, 0.14], ...w.c];
+      out.push(...dots(path, flow, 0.095, null, 0.55), ontoWire([0.4, 3.2, -0.3], [-1, 0, 0]));
+      if (!this.fast() && this.stage() < 2) out.push(...V.arrow([-0.6 + (at([-0.45, 0.55, 0])[0] + 0.45), 0.55, 0.62], [-1.75, 0.55, 0.62], 0.075, c.force));
+    }
+    if (!this.fast() && s.on && this.stage() === 3) out.push(...V.arrow([at([-0.45, 0.55, 0])[0] + 0.1, 0.55, 0.62], [0.75, 0.55, 0.62], 0.075, c.force));
+    return out;
+  },
+  after(c, cam) {
+    const s = S.bell, name = (t, p, align = 'center', dx = 0) => tagAt(c, cam, t, p, c.text, dx, 0, 13, align);
+    // Sound spreading from the gong
+    const o = cam.see([-2.86, -2.3, 0]), r0 = o.px * 1.15, ring = this.fast() && s.on ? 0.7 : s.ring;
+    if (ring) {
+      ctx.save(); ctx.strokeStyle = c.force; ctx.lineWidth = 2.5 * Z; ctx.globalAlpha = Math.min(1, ring * 1.4);
+      for (const k of [1, 2, 3]) { ctx.beginPath(); ctx.arc(o.x, o.y, r0 + 9 * k * Z, Math.PI * 0.82, Math.PI * 1.18); ctx.stroke(); }
+      ctx.restore();
+    }
+    name('electromagnet', [-2.15, 2.12, 0]); name('springy strip', [-0.2, 2.2, 0], 'left'); name('iron armature', [-0.2, 1.5, 0], 'left');
+    name('contact', [0.2, -0.3, 0]); name('hammer', [0, -2.3, 0], 'left', 4); name('gong', [-2.86, -2.75, 0.3]);
+    name('battery', [2.85, -3.12, 0]); name('switch', [4.05, -0.4, 0], 'right');
+    tagAt(c, cam, '−', [1.75, -2.05, 0], c.text, 0, 0, 20); tagAt(c, cam, '+', [3.98, -2.05, 0], c.north, 0, 0, 20);
+  },
+  hit(cam, p) { const q = cam.see([4.1, 0.75, 0]); return Math.abs(p.x - q.x) < q.px * 0.8 && Math.abs(p.y - q.y) < q.px ? { k: 'switch' } : null; },
+  drag() {},
+  tap: (h) => { if (h.k === 'switch') bellSwitch(!S.bell.on); },
+  info() {
+    const st = S.bell.on && !this.fast() ? this.stage() : -1;
+    const steps = [
+      `The switch is pushed, so the circuit is <b>${PK.ans('complete')}</b>. A current flows through the coils and the electromagnet is <b>on</b>.`,
+      `The electromagnet <b>${PK.ans('attracts')}</b> the iron armature, and the hammer hits the gong.`,
+      `The armature has moved away from the screw, so the contact is open and the circuit is <b>${PK.ans('broken')}</b>. The electromagnet is <b>${PK.ans('off')}</b>.`,
+      `The <b>${PK.ans('springy strip')}</b> pulls the armature back. The contact closes, and it all happens again.`];
+    return `<ol class="bell-steps">${steps.map((t, i) => `<li${i === st ? ' class="now"' : ''}>${t}</li>`).join('')}</ol><p class="note" style="margin:8px 0 0">This keeps going for as long as the switch is pushed.</p>`;
+  },
+  explain: `<ul>
+      <li>The armature is made of <b>iron</b>, so it’s attracted to the electromagnet, but only while the current is on.</li>
+      <li>The bell turns its own electromagnet off each time the hammer hits the gong. That’s what makes it ring over and over, instead of just once.</li>
+      <li>A <b>stronger electromagnet</b> (a bigger current, or more turns on the coils) pulls the armature harder, so the bell is louder.</li>
+      <li>It still works if the battery is turned round: iron is attracted to either pole of a magnet.</li>
+    </ul>`,
+};
+function bellButtons() { $('bell-press').textContent = S.bell.on ? 'Let go of the switch' : 'Push the switch'; }
+function bellSwitch(on) { Object.assign(S.bell, { on, goal: null, wait: false }); if (on) startSound(); bellButtons(); renderInfo(); }
+
+// The sound of the gong. An iPad on silent only plays it with a silent clip running alongside
+let bellAudio = null, quiet = null;
+function silence() {
+  const n = 8000, b = new DataView(new ArrayBuffer(44 + n)), put = (at, s) => [...s].forEach((ch, i) => b.setUint8(at + i, ch.charCodeAt(0)));
+  put(0, 'RIFF'); b.setUint32(4, 36 + n, true); put(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); put(36, 'data'); b.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+  return new Blob([b], { type: 'audio/wav' });
+}
+function startSound() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!$('b-sound').checked || !AC) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* not supported */ }
+  if (!quiet) { quiet = new Audio(URL.createObjectURL(silence())); quiet.loop = true; }
+  quiet.play().catch(() => {});
+  bellAudio = bellAudio || new AC();
+  if (bellAudio.state === 'suspended') bellAudio.resume();
+}
+function ding() {
+  if (!$('b-sound').checked || !bellAudio) return;
+  const t = bellAudio.currentTime;
+  for (const [f, v, d] of [[1250, 0.28, 0.9], [2510, 0.18, 0.6], [3720, 0.1, 0.35]]) {
+    const o = bellAudio.createOscillator(), g = bellAudio.createGain();
+    o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+    o.connect(g); g.connect(bellAudio.destination); o.start(t); o.stop(t + d);
+  }
+}
+
+// ---------- 4. The motor effect ----------
 const GAP = 1.35;   // from the middle to each magnet
 const motorMode = {
   intro: 'A wire carrying a current in a magnetic field feels a force. Your left hand shows which way, and F = B I l gives its size.',
@@ -441,7 +589,7 @@ function combined(bx, iz, B, I, y) {
   return lineShape(lines, 0.022, 1.5);
 }
 
-// ---------- 4. DC motor ----------
+// ---------- 5. DC motor ----------
 const COIL_R = 1.45, COIL_Z = 1.55, RING_Z = 2.35;   // half the coil's width and depth, and where the commutator starts
 const GAP_ANGLE = 0.14;   // the brushes are over the gaps within this angle of upright
 const dcMode = {
@@ -587,7 +735,7 @@ const dcMode = {
 };
 function dcButtons() { $('hold').textContent = S.dc.held ? '▶ Let it turn' : '⏸ Hold the coil'; }
 
-// ---------- 5. Induction ----------
+// ---------- 6. Induction ----------
 const IND_X = 2.35, IND_L = 2.3, IND_R = 1.05, MAG = 2.7, TRACE_H = 84;
 const inductionMode = {
   intro: 'Drag the magnet into and out of the coil. While it’s moving, a p.d. is induced and a current flows: the generator effect.',
@@ -677,7 +825,7 @@ const inductionMode = {
 };
 
 // ---------- Tabs, view, loop ----------
-const MODES = { wire: wireMode, solenoid: solenoidMode, motor: motorMode, dcmotor: dcMode, induction: inductionMode };
+const MODES = { wire: wireMode, solenoid: solenoidMode, bell: bellMode, motor: motorMode, dcmotor: dcMode, induction: inductionMode };
 // Paths and other worked-out things, kept until `sig` changes (like R3.keep, which is for shapes)
 const keptPaths = {};
 R3.keepPath = (name, sig, build) => { const k = keptPaths[name]; if (k && k.sig === sig) return k.v; keptPaths[name] = { sig, v: build() }; return keptPaths[name].v; };
@@ -707,7 +855,7 @@ $('view-flat').addEventListener('click', () => look(MODES[S.mode].flat[1], MODES
 
 // Set up
 for (const id of ['w-i', 's-i', 's-n', 'm-b', 'm-i', 'm-l', 'd-i', 'd-n', 'i-n', 'i-f']) $(id).addEventListener('input', renderInfo);
-for (const id of ['s-kind', 'd-mag', 'd-ring', 'd-hand', 'i-mag']) {
+for (const id of ['s-kind', 'b-speed', 'd-mag', 'd-ring', 'd-hand', 'i-mag']) {
   document.querySelectorAll(`#${id} .chip`).forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll(`#${id} .chip`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     S.ind.lastFlux = null;
@@ -727,6 +875,16 @@ const freeSpot = (list, spots) => spots.find(([x, z]) => list.every((cp) => Math
 $('w-add').addEventListener('click', () => { const p = freeSpot(S.wire.compasses, [[1.1, 1.4], [-1.4, -1], [-3.3, -0.2], [2.3, -1.9], [3.5, 1.9], [-3.4, 2.2], [-0.6, 2.2], [3.6, -1], [-3.2, -2.1]]); if (p) S.wire.compasses.push(p.slice()); });
 $('s-add').addEventListener('click', () => { const p = freeSpot(S.sol.compasses, [[-0.4, -2.6], [2.9, 2.5], [-2.8, -2.5], [3.9, 0.9], [-3.9, -0.9], [-2.6, 2.6], [2.7, -2.6]]); if (p) S.sol.compasses.push(p.slice()); });
 $('s-core').addEventListener('change', renderInfo);
+$('bell-press').addEventListener('click', () => bellSwitch(!S.bell.on));
+$('bell-next').addEventListener('click', () => {
+  const s = S.bell;
+  if (bellMode.fast()) document.querySelector('#b-speed [data-v="slow"]').click();
+  if (!s.on) { bellSwitch(true); s.p = 0; }
+  const next = s.p >= STAGES[3] - 1e-6 ? 0 : STAGES.findIndex((x) => x > s.p + 1e-6);
+  if (next === 0) s.p = 0;
+  s.goal = STAGES[next]; s.wait = false; renderInfo();
+});
+$('b-sound').addEventListener('change', () => { if (S.bell.on) startSound(); });
 $('m-fi').addEventListener('click', () => { S.motor.flipI = !S.motor.flipI; renderInfo(); });
 $('m-fb').addEventListener('click', () => { S.motor.flipB = !S.motor.flipB; renderInfo(); });
 $('d-dir').addEventListener('click', () => { S.dc.dir *= -1; renderInfo(); });
@@ -756,6 +914,7 @@ PK.dragOn(canvas, () => W, () => H, {
     h.x = p.x; h.y = p.y;
   },
   end(h) { drag = null; if (h.k !== 'view' && MODES[S.mode].drop) MODES[S.mode].drop(); },
+  tap(h) { if (MODES[S.mode].tap) MODES[S.mode].tap(h); },
 });
 
 function size() {
@@ -780,7 +939,7 @@ function frame(now) {
     if (Math.abs(v.to[0] - v.yaw) + Math.abs(v.to[1] - v.pitch) < 0.002) { [v.yaw, v.pitch] = v.to; v.to = null; }
   }
   // How fast the dots go round
-  const I = { wire: () => Math.abs(wireMode.I()), solenoid: solI, motor: () => PK.num('m-i'), dcmotor: () => PK.num('d-i'), induction: () => 0 }[S.mode]();
+  const I = { wire: () => Math.abs(wireMode.I()), solenoid: solI, bell: () => (S.bell.on && (bellMode.fast() || bellMode.current()) ? 2 : 0), motor: () => PK.num('m-i'), dcmotor: () => PK.num('d-i'), induction: () => 0 }[S.mode]();
   flow += speedOf(I) * dt;
   if (S.mode === 'dcmotor') flowCoil -= dcMode.sense() * speedOf(I) * dt;   // the coil's path starts by going away from you
   const dpr = canvas.width / W, cam = m.cam({ yaw: v.yaw, pitch: v.pitch });
@@ -808,7 +967,7 @@ PK.shareState = {
   get() {
     const r = (x) => Math.round(x * 100) / 100, v = views[S.mode];
     return { on: S.on ? 1 : 0, w: S.wire.dir, wc: S.wire.compasses.map((p) => [r(p[0]), r(p[1])]), s: S.sol.dir, sc: S.sol.compasses.map((p) => [r(p[0]), r(p[1])]),
-      m: [S.motor.flipI ? 1 : 0, S.motor.flipB ? 1 : 0], d: [S.dc.dir, S.dc.flipB ? 1 : 0, S.dc.held ? r(S.dc.theta % (2 * Math.PI)) : null], i: [S.ind.flip ? 1 : 0, r(S.ind.mx)], v: [r(v.yaw), r(v.pitch)] };
+      m: [S.motor.flipI ? 1 : 0, S.motor.flipB ? 1 : 0], d: [S.dc.dir, S.dc.flipB ? 1 : 0, S.dc.held ? r(S.dc.theta % (2 * Math.PI)) : null], i: [S.ind.flip ? 1 : 0, r(S.ind.mx)], b: [S.bell.on ? 1 : 0, r(S.bell.p), S.bell.wait ? 1 : 0], v: [r(v.yaw), r(v.pitch)] };
   },
   set(o) {
     S.wire.dir = o.w; S.sol.dir = o.s; S.wire.compasses = o.wc.map((p) => p.slice()); S.sol.compasses = o.sc.map((p) => p.slice());
@@ -816,6 +975,7 @@ PK.shareState = {
     S.dc.dir = o.d[0]; S.dc.flipB = Boolean(o.d[1]);
     if (o.d[2] != null) { S.dc.held = true; S.dc.theta = o.d[2]; dcButtons(); }
     S.ind.flip = Boolean(o.i[0]); [, S.ind.mx] = o.i; S.ind.lastFlux = null;
+    if (o.b) { S.bell.on = Boolean(o.b[0]); S.bell.p = o.b[1]; S.bell.wait = Boolean(o.b[2]); bellButtons(); }
     Object.assign(views[S.mode], { yaw: o.v[0], pitch: o.v[1], to: null });
     syncKind(); setSwitch(Boolean(o.on));
   },

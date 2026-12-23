@@ -6,6 +6,7 @@ PK.header({
   spec: [
     { code: 'KS3', text: 'Pressure measured by the ratio of force over area, acting normal to any surface' },
     { code: 'KS3', text: 'Pressure = force ÷ area, in newtons per square metre (N/m²) or newtons per square centimetre (N/cm²)' },
+    { code: '4.5.5.1.1', text: 'Pressure = force normal to a surface ÷ area of that surface (p = F ÷ A), in pascals (Pa)', po: true },
   ],
 });
 

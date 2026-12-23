@@ -10,7 +10,7 @@ tf | energy | Specific heat capacity | A material with a high specific heat capa
 short | energy | Specific heat capacity | What is the unit of specific heat capacity? {ks4} {4.1.1.3} | ACCEPT: J/kg °C; J/kg oC; J/kg C; joules per kilogram per degree Celsius; joules per kilogram degree Celsius; J/kg/°C; J/kg/C | EXP: It is the energy needed to raise the temperature of 1 kg by 1 °C.
 short | energy | Power: comparing two motors | One watt is the same as one joule per ... {ks4} {4.1.1.4} | ACCEPT: second; seconds; s; sec | EXP: P = E ÷ t, so 1 W = 1 J/s.
 tf | energy | Thermal insulation | Insulation stops all energy transfer from a warm house. {ks4} {4.1.2.1} | FALSE | EXP: It only reduces the rate at which energy is transferred to the surroundings.
-short | energy | Thermal insulation | A liquid is added to an engine to reduce friction between its moving parts. What is this called? {ks4} {4.1.2.1} | ACCEPT: lubrication; lubricating; lubricant; oiling | EXP: Less friction means less energy is wasted by heating.
+short | energy | Thermal insulation | Oil is added to an engine to reduce friction between its moving parts. What is this called? {id:ene1ug23} {ks4} {4.1.2.1} | ACCEPT: lubrication; lubricating; lubricant; oiling | EXP: Less friction means less energy is wasted by heating.
 tf | energy | Efficiency | A device that wastes 30% of its energy has an efficiency of 0.70. {ks4} {4.1.2.2} | TRUE | EXP: The other 70% is transferred usefully, and 70% is 0.70 as a decimal.
 tf | energy | Efficiency | Efficiency is measured in joules. {ks4} {4.1.2.2} | FALSE | EXP: It is a ratio, so it has no unit. It is given as a decimal or a percentage.
 tf | energy | Energy resources | Nuclear fuel is a renewable energy resource. {ks4} {4.1.3} | FALSE | EXP: Uranium and plutonium will run out. Nuclear power is low in carbon dioxide, but it isn't renewable.
@@ -38,7 +38,7 @@ short | electricity | Mains electricity | Which wire completes the circuit: live
 tf | electricity | Mains electricity | The live wire can be dangerous even when an appliance's switch is off. {ks4} {4.2.3.2} | TRUE | EXP: The live wire up to the switch is still at about 230 V.
 open | electricity | Mains electricity | An extension lead is safe up to a current of 13 A. A 2300 W heater and an 1150 W iron are plugged into it and used at the same time. The mains supply is 230 V. Use a calculation to explain why this isn't safe. {ks4} {4.2.4.1} | MODEL: The total power is 2300 + 1150 = 3450 W. I = P ÷ V = 3450 ÷ 230 = 15 A. This is more than 13 A, so the extension lead could overheat and start a fire.
 tf | electricity | Mains electricity | If the current through a resistor doubles, the power also doubles. {ks4} {4.2.4.1} | FALSE | EXP: P = I² R, so doubling the current makes the power 4 times as big.
-short | electricity | Paying for electricity | What quantity can be found by multiplying charge by potential difference? {ks4} {4.2.4.2} | ACCEPT: energy; energy transferred; the energy transferred; work done | EXP: E = Q V.
+short | electricity | Circuit builder | What quantity can be found by multiplying charge by potential difference? {ks4} {4.2.4.2} | ACCEPT: energy; energy transferred; the energy transferred; work done | EXP: E = Q V.
 tf | electricity | The National Grid | A high potential difference is used in transmission cables because it makes the current bigger. {ks4} {4.2.4.3} | FALSE | EXP: For the same power, a higher p.d. makes the current smaller. This wastes less energy in the cables.
 short | electricity | The National Grid | Which type of transformer increases the potential difference: step-up or step-down? {ks4} {4.2.4.3} | ACCEPT: step-up; step up; step-up transformer; step up transformer | EXP: It is used at the power station end of the National Grid.
 short | electricity | Static electricity & electric fields | Which particles move from one material to the other when they are rubbed together? {ks4} {4.2.5.1} | ACCEPT: electrons; electron | EXP: Protons are held in the nucleus, so they don't move.
@@ -76,7 +76,7 @@ short | atomic | Nuclear fission & fusion | What is the name for the process whe
 tf | atomic | Nuclear fission & fusion | In nuclear fusion, some of the mass of the nuclei may be converted into the energy of radiation. {ks4} {4.4.4.2} | TRUE | EXP: The new nucleus has slightly less mass than the nuclei that joined to make it.
 
 ## Forces: short answers and true or false
-short | forces | Distance, displacement, speed & velocity | Is momentum a scalar or a vector quantity? {ks4} {4.5.1.1} | ACCEPT: vector; a vector; vector quantity; a vector quantity | EXP: It has a direction as well as a size.
+short | forces | Distance, displacement, speed & velocity | Is momentum a scalar or a vector quantity? {ks4} {4.5.1.1h} | ACCEPT: vector; a vector; vector quantity; a vector quantity | EXP: It has a direction as well as a size.
 short | forces | Resultant forces | What name is given to a single force that has the same effect as all the forces acting on an object? {ks4} {4.5.1.4} | ACCEPT: resultant; resultant force; the resultant force; the resultant; net force | EXP: For forces along a line, add those in one direction and take away those in the other.
 tf | forces | Work done | Pushing hard against a wall that doesn't move does no work on the wall. {ks4} {4.5.2} | TRUE | EXP: W = F s. The distance moved is zero, so no work is done on the wall.
 tf | forces | Springs & Hooke's law | A spring that doesn't go back to its original length when the force is removed has been inelastically deformed. {ks4} {4.5.3} | TRUE | EXP: An elastically deformed spring goes back to its original length.
@@ -123,7 +123,7 @@ tf | waves | Colour & filters | A white object absorbs all the colours of light.
 tf | waves | Black body radiation & the greenhouse effect | An object at a constant temperature absorbs radiation at the same rate as it emits it. {ks4} {4.6.3.2h} | TRUE | EXP: If it absorbed faster than it emitted, it would warm up.
 
 ## Magnetism: short answers and true or false
-short | magnetism | Bar magnet fields | Two north poles are held close together. Do they attract or repel? {ks4} {4.7.1.1} | ACCEPT: repel; they repel; repulsion; repelled | EXP: Like poles repel and unlike poles attract.
+short | magnetism | Bar magnet fields | Two north poles are held close together. Do they attract or repel? {ks4} {4.7.1.1} | ACCEPT: repel; they repel; repulsion; repelled; repelling; push apart; they push apart; push away; they push each other away | EXP: Like poles repel and unlike poles attract.
 tf | magnetism | Bar magnet fields | Magnetic field lines around a bar magnet go from the north pole to the south pole. {ks4} {4.7.1.2} | TRUE | EXP: The direction is the way a north pole placed there would be pushed.
 tf | magnetism | Earth’s magnetic field | A compass gives evidence that the Earth has a magnetic field. {ks4} {4.7.1.2} | TRUE | EXP: The needle is a small magnet, and it lines up with the Earth's field.
 short | magnetism | Electromagnets & the motor effect | What is a coil of wire that makes a magnetic field when a current flows in it called? {ks4} {4.7.2.1} | ACCEPT: solenoid; a solenoid; electromagnet; an electromagnet | EXP: Adding an iron core makes the field stronger, and makes it an electromagnet.
@@ -135,8 +135,7 @@ short | electricity | Transformers | A transformer has more turns on its seconda
 tf | electricity | Transformers | A step-up transformer gives out more power than is put into it. {ks4} {4.7.3.4} | FALSE | EXP: The p.d. goes up but the current goes down. Even if it is 100% efficient, the power out only equals the power in.
 
 ## Space physics: short answers and true or false
-short | space | Stars, galaxies & light years | What is the name of our galaxy? {ks4} {4.8.1.1} | ACCEPT: milky way; the milky way; milky way galaxy; the milky way galaxy | EXP: The Sun is one of billions of stars in it.
-short | space | Stars, galaxies & light years | What is a cloud of dust and gas in space, which stars form from, called? {ks4} {4.8.1.1} | ACCEPT: nebula; a nebula; nebulae | EXP: Gravity pulls the dust and gas together.
+short | space | Life cycle of a star | What is a cloud of dust and gas in space, which stars form from, called? {ks4} {4.8.1.1} | ACCEPT: nebula; a nebula; nebulae | EXP: Gravity pulls the dust and gas together.
 tf | space | Life cycle of a star | The Sun will end its life as a black hole. {ks4} {4.8.1.2} | FALSE | EXP: It isn't massive enough. It will become a red giant, then a white dwarf, then a black dwarf.
 short | space | Orbits | Which force keeps planets in orbit around the Sun? {ks4} {4.8.1.3} | ACCEPT: gravity; gravitational force; the force of gravity; force of gravity; gravitational attraction; gravitational | EXP: It always acts towards the Sun.
 tf | space | Orbits | In a stable circular orbit, a satellite closer to the Earth moves faster than one further away. {ks4} {4.8.1.3h} | TRUE | EXP: The gravitational force is stronger closer to the Earth, so a higher speed is needed.

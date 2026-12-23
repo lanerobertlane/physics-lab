@@ -37,13 +37,6 @@ const tree = () => flat([
   ...[[40, 40, 46], [96, 34, 40], [150, 30, 36], [205, 48, 28], [250, 58, 20], [20, 88, 34], [120, 74, 24]].map(([x, y, r], i) => F.fill(F.circle(x, y, r), i % 2 ? pick('#6fa650', '#446b34') : pick('#83b863', '#50793e'))),
 ]);
 
-// A bar magnet sitting on the bench: a lighter top, and its ends in the usual red and blue
-function magnet(x, y, w, h) {
-  const d = h * 0.2;
-  return [F.fill(F.oval(x + w / 2, y + h + 1, w * 0.52, 5), '#000', { op: 0.16 }),
-    F.fill(F.box(x, y, w / 2, h, 3), pick('#d93025', '#bd3a30')), F.fill(F.box(x + w / 2, y, w / 2, h, 3), pick('#1f5fd1', '#2f62bd')),
-    F.fill(F.box(x, y, w / 2, d, 3), pick('#e8726e', '#c95450')), F.fill(F.box(x + w / 2, y, w / 2, d, 3), pick('#6f9fe0', '#5583c2'))];
-}
 const pole = (x, y, t, size) => `<text x="${x}" y="${y + size * 0.2}" text-anchor="middle" font-size="${size}" font-weight="800" fill="#fff">${t}</text>`;
 const WALK = 1.45;   // how far through a step: one foot in front, the other pushing off behind
 
@@ -57,13 +50,7 @@ const SCENES = [
     caption: 'The weight of the book and the normal contact force are equal and opposite — but they are not a third-law pair. Can you see why?',
     objects: { book: 'the book', table: 'the table', earth: 'the Earth' },
     art: () => `${sky()}${earth()}${flat([
-      F.fill(F.oval(320, 349, 150, 7), '#000', { op: 0.14 }),
-      F.fill(F.poly([192, 244], [208, 244], [204, 347], [195, 347]), pick('#8a6242', '#6d4e36')), F.fill(F.poly([432, 244], [448, 244], [445, 347], [436, 347]), pick('#8a6242', '#6d4e36')),
-      F.fill(F.box(184, 243, 272, 13), pick('#97704e', '#755640')), F.fill(F.box(168, 230, 304, 15, 4), pick('#bb8c63', '#94704f')),
-      F.stroke(F.line([182, 236], [300, 236]), pick('#a67a54', '#7d5e42'), 1.5), F.stroke(F.line([330, 239], [458, 239]), pick('#a67a54', '#7d5e42'), 1.5),
-      // A hardback book lying flat, with its spine on the left
-      F.fill(F.box(256, 197, 122, 30), pick('#fbf5e4', '#cfc8b4')), ...[203, 208, 213, 218, 223].map((y) => F.stroke(F.line([264, y], [378, y]), pick('#e0d6bd', '#aaa38f'), 1)),
-      F.fill(F.box(250, 193, 134, 6, 2), pick('#a8465a', '#8c3c4d')), F.fill(F.box(250, 225, 134, 6, 2), pick('#a8465a', '#8c3c4d')), F.fill(F.box(248, 193, 13, 38, 5), pick('#8f3649', '#742d3c')),
+      ...F.table(320, 230), ...F.book(316, 230),
     ])}
       ${label(238, 216, 'Book', 'end')}
       ${label(182, 276, 'Table', 'end')}`,
@@ -161,7 +148,7 @@ const SCENES = [
     art: () => `${sky(pick('#eef3f8', '#1f2b36'), pick('#f9fbfd', '#2a3946'))}${flat([
       F.fill(F.box(0, 264, 640, 176), pick('#d9b48c', '#6f563f')), F.fill(F.box(0, 264, 640, 10), pick('#e6c7a4', '#80654b')),
       ...[[30, 306, 230], [330, 330, 260], [120, 372, 300], [470, 402, 140]].map(([x, y, w]) => F.stroke(F.line([x, y], [x + w, y]), pick('#cba57c', '#604a36'), 2)),
-      ...magnet(40, 200, 200, 70), ...magnet(440, 228, 140, 42),
+      ...F.magnet(40, 200, 200, 70), ...F.magnet(440, 228, 140, 42),
     ])}
       ${pole(84, 243, 'N', 28)}${pole(180, 243, 'S', 28)}${pole(470, 257, 'N', 22)}${pole(548, 257, 'S', 22)}
       ${label(140, 186, 'Big magnet')}

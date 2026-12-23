@@ -80,12 +80,18 @@ function drawSankey(cv, { total, useful, unit, usefulName, wastedName, numbers, 
   say(numbers ? `${num(total)} ${unit}` : '? (count the squares)', x0 - 12, y0 + Hin / 2 + 10, { a: 'right' });
   // On two lines if the name would run off the edge
   ctx.font = `800 13px ${font()}`;
-  const uName = usefulName ? `Useful: ${usefulName}` : 'Useful', long = xEnd + 40 + ctx.measureText(uName).width > 796, uy = y0 + hu / 2 - 10;
+  const uName = usefulName ? `Useful: ${usefulName}` : 'Useful', long = xEnd + 40 + ctx.measureText(uName).width > 796, uy = Math.max(long ? 70 : 52, y0 + hu / 2 - 10);
   say(long ? 'Useful:' : uName, xEnd + 40, long ? uy - 18 : uy, { a: 'left', w: 800, col: '#2e7d32' });
   if (long) say(usefulName, xEnd + 40, uy, { a: 'left', w: 800, col: '#2e7d32' });
-  say(numbers ? `${num(useful)} ${unit}` : '?', xEnd + 40, y0 + hu / 2 + 10, { a: 'left' });
-  say(`Wasted: ${wastedName}`, xs + hw + 48, H - 52, { a: 'left', w: 800, col: '#c62828' });
-  say(numbers && !hideWasted ? `${num(total - useful)} ${unit}` : hideWasted && numbers ? PK.ansText(`${num(total - useful)} ${unit}`) : '?', xs + hw + 48, H - 32, { a: 'left' });
+  say(numbers ? `${num(useful)} ${unit}` : '?', xEnd + 40, uy + 20, { a: 'left' });
+  const wx = xs + hw + 48, lines = [''];
+  ctx.font = `800 13px ${font()}`;
+  for (const word of `Wasted: ${wastedName}`.split(' ')) {
+    const more = `${lines[lines.length - 1]} ${word}`.trim();
+    if (lines[lines.length - 1] && wx + ctx.measureText(more).width > 792) lines.push(word); else lines[lines.length - 1] = more;
+  }
+  lines.forEach((l, i) => say(l, wx, H - 52 - (lines.length - 1 - i) * 18, { a: 'left', w: 800, col: '#c62828' }));
+  say(numbers && !hideWasted ? `${num(total - useful)} ${unit}` : hideWasted && numbers ? PK.ansText(`${num(total - useful)} ${unit}`) : '?', wx, H - 32, { a: 'left' });
   // Scale
   ctx.fillStyle = PK.cssVar('--surface'); ctx.fillRect(44, H - 34, 148, 26);
   ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.strokeRect(50, H - 28, S, S);
@@ -116,7 +122,7 @@ function renderDevice() {
 }
 function drawDevice() {
   const { d, total, useful, unit } = deviceValues();
-  drawSankey($('sankey'), { total, useful, unit, usefulName: d.short, wastedName: d.wasted.split(/,| and /)[0], numbers: !state.count, hideWasted: true });
+  drawSankey($('sankey'), { total, useful, unit, usefulName: d.short, wastedName: d.wasted.split(/,| and (?![^(]*\))/)[0], numbers: !state.count, hideWasted: true });
 }
 
 // Mark an efficiency answer, spotting the usual mistakes

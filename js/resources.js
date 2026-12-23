@@ -6,6 +6,7 @@ PK.header({
   answers: true,
   spec: [
     { code: '4.1.3', text: 'National and global energy resources: fossil fuels, nuclear, biofuel, wind, hydro-electricity, geothermal, tides, the Sun and water waves; renewable and non-renewable; reliability and environmental impact' },
+    { code: '4.1.3', text: 'How the use of energy resources has changed over time, and the political, social, ethical and economic issues that limit what can be done about their effects' },
     { code: 'KS3', text: 'Fuels and energy resources; comparing the costs and benefits of different ways of generating electricity' },
   ],
 });

@@ -7,6 +7,7 @@ PK.header({
   spec: [
     { code: '4.7.1.1', text: 'Poles of a magnet: like poles repel, unlike poles attract; permanent and induced magnets (induced magnetism always causes attraction)' },
     { code: '4.7.1.2', text: 'Magnetic fields: strongest at the poles, direction from north to south, plotting the field with a compass' },
+    { code: '4.7.1.2', text: 'Magnetic materials: iron, steel, cobalt and nickel' },
     { code: 'KS3', text: 'Magnetic poles, attraction and repulsion; magnetic fields shown by plotting with a compass; field lines' },
   ],
 });

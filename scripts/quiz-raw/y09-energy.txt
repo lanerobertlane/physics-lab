@@ -2,7 +2,7 @@ SOURCE GRN Science / Year 9 / Physics / Energy
 
 ## 1. Energy stores and transfers   (Q1, Q4, Q5 duplicates, skip)
 multi | forces | Pressure on solids | To increase the pressure a solid applies, you should... (tick 2) {both} {4.5.5.1.1} | Increase the surface area; *Decrease the surface area; *Increase the force; Decrease the force
-short | forces | Pressure in fluids & upthrust | In which direction does pressure in a liquid act? {4.5.5.1.1} | ACCEPT: all directions; in all directions; every direction; all; everywhere
+short | forces | Pressure in fluids & upthrust | In which direction does pressure in a liquid act? {4.5.5.1.1} | ACCEPT: all directions; in all directions; every direction; all; everywhere; in every direction; every way; all ways; in all ways; all around; equally in all directions; the same in all directions; any direction; from all directions; from every direction
 mc | waves | Ripple tank | What name is given to a wave bouncing off a surface? {both} {4.6.1.3} | *Reflection; Refraction; Transmission; Absorption
 
 ## 2. Energy pathways
@@ -24,7 +24,7 @@ mc | waves | Ripple tank | A wave changing direction when it goes into water is 
 short | energy | Energy stores | Energy cannot be created or destroyed. This is known as the ___ of energy. {both} {4.1.2.1} | ACCEPT: conservation; law of conservation; principle of conservation
 num | energy | Efficiency | A light bulb has 200 J of electrical energy going in and gives out 50 J of light. How much energy is wasted by heating? {both} {4.1.2.2} | NUM: 150 J | EXP: Energy in = useful out + wasted, so wasted = 200 − 50 = 150 J.
 mc | reference | Practical graph plotter | What is the name given to the variable you measure? {both} | Independent; *Dependent; Control
-tf | energy | Energy stores | Energy can be created but not destroyed. {both} {4.1.2.1} | FALSE | EXP: Energy can't be created or destroyed, only transferred between stores.
+tf | energy | Energy stores | Energy can be created or destroyed. {both} {4.1.2.1} | FALSE | EXP: The law of conservation of energy: energy can only be transferred from one store to another.
 mc | waves | Transverse & longitudinal waves | The frequency of a wave is... {both} {4.6.1.2} | *The number of waves per second; The length of a wave; The height of a wave; The time it takes a single wave to pass a point
 num | energy | Efficiency | A radio gives out 100 J of sound and 20 J by heating. How much energy goes into the radio? {both} {4.1.2.2} | NUM: 120 J | EXP: Energy in = 100 + 20 = 120 J.
 
@@ -51,7 +51,7 @@ mc | energy | Energy stores | Which energy store is filled when you stretch a ru
 mc | energy | Energy stores | Which of these transfers energy from a chemical store to a kinetic store? {both} {4.1.1.1} | A solar panel generating electricity; A battery lighting a torch; *A car engine burning fuel; A wind turbine spinning | EXP: The engine burns fuel (chemical store) to make the car move (kinetic store).
 tf | energy | Energy stores | Energy can be created or destroyed. {both} {4.1.2.1} | FALSE | EXP: The law of conservation of energy: energy can only be transferred from one store to another.
 open | forces | Terminal velocity | How does air resistance affect the motion of a falling object? {both} {4.5.6.1.5} | MODEL: Air resistance acts upwards, against the motion. It gets bigger as the object speeds up, so the object's acceleration gets smaller. When air resistance equals the weight, the object falls at a steady speed (terminal velocity).
-mc | forces | Resultant forces | Which of these is a non-contact force? {both} | *Magnetic force; Friction; Tension; Normal contact force | EXP: Non-contact forces act at a distance. Magnetic, electrostatic and gravitational forces are non-contact.
+mc | forces | Contact & non-contact forces | Which of these is a non-contact force? {both} | *Magnetic force; Friction; Tension; Normal contact force | EXP: Non-contact forces act at a distance. Magnetic, electrostatic and gravitational forces are non-contact.
 
 ## Reducing Heat Transfers   (Q3 duplicate, skip)
 tf | electricity | Paying for electricity | Power is the rate at which energy is transferred. {both} {4.1.1.4} | TRUE | EXP: Power = energy transferred ÷ time.

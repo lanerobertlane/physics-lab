@@ -62,7 +62,6 @@ mc | space | Red-shift | What is red-shift? {ks4} {4.8.2} | *Light from a galaxy
 tf | space | Red-shift | More distant galaxies show a bigger red-shift. {ks4} {4.8.2} | TRUE | EXP: This means more distant galaxies are moving away faster, which shows the universe is expanding.
 mc | space | Red-shift | What does red-shift tell us about the universe? {ks4} {4.8.2} | It is shrinking; *It is expanding; It isn't changing; It is spinning
 short | space | Red-shift | What is the theory that the universe began from a very small, very hot, very dense region? {ks4} {4.8.2} | ACCEPT: big bang; the big bang; big bang theory; the big bang theory
-open | space | Red-shift | Give two pieces of evidence for the Big Bang theory. {ks4} {4.8.2} | MODEL: Red-shift of light from distant galaxies (the further away, the bigger the red-shift) and the cosmic microwave background radiation (CMBR) that fills the universe.
 mc | space | Red-shift | What happens to the wavelength of light from a galaxy that is moving away from us? {ks4} {4.8.2} | *It gets longer; It gets shorter; It stays the same
 
 ## Orbits

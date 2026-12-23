@@ -5,14 +5,14 @@ tf | forces | Newton's first law & inertia | A moving object needs a resultant f
 short | forces | Weight on other planets | What is the unit of mass? {both} {4.5.1.3} | ACCEPT: kilograms; kilogram; kg
 mc | forces | Newton's first law & inertia | What happens to a moving car when the resultant force on it is zero? {both} {4.5.6.2.1} | It stops; It slows down; It speeds up; *It carries on at a constant speed
 mc | forces | Weight on other planets | What is the unit of weight? {both} {4.5.1.3} | Kilograms (kg); *Newtons (N); Newton-metres (N m); Newtons per kilogram (N/kg) | EXP: Weight is a force, so it is measured in newtons. N/kg is the unit of gravitational field strength.
-tf | forces | Resultant forces | Friction is a non-contact force. {both} {4.5.1.2} | FALSE | EXP: Friction only acts when surfaces touch, so it is a contact force.
-mc | forces | Resultant forces | Air resistance is a... {both} {4.5.1.2} | *Contact force; Non-contact force | EXP: The object has to touch the air particles, so air resistance is a contact force.
+tf | forces | Contact & non-contact forces | Friction is a non-contact force. {both} {4.5.1.2} | FALSE | EXP: Friction only acts when surfaces touch, so it is a contact force.
+mc | forces | Contact & non-contact forces | Air resistance is a... {both} {4.5.1.2} | *Contact force; Non-contact force | EXP: The object has to touch the air particles, so air resistance is a contact force.
 open | forces | Work done | Challenge: describe the energy transfers when you lift an object up. {both} {4.5.2 4.1.1.1} | MODEL: Energy is transferred from the chemical store of your muscles, mechanically (by the force doing work), to the gravitational potential store of the object. Some is wasted by heating your body and the surroundings.
 
 ## Weight and Gravity
-mc | forces | Resultant forces | Which of these is a contact force? {both} | *Friction; Magnetism; Gravity; Electrostatic
+mc | forces | Contact & non-contact forces | Which of these is a contact force? {both} | *Friction; Magnetism; Gravity; Electrostatic
 short | energy | Energy stores | Which energy store is found in food? {both} {4.1.1.1} | ACCEPT: chemical; chemical store; chemical energy
 open | atomic | Atom builder | Which three subatomic particles are found in an atom? {both} {4.4.1.1} | MODEL: Protons, neutrons and electrons.
 mc | atomic | Atom builder | Which particle has a negative charge? {both} {4.4.1.1} | Proton; Neutron; *Electron; Nucleus
 mc | atomic | Atom builder | Which particle has a positive charge? {both} {4.4.1.1} | *Proton; Neutron; Electron; Nucleus
-open | forces | Resultant forces | Which forces always act in the opposite direction to the motion? {both} {4.5.1.2} | MODEL: Friction, air resistance and water resistance (drag).
+open | forces | Resultant forces | Name two forces that can slow down a moving object by acting in the opposite direction to its motion. {both} {id:for1m7nh} {4.5.1.2} | MODEL: Any two of: friction, air resistance, water resistance (drag).

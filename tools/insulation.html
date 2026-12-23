@@ -39,6 +39,12 @@
     .picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }
     @media (max-width: 600px) { .picks { grid-template-columns: 1fr 1fr; } }
     .picks .select { width: 100%; min-width: 0; }
+    .homes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; padding: 8px 12px; border-top: 1px solid var(--border); }
+    .homes > div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+    .homes .home-name { font-weight: 700; }
+    .homes .select { flex: 1 1 130px; min-width: 0; }
+    .homes .num-row { flex: 1 1 240px; margin: 0; }
+    [data-for][hidden] { display: none; }
     .part { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; }
     .results { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: .86rem; }
     .results th, .results td { border: 1px solid var(--border-strong); padding: 4px 5px; text-align: center; }
@@ -50,15 +56,27 @@
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Thermal insulation</h1>
-      <p>Four beakers of hot water, each wrapped in a different material. The best insulator keeps the water hot for longest.</p>
+      <p id="intro">Four beakers of hot water, each wrapped in a different material. The best insulator keeps the water hot for longest.</p>
+    </div>
+    <div class="chip-group" id="tabs" style="margin-bottom:12px" aria-label="Show">
+      <button class="chip" data-t="practical" aria-pressed="true">Practical</button>
+      <button class="chip" data-t="house" aria-pressed="false">Cooling house</button>
     </div>
 
     <div class="tool-layout wide">
       <div class="main-col">
         <div class="panel stage">
           <canvas id="beakers" data-copy-at="bar" aria-label="Four beakers of hot water with different insulation"></canvas>
-          <div class="picks" id="picks"></div>
-          <div class="stage-bar">
+          <div class="picks" id="picks" data-for="practical"></div>
+          <div class="homes" data-for="house" hidden>
+            <div><label class="home-name" for="wa">House A</label><select class="select" id="wa"></select><div class="num-row"><label for="ta">Thickness</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: thickness of house A’s walls">−</button><input type="number" id="ta" min="10" max="50" step="any" data-inc="5" value="10" inputmode="decimal"><span class="unit">cm</span><button data-step="1" aria-label="More: thickness of house A’s walls">+</button></div></div></div>
+            <div><label class="home-name" for="wb">House B</label><select class="select" id="wb"></select><div class="num-row"><label for="tb">Thickness</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: thickness of house B’s walls">−</button><input type="number" id="tb" min="10" max="50" step="any" data-inc="5" value="30" inputmode="decimal"><span class="unit">cm</span><button data-step="1" aria-label="More: thickness of house B’s walls">+</button></div></div></div>
+          </div>
+          <div class="stage-bar" data-for="house" hidden>
+            <button class="btn primary" id="off">▶ Turn the heating off</button>
+            <button class="btn" id="on">↺ Warm the houses up again</button>
+          </div>
+          <div class="stage-bar" data-for="practical">
             <button class="btn primary" id="go">▶ Start the stopwatch</button>
             <button class="btn" id="reset">↺ Refill with hot water</button>
             <div class="chip-group" id="speed" aria-label="Speed"><button class="chip" data-v="10" aria-pressed="false">10×</button><button class="chip" data-v="30" aria-pressed="true">30×</button><button class="chip" data-v="60" aria-pressed="false">60×</button></div>
@@ -70,13 +88,23 @@
         </div>
       </div>
       <aside>
-        <div class="panel">
+        <div class="panel" data-for="house" hidden>
+          <h2>Fair test</h2>
+          <div class="num-row"><label for="out">Temperature outside</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: temperature outside">−</button><input type="number" id="out" min="-5" max="15" step="any" data-inc="1" value="5" inputmode="decimal"><span class="unit">°C</span><button data-step="1" aria-label="More: temperature outside">+</button></div></div>
+          <p class="note" style="margin-bottom:0">Everything except the walls is the same: the size of the house, the roof, the windows and the starting temperature (20 °C).</p>
+        </div>
+        <div class="panel side1" data-for="house" hidden>
+          <h2>Compare the houses</h2>
+          <div id="homes"></div>
+          <p class="note" id="home-note" style="margin-bottom:0"></p>
+        </div>
+        <div class="panel" data-for="practical">
           <h2>Fair test</h2>
           <div class="part"><span><b>Layers of each material</b></span><div class="stepper"><button id="less" aria-label="Fewer layers">−</button><output id="layers"></output><button id="more" aria-label="More layers">+</button></div></div>
           <label class="toggle"><input type="checkbox" id="lid"> Lids on the beakers</label>
           <p class="note">Keep these the same for every beaker: the volume of water (200 cm³), the starting temperature (80 °C) and the thickness of insulation. Only change the material.</p>
         </div>
-        <div class="panel side1">
+        <div class="panel side1" data-for="practical">
           <h2>Results (temperature in °C)</h2>
           <div id="table"></div>
           <p class="note" id="verdict"></p>

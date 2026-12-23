@@ -8,7 +8,7 @@ PK.header({
   specNote: 'AQA references are to GCSE Physics (8463), apart from those marked Chem, which are GCSE Chemistry (8462). Combined Science (8464) covers the Chemistry points, but not the Physics-only ones. KS3 references are to the National Curriculum programme of study.',
   spec: [
     { code: '4.6.3.1', text: 'All bodies emit and absorb infrared radiation. The hotter the body, the more infrared radiation it emits in a given time', po: true },
-    { code: '4.6.3.2', text: 'A perfect black body absorbs all the radiation that falls on it, and is the best possible emitter', po: true },
+    { code: '4.6.3.1', text: 'A perfect black body absorbs all the radiation that falls on it, and is the best possible emitter', po: true },
     { code: '4.6.3.2', text: 'The intensity and wavelength distribution of the radiation a body emits depends on its temperature', po: true },
     { code: '4.6.3.2', text: 'A body at a constant temperature absorbs radiation at the same rate as it emits it. Its temperature rises when it absorbs radiation faster than it emits it', po: true, ht: true },
     { code: '4.6.3.2', text: 'The temperature of the Earth depends on the rates of absorption and emission of radiation, and the reflection of radiation into space', po: true, ht: true },
@@ -81,7 +81,7 @@ function drawSpectrumScene(c) {
   ctx.strokeStyle = '#e65100'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(x - 6, sunY); ctx.lineTo(x + 66, sunY); ctx.stroke(); ctx.setLineDash([]);
   tag(ctx, c, 'the Sun', x + 70, sunY, '#e65100', 'left', 12, 700);
   tag(ctx, c, 'Radiation it gives out', x + 30, 22, c.text, 'center', 13);
-  tag(ctx, c, 'every second', x + 30, 40, c.text, 'center', 13);
+  tag(ctx, c, 'from each m², every second', x + 30, 40, c.text, 'center', 13);
   tag(ctx, c, `${Math.round(rel * 100)}% of the Sun’s`, x + 30, 262, c.muted, 'center', 12, 700);
 }
 // The graph: grey curves at fixed temperatures to compare with, and the object's own curve on top
@@ -133,7 +133,7 @@ function drawSpectrumGraph(c) {
 }
 function renderSpectrum() {
   const K = tempC() + 273, lp = WIEN / K, rel = (K / SUN_K) ** 4;
-  $('info').innerHTML = `<p style="margin-top:0"><b>Hotter → more radiation every second.</b> At ${tempC()} °C it gives out ${Math.round(rel * 100)}% as much radiation each second as the Sun’s surface (shown by the bar).</p>
+  $('info').innerHTML = `<p style="margin-top:0"><b>Hotter → more radiation every second.</b> At ${tempC()} °C each square metre of it gives out ${Math.round(rel * 100)}% as much radiation every second as a square metre of the Sun’s surface (shown by the bar).</p>
     <p><b>Hotter → the peak moves to shorter wavelengths.</b> Its peak is at ${Math.round(lp)} nm, in the ${bandOf(lp)}${lp > 700 ? ', so most of its radiation is infrared, and it glows ' + glowWords(K) : ', and it glows ' + glowWords(K)}.</p>
     <p class="note" style="margin-bottom:0">The grey curves are for objects at 3000, 4000, 5000 and 6000 °C, to compare with. Cooler objects, like you at 37 °C, give out almost all their radiation as infrared, with a peak far off the right of this graph, so they don’t glow.</p>`;
 }
@@ -255,7 +255,9 @@ function drawBalanceGraph(c) {
 // The greenhouse effect: energy flows drawn as arrows whose widths come from a simple model
 // =====================================================================
 
-const EPS = [0, 0.6, 0.78, 0.9], ALB = [0.25, 0.30, 0.35], SOLAR = 1361, CG = 20;
+// How much of the ground's infrared the greenhouse gases absorb: none, half today's, today's and double today's.
+// Each doubling warms the Earth by about 3 °C, which is the accepted best estimate.
+const EPS = [0, 0.727, 0.78, 0.83], ALB = [0.25, 0.30, 0.35], SOLAR = 1361, CG = 20;
 const gh = { ghg: 2, alb: 1, Ts: 0, flow: 0 };
 const incoming = SOLAR / 4;
 const absorbed = () => incoming * (1 - ALB[gh.alb]);

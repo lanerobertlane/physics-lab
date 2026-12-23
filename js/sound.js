@@ -302,7 +302,7 @@ function renderRead() {
     <dt>Amplitude (squares × Y-gain)</dt><dd>${flat ? '0' : secret(`${sig(state.A / state.vdiv)} × ${state.vdiv} = ${sig(state.A)} V`)}</dd>`;
   $('what-you-hear').textContent = state.mystery ? '' : pitchWords();
   $('air-note').innerHTML = m.v
-    ? `Sound is a longitudinal wave: the particles vibrate along the direction the wave travels. The red particle stays in the same place and only the wave moves on. (The picture is slowed right down and isn’t to scale.) In ${m.name} it travels at about <b>${m.v} m/s</b>, so at this frequency the wavelength is ${secret(`λ = v ÷ f = ${fmtLength(m.v / state.f)}`)}. Changing the material changes the speed and the wavelength, but not the frequency.`
+    ? `Sound is a longitudinal wave: the particles vibrate along the direction the wave travels. The red particle stays in the same place and only the wave moves on. (The picture is slowed right down and isn’t to scale.) In ${m.name} it travels at about <b>${m.v} m/s</b>${state.medium === 'steel' ? ' (a little slower, about 5000 m/s, along a thin rod)' : ''}, so at this frequency the wavelength is ${secret(`λ = v ÷ f = ${fmtLength(m.v / state.f)}`)}. Changing the material changes the speed and the wavelength, but not the frequency.`
     : 'A vacuum has no particles to pass the vibrations along, so sound can’t travel through it.';
 }
 

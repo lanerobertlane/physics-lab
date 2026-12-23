@@ -269,10 +269,7 @@ function drawBal() {
   // The balloon and its string
   rx.strokeStyle = PK.cssVar('--muted'); rx.lineWidth = 1.5; rx.beginPath(); rx.moveTo(bal.x, bal.y + BR + 6);
   rx.quadraticCurveTo(bal.x - 10, bal.y + BR + 30, bal.x + 4, bal.y + BR + 60); rx.stroke();
-  const g = rx.createRadialGradient(bal.x - 14, bal.y - 18, 4, bal.x, bal.y, BR + 8);
-  g.addColorStop(0, '#ff8a80'); g.addColorStop(1, '#d32f2f');
-  rx.fillStyle = g; rx.beginPath(); rx.ellipse(bal.x, bal.y, BR - 4, BR + 6, 0, 0, Math.PI * 2); rx.fill();
-  rx.fillStyle = '#b71c1c'; rx.beginPath(); rx.moveTo(bal.x - 6, bal.y + BR + 8); rx.lineTo(bal.x + 6, bal.y + BR + 8); rx.lineTo(bal.x, bal.y + BR + 1); rx.closePath(); rx.fill();
+  FIG.balloon(rx, bal.x, bal.y, BR);
   for (let i = 0; i < bal.e; i++) {
     const a = (i / MAX_E) * Math.PI * 2 - Math.PI / 2;
     text(rx, '−', bal.x + Math.cos(a) * 24, bal.y + Math.sin(a) * 30, { s: 17, w: 800, col: '#fff' });

@@ -9,6 +9,9 @@ PK.header({
     { code: 'KS3', text: 'Speed and the quantitative relationship between average speed, distance and time (speed = distance ÷ time)' },
     { code: 'KS3', text: 'The representation of a journey on a distance–time graph' },
     { code: 'KS3', text: 'Relative motion: trains and cars passing one another' },
+    { code: '4.5.6.1.2', text: 'Distance travelled = speed × time (s = v t), and average speed when the speed changes' },
+    { code: '4.5.6.1.2', text: 'Typical speeds for walking, running, cycling, transport and sound, and what a person’s speed depends on: age, terrain, fitness and distance travelled' },
+    { code: '4.5.6.1.4', text: 'Distance–time graphs: the steeper the line, the faster the speed' },
   ],
 });
 
@@ -376,7 +379,7 @@ function renderPanel() {
 function showTab(t) {
   state.tab = t;
   document.querySelectorAll('#tabs .chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.t === t)));
-  $('p-race').hidden = t !== 'race'; $('p-journey').hidden = t !== 'journey'; $('p-pass').hidden = t !== 'pass';
+  $('p-race').hidden = $('p-typical').hidden = t !== 'race'; $('p-journey').hidden = t !== 'journey'; $('p-pass').hidden = t !== 'pass';
   if (location.hash !== '#practice') history.replaceState(null, '', t === 'race' ? location.pathname + location.search : `#${t}`);
   reset();
 }

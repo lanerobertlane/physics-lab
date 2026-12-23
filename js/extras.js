@@ -84,6 +84,9 @@
     'bonding#all': 'Shows the inner shells as well. A dot and cross diagram usually only needs the outer shell.',
     area: 'Shades the area under the line. On a velocity–time graph, this area is the distance travelled.',
     arrows: 'Shows the velocity of the planet and the force of gravity on it.',
+    'arrows-s': 'Shows the two forces that stretch the spring: one on each end.',
+    'arrows-c': 'Shows the two forces that compress the spring: one on each end.',
+    'b-sound': 'Plays a ding each time the hammer hits the gong.',
     'auto-length': 'Shows the spring’s length for you. Untick it to read the length from the ruler yourself, as in the real practical.',
     'c-colour': 'Colours the rods by temperature: blue is cool and red is hot.',
     'c-particles': 'Shows the particles vibrating. Hotter particles vibrate more and pass energy on to their neighbours.',
@@ -493,7 +496,7 @@
       gloss = Object.entries(window.PK_GLOSSARY).map(([term, v]) => {
         const words = [term, ...(v.also || [])].sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
         return { term, def: v.def, re: new RegExp(`\\b(${words.join('|')})\\b`, 'i') };
-      });
+      }).sort((a, b) => b.term.length - a.term.length);   // longest first, so "mass number" isn't taken for "mass"
       wrapGlossary();
       let t = null;
       new MutationObserver(() => { if (glossBusy) return; clearTimeout(t); t = setTimeout(wrapGlossary, 400); }).observe(main, { childList: true, subtree: true });

@@ -21,7 +21,7 @@ mc | waves | Transverse & longitudinal waves | In which type of wave are the osc
 short | waves | Transverse & longitudinal waves | Give an example of a transverse wave. | ACCEPT: light; light waves; water waves; ripples; ripples on water; radio waves; microwaves; infrared; ultraviolet; x-rays; x rays; gamma rays; electromagnetic waves; em waves; s-waves; s waves; waves on a string
 open | waves | Light box & lenses | What is the law of reflection? | MODEL: The angle of incidence equals the angle of reflection (both measured from the normal).
 open | forces | Speed & distance–time | Define speed. | MODEL: Speed is the distance travelled per unit time (speed = distance ÷ time).
-short | forces | Resultant forces | Name a contact force. | ACCEPT: friction; air resistance; drag; water resistance; tension; normal contact force; normal force; reaction force; upthrust; thrust; push; pull
+short | forces | Contact & non-contact forces | Name a contact force. | ACCEPT: friction; air resistance; drag; water resistance; tension; normal contact force; normal force; reaction force; upthrust; thrust; push; pull; reaction; normal; normal reaction; normal contact; contact force from the ground; lift; frictional force; friction force; drag force; tension force; pushing; pulling; elastic force; spring force
 
 ## Ultrasound   (Q4, Q5 repeat existing questions)
 multi | waves | Transverse & longitudinal waves | Which of these are types of wave? (tick 2) | *Longitudinal; Traverse; *Transverse; Milliverse

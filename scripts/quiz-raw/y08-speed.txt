@@ -7,7 +7,7 @@ mc | forces | Speed & distance–time | What unit do we measure distance in, in 
 short | electricity | Conductors & insulators | What do we call a material that lets electricity flow through it? | ACCEPT: conductor; a conductor; electrical conductor; conductors
 short | electricity | Conductors & insulators | What do we call a material that stops electricity flowing through it? | ACCEPT: insulator; an insulator; electrical insulator; insulators
 mc | forces | Speed & distance–time | What is the most accurate way to time something in a lesson? | Clock; *Stopwatch; Watch
-multi | forces | Speed & distance–time | Which would you use to measure a short distance, such as 20 cm? (tick 2) | *Ruler; *Metre stick; Tape measure; Trundle wheel
+multi | forces | Speed & distance–time | Which would you use to measure a short distance, such as 20 cm? (tick 2) | *Ruler; *Tape measure; Trundle wheel; Stopwatch
 
 ## 2. Distance-time graphs   ([NOTE for Rob: Q7 "What is an induced magnet?" marks two answers, including "the area around a magnet in which magnetic forces can be felt", which is the magnetic field. Fixed to one correct answer])
 mc | forces | Speed & distance–time | Which is the correct equation for speed? | Speed = time × distance; *Speed = distance ÷ time; Speed = miles × kilometres; Speed = kilometres ÷ miles

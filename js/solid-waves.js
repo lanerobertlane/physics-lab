@@ -239,7 +239,7 @@ function render() {
     if (f) {
       const lam = 2 * L, v = f * lam;
       html += `<p>Held at its middle, the rod’s ends vibrate most and its middle stays still, so the rod is half a wavelength long: λ = 2L = 2 × ${L.toFixed(2)} = <b>${PK.ans(`${sig(lam)} m`)}</b>.</p>`;
-      html += `<p>Speed of sound in ${M.name}: v = f λ = ${f} × ${sig(lam)} = <b>${PK.ans(`${Math.round(v)} m/s`)}</b>. That’s about ${PK.ans(String(Math.round(v / 330)))} times faster than sound in air (330 m/s).</p>`;
+      html += `<p>Speed of sound in ${M.name}: v = f λ = ${f} × ${sig(lam)} = <b>${PK.ans(`${Math.round(v)} m/s`)}</b>. That’s about ${PK.ans(String(Math.round(v / 330)))} times faster than sound in air (330 m/s).${M.name === 'steel' ? ' In a big block of steel it’s faster still, about 6000 m/s, because the steel can’t bulge out sideways as a thin rod can.' : ''}</p>`;
     } else html += '<p>Press <b>Tap the end of the rod</b>, or tap the hammer, and the phone app will measure the frequency of the note.</p>';
     html += `<p class="note">The waves in the rod are longitudinal: the particles vibrate along the rod. They’re shown slowed right down; this rod really vibrates about ${Math.round(rodF() / 100) * 100} times a second.</p>`;
     $('info').innerHTML = html;

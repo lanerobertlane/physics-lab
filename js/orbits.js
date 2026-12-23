@@ -30,11 +30,13 @@ function launch(r0 = state.r0, pct = state.pct) {
 
 const launchLen = () => (state.pct / 160) * 150;
 
+const escapes = (pct) => pct * pct >= 20000;   // √2 times the circular speed, which is about 141%
+
 function outcome(pct) {
   if (pct === 0) return 'falls straight down';
   if (pct < 100) return 'an ellipse dipping closer (or it crashes)';
   if (pct === 100) return 'a circular orbit';
-  if (pct < 141) return 'a stretched-out ellipse';
+  if (!escapes(pct)) return 'a stretched-out ellipse';
   return 'escapes: it never comes back';
 }
 
@@ -45,7 +47,7 @@ function step(dt) {
     for (let i = 0; i < sub; i++) {
       const dx = s.x - CX, dy = s.y - CY, r = Math.hypot(dx, dy);
       if (r < PLANET_R) { s.status = 'crashed'; break; }
-      if (r > 1400) { s.status = 'escaped'; break; }
+      if (r > 1400 && escapes(s.pct)) { s.status = 'escaped'; break; }
       const a = GM / (r * r);
       s.vx -= (a * dx / r) * h; s.vy -= (a * dy / r) * h;
       s.x += s.vx * h; s.y += s.vy * h;
@@ -116,7 +118,7 @@ function renderPanel() {
   if (!s) { $('readout').innerHTML = '<dt>—</dt><dd>Press Launch</dd>'; return; }
   const r = Math.hypot(s.x - CX, s.y - CY), v = Math.hypot(s.vx, s.vy);
   $('readout').innerHTML = `
-    <dt>Status</dt><dd>${s.status === 'flying' ? 'in flight' : s.status}</dd>
+    <dt>Status</dt><dd>${s.status !== 'flying' ? s.status : r > 500 && !escapes(s.pct) ? 'out of view, but it will come back' : 'in flight'}</dd>
     <dt>Distance from centre</dt><dd>${r.toFixed(0)} units</dd>
     <dt>Speed</dt><dd>${v.toFixed(0)} units/s</dd>`;
 }

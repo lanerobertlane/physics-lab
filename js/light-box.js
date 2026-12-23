@@ -40,6 +40,7 @@ const DEFAULT_BOX = {
 
 const MATERIALS = [[1.33, 'Water'], [1.5, 'Glass'], [1.49, 'Perspex'], [2.42, 'Diamond']];
 const matName = (n) => (MATERIALS.find((m) => m[0] === n) || [n, `n = ${n}`])[1];
+const inText = (n) => (matName(n) === 'Perspex' ? 'Perspex' : matName(n).toLowerCase());   // for use in a sentence
 
 const state = {
   scene: 'block', box: { ...DEFAULT_BOX.block }, beam: 1,
@@ -466,7 +467,9 @@ function renderReadout() {
     if (e && e.kind === 'refract') {
       const i = angleFromNormal(e.n, e.din), r = angleFromNormal(e.n, e.dout);
       html = `<dl class="readout"><dt>Angle of incidence (i)</dt><dd>${i.toFixed(1)}°</dd><dt>Angle of refraction (r)</dt><dd>${r.toFixed(1)}°</dd></dl>
-        <p class="note">Going into glass the light slows down and bends <b>towards</b> the normal, so r is smaller than i.</p>`;
+        <p class="note">${i < 0.05
+          ? `Going into ${inText(state.n)} along the normal, the light slows down but <b>doesn’t change direction</b>.`
+          : `Going into ${inText(state.n)} the light slows down and bends <b>towards</b> the normal, so r is smaller than i.`}</p>`;
     } else html = '<p class="note" style="margin:0">Aim the light box at the glass.</p>';
   } else if (s === 'mirror') {
     const e = ev[0];
@@ -479,10 +482,13 @@ function renderReadout() {
     const e = ev.find((x, k) => k > 0) || ev[1];
     const crit = deg(Math.asin(1 / state.n));
     if (e) {
-      const i = angleFromNormal(e.n, e.din), out = e.kind === 'refract' ? `<dt>Angle in the air (r)</dt><dd>${angleFromNormal(e.n, e.dout).toFixed(1)}°</dd>` : '';
-      html = `<dl class="readout"><dt>Angle in the glass (i)</dt><dd>${i.toFixed(1)}°</dd>${out}<dt>Critical angle</dt><dd>${crit.toFixed(1)}°</dd></dl>
+      // The curved side is made of tiny flat edges, so a ray along the normal can come out a fraction of a degree off
+      const tidy = (x) => (x < 0.3 ? 0 : x), i = tidy(angleFromNormal(e.n, e.din));
+      const out = e.kind === 'refract' ? `<dt>Angle in the air (r)</dt><dd>${tidy(angleFromNormal(e.n, e.dout)).toFixed(1)}°</dd>` : '';
+      html = `<dl class="readout"><dt>Angle in the ${inText(state.n)} (i)</dt><dd>${i.toFixed(1)}°</dd>${out}<dt>Critical angle</dt><dd>${crit.toFixed(1)}°</dd></dl>
         <p class="note">${e.kind === 'tir'
-          ? '<b>Total internal reflection:</b> i is bigger than the critical angle, so all the light reflects back inside the glass.'
+          ? '<b>Total internal reflection:</b> i is bigger than the critical angle, so all the light reflects back inside.'
+          : i < 0.05 ? 'Going out along the normal, the light speeds up but <b>doesn’t change direction</b>. A little is reflected.'
           : 'Below the critical angle most light refracts out, bending away from the normal. A little is reflected.'}</p>`;
     } else html = '<p class="note" style="margin:0">Turn the light box to change the angle.</p>';
   } else {

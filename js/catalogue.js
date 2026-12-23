@@ -1,6 +1,7 @@
 // The list of every tool on the home page. Set `href` once a tool is built;
 // tools without one show as "coming soon".
-// Flags: ks3, gcse, po (GCSE Physics only, not Combined), ht (has Higher-tier content), rp (required practical).
+// Flags: ks3, gcse, po (GCSE Physics only, not Combined), ht (has Higher-tier content), rp (required practical),
+// rpPo (the required practical is GCSE Physics only, though the rest of the tool is on Combined too).
 // also: other topics the tool is listed under as well, e.g. also: ['space'].
 // paper: which exam paper a topic is on, 1 or 2 (the same for GCSE Physics and Combined Science). Chemistry is on
 // both, so each chemistry tool has its own, and Transformers is [1, 2]:
@@ -24,6 +25,8 @@ const TOOLS = [
   // Each section is in AQA specification order. KS3-only tools go just before the GCSE tool they lead into.
   // Forces
   // 4.5.1 Forces and their interactions
+  { topic: 'forces', icon: 'contact', name: 'Contact & non-contact forces', href: 'tools/contact-forces.html', gcse: true, ks3: true,
+    desc: 'See all seven contact and non-contact forces, and the pair of forces each one makes on two objects.' },
   { topic: 'forces', also: ['space'], icon: 'weight', name: 'Weight on other planets', href: 'tools/weight.html', gcse: true, ks3: true,
     desc: 'Hang masses on a newtonmeter on the Moon, Mars or Jupiter and plot weight against mass. Find g for a mystery planet from the gradient.' },
   { topic: 'forces', icon: 'resultant', name: 'Resultant forces', href: 'tools/resultant-forces.html', ks3: true, gcse: true, ht: true,
@@ -37,20 +40,20 @@ const TOOLS = [
     desc: 'Push a box across different surfaces and lift loads, and see where the energy goes: W = F s.' },
   // 4.5.3 Elasticity
   { topic: 'forces', icon: 'spring', name: "Springs & Hooke's law", href: 'tools/springs.html', gcse: true, ks3: true, rp: true,
-    desc: 'Hang masses, read the ruler, plot force against extension and find the spring constant.' },
+    desc: 'Stretch or compress a spring with masses, plot force against extension and find the spring constant.' },
   // 4.5.4 Moments, levers and gears
   { topic: 'forces', icon: 'lever', name: 'Moments', href: 'tools/moments.html', gcse: true, po: true, ks3: true,
     desc: 'Hang weights on a beam and balance it using the principle of moments.' },
   { topic: 'forces', icon: 'gear', name: 'Levers & gears', href: 'tools/levers.html', gcse: true, ks3: true, po: true,
     desc: 'See how levers and gears pass on the turning effect of a force.' },
   // 4.5.5 Pressure
-  { topic: 'forces', icon: 'pressure', name: 'Pressure on solids', href: 'tools/solid-pressure.html', ks3: true,
+  { topic: 'forces', icon: 'pressure', name: 'Pressure on solids', href: 'tools/solid-pressure.html', gcse: true, po: true, ks3: true,
     desc: 'Walk on snow in trainers, snowshoes, skis or stiletto heels: pressure = force ÷ area.' },
   { topic: 'forces', icon: 'pressure', name: 'Pressure in fluids & upthrust', href: 'tools/fluid-pressure.html', gcse: true, po: true, ht: true, ks3: true,
     desc: 'Drag a pressure sensor down the face of a dam, open the spouts on a water tower, see why things float or sink, and take a crisp packet up Everest: p = h ρ g.' },
   // 4.5.6.1 Describing motion
-  { topic: 'forces', icon: 'graph', name: 'Speed & distance–time', href: 'tools/speed.html', ks3: true,
-    desc: 'Race objects and plot their distance–time graphs: speed = distance ÷ time.' },
+  { topic: 'forces', icon: 'graph', name: 'Speed & distance–time', href: 'tools/speed.html', gcse: true, ks3: true,
+    desc: 'Race objects and plot their distance–time graphs: speed = distance ÷ time. Includes typical speeds.' },
   { topic: 'forces', icon: 'graph', name: 'Distance, displacement, speed & velocity', href: 'tools/displacement.html', gcse: true, ht: true,
     desc: 'Follow a journey with bends and see why distance and displacement, and speed and velocity, are different.' },
   { topic: 'forces', icon: 'graph', name: 'Tangents on distance–time graphs', href: 'tools/displacement.html#tangent', gcse: true, ht: true,
@@ -63,7 +66,7 @@ const TOOLS = [
   { topic: 'forces', icon: 'inertia', name: "Newton's first law & inertia", href: 'tools/first-law.html', ks3: true, gcse: true, ht: true,
     desc: 'Give a football, a bowling ball, a box of books and a car the same push, on Earth, the Moon or in deep space, and compare their inertial masses.' },
   { topic: 'forces', icon: 'resultant', name: 'Acceleration', href: 'tools/acceleration.html', gcse: true, rp: true,
-    desc: 'A trolley pulled by falling masses: how force and mass affect acceleration (F = m a).' },
+    desc: 'A trolley pulled by falling masses: how force and mass affect acceleration (F = m a). Plus the size of everyday accelerations.' },
   { topic: 'forces', icon: 'pairs', name: "Newton's third law pairs", href: 'tools/third-law.html', ks3: true, gcse: true,
     desc: 'Tap a force to find its partner. Spot the pairs that only look like pairs.' },
   // 4.5.6.3 Braking
@@ -109,7 +112,7 @@ const TOOLS = [
     desc: 'Use a compass to find the Earth’s field, and see why it is evidence for a magnetic core.' },
   // 4.7.2 The motor effect
   { topic: 'magnetism', icon: 'motor', name: 'Electromagnets & the motor effect', href: 'tools/electromagnetism.html', gcse: true, ks3: true, ht: true,
-    desc: "See the fields around wires and solenoids in 3D, make an electromagnet, and use F = BIl and Fleming's left-hand rule to see how a DC motor turns." },
+    desc: "See the fields around wires and solenoids in 3D, make an electromagnet, ring an electric bell, and use F = BIl and Fleming's left-hand rule to see how a DC motor turns." },
   { topic: 'magnetism', icon: 'electromagnet', name: 'Electromagnet strength', href: 'tools/electromagnet.html', gcse: true, ks3: true,
     desc: 'Wind a coil on an iron nail, lower it into a dish of paperclips and see how the number of turns and the current change how many it picks up.' },
   // 4.7.3 Induced potential
@@ -141,7 +144,7 @@ const TOOLS = [
     desc: 'Use a Leslie cube to find out how the type of surface affects the infrared radiated and absorbed.' },
   { topic: 'waves', icon: 'eye', name: 'Pinhole camera & the eye', href: 'tools/pinhole.html', ks3: true,
     desc: 'Make an image with a pinhole camera, see why a bigger hole blurs it and a lens sharpens it, and how the eye focuses light.' },
-  { topic: 'waves', icon: 'ray', name: 'Light box & lenses', href: 'tools/light-box.html', gcse: true, ks3: true, rp: true,
+  { topic: 'waves', icon: 'ray', name: 'Light box & lenses', href: 'tools/light-box.html', gcse: true, ks3: true, rp: true, rpPo: true,
     desc: 'Shine rays through glass blocks, prisms, mirrors and lenses: refraction, total internal reflection and lens ray diagrams.' },
   { topic: 'waves', icon: 'prism', name: 'Colour & filters', href: 'tools/colour.html', gcse: true, po: true, ks3: true,
     desc: 'Split white light with a prism and filters, see coloured objects under coloured light, and compare smooth, rough and see-through surfaces.' },
@@ -160,10 +163,10 @@ const TOOLS = [
   { topic: 'energy', icon: 'stores', name: 'Power: comparing two motors', href: 'tools/power.html', gcse: true, ks3: true,
     desc: 'Two motors lift loads through a height. Time them and work out which has the greater power: P = E ÷ t. Try the mystery motors.' },
   // 4.1.2 Conservation and dissipation of energy
-  { topic: 'energy', icon: 'heat', name: 'Conduction, convection & radiation', href: 'tools/heat.html', ks3: true,
+  { topic: 'energy', icon: 'heat', name: 'Conduction, convection & radiation', href: 'tools/heat.html', gcse: true, ks3: true,
     desc: 'See the three ways energy is transferred by heating, including a convection current in a beaker.' },
-  { topic: 'energy', icon: 'heat', name: 'Thermal insulation', href: 'tools/insulation.html', gcse: true, rp: true,
-    desc: 'Compare insulating materials by how quickly a beaker of hot water cools.' },
+  { topic: 'energy', icon: 'heat', name: 'Thermal insulation', href: 'tools/insulation.html', gcse: true, rp: true, rpPo: true,
+    desc: 'Compare insulating materials by how quickly a beaker of hot water cools, and see how its walls change how fast a house cools.' },
   { topic: 'energy', icon: 'efficiency', name: 'Efficiency', href: 'tools/efficiency.html', gcse: true, ks3: true, ht: true,
     desc: 'Work out the efficiency of everyday devices from Sankey diagrams, step by step, then practise with marked questions.' },
   // 4.1.3 National and global energy resources
@@ -260,6 +263,7 @@ const TOOLS = [
 const TOOL_ICONS = {
   resultant: '<path d="M12 12h8M12 12V4M12 12l6-6"/><path d="M18 3l2 1-1 2M18 10l2 2-2 2M10 6l2-2 2 2"/>',
   freebody: '<circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V3M12 14.2V21M14.2 12H20.500M9.800 12H5"/><path d="M10 5l2-2 2 2M10 19l2 2 2-2M18.500 10l2 2-2 2"/>',
+  contact: '<rect x="3" y="8" width="6" height="8" rx="1"/><rect x="15" y="8" width="6" height="8" rx="1"/><path d="M12 6v2M12 11v2M12 16v2"/>',
   pairs: '<path d="M3 12h7M21 12h-7"/><path d="M7 9l3 3-3 3M17 9l-3 3 3 3"/>',
   inertia: '<rect x="11" y="9" width="9" height="8" rx="1"/><path d="M3 11h5M5 15h3M2 20h20"/>',
   graph: '<path d="M4 20V4M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/>',

@@ -115,14 +115,6 @@ function thermometer(x, y, px, py, T, says, z = 1) {
   FIG.readout(ctx, x, y, 78 * z, 32 * z, `${String(Math.round(T) || 0).replace('-', '−')} °C`, 15 * z);
   if (says) words(says, x + 39 * z, y - 13, { s: 15, col: says === 'rising' ? undefined : PK.cssVar('--f4') });
 }
-// Bubbles rising through boiling water from x, and steam above it
-function bubbles(x0, cx, w, level, floor) {
-  const now = performance.now() / 1000;
-  ctx.save(); ctx.beginPath(); ctx.rect(cx - w / 2 + 2, level, w - 4, floor - level); ctx.clip();
-  for (let i = 0; i < 26; i++) { const u = (now * (0.5 + (i % 5) * 0.12) + i * 0.377) % 1, x = x0 + Math.sin(i * 12.99) * w * (0.12 + 0.36 * u) + Math.sin(now * 4 + i) * 3, from = Math.min(20, (floor - level) / 2); paint({ d: FIG.circle(x, floor - from - u * (floor - from - level), 2 + u * 4), fill: tone('#ffffff', '#cfe6f5'), op: 0.75 }); }
-  ctx.restore();
-  for (let i = 0; i < 9; i++) { const u = (now * 0.32 + i / 9) % 1; paint({ d: FIG.circle(cx + Math.sin(i * 7.3) * w * 0.3 + Math.sin(now + i) * 6, level - 12 - u * (level + 10), 7 + u * 17), fill: tone('#9fb2c0', '#d5e2ea'), op: 0.32 * (1 - u) }); }
-}
 const lump = (x, y, s, q) => ({ d: FIG.poly(...[0, 1, 2, 3, 4, 5].map((i) => [x + Math.cos(q.a + i * 1.047) * s * (i % 2 ? 0.92 : 1.08), y + Math.sin(q.a + i * 1.047) * s])), fill: tone(['#dff0fb', '#cbe5f6', '#eef8fe'][q.c], ['#9fc4dc', '#86b0cb', '#b4d3e6'][q.c]), stroke: tone('#a5cbe4', '#6592b0'), w: 1.2 });
 
 // Ice in a beaker on an electric heater. at is the fraction melted when each lump has gone
@@ -145,7 +137,7 @@ function drawCurveScene(r, base) {
     const s = 13.5 * K * q.r * Math.min(1, (q.at - h.melted) / 0.12);
     if (s > 1) paint(lump(cx + q.x * (w / 2 - 14 * K), floor - full * (under + thick * q.y), s, q));
   }
-  if (r.on && h.i === 3) bubbles(cx, cx, w, level, floor);
+  if (r.on && h.i === 3) FIG.bubbles(ctx, cx, cx, w, level, floor);
   thermometer(cx + w / 2 + 34, floor - tall - 6 * K, cx + 26 * K, floor - 14 * K, h.T, r.on && (h.i % 2 ? 'not changing' : 'rising'), 1.6);
   words(['ice', 'ice and water', 'water', 'boiling water', 'empty beaker'][h.i], cx, base + 17, { s: 14 });
 }
@@ -160,7 +152,7 @@ function drawBoil(r, base) {
   FIG.beaker(ctx, cx, floor, w, h, level);
   FIG.heater(ctx, cx - 30 * K, top - 26 * K, floor - 26 * K, 13 * K, r.on);
   if (r.on) {
-    bubbles(cx - 30 * K, cx, w, level, floor);
+    FIG.bubbles(ctx, cx - 30 * K, cx, w, level, floor);
     if (!state.insulated) { ctx.strokeStyle = PK.cssVar('--f4'); ctx.lineWidth = 3; for (const s of [-1, 1]) for (const q of [0.45, 0.7]) { ctx.beginPath(); for (let i = 0; i <= 34; i++) { const x = cx + s * (w / 2 + 12 + i), y = top + h * q + Math.sin(i * 0.5 - now * 6) * 4; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); } words('energy to the room', cx + w / 2 + 52, top + h * 0.58, { a: 'left', s: 13, col: PK.cssVar('--f4') }); }
   }
   thermometer(cx + w / 2 + 34, top - 8, cx + 34 * K, level + 30, 100, r.on && 'not changing');

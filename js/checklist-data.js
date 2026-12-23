@@ -47,7 +47,7 @@ window.CHECKLIST = [
   { c: '4.1.3', t: 'National and global energy resources', s: [
     'name the main energy resources, and say which are renewable',
     'compare how they are used, how reliable they are and how they affect the environment',
-    'describe how the use of energy resources has changed over time',
+    'describe how the use of energy resources has changed over time, and why it can be hard to change it faster',
   ] },
 
   // ---------- 4.2 Electricity ----------
@@ -113,6 +113,7 @@ window.CHECKLIST = [
   ] },
   { c: '4.3.1.2', t: 'Changes of state', s: [
     'name the changes of state, and say that mass is conserved',
+    'say what sublimation is: a solid turning straight into a gas',
     'explain why a change of state is a physical change, not a chemical one',
   ] },
   { c: '4.3.2.1', t: 'Internal energy', s: [
@@ -157,7 +158,7 @@ window.CHECKLIST = [
   ] },
   { c: '4.4.2.1', t: 'Radioactive decay and nuclear radiation', s: [
     'say that decay is random, and what activity and count-rate mean',
-    'describe what alpha, beta and gamma are',
+    'describe what alpha, beta and gamma are, and say that a nucleus can also give out a neutron',
     'compare how far they travel in air, what stops them and how ionising they are',
   ] },
   { c: '4.4.2.2', t: 'Nuclear equations', s: [
@@ -172,6 +173,7 @@ window.CHECKLIST = [
   { c: '4.4.2.4', t: 'Radioactive contamination', s: [
     'explain the difference between contamination and irradiation',
     'compare their hazards, and give suitable precautions',
+    'explain why studies of the effects of radiation are published and checked by other scientists (peer review)',
   ] },
   { c: '4.4.3.1', t: 'Background radiation', po: 1, s: [
     'give natural and man-made sources of background radiation',
@@ -218,6 +220,7 @@ window.CHECKLIST = [
   ] },
   { c: '4.5.3', t: 'Forces and elasticity', s: [
     'explain the difference between elastic and inelastic deformation',
+    'explain why it takes more than one force to stretch, bend or compress an object that stays still',
     'use F = k e and Eₑ = ½ k e²',
     'read force–extension graphs, and find the limit of proportionality',
     '[RP] describe how to investigate force and extension for a spring',
@@ -245,6 +248,7 @@ window.CHECKLIST = [
   ] },
   { c: '4.5.6.1.2', t: 'Speed', s: [
     'use s = v t, and work out an average speed',
+    'say what affects how fast a person walks, runs or cycles: age, terrain, fitness and distance',
     'recall typical speeds: walking 1.5 m/s, running 3 m/s, cycling 6 m/s and sound in air 330 m/s',
   ] },
   { c: '4.5.6.1.3', t: 'Velocity', s: [
@@ -258,6 +262,7 @@ window.CHECKLIST = [
   ] },
   { c: '4.5.6.1.5', t: 'Acceleration', s: [
     'use a = Δv ÷ t and v² − u² = 2 a s',
+    'estimate the size of everyday accelerations',
     'draw and read velocity–time graphs, and find an acceleration from the gradient',
     'explain how a falling object reaches its terminal velocity',
     '[H] find the distance travelled from the area under a velocity–time graph',
@@ -340,6 +345,7 @@ window.CHECKLIST = [
   { c: '4.6.2.2', t: 'Properties of electromagnetic waves 1', s: [
     'draw ray diagrams for refraction',
     '[H] explain refraction with a change of speed, using wave fronts',
+    '[H] say that what a material does to electromagnetic waves (absorb, transmit, refract or reflect) depends on their wavelength',
     '[RP] describe how to investigate the infrared radiation from different surfaces',
   ] },
   { c: '4.6.2.3', t: 'Properties of electromagnetic waves 2', s: [
@@ -384,7 +390,7 @@ window.CHECKLIST = [
   { c: '4.7.2.1', t: 'Electromagnetism', s: [
     'draw the magnetic field around a straight wire and around a solenoid',
     'explain what makes an electromagnet stronger',
-    '[P] explain how devices that use electromagnets work, from a diagram',
+    '[P] explain how devices that use electromagnets work, such as an electric bell, from a diagram',
   ] },
   { c: '4.7.2.2', t: 'Fleming’s left-hand rule', ht: 1, s: [
     'use Fleming’s left-hand rule to find the direction of the force',

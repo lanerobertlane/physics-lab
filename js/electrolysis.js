@@ -389,7 +389,7 @@ function drawSolution(c) {
   drawFlow();
   drawIons(c, false);
   drawBubbles('rgba(255,255,255,.95)');
-  tag(c, `${s.name} solution`, 280, 348, c.text, 'center', 13);
+  tag(c, `${s.name} solution`, 280, 360, c.text, 'center', 13);
   if (state.power && !sim.tested && !sim.test && (sim.made.cat >= 3 || sim.made.an >= 3)) tag(c, 'Now test the products', 14, 22, '#e65100', 'left', 14);
   drawTest(c);   // on top of everything else
 }

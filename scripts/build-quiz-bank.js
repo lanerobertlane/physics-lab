@@ -12,6 +12,8 @@
 // In curly brackets: the key stage, {ks3} {ks4} or {both}, and the AQA spec points it tests, such as
 // {4.5.6.1.4 4.5.6.1.5h}. An h means Higher only and a p means Physics only, where the rest of that
 // point isn't. The Revision checklist and its quizzes use these (js/checklist-data.js).
+// A question's id comes from its words, so after rewording one, add {id:its old id} to keep saved mistakes and QR
+// codes working. A quiz title can have {id:…} too, because its link comes from the title.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -55,13 +57,14 @@ for (const file of fs.readdirSync(rawDir).filter((f) => f.endsWith('.txt')).sort
     if (line.startsWith('Format')) return;
     if (line.startsWith('## ')) {
       // Notes after the title, in ( ) or [ ], are for the teacher and left out
-      const title = line.slice(3).replace(/\s*[([].*$/, '').trim();
+      const own = (line.match(/\{id:([a-z0-9-]+)\}/) || [])[1];
+      const title = line.slice(3).replace(/\s*[([{].*$/, '').trim();
       const parts = source.split('/').map((s) => s.trim());
       const folder = parts.slice(1).filter((p) => p !== 'Physics').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join(' · ');
       // Short ids keep the link under the QR code easy to type: y11-1-magnetic-fields
       const year = (parts[1] || '').replace(/^Year\s*/i, 'y');
-      let id = slug(`${year} ${title}`), k = 2;
-      while (quizzes.some((z) => z.id === id)) id = slug(`${year} ${title} ${k++}`);
+      let id = own || slug(`${year} ${title}`), k = 2;
+      while (!own && quizzes.some((z) => z.id === id)) id = slug(`${year} ${title} ${k++}`);
       quiz = { id, title, folder, qs: [], ...(source === 'OWN' ? { own: true } : {}) };
       quizzes.push(quiz);
       return;
@@ -81,6 +84,8 @@ for (const file of fs.readdirSync(rawDir).filter((f) => f.endsWith('.txt')).sort
     let lv = /^Year\s*(7|8)(?!\d)/i.test(quiz.folder) ? 'ks3' : 'ks4'; // Y9 folders are GCSE units
     const lm = text.match(/\s*\{(ks3|ks4|both)\}/);
     if (lm) { lv = lm[1]; text = text.replace(lm[0], '').trim(); } else if (quiz.own) problems.push(`${where}: our own questions need a level: {ks3}, {ks4} or {both}`);
+    const keepId = (text.match(/\s*\{id:([a-z0-9]+)\}/) || [])[1];
+    text = text.replace(/\s*\{id:[a-z0-9]+\}/, '');
     let sp;
     const sm = text.match(/\s*\{(4\.[\d. hp]+)\}/);
     if (sm) {
@@ -111,14 +116,14 @@ for (const file of fs.readdirSync(rawDir).filter((f) => f.endsWith('.txt')).sort
     } else problems.push(`${where}: unknown type "${type}"`);
     const ex = (extra || '').match(/^EXP:\s*(.*)$/);
     if (ex) q.exp = stripNotes(ex[1]);
-    // The same question in two quizzes is stored once
-    const key = `${type}|${q.q.toLowerCase()}`;
+    // The same question in two quizzes is stored once. With a different picture, it's a different question
+    const words = `${type}|${q.q.toLowerCase()}`, key = `${words}|${img || ''}`;
     let id = seen.get(key);
     if (!id) {
       // Based on the question text, so ids (and quiz links) don't change when more quizzes are added
-      let h = 2166136261;
-      for (const ch of key) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
-      id = `${topic.slice(0, 3)}${h.toString(36).slice(0, 5)}`;
+      const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return `${topic.slice(0, 3)}${h.toString(36).slice(0, 5)}`; };
+      id = keepId || hash(words);
+      if (img && !keepId && questions.some((x) => x.id === id)) id = hash(key);
       if (questions.some((x) => x.id === id)) problems.push(`${where}: question id clash, reword slightly`);
       q.id = id; seen.set(key, id); questions.push(q);
     }

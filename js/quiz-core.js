@@ -6,16 +6,23 @@ window.QZ = (() => {
   const IMGS = () => window.QUIZ_IMAGES || {};
 
   // ---------- Marking ----------
-  // Plus and minus signs are kept (the charge of an electron is −1, not +1), Ω is read as "ohm",
-  // subscript and superscript digits as ordinary digits (CO₂, m²)
-  const SUBS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '²': '2', '³': '3' };
+  // Everything is put into one plain form before comparing. Signs that change the meaning are kept: + and −
+  // (the charge of an electron is −1, not +1) and ÷ or / ("per" and "divided by" read the same). × can be left out,
+  // as in N m. Ω is read as "ohm", and subscripts and superscripts as ordinary digits (CO₂, m²).
+  const SUBS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '¹': '1', '²': '2', '³': '3', '⁻': '-', '⁺': '+', '½': '1/2', '¼': '1/4', '¾': '3/4' };
   const norm = (s) => {
-    const t = String(s).toLowerCase()
-      .replace(/[₀-₄²³]/g, (c) => SUBS[c]).replace(/[ω]/g, ' ohm ').replace(/[−–]/g, '-')
-      .replace(/[‘’']/g, '').replace(/[^a-z0-9.+\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    let t = String(s).toLowerCase()
+      .replace(/[₀-₄¹²³⁻⁺½¼¾]/g, (c) => SUBS[c]).replace(/[ω]/g, ' ohm ').replace(/[−–]/g, '-')
+      .replace(/[‘’'^]/g, '').replace(/&/g, ' and ').replace(/%|\bper ?cent\b/g, ' ')
+      .replace(/÷|\/|\bdivided by\b|\bper\b/g, ' / ').replace(/[×*·]|\bmultiplied by\b/g, ' ')
+      .replace(/\.(?!\d)/g, ' ').replace(/[^a-z0-9.+\-/]+/g, ' ')
+      .replace(/([a-z])-(?=[a-z])/g, '$1 ').replace(/\b([a-z]) - ?(?=[a-z])/g, '$1 ')   // step-up, P-waves
+      .replace(/\s+/g, ' ').trim();
+    t = t.replace(/(\S) (?:x|times) (?=\S)(?!rays?\b)/g, '$1 ');   // "force x distance", but not "gamma and x rays"
     // Leave out "a", "an" and "the", unless that's the whole answer ("A" is the unit of current)
     return t.replace(/\b(a|an|the)\b/g, ' ').replace(/\s+/g, ' ').trim() || t;
   };
+  const squash = (s) => norm(s).replace(/ /g, '');   // spaces don't matter: N m and Nm, wavelength and wave length
   function close1(a, b) { // one letter wrong, missing or extra
     if (Math.abs(a.length - b.length) > 1) return false;
     let i = 0, j = 0, d = 0;
@@ -26,11 +33,60 @@ window.QZ = (() => {
     }
     return d + (a.length - i) + (b.length - j) <= 1;
   }
+  // Real words that are one letter away from a right answer, so they're a different answer and not a spelling mistake
+  const REAL = new Set(('photon height change changed changes changing lamp head hear hearing heating heat boil boiling oil oiling foil coil cool coal cooler colder '
+    + 'plastic elastic string spring fraction friction polar solar sonar lower slower power tower powder radio ratio weak peak leak loss less lens lets ion iron icon '
+    + 'fall fill full fell pull null pass mass mars mast mats back black block bang bank band right light night might tight found round sound wound later water hole pole role '
+    + 'stop step steep steel stone stove score store shore stable cable table flow flowing glow glowing show showing slow slowing slope sloping crust chest crest rest interval internal '
+    + 'breaker beaker meteor motor rotor vector sector matter draw drag drug mark dark local focal grip grid rid plug plus pilot pivot patch pitch have wave save cave weight '
+    + 'wind find kind wire fire wide wipe life live line like link lined moon soon loud cloud load north forth worth south mouth watt want wait soft sort loft east west least last fast past easy '
+    + 'melt meet belt felt gate gases card hard force forge fission fusion mode more move made make long longer along stronger lighter brighter higher '
+    + 'cell tell bell sell hall ball wall tall call chair chain rough though through trough tide time each reach year near gear days rays ways says print point paint '
+    + 'three there eight five nine mixed fixed fired use fuse ray tray use zero hero proton neutron').split(' '));
+  const word = (t) => /^[a-z]+$/.test(t);
+  const plural = (a, b) => a.length > 2 && word(a) && b === `${a}s`;
+  // How far a typed word is from the right one: 0 the same (or only an s different), 1 a letter out, 2 a different word.
+  // Numbers, units and signs have to be exact.
+  function apart(g, a) {
+    if (g === a || plural(g, a) || plural(a, g)) return 0;
+    if (g.length > 3 && a.length > 3 && (g === `${a}d` || a === `${g}d`)) return 1;   // charge and charged
+    if (!word(g) || !word(a) || a.length < 4 || REAL.has(g) || REAL.has(g.replace(/s$/, ''))) return 2;
+    return close1(g, a) ? 1 : 2;
+  }
+  // Right apart from one letter in one word
+  function nearly(g, a) {
+    const x = g.split(' '), y = a.split(' ');
+    return a.length >= 5 && x.length === y.length && x.reduce((n, t, i) => n + apart(t, y[i]), 0) <= 1;
+  }
   function markShort(q, given) {
-    const g = norm(given);
-    if (!g) return null;
     // Returns the accepted answer it matched (exactly, or with one letter out)
-    return q.accept.find((a) => norm(a) === g) || q.accept.find((a) => { const n = norm(a); return n.length >= 5 && close1(g, n); }) || null;
+    const match = (s) => { const g = norm(s); return g ? q.accept.find((a) => squash(a) === squash(s)) || q.accept.find((a) => nearly(g, norm(a))) || null : null; };
+    // For an energy store, "kinetic", "kinetic energy" and "kinetic energy store" are the same answer
+    const core = /\bstores?\b/i.test(q.q) ? String(given).replace(/(\s+energy)?\s+stores?\s*\.?\s*$/i, '') : given;
+    return match(given) || (core !== given ? match(core) : null);
+  }
+  // A typed number, with or without its unit: "2.5", "2.5 m/s²", "10 000 J", "3 × 10^8 m/s". Returns { v, unit }, or null
+  const UNIT = /^\/?\s*(?:[a-zµμωΩ°%]+(?![a-zµμωΩ°%])(?:\^?[-⁻]?[1-3¹²³])?[\s/.·×()]*)*$/i;
+  function readNum(given) {
+    const m = String(given).replace(/[−–]/g, '-').replace(/^[\s£=]+|[\s.]+$/g, '')
+      .match(/^([-+]?\s*(?:\d[\d\s,]*(?:\.\d+)?|\.\d+))\s*(?:(?:[x×*]\s*10\s*\^?|e(?=\s*[-+]?\d))\s*([-+]?\s*\d+|[⁻⁺]?[⁰¹²³⁴-⁹]+))?\s*(.*)$/i);
+    if (!m || !UNIT.test(m[3])) return null;
+    const pow = (m[2] || '0').replace(/[⁰¹²³⁴-⁹⁻⁺]/g, (c) => ('⁰¹²³⁴⁵⁶⁷⁸⁹'.includes(c) ? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c) : c === '⁻' ? '-' : '')).replace(/\s/g, '');
+    return { v: Number(`${m[1].replace(/[\s,]/g, '')}e${Number(pow)}`), unit: m[3].trim() };
+  }
+  // If the typed unit is a bigger or smaller version of the question's unit, what to multiply by: 1 kJ is 1000 J.
+  // Any other unit is left alone, because the question gives the unit.
+  const PRE = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, c: 1e-2, m: 1e-3, µ: 1e-6, μ: 1e-6, n: 1e-9 };
+  const SECS = { s: 1, sec: 1, secs: 1, second: 1, seconds: 1, min: 60, mins: 60, minute: 60, minutes: 60, h: 3600, hr: 3600, hrs: 3600, hour: 3600, hours: 3600 };
+  function scale(typed, unit) {
+    const tidy = (u) => u.replace(/[\s^().]/g, '').replace(/²/g, '2').replace(/³/g, '3').replace(/Ω|ohms?/gi, 'Ω');
+    const t = tidy(typed), u = tidy(unit || '');
+    if (!t || !u || t === u) return 1;
+    if (SECS[t] && SECS[u]) return SECS[t] / SECS[u];
+    const area = (u.match(/^[kcm]?m([23])(?:\/|$)/) || [0, 1])[1];   // 1 cm² is 0.01² of 1 m²
+    const parts = (x) => (PRE[x[0]] && /^(J|W|N|V|A|Ω|Hz|Pa|C|T|m|g|s|Bq)/.test(x.slice(1)) && !/^min/.test(x) ? [PRE[x[0]], x.slice(1)] : [1, x]);
+    for (const [pt, bt] of [parts(t), [1, t]]) for (const [pu, bu] of [parts(u), [1, u]]) if (bt === bu) return (pt / pu) ** area;
+    return 1;
   }
   function markNum(q, given) {
     // An efficiency can be a decimal or a percentage: 0.25 or 25% (and 25, with a reminder about the % sign)
@@ -38,10 +94,9 @@ window.QZ = (() => {
       const v = Number(String(given).replace(/[%\s]/g, '')), near = (x) => Math.abs(x - q.num) <= 0.005;
       return Number.isFinite(v) && String(given).trim() !== '' && (near(v / 100) || (!/%/.test(given) && near(v)));
     }
-    // A calculation can be answered in standard form, as in Calculation practice
-    const v = q.calc && typeof parseNum === 'function' ? parseNum(String(given).replace(/[a-zA-Z/²³\s]+$/, '')) : Number(String(given).replace(/[,\s£]/g, '').replace(/[a-zA-Z/]+$/, ''));
-    if (!Number.isFinite(v)) return false;
-    return Math.abs(v - q.num) <= Math.abs(q.num) * (q.calc ? 0.011 : 0.01) + 1e-9;
+    const n = readNum(given);
+    if (!n || !Number.isFinite(n.v)) return false;
+    return Math.abs(n.v * scale(n.unit, q.unit) - q.num) <= Math.abs(q.num) * (q.calc ? 0.011 : 0.01) + 1e-9;
   }
   // Fill in the gaps: q.lines is a list of lines, each made of text and gaps, { o: [choices], a: the right one }
   const gapsOf = (q) => q.lines.flat().filter((x) => typeof x !== 'string');
@@ -147,7 +202,7 @@ window.QZ = (() => {
       } else {
         given = input.value;
         if (q.type === 'num') ok = markNum(q, given);
-        else { const m = markShort(q, given); ok = Boolean(m); if (m && norm(m) !== norm(given)) spelt = m; }
+        else { const m = markShort(q, given); ok = Boolean(m); if (m && squash(m) !== squash(given) && squash(m) !== squash(String(given).replace(/(\s+energy)?\s+stores?\s*\.?\s*$/i, ''))) spelt = m; }
       }
       res = { ok, given, ...(spelt ? { spelt } : {}) }; save();
       showResult();

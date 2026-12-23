@@ -10,6 +10,7 @@ PK.header({
   answers: true,
   spec: [
     { code: '4.4.2.4', text: 'Radioactive contamination and irradiation; the hazards of each and precautions to protect against them' },
+    { code: '4.4.2.4', text: 'Studies into the effects of radiation on humans are published and shared, so that other scientists can check them (peer review)' },
     { code: '4.4.3.1', text: 'Background radiation: natural and man-made sources; the level and dose vary with location and occupation; dose in sieverts', po: true },
     { code: '4.4.2.1', text: 'Count-rate measured with a Geiger–Müller tube' },
   ],

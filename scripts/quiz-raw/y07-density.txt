@@ -5,4 +5,4 @@ open | particles | States of matter | Describe the arrangement of particles in a
 short | particles | States of matter | What is the name for the change from a solid to a liquid? {both} {4.3.1.2} | ACCEPT: melting; melt; melts
 open | particles | States of matter | What happens to the energy of the particles when ice melts? | MODEL: The particles gain energy. This energy weakens the forces (bonds) between them, so they can move around each other.
 short | electricity | Circuit builder | Current is the flow of... {both} {4.2.1.2} | ACCEPT: charge; electrons; electric charge; charged particles; negative charge
-tf | forces | Weight on other planets | Mass and weight are the same thing. {both} {4.5.1.3} | FALSE | EXP: Mass is the amount of matter (kg). Weight is the force of gravity on that mass (N).
+tf | forces | Weight on other planets | The weight of an object is the same as its mass. {both} {4.5.1.3} | FALSE | EXP: Weight is the force of gravity on an object (N). Mass is the amount of matter (kg). On Earth, a 5 kg mass weighs about 49 N.

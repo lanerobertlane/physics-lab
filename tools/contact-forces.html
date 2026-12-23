@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; non-contact forces · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
+  <!-- About this page, for search engines and school web filters -->
+  <meta name="description" content="See all seven contact and non-contact forces, and the pair of forces each one makes on two objects.">
+  <meta name="rating" content="general">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Robert Lane">
+  <meta name="keywords" content="physics, forces, education, school, KS3, GCSE, AQA, science, simulation, revision, teacher">
+  <link rel="canonical" href="https://lanerobertlane.space/tools/contact-forces.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr Lane’s Physics Lab">
+  <meta property="og:title" content="Contact &amp; non-contact forces">
+  <meta property="og:description" content="See all seven contact and non-contact forces, and the pair of forces each one makes on two objects.">
+  <meta property="og:url" content="https://lanerobertlane.space/tools/contact-forces.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Contact & non-contact forces", "description": "See all seven contact and non-contact forces, and the pair of forces each one makes on two objects.", "url": "https://lanerobertlane.space/tools/contact-forces.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Physics Lab">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #scene { aspect-ratio: 760 / 400; }
+    .kinds { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 12px; }
+    .kinds > div { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+    .kinds b { font-size: .92rem; }
+    #info p { margin: 10px 0 0; }
+    .both { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+    .both h3 { margin: 0 0 6px; font-size: 1rem; }
+    .both ul { margin: 0; padding-left: 20px; }
+    .both li { margin-bottom: 6px; }
+    @media (max-width: 640px) { .both { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="tool-page">
+    <div class="tool-intro">
+      <h1>Contact &amp; non-contact forces</h1>
+      <p>Contact forces only act while two objects are touching. Non-contact forces can act across a gap. Pick one to see it.</p>
+    </div>
+
+    <div class="kinds">
+      <div><b>Contact</b><div class="chip-group" aria-label="Contact forces"><button class="chip" data-f="normal" aria-pressed="true">Normal contact</button><button class="chip" data-f="friction" aria-pressed="false">Friction</button><button class="chip" data-f="tension" aria-pressed="false">Tension</button><button class="chip" data-f="air" aria-pressed="false">Air resistance</button></div></div>
+      <div><b>Non-contact</b><div class="chip-group" aria-label="Non-contact forces"><button class="chip" data-f="gravity" aria-pressed="false">Gravitational</button><button class="chip" data-f="magnetic" aria-pressed="false">Magnetic</button><button class="chip" data-f="electric" aria-pressed="false">Electrostatic</button></div></div>
+    </div>
+
+    <div class="tool-layout">
+      <div class="main-col">
+        <div class="panel stage">
+          <canvas id="scene" aria-label="Two objects, with an arrow for the force on each one"></canvas>
+        </div>
+        <div class="panel after-aside">
+          <h2>All seven forces</h2>
+          <div class="both">
+            <div><h3>Contact forces: the objects have to touch</h3><ul>
+              <li><b>Normal contact force</b>: two objects pressing on each other.</li>
+              <li><b>Friction</b>: two surfaces sliding, or trying to slide, over each other.</li>
+              <li><b>Tension</b>: a rope, string or cable being pulled tight.</li>
+              <li><b>Air resistance</b>: an object moving through air.</li></ul></div>
+            <div><h3>Non-contact forces: the objects can be apart</h3><ul>
+              <li><b>Gravitational force</b>: between all objects with mass. It always attracts. Weight is the gravitational force on an object.</li>
+              <li><b>Magnetic force</b>: between magnets, or a magnet and a magnetic material such as iron.</li>
+              <li><b>Electrostatic force</b>: between objects with an electric charge.</li></ul>
+              <p class="note" style="margin-bottom:0">Non-contact forces get weaker as the objects get further apart.</p></div>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <h2>What’s happening</h2>
+          <dl class="readout" id="facts"></dl>
+          <div id="info" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/figures.js"></script>
+  <script src="../js/contact-forces.js"></script>
+  <script src="../js/equations-data.js"></script>
+  <script src="../js/practice-core.js"></script>
+  <script src="../js/circuit-symbols.js"></script>
+  <script src="../js/quiz-images.js"></script>
+  <script src="../js/quiz-core.js"></script>
+  <script src="../js/quiz-pages/contact-forces.js"></script>
+  <script src="../js/practice-tab.js"></script>
+</body>
+</html>

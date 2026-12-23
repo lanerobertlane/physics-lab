@@ -57,16 +57,32 @@
   const dotted = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c('--muted')}" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" pointer-events="none"/>`;
   const label = (x, y, text, col, anchor = 'middle', size = 15) =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="800" fill="${col}" stroke="${c('--surface')}" stroke-width="4" paint-order="stroke" pointer-events="none">${text}</text>`;
+  // Puts each label in the first of its places that is on the picture and clear of the labels
+  // already down. A place is [x, y, anchor]; `keep` marks a space no label may use.
+  const pen = document.createElement('canvas').getContext('2d');
+  function widthOf(text, size) { pen.font = `800 ${size}px ${getComputedStyle(document.body).fontFamily}`; return pen.measureText(text).width + 4; }
+  function labeller() {
+    const used = [];
+    const boxOf = ([x, y, anchor], w, size) => { const x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2; return [x0, y - size * 0.85, x0 + w, y + size * 0.28]; };
+    const clear = (b) => b[0] >= 4 && b[2] <= VW - 4 && b[1] >= 2 && b[3] <= VH - 2 && !used.some((u) => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]);
+    function put(places, text, col, size = 15) {
+      const w = widthOf(text, size), at = places.find((p) => clear(boxOf(p, w, size))) || places[0];
+      used.push(boxOf(at, w, size));
+      return label(at[0], at[1], text, col, at[2], size);
+    }
+    put.keep = (x0, y0, x1, y1) => used.push([Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)]);
+    return put;
+  }
   const handle = (x, y, col) => `<circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="8" fill="${c('--surface')}" stroke="${col}" stroke-width="3"/>`;
   const hint = (text) => `<text x="14" y="26" font-size="14" font-weight="700" fill="${c('--muted')}" pointer-events="none">${text}</text>`;
   // An arc for the angle from direction a0 to a1 (degrees, SVG rotation: clockwise from →)
-  function angleArc(x, y, r, a0, a1, text, col) {
+  function angleArc(x, y, r, a0, a1, text, col, put) {
     const p = (a) => [x + r * Math.cos(a * RAD), y + r * Math.sin(a * RAD)];
     const [x0, y0] = p(a0), [x1, y1] = p(a1);
     const big = Math.abs(a1 - a0) > 180 ? 1 : 0, sweep = a1 > a0 ? 1 : 0;
-    const lx = x + (r + 16) * Math.cos(((a0 + a1) / 2) * RAD), ly = y + (r + 16) * Math.sin(((a0 + a1) / 2) * RAD) + 5;
+    const mid = ((a0 + a1) / 2) * RAD, places = [16, -17, 34, 54].map((d) => [x + (r + d) * Math.cos(mid), y + (r + d) * Math.sin(mid) + 5, 'middle']);
     return `<path d="M${x0} ${y0} A${r} ${r} 0 ${big} ${sweep} ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="2" pointer-events="none"/>` +
-      label(lx, ly, text, col, 'middle', 14);
+      put(places, text, col, 14);
   }
   // What a component's label says: its name, and its size once the answers are showing
   const partText = (name, v) => (hidden() ? `${name} = ?` : `${name} ${f1(v)} N`);
@@ -76,7 +92,9 @@
   function scaleDrawing(svg, drag) {
     const e = ex(), { F, a } = val(), s = scaleNow(), k = SQ / s, { p, q } = parts();
     let out = `<rect width="${VW}" height="${VH}" fill="${c('--surface')}"/>`;
-    const fCol = c('--f1'), pCol = c('--f2'), qCol = c('--f3');
+    const fCol = c('--f1'), pCol = c('--f2'), qCol = c('--f3'), put = labeller();
+    put.keep(VW - 152, VH - 36, VW, VH);                        // the scale
+    if (!fits()) put.keep(VW / 2 - 194, 36, VW / 2 + 194, 76);  // the message
     if (e.id === 'slope') {
       // The squares are turned to line up with the slope, so both components lie along grid lines
       const O = { x: 330, y: 30 };
@@ -93,11 +111,16 @@
       out += dotted(T.x, T.y, P.x, P.y) + dotted(T.x, T.y, Q.x, Q.y);
       out += arrow(O.x, O.y, P.x, P.y, pCol, 4, '10 6') + arrow(O.x, O.y, Q.x, Q.y, qCol, 4, '10 6');
       out += arrow(O.x, O.y, T.x, T.y, fCol, 5);
-      out += angleArc(O.x, O.y, 46, 90, 90 + a, `${fN(a)}°`, c('--muted'));
+      out += angleArc(O.x, O.y, 46, 90, 90 + a, `${fN(a)}°`, c('--muted'), put);
       out += `<circle cx="${O.x}" cy="${O.y}" r="5" fill="${c('--text')}"/>`;
-      out += label(T.x + 10, T.y - 4, `weight ${fN(F)} N`, fCol, 'start');
-      out += label(P.x + 8, P.y + 20, partText(e.ps, p), pCol, 'start', 14);
-      out += label(Q.x - 8, Q.y + 18, partText(e.qs, q), qCol, 'end', 14);
+      // If the drawing runs off the paper, the labels go beside the part that shows
+      const f = Math.min(1, 330 / (F * k)), at = (E) => ({ x: O.x + (E.x - O.x) * f, y: O.y + (E.y - O.y) * f }), T1 = at(T), P1 = at(P), Q1 = at(Q);
+      put.keep(14, 10, 160, 30);
+      put.keep(O.x - 4, O.y, O.x + 4, T1.y);
+      const pw = widthOf(partText(e.ps, p), 14), px = Math.min(P1.x + 8, VW - 8 - pw);
+      out += put([[T1.x + 10, T1.y - 4, 'start'], [T1.x + 10, T1.y + 16, 'start'], [T1.x - 10, T1.y + 4, 'end']], `weight ${fN(F)} N`, fCol);
+      out += put([[px, P1.y + 20, 'start'], [Math.min(P1.x + 12, VW - 8 - pw), P1.y + 2, 'start'], [px, P1.y + 38, 'start'], [px, P1.y - 12, 'start']], partText(e.ps, p), pCol, 14);
+      out += put([[Q1.x - 8, Q1.y + 18, 'end'], [Q1.x - 12, Q1.y + 2, 'end'], [Q1.x - 12, Q1.y - 16, 'end'], [Q1.x - 30, Q1.y + 34, 'end']], partText(e.qs, q), qCol, 14);
       out += `<text x="14" y="24" font-size="13" font-weight="700" fill="${c('--muted')}">Grey line: the slope</text>`;
     } else {
       const O = { x: 70, y: 360 };
@@ -109,14 +132,21 @@
       out += dotted(T.x, T.y, T.x, O.y) + dotted(T.x, T.y, O.x, T.y);
       out += arrow(O.x, O.y, T.x, O.y, pCol, 4, '10 6') + arrow(O.x, O.y, O.x, T.y, qCol, 4, '10 6');
       out += arrow(O.x, O.y, T.x, T.y, fCol, 5);
-      if (a > 0.5 && a < 89.5) out += angleArc(O.x, O.y, 46, -a, 0, `${fN(a)}°`, c('--muted'));
       out += `<circle cx="${O.x}" cy="${O.y}" r="5" fill="${c('--text')}"/>`;
-      // The force's size sits beside the middle of its arrow, on the upper-left side
-      const mx = (O.x + T.x) / 2, my = (O.y + T.y) / 2, L = Math.hypot(T.x - O.x, T.y - O.y) || 1;
-      const nx = -(O.y - T.y) / L, ny = -(T.x - O.x) / L;
-      out += label(mx + nx * 22, my + ny * 22 + 5, `${fN(F)} N`, fCol, nx < -0.3 ? 'end' : 'middle', 16);
-      out += label((O.x + T.x) / 2, O.y + 24, partText(e.ps, p), pCol, 'middle', 14);
-      out += `<g transform="translate(${O.x - 12} ${(O.y + T.y) / 2}) rotate(-90)">${label(0, 0, partText(e.qs, q), qCol, 'middle', 14)}</g>`;
+      // If the drawing runs off the paper, the labels go beside the part that shows
+      const f = Math.min(1, (VW - 30 - O.x) / Math.max(1, p * k), (O.y - 82) / Math.max(1, q * k)), E = { x: O.x + p * k * f, y: O.y - q * k * f };
+      const pText = partText(e.ps, p), qText = partText(e.qs, q), pw = widthOf(pText, 14), qw = widthOf(qText, 14);
+      const qy = Math.max(40 + qw / 2, Math.min((O.y + E.y) / 2, O.y + 4 - qw / 2));
+      if (drag) { put.keep(14, 12, 500, 34); put.keep(T.x - 10, T.y - 10, T.x + 10, T.y + 10); }
+      put.keep(O.x - 26, qy - qw / 2, O.x + 4, qy + qw / 2);
+      out += `<g transform="translate(${O.x - 12} ${qy}) rotate(-90)">${label(0, 0, qText, qCol, 'middle', 14)}</g>`;
+      out += put([[Math.min(Math.max((O.x + E.x) / 2, O.x - 4 + pw / 2), VW - 160 - pw / 2), O.y + 24, 'middle']], pText, pCol, 14);
+      if (a > 0.5 && a < 89.5) out += angleArc(O.x, O.y, 46, -a, 0, `${fN(a)}°`, c('--muted'), put);
+      // The force's size sits beside the middle of its arrow, on the upper-left side if there's room
+      const mx = (O.x + E.x) / 2, my = (O.y + E.y) / 2, L = Math.hypot(E.x - O.x, E.y - O.y) || 1;
+      const nx = -(O.y - E.y) / L, ny = -(E.x - O.x) / L;
+      const beside = (m) => [[mx + nx * m, my + ny * m + 5, nx < -0.3 ? 'end' : 'middle'], [mx - nx * m, my - ny * m + 5, 'start']];
+      out += put([...beside(22), [E.x - nx * 6 + 14, E.y - 6, 'start'], [E.x - ny * 10, E.y - 18, 'start'], [E.x, E.y - 32, 'start'], ...beside(40)], `${fN(F)} N`, fCol, 16);
       if (drag) out += `<g class="rs-handle">${handle(T.x, T.y, fCol)}</g>` + hint('Drag the end of the blue arrow. It snaps to the corners of the squares.');
     }
     if (!fits()) {
@@ -153,10 +183,13 @@
     s += dotted(T.x, T.y, T.x, P.y) + dotted(T.x, T.y, P.x, T.y);
     s += arrow(P.x, P.y, T.x, P.y, pCol, 4, '10 6') + arrow(P.x, P.y, P.x, T.y, qCol, 4, '10 6');
     s += arrow(P.x, P.y, T.x, T.y, fCol, 5);
-    if (a > 0.5) s += angleArc(P.x, P.y, 40, -a, 0, `${fN(a)}°`, c('--muted'));
-    s += label(T.x + 12, T.y - 10, `pull ${fN(F)} N`, fCol, 'start', 16);
-    s += label(Math.max(P.x + 4, (P.x + T.x) / 2), P.y + 22, partText(e.ps, p), pCol, (T.x - P.x) < 120 ? 'start' : 'middle', 14);
-    if (q > 0.05) s += label(P.x, T.y - 12, partText(e.qs, q), qCol, 'middle', 14);
+    const put = labeller();
+    put.keep(14, 12, 380, 34);
+    put.keep(T.x - 10, T.y - 10, T.x + 10, T.y + 10);   // the handle
+    if (a > 0.5) s += angleArc(P.x, P.y, 40, -a, 0, `${fN(a)}°`, c('--muted'), put);
+    s += put([[Math.max(P.x + 4, (P.x + T.x) / 2), P.y + 22, (T.x - P.x) < 120 ? 'start' : 'middle']], partText(e.ps, p), pCol, 14);
+    s += put([[T.x + 12, T.y - 10, 'start'], [T.x + 14, T.y - 26, 'start'], [T.x + 14, T.y + 12, 'start']], `pull ${fN(F)} N`, fCol, 16);
+    if (q > 0.05) s += put([[P.x, T.y - 12, 'middle'], [P.x - 10, T.y - 4, 'end'], [P.x - 10, T.y - 22, 'end']], partText(e.qs, q), qCol, 14);
     s += `<g class="rs-handle">${handle(T.x, T.y, fCol)}</g>`;
     s += hint('Drag the end of the blue arrow to change the pull');
     return s;
@@ -165,7 +198,7 @@
   const SLOPE = { B: { x: 610, y: 300 }, k: 2.8 };
   function slopeGeom() {
     const { a } = val(), { B } = SLOPE;
-    const L = Math.min(430, 272 / Math.sin(a * RAD));
+    const L = Math.min(430, 250 / Math.sin(a * RAD));   // 250: the top stays below the hint
     const A = { x: B.x - L * Math.cos(a * RAD), y: B.y - L * Math.sin(a * RAD) };
     // The slope rises to the left: up the slope is up-left, and straight out of it is up-right
     const up = { x: -Math.cos(a * RAD), y: -Math.sin(a * RAD) }, out = { x: Math.sin(a * RAD), y: -Math.cos(a * RAD) };
@@ -180,7 +213,10 @@
       <rect x="0" y="${B.y}" width="${VW}" height="${VH - B.y}" fill="${c('--surface-2')}" opacity=".6"/>
       <line x1="0" y1="${B.y}" x2="${VW}" y2="${B.y}" stroke="${c('--art')}" stroke-width="2"/>
       <polygon points="${A.x},${A.y} ${B.x},${B.y} ${A.x},${B.y}" fill="${c('--surface-2')}" stroke="${c('--art')}" stroke-width="2.5" stroke-linejoin="round"/>`;
-    s += angleArc(B.x, B.y, 54, 180, 180 + a, `${fN(a)}°`, c('--muted'));
+    const put = labeller();
+    put.keep(14, 12, 470, 34);
+    put.keep(C.x - 4, C.y, C.x + 4, C.y + F * k); put.keep(C.x - 10, C.y + F * k - 10, C.x + 10, C.y + F * k + 10);   // the weight arrow and its handle
+    s += angleArc(B.x, B.y, 54, 180, 180 + a, `${fN(a)}°`, c('--muted'), put);
     s += `<rect x="-30" y="-30" width="60" height="60" rx="4" fill="${c('--surface')}" stroke="${c('--art')}" stroke-width="2.5" transform="translate(${C.x} ${C.y}) rotate(${a})"/>`;
     const d = { x: -up.x, y: -up.y }, n = { x: -out.x, y: -out.y };
     const T = { x: C.x, y: C.y + F * k };
@@ -193,13 +229,14 @@
     s += arrow(C.x, C.y, P.x, P.y, pCol, 4, '10 6') + arrow(C.x, C.y, Q.x, Q.y, qCol, 4, '10 6');
     s += arrow(C.x, C.y, T.x, T.y, fCol, 5);
     s += `<circle cx="${C.x}" cy="${C.y}" r="4" fill="${c('--text')}" pointer-events="none"/>`;
-    s += label(T.x + 12, T.y + 2, `weight ${fN(F)} N`, fCol, 'start', 15);
-    s += label(P.x + 10, P.y + 18, partText(e.ps, p), pCol, 'start', 14);
-    s += label(Q.x - 10, Q.y + 16, partText(e.qs, q), qCol, 'end', 14);
+    s += put([[T.x + 12, T.y + 2, 'start'], [T.x - 12, T.y + 2, 'end'], [T.x + 12, T.y - 14, 'start'], [T.x - 12, T.y - 16, 'end'], [T.x - 12, T.y - 34, 'end']], `weight ${fN(F)} N`, fCol, 15);
+    const px = Math.min(P.x + 10, VW - 8 - widthOf(partText(e.ps, p), 14));
+    s += put([18, 2, 34, 50, 66, 82, 98, 114].map((dy) => [px, P.y + dy, 'start']), partText(e.ps, p), pCol, 14);
+    s += put([16, 2, -14, -30].map((dy) => [Q.x - 10, Q.y + dy, 'end']), partText(e.qs, q), qCol, 14);
     if (rs.others) {
       const N = { x: C.x + out.x * q * k, y: C.y + out.y * q * k }, Fr = { x: C.x + up.x * p * k, y: C.y + up.y * p * k };
-      s += label(N.x - 8, N.y - 8, hidden() ? 'normal contact force' : `normal contact ${f1(q)} N`, c('--f5'), 'end', 14);
-      s += label(Fr.x - 10, Fr.y + 18, hidden() ? 'friction' : `friction ${f1(p)} N`, c('--f6'), 'end', 14);
+      s += put([[N.x - 8, N.y - 8, 'end'], [N.x - 12, N.y + 12, 'end'], [N.x + 12, N.y + 4, 'start']], hidden() ? 'normal contact force' : `normal contact ${f1(q)} N`, c('--f5'), 14);
+      s += put([18, 34, 2, -14].map((dy) => [Fr.x - 10, Fr.y + dy, 'end']), hidden() ? 'friction' : `friction ${f1(p)} N`, c('--f6'), 14);
     }
     s += `<g class="rs-handle" data-h="top">${handle(A.x, A.y, c('--art'))}</g>`;
     s += `<g class="rs-handle" data-h="w">${handle(T.x, T.y, fCol)}</g>`;

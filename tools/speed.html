@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Speed and distance–time graphs · KS3 Physics · Mr Lane's Physics Lab</title>
+  <title>Speed and distance–time graphs · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
   <!-- About this page, for search engines and school web filters -->
   <meta name="description" content="Race runners, cars and animals and plot their distance–time graphs. Work out average speed on a journey, and see relative speed as two cars pass.">
   <meta name="rating" content="general">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Robert Lane">
-  <meta name="keywords" content="physics, forces, speed, distance, time, distance-time graph, relative motion, education, school, KS3, science, simulation, revision, teacher">
+  <meta name="keywords" content="physics, forces, speed, distance, time, distance-time graph, relative motion, education, school, KS3, GCSE, AQA, science, simulation, revision, teacher">
   <link rel="canonical" href="https://lanerobertlane.space/tools/speed.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mr Lane’s Physics Lab">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Speed & distance–time", "description": "Race runners, cars and animals and plot their distance–time graphs. Work out average speed on a journey, and see relative speed as two cars pass.", "url": "https://lanerobertlane.space/tools/speed.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Speed & distance–time", "description": "Race runners, cars and animals and plot their distance–time graphs. Work out average speed on a journey, and see relative speed as two cars pass.", "url": "https://lanerobertlane.space/tools/speed.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
   <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Physics Lab">
@@ -43,6 +43,13 @@
     .stage-card h3 { margin: 0; font-size: 1rem; color: var(--stage); }
     .stage-card .say { margin: 0 0 8px; font-size: .9rem; color: var(--text); }
     #p-race .field { margin-bottom: 10px; }
+    .typical { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; align-items: start; }
+    .typical h3 { margin: 0 0 6px; font-size: 1rem; }
+    .typical ul { margin: 0; padding-left: 20px; }
+    .typical li { margin-bottom: 6px; }
+    .typical .results td:first-child { text-align: left; }
+    @media (max-width: 640px) { .typical { grid-template-columns: 1fr; } }
+    #p-typical[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -76,6 +83,30 @@
           <h2 id="graph-title">Distance–time graph</h2>
           <canvas id="dt" aria-label="Distance against time graph"></canvas>
           <p class="note" id="graph-note"></p>
+        </div>
+        <div class="panel after-aside" id="p-typical">
+          <h2>Typical speeds</h2>
+          <div class="typical">
+            <table class="results"><thead><tr><th>Moving by</th><th>Typical speed</th></tr></thead><tbody>
+              <tr><td>Walking</td><td><b>1.5 m/s</b></td></tr>
+              <tr><td>Running</td><td><b>3 m/s</b></td></tr>
+              <tr><td>Cycling</td><td><b>6 m/s</b></td></tr>
+              <tr><td>Car in a town (30 mph)</td><td>13 m/s</td></tr>
+              <tr><td>Car on a motorway (70 mph)</td><td>31 m/s</td></tr>
+              <tr><td>Fast train</td><td>55 m/s</td></tr>
+              <tr><td>Passenger plane</td><td>250 m/s</td></tr>
+              <tr><td>Sound in air</td><td><b>330 m/s</b></td></tr></tbody></table>
+            <div>
+              <h3>What changes how fast a person goes?</h3>
+              <ul>
+                <li><b>Age:</b> young children and older people are often slower.</li>
+                <li><b>Fitness:</b> a fitter person can go faster, and keep it up for longer.</li>
+                <li><b>Terrain:</b> hills, sand and mud slow you down more than a flat path.</li>
+                <li><b>Distance:</b> a sprinter can reach 10 m/s over 100 m, but nobody can run a marathon that fast.</li>
+              </ul>
+              <p class="note" style="margin-bottom:0">Try to remember the speeds in <b>bold</b>. They are typical values, so real people can be faster or slower.</p>
+            </div>
+          </div>
         </div>
       </div>
       <aside>

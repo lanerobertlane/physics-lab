@@ -5,7 +5,8 @@
 PK.header({
   title: 'States of matter',
   spec: [
-    { code: '4.3.1.2', text: 'Changes of state: melting, freezing, boiling, evaporating, condensing; mass is conserved' },
+    { code: '4.3.1.2', text: 'Changes of state: melting, freezing, boiling, evaporating, condensing and sublimating; mass is conserved' },
+    { code: '4.3.1.2', text: 'A change of state is a physical change: the material recovers its original properties if the change is reversed' },
     { code: '4.3.2.1', text: 'Internal energy: the total kinetic and potential energy of the particles' },
     { code: '4.3.2.2', text: 'Temperature changes in a system and specific heat capacity: ΔE = m c Δθ' },
     { code: '4.3.2.3', text: 'Changes of state and specific latent heat: E = m L' },
@@ -35,7 +36,7 @@ function stateOf(E) {
   return { T: 100 + (E - E4) / C_STEAM, s: 0, l: 0, g: 1 };
 }
 
-const sim = { E: C_ICE * 20, mode: 'off', power: 50, speed: 2, t: 0 };   // starts as ice at −20 °C
+const sim = { E: C_ICE * 20, mode: 'off', cooling: false, power: 50, speed: 2, t: 0 };   // starts as ice at −20 °C
 let curve = [];
 
 // ---------- Particles ----------
@@ -251,15 +252,16 @@ function drawCurve() {
 // ---------- Panel ----------
 
 function renderPanel() {
-  const st = stateOf(sim.E);
+  const st = stateOf(sim.E), cool = sim.cooling;   // the words match whichever button was pressed last
   $('temp').textContent = `${st.T.toFixed(1)} °C`;
   let phase, explain;
   if (st.s === 1) { phase = 'Solid (ice)'; explain = 'The particles are held in a regular pattern by strong forces. They vibrate about fixed positions; hotter means faster vibrations.'; }
+  else if (st.s > 0 && cool) { phase = 'Freezing: liquid and solid'; explain = 'The temperature stays at 0 °C. Energy (latent heat of fusion) is given out as bonds form between the particles, lowering their potential energy, not their kinetic energy.'; }
   else if (st.s > 0) { phase = 'Melting: solid and liquid'; explain = 'The temperature stays at 0 °C. The energy supplied breaks bonds between particles (latent heat of fusion), raising their potential energy, not their kinetic energy.'; }
-  else if (st.l === 1) { phase = 'Liquid (water)'; explain = 'The particles are still touching but can move around each other. Heating makes them move faster, so the temperature rises.'; }
+  else if (st.l === 1) { phase = 'Liquid (water)'; explain = `The particles are still touching but can move around each other. ${cool ? 'Cooling makes them move more slowly, so the temperature falls.' : 'Heating makes them move faster, so the temperature rises.'}`; }
+  else if (st.l > 0 && cool) { phase = 'Condensing: gas and liquid'; explain = 'The temperature stays at 100 °C. Energy (latent heat of vaporisation) is given out as the particles come back together. This gives out much more energy than freezing.'; }
   else if (st.l > 0) { phase = 'Boiling: liquid and gas'; explain = 'The temperature stays at 100 °C. The energy (latent heat of vaporisation) separates the particles completely. This takes much more energy than melting.'; }
-  else { phase = 'Gas (steam)'; explain = 'The particles are far apart and move quickly in random directions. Heating makes them move even faster.'; }
-  if (sim.mode === 'cool') explain = explain.replace('energy supplied breaks', 'energy released as bonds form').replace('The energy (latent', 'Energy (latent');
+  else { phase = 'Gas (steam)'; explain = `The particles are far apart and move quickly in random directions. ${cool ? 'Cooling makes them slow down.' : 'Heating makes them move even faster.'}`; }
   $('phase').textContent = phase;
   $('explain').textContent = explain;
 
@@ -294,6 +296,7 @@ function frame(now) {
 
 function setMode(m) {
   sim.mode = m;
+  if (m !== 'off') sim.cooling = m === 'cool';
   $('heat').setAttribute('aria-pressed', String(m === 'heat'));
   $('cool').setAttribute('aria-pressed', String(m === 'cool'));
 }
@@ -303,7 +306,7 @@ $('cool').addEventListener('click', () => setMode(sim.mode === 'cool' ? 'off' : 
 $('stop').addEventListener('click', () => setMode('off'));
 $('reset').addEventListener('click', () => {
   setMode('off');
-  sim.E = C_ICE * 20; sim.t = 0; curve = [{ t: 0, T: stateOf(sim.E).T }];
+  sim.E = C_ICE * 20; sim.t = 0; sim.cooling = false; curve = [{ t: 0, T: stateOf(sim.E).T }];
   parts.forEach((p, i) => { p.x = sites[i].x; p.y = sites[i].y; p.vx = 0; p.vy = 0; });
 });
 PK.chips('speed', (v) => { sim.speed = v; });

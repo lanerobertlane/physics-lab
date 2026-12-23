@@ -9,6 +9,7 @@ PK.header({
     { code: '4.1.1.3', text: 'Energy changes in systems: ΔE = m c Δθ; specific heat capacity' },
     { code: '4.1.1.3', text: 'Required practical: determine the specific heat capacity of one or more materials' },
     { code: '4.1.2.1', text: 'Reducing unwanted energy transfers with thermal insulation' },
+    { code: '4.3.2.2', text: 'The temperature rise of a system depends on its mass, its material and the energy supplied: ΔE = m c Δθ' },
   ],
 });
 
@@ -19,13 +20,15 @@ const MATS = {
   iron: { name: 'Iron', c: 450, col: '#8a8f98' },
   water: { name: 'Water', c: 4200, col: '#7fb8ff' },
 };
-const M = 1, P = 50, V = 12, ROOM = 20;
+const M = 1, P = 50, V = 12, ROOM = 20, BOIL = 100;
 const state = { mat: 'aluminium', insulated: true, on: false, speed: 10, t: 0, E: 0, temp: ROOM, rows: [] };
+const boiling = () => state.mat === 'water' && state.on && state.temp >= BOIL;
 
 function step(dt) {
   const k = state.insulated ? 0.08 : 0.9;     // W per °C lost to the room
   const input = state.on ? P : 0;
   state.temp += ((input - k * (state.temp - ROOM)) / (M * MATS[state.mat].c)) * dt;
+  if (state.mat === 'water') state.temp = Math.min(BOIL, state.temp);   // from here the energy boils the water instead
   state.E += input * dt;
   if (state.on || state.t > 0) state.t += dt;   // the timer starts with the heater, then runs until the reset
 }
@@ -53,7 +56,8 @@ function draw() {
   if (wet) FIG.beaker(ctx, mid, base, bw, bh + 4, by + 16);
   else FIG.paint(ctx, [FIG.fill(FIG.box(bx, by, bw, bh, 4), m.col), FIG.stroke(FIG.box(bx, by, bw, bh, 4), 'rgba(0, 0, 0, .35)', 2), FIG.fill(FIG.box(hx - 13, by, 26, 124, 3), 'rgba(0, 0, 0, .22)'), FIG.fill(FIG.box(tx - 11, by, 22, 130, 11), 'rgba(0, 0, 0, .22)')]);
   ctx.fillStyle = `rgba(255, 80, 30, ${warm * 0.35})`; ctx.fillRect(bx, wet ? by + 16 : by, bw, wet ? bh - 16 : bh);
-  say(`${m.name} · 1 kg`, mid, base - 20, { s: 14, col: wet ? undefined : '#1c2430', halo: wet });
+  if (boiling()) FIG.bubbles(ctx, hx, mid, bw, by + 16, base);
+  say(`${boiling() ? 'Boiling water' : m.name} · 1 kg`, mid, base - 20, { s: 14, col: wet ? undefined : '#1c2430', halo: wet });
 
   // Joulemeter, and its wires to the heater
   const jx = 520, jw = 220, jy = base - 82, wire = FIG.tone('#c62828', '#ff8a80');
@@ -71,22 +75,22 @@ function draw() {
 function renderPanel() {
   $('readout').innerHTML = `
     <dt>Temperature</dt><dd>${state.temp.toFixed(1)} °C</dd>
-    <dt>Energy supplied</dt><dd>${Math.round(state.E)} J</dd>
-    <dt>Heater</dt><dd>${state.on ? 'on' : 'off'}</dd>`;
+    <dt>Energy supplied</dt><dd>${PK.big(state.E)} J</dd>
+    <dt>Heater</dt><dd>${state.on ? 'on' : 'off'}</dd>${boiling() ? '<dt>Water</dt><dd>boiling, so its temperature stays the same</dd>' : ''}`;
 }
 
 function renderResults() {
   const rows = state.rows, first = rows[0];
   // Changes are measured from the first reading.
   $('table').innerHTML = rows.length ? `<table class="results"><thead><tr><th>Time (s)</th><th>Energy (J)</th><th>Temp. (°C)</th><th>ΔE (J)</th><th>Δθ (°C)</th></tr></thead>
-    <tbody>${rows.map((r) => `<tr><td>${Math.round(r.t)}</td><td class="n">${Math.round(r.E)}</td><td class="n">${r.T.toFixed(1)}</td>
-      <td class="n">${PK.ans(Math.round(r.E - first.E))}</td><td class="n">${PK.ans((r.T - first.T).toFixed(1))}</td></tr>`).join('')}</tbody></table>` : '<p class="note">No readings yet.</p>';
+    <tbody>${rows.map((r) => `<tr><td>${Math.round(r.t)}</td><td class="n">${PK.big(r.E)}</td><td class="n">${r.T.toFixed(1)}</td>
+      <td class="n">${PK.ans(PK.big(r.E - first.E))}</td><td class="n">${PK.ans((r.T - first.T).toFixed(1))}</td></tr>`).join('')}</tbody></table>` : '<p class="note">No readings yet.</p>';
   const lastRow = rows[rows.length - 1];
   const dE = rows.length >= 2 ? lastRow.E - first.E : 0, dT = rows.length >= 2 ? lastRow.T - first.T : 0;
   if (dE > 0 && dT > 0.05) {
     const cVal = dE / (M * dT), real = MATS[state.mat].c;
-    $('answer').innerHTML = `Using the first and last readings:<br>c = ΔE ÷ (m Δθ) = ${PK.ans(Math.round(dE))} ÷ (${M} × ${PK.ans(dT.toFixed(1))}) = <b>${PK.ans(`${Math.round(cVal)} J/kg °C`)}</b><br>
-      <span class="note hide-when-no-answers">Accepted value for ${MATS[state.mat].name.toLowerCase()}: ${real} J/kg °C (${cVal > real * 1.02 ? `${Math.round(((cVal - real) / real) * 100)}% too high: some energy heated the surroundings` : 'good agreement'}).</span>`;
+    $('answer').innerHTML = `Using the first and last readings:<br>c = ΔE ÷ (m Δθ) = ${PK.ans(PK.big(dE))} ÷ (${M} × ${PK.ans(dT.toFixed(1))}) = <b>${PK.ans(`${Math.round(cVal)} J/kg °C`)}</b><br>
+      <span class="note hide-when-no-answers">Accepted value for ${MATS[state.mat].name.toLowerCase()}: ${real} J/kg °C (${cVal > real * 1.02 ? `${Math.round(((cVal - real) / real) * 100)}% too high: some energy ${state.mat === 'water' && lastRow.T >= BOIL ? 'boiled the water' : 'heated the surroundings'}` : 'good agreement'}).</span>`;
   } else $('answer').innerHTML = 'Record a reading at the start, then more while heating.';
   drawGraph();
 }

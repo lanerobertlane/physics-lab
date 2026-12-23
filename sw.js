@@ -4,9 +4,9 @@
 // copy is saved when it does arrive.
 // Bump VERSION when anything changes, and keep it the same as SITE.version in js/common.js.
 
-const VERSION = 'physkit-v95';
+const VERSION = 'physkit-v96';
 // Written by scripts/build-quiz-bank.js: the pages that have quiz questions for their Practice tab
-const QUIZ_PAGES = ['acceleration', 'atom', 'atom-history', 'background', 'black-body', 'bonding', 'brownian', 'circuits', 'colour', 'conductors', 'density', 'displacement', 'earth-field', 'echo', 'efficiency', 'electricity-cost', 'electrolysis', 'electromagnet', 'electromagnetism', 'em-spectrum', 'energy', 'first-law', 'fission', 'fluid-pressure', 'free-body', 'gas', 'generators', 'graph-plotter', 'grid', 'half-life', 'heat', 'infrared', 'insulation', 'latent-heat', 'launcher', 'ldr', 'levers', 'light-box', 'magnets', 'mains', 'moments', 'momentum', 'motion-graphs', 'nuclear', 'orbits', 'periodic-table', 'pinhole', 'planets', 'power', 'radiation', 'rates', 'reaction', 'reaction-profiles', 'redshift', 'resources', 'resultant-forces', 'ripple-tank', 'seismic', 'shc', 'sky', 'solid-pressure', 'solid-waves', 'sound', 'speed', 'speed-of-sound', 'springs', 'star-life', 'stars', 'states', 'static', 'stopping', 'terminal', 'third-law', 'transformers', 'uncertainty', 'units', 'uses', 'waves', 'weight', 'wire-resistance', 'work'];
+const QUIZ_PAGES = ['acceleration', 'atom', 'atom-history', 'background', 'black-body', 'bonding', 'brownian', 'circuits', 'colour', 'conductors', 'contact-forces', 'density', 'displacement', 'earth-field', 'echo', 'efficiency', 'electricity-cost', 'electrolysis', 'electromagnet', 'electromagnetism', 'em-spectrum', 'energy', 'first-law', 'fission', 'fluid-pressure', 'free-body', 'gas', 'generators', 'graph-plotter', 'grid', 'half-life', 'heat', 'infrared', 'insulation', 'latent-heat', 'launcher', 'ldr', 'levers', 'light-box', 'magnets', 'mains', 'moments', 'momentum', 'motion-graphs', 'nuclear', 'orbits', 'periodic-table', 'pinhole', 'planets', 'power', 'radiation', 'rates', 'reaction', 'reaction-profiles', 'redshift', 'resources', 'resultant-forces', 'ripple-tank', 'seismic', 'shc', 'sky', 'solid-pressure', 'solid-waves', 'sound', 'speed', 'speed-of-sound', 'springs', 'star-life', 'stars', 'states', 'static', 'stopping', 'terminal', 'third-law', 'transformers', 'uncertainty', 'units', 'uses', 'waves', 'weight', 'wire-resistance', 'work'];
 const FONTS = [
   'bitter-latin', 'bitter-latin-ext', 'dm-sans-latin', 'dm-sans-latin-ext', 'open-sans-greek',
   'open-sans-latin', 'open-sans-latin-ext', 'open-sans-math', 'open-sans-symbols', 'source-sans-3-greek',
@@ -27,6 +27,7 @@ const PRECACHE = [
   'js/figures.js',
   'js/free-body.js',
   'js/third-law.js',
+  'js/contact-forces.js',
   'js/first-law.js',
   'js/em-spectrum.js',
   'js/equations-data.js',
@@ -176,6 +177,7 @@ const PRECACHE = [
   'tools/resultant-forces.html',
   'tools/free-body.html',
   'tools/third-law.html',
+  'tools/contact-forces.html',
   'tools/first-law.html',
   'tools/em-spectrum.html',
   'tools/equations.html',
@@ -195,6 +197,11 @@ const CACHE = 'physkit-files';
 const WAIT_MS = 3000;
 // The same page with a different ?s=… set-up is the same file
 const keyOf = (url) => { const u = new URL(url, self.location.href); return u.origin + u.pathname; };
+
+// Shown when there's no internet and the page isn't saved yet. It needs no other files
+const NOT_SAVED = () => new Response(`<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not saved yet · Mr Lane's Physics Lab</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#dde8f4;color:#1c2430;font:18px/1.5 system-ui,sans-serif}main{max-width:480px;margin:20px;padding:28px;background:#fff;border:1px solid #b8cce2;border-radius:8px}h1{margin:0 0 10px;font-size:1.5rem;color:#d50000}p{margin:0 0 14px}a,button{display:inline-block;margin:4px 8px 0 0;padding:10px 16px;border:1px solid #1b5faa;border-radius:4px;font:inherit;font-weight:700;color:#1b5faa;background:#fff;text-decoration:none;cursor:pointer}button{background:#1b5faa;color:#fff}@media(prefers-color-scheme:dark){body{background:#12161c;color:#e8edf3}main{background:#1c222b;border-color:#3a4655}h1{color:#ff8a80}a{color:#9cc8ff;background:none;border-color:#9cc8ff}}</style></head>
+<body><main><h1>This page isn’t saved yet</h1><p>There’s no internet at the moment, and this device hasn’t saved this page. Pages you’ve already opened should still work.</p><p>The whole site saves itself if you leave it open online for a few minutes.</p><button onclick="location.reload()">Try again</button><a href="${self.registration.scope}">All tools</a></main><script>addEventListener('online',()=>location.reload())</script></body></html>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -251,7 +258,7 @@ self.addEventListener('fetch', (event) => {
     const saved = await caches.match(key);
     if (!saved) {
       try { return await network; } catch {
-        return (req.mode === 'navigate' && (await caches.match(keyOf('index.html')))) || Response.error();
+        return req.mode === 'navigate' ? NOT_SAVED() : Response.error();
       }
     }
     // There's a saved copy: give the network a few seconds, then show the saved copy

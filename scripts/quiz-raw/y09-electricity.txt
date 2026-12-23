@@ -19,7 +19,7 @@ tf | forces | Work done | When work is done, energy is transferred. {both} {4.5.
 short | waves | Transverse & longitudinal waves | Waves transfer... {both} {4.6.1.1} | ACCEPT: energy; energy and information; information; energy not matter
 
 ## Resistance   (Q1, Q2 duplicates, skip)
-mc | energy | Energy stores | Which energy store is associated with a stretched rubber band? {both} {4.1.1.1} | *Elastic potential; Chemical; Nuclear; Thermal
+mc | energy | Energy stores | Which energy store is filled when you stretch a rubber band? {both} {4.1.1.1} | Chemical; Thermal; *Elastic potential; Gravitational potential | EXP: A stretched (deformed) object stores energy in its elastic potential store.
 tf | particles | States of matter | Gas particles have fixed positions. {both} {4.3.1.1} | FALSE | EXP: Gas particles move randomly and quickly, so they spread out to fill their container.
 mc | particles | States of matter | What is the main feature of the particle arrangement in a gas? {both} {4.3.1.1} | Particles are tightly packed; Particles have fixed positions; Particles are in a regular pattern; *Particles are far apart and move freely
 

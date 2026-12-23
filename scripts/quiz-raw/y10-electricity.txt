@@ -13,7 +13,7 @@ mc | electricity | Circuit builder | When drawing a circuit diagram, which of th
 mc | electricity | Circuit builder | Components are in series when... {4.2.2} | *Charge flows through one component and then the next; Charge flows through one component or the other; Charge is in all of the components at the same time
 mc | electricity | Circuit builder | Components are in parallel when... {4.2.2} | Charge flows through one component and then the next; *Charge flows through one component or the other; Charge is in all of the components at the same time
 open | electricity | Circuit builder | What is the definition of current? {4.2.1.2} | MODEL: Current is the rate of flow of electrical charge.
-short | energy | Energy stores | Which energy store does a battery have? {4.1.1.1} | ACCEPT: chemical; chemical store; chemical energy
+mc | energy | Energy stores | Which energy store does a battery contain? {4.1.1.1} | *Chemical; Electrical; Thermal; It depends what the battery is used for
 
 ## 3. IV Characteristics   (Q5 duplicate unit of p.d., skip)
 mc | energy | Energy stores | What store of energy does a candle contain? {4.1.1.1} | Thermal; *Chemical; Kinetic; Light

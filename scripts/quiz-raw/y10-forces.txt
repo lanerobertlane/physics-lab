@@ -1,20 +1,20 @@
 SOURCE GRN Science / Year 10 / Physics / Forces
 
 ## 1. Resultant forces
-mc | forces | Resultant forces | In which direction does friction act? {4.5.1.2} | Same direction as the motion; *Opposite direction to the motion; Towards the centre of the object; Away from the object
+mc | forces | Contact & non-contact forces | A box is sliding across the floor. In which direction does the friction from the floor act on it? {both} {id:for9lz1m} {4.5.1.2} | In the same direction as its motion; *In the opposite direction to its motion; Towards the centre of the box; Straight up, away from the floor | EXP: Friction acts against the sliding, so the box slows down.
 tf | forces | Weight on other planets | If a person travelled to the Moon, their weight would stay the same but their mass would change. {4.5.1.3} | FALSE | EXP: Their mass stays the same, but their weight changes because the gravitational field strength is different.
-open | forces | Resultant forces | Name two non-contact forces. {4.5.1.2} | MODEL: Any two of: gravitational force (weight), magnetic force, electrostatic force.
+open | forces | Contact & non-contact forces | Name two non-contact forces. {4.5.1.2} | MODEL: Any two of: gravitational force (weight), magnetic force, electrostatic force.
 short | forces | Resultant forces | What unit is used to measure forces? {4.5.1.2} | ACCEPT: newtons; newton; N
 mc | waves | Transverse & longitudinal waves | What unit is used to measure the frequency of a wave? {4.6.1.2} | Joules; *Hertz; Newtons; Decibels
 tf | forces | Terminal velocity | As an object's speed increases, the resistive forces acting on it also increase. {4.5.6.1.5} | TRUE | EXP: Air resistance and drag get bigger as the object moves faster, which is why falling objects reach terminal velocity.
 
 ## 2. Vector diagrams   (NOTE for Rob: Q1 "Forces cause movement: False" reworded; Q5 had no answer ticked)
-tf | forces | Newton's first law & inertia | A resultant force is always needed to keep an object moving. {4.5.6.2.1} | FALSE | EXP: With no resultant force, a moving object keeps moving at a constant velocity (Newton's first law). A resultant force changes its speed or direction.
+tf | forces | Newton's first law & inertia | A moving object needs a resultant force to keep it moving at a steady speed. {both} {4.5.6.2.1} | FALSE | EXP: With no resultant force, a moving object keeps moving at the same speed in the same direction. A resultant force changes its speed or direction.
 mc | forces | Resultant forces | Forces are... {4.5.1.1} | *Vectors; Scalars; Both | EXP: A force has a size and a direction.
 short | forces | Weight on other planets | What is the unit of mass? {4.5.1.3} | ACCEPT: kilograms; kilogram; kg
-mc | forces | Newton's first law & inertia | What happens to a moving car with zero resultant force acting on it? {4.5.6.2.1} | It stops; Slows down; Speeds up; *Continues at a constant speed
+mc | forces | Newton's first law & inertia | What happens to a moving car when the resultant force on it is zero? {both} {4.5.6.2.1} | It stops; It slows down; It speeds up; *It carries on at a constant speed
 mc | forces | Weight on other planets | What is the unit of weight? {4.5.1.3} | Kilograms (kg); *Newtons (N); Newton-metres (N m); Newtons per kilogram (N/kg)   [set by me]
-tf | forces | Resultant forces | Friction is a non-contact force. {4.5.1.2} | FALSE | EXP: Friction only acts when surfaces touch, so it is a contact force.
+tf | forces | Contact & non-contact forces | Friction is a non-contact force. {4.5.1.2} | FALSE | EXP: Friction only acts when surfaces touch, so it is a contact force.
 
 ## 3. Work done   (Q1 sugar control variable: non-physics context, dropped)
 short | forces | Pressure in fluids & upthrust | Objects under water have a force pushing up on them. What is the name of this force? {4.5.5.1.2} | ACCEPT: upthrust; up thrust; buoyancy
@@ -31,8 +31,8 @@ num | forces | Speed & distance–time | A car travels 200 metres in 10 seconds.
 open | forces | Speed & distance–time | A road has lampposts every 20 metres. Explain how you could calculate the speed of a car travelling along the road. {4.5.6.1.2} | MODEL: Use a stopwatch to time how long the car takes to travel between two lampposts (or several, for a longer distance). Divide the distance (20 m per gap) by the time.
 
 ## Distance time graphs   (Q1, Q2 duplicates, skip. Q6 "most environmentally friendly: Renewable energy" dropped. NOTE for Rob: hydropower and geothermal are renewable too, so the options overlap)
-tf | forces | Resultant forces | The normal contact force acts perpendicular (at 90°) to a surface. {4.5.1.2} | TRUE | EXP: A surface pushes back on an object resting on it, at right angles to the surface.
-mc | forces | Resultant forces | Which of the following is a contact force? {4.5.1.2} | *Friction; Electrostatic force; Magnetic force; Gravity
+tf | forces | Contact & non-contact forces | The normal contact force acts perpendicular (at 90°) to a surface. {4.5.1.2} | TRUE | EXP: A surface pushes back on an object resting on it, at right angles to the surface.
+mc | forces | Contact & non-contact forces | Which of the following is a contact force? {4.5.1.2} | *Friction; Electrostatic force; Magnetic force; Gravity
 mc | energy | Energy resources | Which energy resource generates the most electricity worldwide? {4.1.3} | *Coal; Solar power; Wind energy; Hydropower | EXP: Coal is still the largest single source of the world's electricity, although renewables are growing fast.
 
 ## Elastic energy
@@ -58,9 +58,9 @@ mc | electricity | Circuit builder | What is the effect of increasing the potent
 mc | electricity | Circuit builder | What happens to the current in a circuit if the resistance is increased? {4.2.1.3} | *The current decreases; The current fluctuates; The current remains the same; The current increases
 
 ## Newtons 1st law
-mc | forces | Resultant forces | Which of the following is an example of a non-contact force? {both} {4.5.1.2} | Friction; Normal contact force; *Magnetic force; Tension | EXP: Magnetic force acts on objects without touching them.
+mc | forces | Contact & non-contact forces | Which of the following is an example of a non-contact force? {both} {4.5.1.2} | Friction; Normal contact force; *Magnetic force; Tension | EXP: Magnetic force acts on objects without touching them.
 tf | forces | Weight on other planets | The weight of an object is the same as its mass. {both} {4.5.1.3} | FALSE | EXP: Weight is the force of gravity on an object (N). Mass is the amount of matter (kg). On Earth, a 5 kg mass weighs about 49 N.
-mc | forces | Resultant forces | Which of the following is an example of a contact force? {both} {4.5.1.2} | Gravity; Magnetic force; Electrostatic force; *Friction
+mc | forces | Contact & non-contact forces | Which of the following is an example of a contact force? {both} {4.5.1.2} | Gravity; Magnetic force; Electrostatic force; *Friction
 tf | forces | Resultant forces | An object in equilibrium has no resultant force acting on it. {4.5.1.4 4.5.6.2.1} | TRUE | EXP: The forces are balanced, so the object stays at rest or keeps moving at a constant velocity.
 mc | forces | Speed & distance–time | What is the equation for speed? {both} {4.5.6.1.2} | Time divided by distance; *Distance divided by time; Distance multiplied by speed; Time multiplied by distance
 tf | forces | Distance, displacement, speed & velocity | Speed is a scalar quantity. {4.5.1.1 4.5.6.1.2} | TRUE | EXP: Speed has a size only. Velocity is a vector: it has a size and a direction.
@@ -83,8 +83,8 @@ mc | electricity | Circuit builder | What instrument is used to measure potentia
 open | forces | Speed & distance–time | What units do we measure distance and time in? {both} {4.5.6.1.2} | MODEL: Distance in metres (m), time in seconds (s).
 short | reference | Practical graph plotter | Which type of variable do we keep the same to make a test fair? {both} | ACCEPT: control; control variable; control variables; controlled; controlled variable
 
-## Untitled Quiz
-tf | waves | Electromagnetic spectrum | All radiation is harmful to humans. {4.6.2.3} | FALSE | EXP: Low-energy radiation such as radio waves and visible light is not harmful at normal levels. Ionising radiation (UV, X-rays, gamma, alpha and beta) can damage cells.
+## Radiation {id:y10-untitled-quiz}
+tf | waves | Electromagnetic spectrum | All radiation is harmful to humans. {4.6.2.3} | FALSE | EXP: Low-energy radiation such as radio waves and visible light is not harmful at normal levels. Ionising radiation (X-rays, gamma rays, alpha and beta) can damage cells, and ultraviolet can damage skin.
 mc | atomic | Uses of radiation | Which type of radiation is used in household smoke detectors? {4.4.3.3} | X-rays; Gamma rays; *Alpha particles; Beta particles | EXP: Americium-241 emits alpha particles, which ionise the air so a small current flows. Smoke absorbs the alpha particles, the current falls and the alarm sounds.
 tf | atomic | Alpha, beta & gamma | Gamma radiation is a type of electromagnetic radiation. {4.4.2.1} | TRUE | EXP: Gamma rays are high-frequency electromagnetic waves emitted from the nucleus.
 open | atomic | Contamination, irradiation & background | What safety precautions should be taken when working with radioactive materials? {4.4.2.4} | MODEL: Handle sources with tongs, keep them at a distance and pointing away from people, minimise the time of exposure, store them in lead-lined boxes, and wear protective clothing or shielding.

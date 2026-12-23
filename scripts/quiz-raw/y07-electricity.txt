@@ -10,16 +10,16 @@ mc | energy | Energy stores | Which energy store does a banana have? | Thermal; 
 
 ## 2. Electrical circuits   [NOTE for Rob: Q1 "What charge do all objects want to be?" reworded; objects don't "want" anything]
 mc | electricity | Static electricity & electric fields | An object with equal amounts of positive and negative charge is... | Positive; Negative; *Neutral
-short | electricity | Static electricity & electric fields | What happens when two rods with the same (like) charge are placed near each other? {both} {4.2.5.1} | ACCEPT: repel; they repel; repulsion; push apart; they push apart; push away; they push each other away | EXP: Like charges repel.
-short | electricity | Static electricity & electric fields | What happens when two rods with opposite charges are placed near each other? {both} {4.2.5.1} | ACCEPT: attract; they attract; attraction; pull together; they pull together; they pull towards each other | EXP: Opposite charges attract.
-mc | energy | Energy stores | Which energy store does the petrol in a car have? | Thermal; Kinetic; *Chemical; Gravitational potential
+short | electricity | Static electricity & electric fields | What happens when two rods with the same (like) charge are placed near each other? {both} {4.2.5.1} | ACCEPT: repel; they repel; repulsion; push apart; they push apart; push away; they push each other away; repelled; repelling | EXP: Like charges repel.
+short | electricity | Static electricity & electric fields | What happens when two rods with opposite charges are placed near each other? {both} {4.2.5.1} | ACCEPT: attract; they attract; attraction; pull together; they pull together; they pull towards each other; attracted; attracting | EXP: Opposite charges attract.
+short | energy | Energy stores | Which energy store is in a tank of petrol? | ACCEPT: chemical; chemical store; chemical energy
 open | energy | Energy stores | State the law of conservation of energy. | MODEL: Energy cannot be created or destroyed. It can only be transferred from one store to another.
 mc | energy | Efficiency | A cell lights a bulb. Energy is transferred from the cell's chemical store, electrically, to the bulb. The bulb gives out light and also gets hot. Which store does the energy that isn't light end up in? | *Thermal store of the surroundings; Chemical store of the cell; Kinetic store of the bulb; Elastic potential store
 
 ## 3. Parallel circuits   (Q6 repeats quiz 1, skip)
 open | electricity | Static electricity & electric fields | What are the two types of electric charge, and what do we call an object with no overall charge? | MODEL: Positive and negative. An object with equal amounts of each has no overall charge: it is neutral.
-short | electricity | Static electricity & electric fields | What key word describes objects that are pulled together? | ACCEPT: attract; attraction; attracted; attracting
-short | electricity | Static electricity & electric fields | What key word describes objects that are pushed apart? | ACCEPT: repel; repulsion; repelled; repelling
+short | electricity | Static electricity & electric fields | What key word describes objects that are pulled together? | ACCEPT: attract; attraction; attracted; attracting; they attract; pull together; they pull together; they pull towards each other
+short | electricity | Static electricity & electric fields | What key word describes objects that are pushed apart? | ACCEPT: repel; repulsion; repelled; repelling; they repel; push apart; they push apart; push away; they push each other away
 mc | electricity | Circuit builder | Name this component. [img: cell] {both} {4.2.1.1} | *Cell; Battery | EXP: One long and one short line is a cell. A battery is two or more cells joined together.
 tf | electricity | Circuit builder | On a circuit diagram, wires can be drawn diagonally. | FALSE | EXP: Wires are drawn as straight lines that only go across or up and down.
 short | electricity | Circuit builder | Where do you usually draw the cell or battery on a circuit diagram? | ACCEPT: at the top; top; the top; at the top of the diagram; top of the circuit | EXP: Drawing the supply at the top makes circuits easier to read and compare.
@@ -42,7 +42,7 @@ short | energy | Energy resources | Give an example of a fossil fuel. {both} {4.
 mc | electricity | Paying for electricity | What is the unit of power? | Joules (J); Newtons (N); *Watts (W)
 
 ## 6. Resistance   (Q7 repeats a Year 9 question, skip)
-num | electricity | Paying for electricity | A toaster has a power rating of 50 W. How many joules of energy does it transfer in 1 second? | NUM: 50 J | EXP: 1 watt is 1 joule per second, so 50 W transfers 50 J every second.
+num | electricity | Paying for electricity | A laptop charger has a power rating of 50 W. How many joules of energy does it transfer in 1 second? {id:ele1scaz} | NUM: 50 J | EXP: 1 watt is 1 joule per second, so 50 W transfers 50 J every second.
 num | electricity | Paying for electricity | How many watts are in 2 kilowatts? {both} {4.1.1.4} | NUM: 2000 W | EXP: Kilo means 1000, so 2 kW = 2 × 1000 = 2000 W.
 mc | electricity | Circuit builder | What is the unit of potential difference? {both} {4.2.1.3} | Amps; *Volts
 mc | electricity | Circuit builder | How are voltmeters connected in a circuit? {both} {4.2.1.3} | Series; *Parallel | EXP: A voltmeter is connected across a component, in parallel with it.

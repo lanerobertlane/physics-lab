@@ -252,7 +252,8 @@ function renderMeans() {
       <p><b>Range</b> = ${fix(max, dp)} − ${fix(min, dp)} = ${PK.ans(`${fix(range, dp)} ${unit}`)}</p>
       <p><b>Uncertainty</b> = ± range ÷ 2 = ${PK.ans(`± ${fix(u, dp + 1)} ${unit}`)}</p>
     </div>
-    <p style="margin-bottom:0"><b>Result:</b> ${PK.ans(`${fix(m, dp)} ± ${fix(u, dp + 1)} ${unit}`)}</p>`;
+    <p style="margin-bottom:0"><b>Result:</b> ${PK.ans(`${fix(m, dp)} ± ${fix(u + 1e-9, dp)} ${unit}`)}</p>
+    <p class="note" style="margin:6px 0 0">Give the mean and its uncertainty to the same number of decimal places as the readings.</p>`;
 }
 // Anomalies: readings a long way from the middle of the others
 function anomalies(all) {

@@ -8,6 +8,7 @@ PK.header({
     { code: '4.5.1.3', text: 'Weight is the force acting on an object due to gravity: W = m g' },
     { code: '4.5.1.3', text: 'The weight of an object depends on the gravitational field strength at the point where the object is' },
     { code: '4.5.1.3', text: 'Weight and mass are directly proportional; weight is measured using a calibrated spring-balance (a newtonmeter)' },
+    { code: '4.5.1.3', text: 'The weight of an object can be considered to act at a single point, its centre of mass' },
     { code: 'KS3', text: 'Forces: weight = mass × gravitational field strength (g); on Earth g is about 10 N/kg, and it is different on other planets and stars' },
     { code: 'KS3', text: 'Space physics: gravity force and weight on other planets' },
   ],

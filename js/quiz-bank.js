@@ -10,7 +10,7 @@ window.QUIZ_BANK = {
     "para1lgu",
     "par126cd",
     "ele13sx2",
-    "for14ey3"
+    "fordz83a"
    ]
   },
   {
@@ -34,7 +34,7 @@ window.QUIZ_BANK = {
     "ele1lftm",
     "elei9672",
     "ele1pekt",
-    "ene1kx7c",
+    "ene1gyxv",
     "ene1a7ej",
     "ene1j4kj"
    ]
@@ -586,7 +586,7 @@ window.QUIZ_BANK = {
     "forwrwbl",
     "for15csa",
     "for1gidq",
-    "elekwoxv",
+    "ele22t27",
     "maghw1c9"
    ]
   },
@@ -717,7 +717,7 @@ window.QUIZ_BANK = {
    "title": "Resistance",
    "folder": "Year 9 · Electricity",
    "qs": [
-    "ene1soce",
+    "enezar1s",
     "parrxvev",
     "paroctev"
    ]
@@ -774,7 +774,7 @@ window.QUIZ_BANK = {
     "ene14q0f",
     "ene12nta",
     "ref68txp",
-    "ene10td1",
+    "ene170az",
     "wav1t9sp",
     "ene1ykve"
    ]
@@ -957,7 +957,7 @@ window.QUIZ_BANK = {
     "elegldd1",
     "eleqrder",
     "ele1wyeg",
-    "eneae820"
+    "ene1b7u9"
    ]
   },
   {
@@ -980,8 +980,8 @@ window.QUIZ_BANK = {
    "qs": [
     "ele1khqp",
     "ele1jq7h",
-    "ele1jq7h",
-    "ele1jq7h"
+    "ele89zjv",
+    "eleslyrl"
    ]
   },
   {
@@ -1100,7 +1100,7 @@ window.QUIZ_BANK = {
    "title": "Elastic Energy",
    "folder": "Year 10 · Energy",
    "qs": [
-    "ene56cxz",
+    "ene1wnjp",
     "ene3mlzv",
     "enecmlq4",
     "ele11atz",
@@ -1149,10 +1149,10 @@ window.QUIZ_BANK = {
    "title": "2. Vector diagrams",
    "folder": "Year 10 · Forces",
    "qs": [
-    "forw7q8g",
+    "for1u36w",
     "fors5ij0",
     "for1sk2a",
-    "for1a55y",
+    "for13srs",
     "for2ffug",
     "forq9yn2"
    ]
@@ -1281,7 +1281,7 @@ window.QUIZ_BANK = {
   },
   {
    "id": "y10-untitled-quiz",
-   "title": "Untitled Quiz",
+   "title": "Radiation",
    "folder": "Year 10 · Forces",
    "qs": [
     "wavkqpzx",
@@ -1296,7 +1296,7 @@ window.QUIZ_BANK = {
    "folder": "Year 10 · Magnetism",
    "qs": [
     "mage3rm8",
-    "mag1vpzx",
+    "magv7i7l",
     "magp4bu3",
     "mag13mwh",
     "forzxryq"
@@ -1313,7 +1313,7 @@ window.QUIZ_BANK = {
   },
   {
    "id": "y10-untitled-quiz-2",
-   "title": "Untitled Quiz",
+   "title": "Magnetic materials and sound",
    "folder": "Year 10 · Magnetism",
    "qs": [
     "magqh9l1",
@@ -1701,7 +1701,7 @@ window.QUIZ_BANK = {
    "folder": "Year 11 · Waves",
    "qs": [
     "atoufq4h",
-    "wavoxhrj",
+    "wavqi4qb",
     "eneuj7xe",
     "eneii1f2",
     "refhbvgg",
@@ -2552,17 +2552,6 @@ window.QUIZ_BANK = {
     "the big bang theory"
    ],
    "id": "spa1dpla",
-   "pg": "redshift"
-  },
-  {
-   "type": "open",
-   "topic": "space",
-   "tool": "Red-shift",
-   "q": "Give two pieces of evidence for the Big Bang theory.",
-   "lv": "ks4",
-   "sp": "4.8.2",
-   "model": "Red-shift of light from distant galaxies (the further away, the bigger the red-shift) and the cosmic microwave background radiation (CMBR) that fills the universe.",
-   "id": "spayd1i9",
    "pg": "redshift"
   },
   {
@@ -3568,7 +3557,7 @@ window.QUIZ_BANK = {
   {
    "type": "num",
    "topic": "electricity",
-   "tool": "Paying for electricity",
+   "tool": "Circuit builder",
    "q": "A charge of 20 C flows through a component with a potential difference of 6.0 V across it. How much energy is transferred?",
    "lv": "ks4",
    "sp": "4.2.4.2",
@@ -3576,7 +3565,7 @@ window.QUIZ_BANK = {
    "unit": "J",
    "exp": "E = Q V = 20 × 6.0 = 120 J.",
    "id": "elesheos",
-   "pg": "electricity-cost"
+   "pg": "circuits"
   },
   {
    "type": "mc",
@@ -4688,7 +4677,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Which of these is an electrical conductor?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "A steel nail",
     "A plastic ruler",
@@ -4707,7 +4696,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Which of these is an electrical insulator?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "Glass",
     "Copper",
@@ -4726,7 +4715,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Why can metals conduct electricity?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "They have free electrons that can move through the metal",
     "Their atoms can move around the circuit",
@@ -4745,7 +4734,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Why doesn't plastic conduct electricity?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "Each electron stays with its own atom, so no charge can flow",
     "It has no electrons at all",
@@ -4764,7 +4753,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Pencil lead is made of graphite. What happens when you put it in the gap in a circuit with a lamp?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "The lamp lights, because graphite conducts",
     "The lamp stays off, because graphite is a non-metal",
@@ -4783,7 +4772,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "All non-metals are electrical insulators.",
-   "lv": "both",
+   "lv": "ks3",
    "ans": false,
    "exp": "Most non-metals are insulators, but graphite, a form of carbon, is a non-metal that conducts electricity.",
    "id": "eleucq8s",
@@ -4794,7 +4783,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "The plastic around an electrical cable is there because plastic is an insulator.",
-   "lv": "both",
+   "lv": "ks3",
    "ans": true,
    "exp": "The plastic stops the current reaching you if you touch the cable.",
    "id": "elex9wug",
@@ -4805,7 +4794,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "A lamp, a cell and an ammeter are connected in series with a gap. A rubber band is clipped into the gap. What does the ammeter read?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "0 A, because rubber is an insulator",
     "0.2 A, because the circuit is complete",
@@ -4822,7 +4811,7 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "electricity",
-   "tool": "Conductors & insulators",
+   "tool": "Circuit builder",
    "q": "In a wire, which way do the electrons flow?",
    "lv": "ks4",
    "sp": "4.2.1.2",
@@ -4837,17 +4826,666 @@ window.QUIZ_BANK = {
    ],
    "exp": "Electrons are negative, so they are pushed away from the negative terminal and attracted to the positive one. Conventional current is shown the other way, from + to −.",
    "id": "ele1rexf",
-   "pg": "conductors"
+   "pg": "circuits"
   },
   {
    "type": "open",
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Describe how you could test whether a material is a conductor or an insulator.",
-   "lv": "both",
+   "lv": "ks3",
    "model": "Set up a cell, a lamp (or an ammeter) and two crocodile clips in series, with a gap between the clips. Clip the material into the gap. If the lamp lights, or the ammeter shows a current, the material is a conductor. If not, it's an insulator.",
    "id": "ele13ced",
    "pg": "conductors"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "A book is resting on a table. You lift the book up. What happens to the normal contact force between the book and the table?",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "opts": [
+    "It stops as soon as they stop touching",
+    "It gets smaller bit by bit as the book goes up",
+    "It stays the same size",
+    "It turns into a non-contact force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A contact force only acts while the two objects are touching.",
+   "id": "for1h45x",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "Two magnets are moved further apart. What happens to the magnetic force between them?",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "opts": [
+    "It gets smaller",
+    "It gets bigger",
+    "It stops as soon as they aren't touching",
+    "It stays the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Magnetic force is a non-contact force, so it still acts across a gap, but it is weaker when the gap is bigger.",
+   "id": "for1ggbg",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "A non-contact force can act on two objects that are touching.",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "ans": true,
+   "exp": "Non-contact forces don't need the objects to touch, but they still act if they do. Two magnets still attract when they are stuck together.",
+   "id": "for1jf1u",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "The weight of a ball is a contact force, because the ball is touching the ground.",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "ans": false,
+   "exp": "Weight is a gravitational force. It acts on the ball in the air as well as on the ground.",
+   "id": "forwhedv",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "The Earth pulls the Moon with a gravitational force. What does the Moon do to the Earth?",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "opts": [
+    "It pulls the Earth with a force of the same size",
+    "It pulls the Earth with a much smaller force",
+    "It pushes the Earth away",
+    "It has no effect on the Earth"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "When two objects interact, each one feels a force. The two forces are the same size and in opposite directions.",
+   "id": "for1x8bx",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "A skydiver is falling through the air. Which row describes the two forces on the skydiver?",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "opts": [
+    "Weight is non-contact and air resistance is contact",
+    "Weight is contact and air resistance is non-contact",
+    "Both are contact forces",
+    "Both are non-contact forces"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The skydiver touches the air particles, but the Earth pulls on the skydiver from a distance.",
+   "id": "forj1jwk",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "multi",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "A crate hangs from a rope in still air. It isn't touching anything else. Which forces act on the crate? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "opts": [
+    "Its weight",
+    "Tension",
+    "Friction",
+    "Electrostatic force",
+    "Air resistance"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "The rope pulls it up and gravity pulls it down. It isn't moving through the air or rubbing on anything.",
+   "id": "for1bqlz",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "Which contact force acts in a rope that is pulled tight?",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "accept": [
+    "tension",
+    "tension force",
+    "the tension"
+   ],
+   "exp": "Tension acts in ropes, strings, cables and chains when they are stretched.",
+   "id": "foruim3g",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "Two balloons are rubbed with the same cloth and hung side by side. They push each other away without touching. Which force makes this happen?",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "opts": [
+    "Electrostatic force",
+    "Magnetic force",
+    "Friction",
+    "Tension"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both balloons get the same charge, so they repel.",
+   "id": "for15f09",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "The Moon has no air. An astronaut drops a hammer on the Moon. Which force would act on a falling hammer on Earth, but not on the Moon?",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "opts": [
+    "Air resistance",
+    "Weight",
+    "Tension",
+    "Normal contact force"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Air resistance needs air to push against. The hammer still has a weight on the Moon, but a smaller one.",
+   "id": "foro557p",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "What is a force?",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "opts": [
+    "A push or a pull on an object, caused by another object",
+    "The amount of matter in an object",
+    "How far an object moves each second",
+    "The energy stored in an object"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Every force comes from an interaction between two objects.",
+   "id": "forysbq9",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "A magnet pulls an iron nail towards it with a force of 3 N. What is the force on the magnet?",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "opts": [
+    "3 N towards the nail",
+    "3 N away from the nail",
+    "Less than 3 N, because the nail isn't a magnet",
+    "0 N"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The magnet and the nail pull on each other with forces that are the same size and in opposite directions.",
+   "id": "for1jkpq",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "Explain the difference between a contact force and a non-contact force. Give one example of each.",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "model": "A contact force only acts when two objects are touching, such as friction, tension, air resistance or the normal contact force. A non-contact force acts even when the objects are apart, such as gravitational, magnetic or electrostatic force.",
+   "id": "forqyk0a",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Contact & non-contact forces",
+   "q": "A skier is pulled up a snowy slope by a rope. Name two contact forces and one non-contact force that act on the skier.",
+   "lv": "ks4",
+   "sp": "4.5.1.2",
+   "model": "Contact forces: any two of tension in the rope, friction with the snow, the normal contact force from the slope and air resistance. Non-contact force: weight (the gravitational force).",
+   "id": "formghh2",
+   "pg": "contact-forces"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "The switch of an electric bell is pushed. Why does the iron armature move?",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "opts": [
+    "The current makes the electromagnet magnetic, so it attracts the iron",
+    "The current flows into the gong and pulls the iron",
+    "The iron gets hot and expands",
+    "The battery pushes the iron"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The coils are only magnetic while there is a current in them.",
+   "id": "mag1u4lg",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "In an electric bell, what happens when the armature moves towards the electromagnet?",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "opts": [
+    "The contact opens and the current stops",
+    "The contact opens and the current gets bigger",
+    "The contact closes and the current starts",
+    "The battery is turned round"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The armature is part of the circuit. Moving it breaks the circuit, so the electromagnet turns off.",
+   "id": "magqkpxj",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "In an electric bell, what pulls the armature back after the hammer hits the gong?",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "opts": [
+    "The springy metal strip",
+    "The electromagnet",
+    "The gong",
+    "The battery"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The electromagnet is off by then, so the springy strip can pull the armature back and close the contact.",
+   "id": "mag1th3j",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Why is the armature of an electric bell made of iron and not copper?",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "opts": [
+    "Iron is a magnetic material and copper isn't",
+    "Iron is a better conductor than copper",
+    "Iron is lighter than copper",
+    "Copper doesn't conduct electricity"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "An electromagnet attracts magnetic materials such as iron and steel.",
+   "id": "magt8vl4",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Which change would make the hammer of an electric bell hit the gong harder?",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "opts": [
+    "Putting more turns of wire on the electromagnet",
+    "Using a battery with a smaller potential difference",
+    "Taking the iron cores out of the coils",
+    "Making the armature out of plastic"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A stronger electromagnet pulls the armature with a bigger force.",
+   "id": "mag1j0qq",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "open",
+   "topic": "magnetism",
+   "tool": "Electromagnets & the motor effect",
+   "q": "Explain how an electric bell keeps ringing for as long as the switch is pushed.",
+   "lv": "ks4",
+   "sp": "4.7.2.1p",
+   "model": "Pushing the switch completes the circuit, so there is a current in the coils and the electromagnet attracts the iron armature. The hammer hits the gong. As the armature moves, the contact opens and breaks the circuit, so the electromagnet turns off. The springy strip pulls the armature back, which closes the contact and completes the circuit again. This repeats over and over.",
+   "id": "mag3shq4",
+   "pg": "electromagnetism"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "Two warm houses are the same except for their brick walls. House A has walls 10 cm thick and house B has walls 30 cm thick. The heating is turned off. Which house cools more slowly?",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "opts": [
+    "House B, because its walls are thicker",
+    "House A, because its walls are thinner",
+    "House A, because its bricks have a lower thermal conductivity",
+    "They cool at the same rate, because both are brick"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Energy is transferred more slowly through a thicker wall.",
+   "id": "ene19ls9",
+   "pg": "insulation"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "Which walls would keep a house warm for the longest time after the heating is turned off?",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "opts": [
+    "Thick walls with a low thermal conductivity",
+    "Thick walls with a high thermal conductivity",
+    "Thin walls with a low thermal conductivity",
+    "Thin walls with a high thermal conductivity"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Both a bigger thickness and a lower thermal conductivity make the rate of energy transfer smaller.",
+   "id": "enek0moj",
+   "pg": "insulation"
+  },
+  {
+   "type": "tf",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "The higher the thermal conductivity of its walls, the faster a warm building cools.",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "ans": true,
+   "exp": "A high thermal conductivity means that energy is transferred through the walls at a higher rate.",
+   "id": "eneg2kvg",
+   "pg": "insulation"
+  },
+  {
+   "type": "mc",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "Brick has a thermal conductivity of 0.7 W/m °C and wood has a thermal conductivity of 0.15 W/m °C. A brick wall and a wooden wall are the same size and thickness. Which statement is correct?",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "opts": [
+    "Energy is transferred more slowly through the wooden wall",
+    "Energy is transferred more slowly through the brick wall",
+    "Energy is transferred through both walls at the same rate",
+    "No energy is transferred through the wooden wall"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Wood has the lower thermal conductivity, so it is the better insulator.",
+   "id": "ene1lx18",
+   "pg": "insulation"
+  },
+  {
+   "type": "open",
+   "topic": "energy",
+   "tool": "Thermal insulation",
+   "q": "Give two ways to change the walls of a new house so that it cools more slowly in winter. Explain why each one works.",
+   "lv": "ks4",
+   "sp": "4.1.2.1",
+   "model": "Make the walls thicker, or build them from a material with a lower thermal conductivity (or add a layer of insulation). Each one makes the rate of energy transfer through the walls smaller, so the temperature inside falls more slowly.",
+   "id": "enec37g5",
+   "pg": "insulation"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A spring has a spring constant of 200 N/m. It is compressed by 0.040 m. Calculate the force on it.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "num": 8,
+   "unit": "N",
+   "exp": "F = k e = 200 × 0.040 = 8.0 N. For a spring that is squashed, e is the compression.",
+   "id": "for17rbh",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A spring is 12.0 cm long. A mass is put on top of it, and its length becomes 9.0 cm. What is the compression of the spring?",
+   "lv": "both",
+   "sp": "4.5.3",
+   "num": 3,
+   "unit": "cm",
+   "exp": "Compression = natural length − new length = 12.0 − 9.0 = 3.0 cm.",
+   "id": "for8f633",
+   "pg": "springs"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A force of 5.0 N compresses a spring by 2.5 cm. Calculate the spring constant, in N/m.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "num": 200,
+   "unit": "N/m",
+   "exp": "2.5 cm = 0.025 m. k = F ÷ e = 5.0 ÷ 0.025 = 200 N/m.",
+   "id": "for1d2xe",
+   "pg": "springs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A spring is squashed and stays still. How many forces are acting on it to squash it?",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "opts": [
+    "More than one",
+    "Only one",
+    "None",
+    "It depends on the length of the spring"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "One force on its own would make the whole spring move. To change its shape while it stays still, there must be a force on each end.",
+   "id": "for191qg",
+   "pg": "springs"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "A spring stands on a bench. A mass is put on top and the spring gets shorter. Describe the two forces that compress the spring.",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "model": "The mass pushes down on the top of the spring, and the bench pushes up on the bottom of the spring.",
+   "id": "forfm5ll",
+   "pg": "springs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Springs & Hooke's law",
+   "q": "More and more masses are put on top of a spring until its coils are touching. What happens when another mass is added?",
+   "lv": "ks4",
+   "sp": "4.5.3",
+   "opts": [
+    "The spring hardly gets any shorter",
+    "The compression doubles",
+    "The spring gets longer",
+    "The force on the spring gets smaller"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The coils can't move any closer together, so the graph of force against compression stops being a straight line through the origin.",
+   "id": "forcfgvl",
+   "pg": "springs"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "Which is a typical speed for a person running?",
+   "lv": "both",
+   "sp": "4.5.6.1.2",
+   "opts": [
+    "3 m/s",
+    "0.3 m/s",
+    "15 m/s",
+    "30 m/s"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Walking is about 1.5 m/s, running is about 3 m/s and cycling is about 6 m/s.",
+   "id": "for1nmts",
+   "pg": "speed"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "Which list is in order from the slowest to the fastest?",
+   "lv": "both",
+   "sp": "4.5.6.1.2",
+   "opts": [
+    "Person cycling, car on a motorway, passenger plane, sound in air",
+    "Person cycling, passenger plane, car on a motorway, sound in air",
+    "Car on a motorway, person cycling, sound in air, passenger plane",
+    "Person cycling, car on a motorway, sound in air, passenger plane"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Typical values are 6 m/s, 31 m/s, 250 m/s and 330 m/s.",
+   "id": "forsf12o",
+   "pg": "speed"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Speed & distance–time",
+   "q": "The average speed of a marathon runner is lower than the average speed of a 100 m sprinter. Explain why, and give two other things that affect how fast a person runs.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.2",
+   "model": "Nobody can keep up a sprint over a long distance, because they get tired. Other factors: any two of age, fitness and terrain (such as hills, sand or mud).",
+   "id": "for14il2",
+   "pg": "speed"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "Which is the best estimate for the acceleration of a family car as it pulls away from traffic lights?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "opts": [
+    "3 m/s²",
+    "0.03 m/s²",
+    "30 m/s²",
+    "300 m/s²"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A car gets to about 27 m/s in about 10 s, which is 2.7 m/s².",
+   "id": "for1qxu6",
+   "pg": "acceleration"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A car joins a motorway. Its speed goes from 13 m/s to 31 m/s in 9.0 s. Calculate its acceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 2,
+   "unit": "m/s²",
+   "exp": "a = Δv ÷ t = (31 − 13) ÷ 9.0 = 2.0 m/s².",
+   "id": "for78xpf",
+   "pg": "acceleration"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A cyclist starts from rest and reaches 6.0 m/s in 4.0 s. Calculate their acceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 1.5,
+   "unit": "m/s²",
+   "exp": "a = Δv ÷ t = 6.0 ÷ 4.0 = 1.5 m/s².",
+   "id": "for1lpgy",
+   "pg": "acceleration"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "A car is moving at 12 m/s. The driver brakes and the car stops in 1.5 s. Calculate the size of its deceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 8,
+   "unit": "m/s²",
+   "exp": "The speed changes by 12 m/s in 1.5 s, and 12 ÷ 1.5 = 8.0 m/s².",
+   "id": "foru7sxe",
+   "pg": "acceleration"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Acceleration",
+   "q": "Estimate the acceleration of a sprinter at the start of a 100 m race. Show how you worked it out.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "model": "A sprinter reaches about 8 m/s in about 2 s. Acceleration = change in speed ÷ time = 8 ÷ 2 = 4 m/s². Any answer from about 2 to 6 m/s² with sensible values is fine.",
+   "id": "for1wug4",
+   "pg": "acceleration"
   },
   {
    "type": "mc",
@@ -6357,7 +6995,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Why is copper used for the wires in a house?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "It is a very good conductor and it bends easily",
     "It is a very good insulator and it bends easily",
@@ -6376,7 +7014,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Which form of carbon, used in pencils, conducts electricity?",
-   "lv": "both",
+   "lv": "ks3",
    "accept": [
     "graphite",
     "graphite carbon"
@@ -6390,7 +7028,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Which list has only electrical insulators?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "Glass, rubber, wood",
     "Glass, copper, wood",
@@ -6409,7 +7047,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "All metals conduct electricity.",
-   "lv": "both",
+   "lv": "ks3",
    "ans": true,
    "exp": "They all have electrons that are free to move, but some metals have a lower resistance than others.",
    "id": "ele1th6v",
@@ -6420,7 +7058,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Why do electricians use screwdrivers with plastic handles?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "Plastic doesn't let a current flow through to their hand",
     "Plastic makes the screwdriver a better conductor",
@@ -6439,7 +7077,7 @@ window.QUIZ_BANK = {
    "topic": "electricity",
    "tool": "Conductors & insulators",
    "q": "Different objects are put in a gap in a circuit. The lamp lights for a steel nail and a gold ring, but not for a plastic ruler. What does this show?",
-   "lv": "both",
+   "lv": "ks3",
    "opts": [
     "The nail and the ring are conductors",
     "The ruler and the ring are conductors",
@@ -7960,7 +8598,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "Without any greenhouse gases in the atmosphere, the Earth would be much colder.",
    "lv": "ks4",
-   "sp": "4.6.3.2",
+   "sp": "4.6.3.2h",
    "ans": true,
    "exp": "They absorb some of the infrared that the Earth gives out, and send part of it back down.",
    "id": "wav1alvh",
@@ -7972,7 +8610,7 @@ window.QUIZ_BANK = {
    "tool": "Black body radiation & the greenhouse effect",
    "q": "How does cutting down forests add to the greenhouse effect?",
    "lv": "ks4",
-   "sp": "4.6.3.2",
+   "sp": "4.6.3.2h",
    "opts": [
     "Fewer trees are left to take in carbon dioxide",
     "Fewer trees are left to give out carbon dioxide",
@@ -7984,6 +8622,18 @@ window.QUIZ_BANK = {
    ],
    "exp": "Burning the wood also releases carbon dioxide.",
    "id": "wav1kky6",
+   "pg": "black-body"
+  },
+  {
+   "type": "tf",
+   "topic": "waves",
+   "tool": "Black body radiation & the greenhouse effect",
+   "q": "A perfect black body is the best possible emitter of radiation.",
+   "lv": "ks4",
+   "sp": "4.6.3.1",
+   "ans": true,
+   "exp": "A good absorber is also a good emitter, and a perfect black body absorbs all of the radiation that reaches it.",
+   "id": "wav5mbzf",
    "pg": "black-body"
   },
   {
@@ -8186,7 +8836,8 @@ window.QUIZ_BANK = {
    "topic": "energy",
    "tool": "Conduction, convection & radiation",
    "q": "Cool air sinks because it is denser than the warm air around it.",
-   "lv": "ks3",
+   "lv": "both",
+   "sp": "4.3.1.1",
    "ans": true,
    "exp": "Its particles are closer together. This is part of a convection current.",
    "id": "ene1g5lv",
@@ -8197,7 +8848,8 @@ window.QUIZ_BANK = {
    "topic": "energy",
    "tool": "Conduction, convection & radiation",
    "q": "Which method of energy transfer happens when vibrating particles pass energy to their neighbours?",
-   "lv": "ks3",
+   "lv": "both",
+   "sp": "4.1.2.1",
    "accept": [
     "conduction",
     "thermal conduction"
@@ -8211,7 +8863,7 @@ window.QUIZ_BANK = {
    "topic": "energy",
    "tool": "Conduction, convection & radiation",
    "q": "A flask has a vacuum between its walls. Which methods of energy transfer does the vacuum stop?",
-   "lv": "ks3",
+   "lv": "both",
    "opts": [
     "Conduction and convection",
     "Conduction and radiation",
@@ -8463,8 +9115,7 @@ window.QUIZ_BANK = {
    "topic": "space",
    "tool": "Stars, galaxies & light years",
    "q": "What does the Milky Way contain?",
-   "lv": "both",
-   "sp": "4.8.1.1",
+   "lv": "ks3",
    "opts": [
     "Billions of stars, including the Sun",
     "Only the Sun and its planets",
@@ -8483,8 +9134,7 @@ window.QUIZ_BANK = {
    "topic": "space",
    "tool": "Stars, galaxies & light years",
    "q": "The Sun is a star.",
-   "lv": "both",
-   "sp": "4.8.1.1",
+   "lv": "ks3",
    "ans": true,
    "exp": "It looks different from other stars because it is so much closer to us.",
    "id": "spa1cr1b",
@@ -11228,7 +11878,7 @@ window.QUIZ_BANK = {
   {
    "type": "num",
    "topic": "electricity",
-   "tool": "Paying for electricity",
+   "tool": "Circuit builder",
    "q": "A battery transfers 540 J when 60 C of charge flows. What is the potential difference across it?",
    "lv": "ks4",
    "sp": "4.2.4.2",
@@ -11236,12 +11886,12 @@ window.QUIZ_BANK = {
    "unit": "V",
    "exp": "V = E ÷ Q = 540 ÷ 60 = 9.0 V.",
    "id": "ele17zdy",
-   "pg": "electricity-cost"
+   "pg": "circuits"
   },
   {
    "type": "num",
    "topic": "electricity",
-   "tool": "Paying for electricity",
+   "tool": "Circuit builder",
    "q": "A current of 0.50 A flows through a 12 V lamp for 40 s. How much energy is transferred?",
    "lv": "ks4",
    "sp": "4.2.4.2",
@@ -11249,7 +11899,7 @@ window.QUIZ_BANK = {
    "unit": "J",
    "exp": "Q = I t = 0.50 × 40 = 20 C. E = Q V = 20 × 12 = 240 J.",
    "id": "elez4wnk",
-   "pg": "electricity-cost"
+   "pg": "circuits"
   },
   {
    "type": "num",
@@ -11713,7 +12363,8 @@ window.QUIZ_BANK = {
     "sublimation",
     "subliming",
     "sublimates",
-    "sublime"
+    "sublime",
+    "sublimating"
    ],
    "exp": "Solid carbon dioxide does this at room pressure.",
    "id": "par6tvvd",
@@ -13066,6 +13717,26 @@ window.QUIZ_BANK = {
    "pg": "fission"
   },
   {
+   "type": "mc",
+   "topic": "atomic",
+   "tool": "Alpha, beta & gamma",
+   "q": "An unstable nucleus gives out a neutron. What happens to its mass number and its atomic number?",
+   "lv": "ks4",
+   "sp": "4.4.2.1",
+   "opts": [
+    "The mass number goes down by 1 and the atomic number stays the same",
+    "Both go down by 1",
+    "The mass number stays the same and the atomic number goes down by 1",
+    "Both stay the same"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A neutron has a mass of 1 and no charge, so the number of protons doesn’t change.",
+   "id": "ato1xm0u",
+   "pg": "radiation"
+  },
+  {
    "type": "multi",
    "topic": "forces",
    "tool": "Distance, displacement, speed & velocity",
@@ -13074,7 +13745,7 @@ window.QUIZ_BANK = {
    "sp": "4.5.1.1",
    "opts": [
     "Displacement",
-    "Momentum",
+    "Velocity",
     "Acceleration",
     "Mass",
     "Energy",
@@ -13125,7 +13796,7 @@ window.QUIZ_BANK = {
   {
    "type": "multi",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Which of these are contact forces? (tick 3)",
    "lv": "ks4",
    "sp": "4.5.1.2",
@@ -13144,12 +13815,12 @@ window.QUIZ_BANK = {
    ],
    "exp": "The objects must touch for a contact force. The other three act at a distance.",
    "id": "for1q2xg",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "A magnet hangs from a string near a steel block, without touching it. Which non-contact forces act on the magnet?",
    "lv": "ks4",
    "sp": "4.5.1.2",
@@ -13164,7 +13835,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "The tension is a contact force, because the string touches the magnet.",
    "id": "for1qdu3",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "num",
@@ -16558,6 +17229,26 @@ window.QUIZ_BANK = {
    "pg": "redshift"
   },
   {
+   "type": "mc",
+   "topic": "waves",
+   "tool": "Electromagnetic spectrum",
+   "q": "Radio waves reach an aerial inside a house, but visible light doesn’t pass through the walls. What does this show?",
+   "lv": "ks4",
+   "sp": "4.6.2.2h",
+   "opts": [
+    "What a material does to a wave depends on its wavelength",
+    "Radio waves are not electromagnetic waves",
+    "Radio waves travel faster than light in air",
+    "Walls absorb all electromagnetic waves"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Different materials absorb, transmit, refract or reflect electromagnetic waves by different amounts, depending on the wavelength.",
+   "id": "wav1ptho",
+   "pg": "em-spectrum"
+  },
+  {
    "type": "short",
    "topic": "energy",
    "tool": "Energy stores",
@@ -16691,7 +17382,7 @@ window.QUIZ_BANK = {
    "type": "short",
    "topic": "energy",
    "tool": "Thermal insulation",
-   "q": "A liquid is added to an engine to reduce friction between its moving parts. What is this called?",
+   "q": "Oil is added to an engine to reduce friction between its moving parts. What is this called?",
    "lv": "ks4",
    "sp": "4.1.2.1",
    "accept": [
@@ -17078,7 +17769,7 @@ window.QUIZ_BANK = {
   {
    "type": "short",
    "topic": "electricity",
-   "tool": "Paying for electricity",
+   "tool": "Circuit builder",
    "q": "What quantity can be found by multiplying charge by potential difference?",
    "lv": "ks4",
    "sp": "4.2.4.2",
@@ -17090,7 +17781,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "E = Q V.",
    "id": "eleswxwm",
-   "pg": "electricity-cost"
+   "pg": "circuits"
   },
   {
    "type": "tf",
@@ -17548,7 +18239,7 @@ window.QUIZ_BANK = {
    "tool": "Distance, displacement, speed & velocity",
    "q": "Is momentum a scalar or a vector quantity?",
    "lv": "ks4",
-   "sp": "4.5.1.1",
+   "sp": "4.5.1.1h",
    "accept": [
     "vector",
     "a vector",
@@ -18193,7 +18884,12 @@ window.QUIZ_BANK = {
     "repel",
     "they repel",
     "repulsion",
-    "repelled"
+    "repelled",
+    "repelling",
+    "push apart",
+    "they push apart",
+    "push away",
+    "they push each other away"
    ],
    "exp": "Like poles repel and unlike poles attract.",
    "id": "magiibf9",
@@ -18339,24 +19035,7 @@ window.QUIZ_BANK = {
   {
    "type": "short",
    "topic": "space",
-   "tool": "Stars, galaxies & light years",
-   "q": "What is the name of our galaxy?",
-   "lv": "ks4",
-   "sp": "4.8.1.1",
-   "accept": [
-    "milky way",
-    "the milky way",
-    "milky way galaxy",
-    "the milky way galaxy"
-   ],
-   "exp": "The Sun is one of billions of stars in it.",
-   "id": "spalabqq",
-   "pg": "stars"
-  },
-  {
-   "type": "short",
-   "topic": "space",
-   "tool": "Stars, galaxies & light years",
+   "tool": "Life cycle of a star",
    "q": "What is a cloud of dust and gas in space, which stars form from, called?",
    "lv": "ks4",
    "sp": "4.8.1.1",
@@ -18367,7 +19046,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "Gravity pulls the dust and gas together.",
    "id": "spaa1th3",
-   "pg": "stars"
+   "pg": "star-life"
   },
   {
    "type": "tf",
@@ -18570,18 +19249,6 @@ window.QUIZ_BANK = {
    "pg": "first-law"
   },
   {
-   "type": "tf",
-   "topic": "forces",
-   "tool": "Newton's first law & inertia",
-   "q": "An object moving at a constant velocity must have a resultant force acting on it.",
-   "lv": "both",
-   "sp": "4.5.6.2.1",
-   "ans": false,
-   "exp": "Newton's first law: if the resultant force is zero, a moving object keeps moving at the same speed in the same direction.",
-   "id": "for1hbd0",
-   "pg": "first-law"
-  },
-  {
    "type": "open",
    "topic": "forces",
    "tool": "Newton's first law & inertia",
@@ -18590,6 +19257,46 @@ window.QUIZ_BANK = {
    "sp": "4.5.6.2.2h",
    "model": "The full trolley has a bigger (inertial) mass. Inertial mass is a measure of how difficult it is to change an object's velocity, so the same push gives it a smaller acceleration (a = F ÷ m).",
    "id": "for157l0",
+   "pg": "first-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A parachutist falls at a steady 5 m/s. What is the size of the resultant force on them?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "opts": [
+    "Zero",
+    "Equal to their weight",
+    "Bigger than their weight",
+    "A little less than their weight"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Their speed and direction aren't changing, so their weight and the air resistance are balanced.",
+   "id": "forc6304",
+   "pg": "first-law"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Newton's first law & inertia",
+   "q": "A lift is moving upwards at a steady speed. How does the pull of the cable compare with the weight of the lift?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "opts": [
+    "They are equal",
+    "The pull is bigger than the weight",
+    "The pull is smaller than the weight",
+    "There is no pull while the speed is steady"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "At a steady speed the resultant force is zero, whichever way the lift is moving.",
+   "id": "for1oaiu",
    "pg": "first-law"
   },
   {
@@ -18895,11 +19602,12 @@ window.QUIZ_BANK = {
    "type": "tf",
    "topic": "forces",
    "tool": "Momentum & collisions",
-   "q": "When two gliders stick together after a collision, kinetic energy is conserved.",
+   "q": "When two gliders collide and stick together, some of the energy in their kinetic energy stores is transferred to other stores.",
    "lv": "ks4",
-   "ans": false,
-   "exp": "Momentum is conserved, but some kinetic energy is transferred to other stores, such as by heating and sound.",
-   "id": "for6j5n1",
+   "sp": "4.1.1.1",
+   "ans": true,
+   "exp": "The gliders and the surroundings warm up a little, and there is a sound. The total momentum stays the same.",
+   "id": "forukop7",
    "pg": "momentum"
   },
   {
@@ -18989,11 +19697,11 @@ window.QUIZ_BANK = {
    "type": "open",
    "topic": "forces",
    "tool": "Levers & gears",
-   "q": "Explain how a long spanner makes it easier to undo a tight nut.",
+   "q": "Explain how a crowbar lets you lift a heavy rock with a small push.",
    "lv": "ks4",
    "sp": "4.5.4",
-   "model": "The moment is force × perpendicular distance from the pivot. A longer spanner has a bigger distance, so the same moment can be produced with a smaller force.",
-   "id": "for1t2gx",
+   "model": "The crowbar is a lever. You push a long way from the pivot, so a small force makes a large moment. The rock is close to the pivot, so the same moment gives a much bigger force on the rock.",
+   "id": "forp0z7k",
    "pg": "levers"
   },
   {
@@ -19765,7 +20473,7 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A transformer has more turns on its secondary coil than on its primary coil. What type is it?",
    "lv": "ks4",
-   "sp": "4.7.3.4 4.2.4.3",
+   "sp": "4.7.3.4",
    "opts": [
     "Step-up",
     "Step-down",
@@ -22578,7 +23286,27 @@ window.QUIZ_BANK = {
     "the milky way galaxy",
     "milky way galaxy"
    ],
+   "exp": "The Sun is one of hundreds of billions of stars in the Milky Way.",
    "id": "spauvicx",
+   "pg": "stars"
+  },
+  {
+   "type": "mc",
+   "topic": "space",
+   "tool": "Stars, galaxies & light years",
+   "q": "About how many stars are there in the Milky Way?",
+   "lv": "ks3",
+   "opts": [
+    "Hundreds of billions",
+    "A few hundred",
+    "About ten thousand",
+    "Just one, the Sun"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The Sun is just one of them.",
+   "id": "spa1f14z",
    "pg": "stars"
   },
   {
@@ -24821,12 +25549,12 @@ window.QUIZ_BANK = {
    "type": "tf",
    "topic": "forces",
    "tool": "Weight on other planets",
-   "q": "Mass and weight are the same thing.",
+   "q": "The weight of an object is the same as its mass.",
    "lv": "both",
    "sp": "4.5.1.3",
    "ans": false,
-   "exp": "Mass is the amount of matter (kg). Weight is the force of gravity on that mass (N).",
-   "id": "for14ey3",
+   "exp": "Weight is the force of gravity on an object (N). Mass is the amount of matter (kg). On Earth, a 5 kg mass weighs about 49 N.",
+   "id": "fordz83a",
    "pg": "weight"
   },
   {
@@ -24937,7 +25665,9 @@ window.QUIZ_BANK = {
     "push apart",
     "they push apart",
     "push away",
-    "they push each other away"
+    "they push each other away",
+    "repelled",
+    "repelling"
    ],
    "exp": "Like charges repel.",
    "id": "elei9672",
@@ -24956,28 +25686,26 @@ window.QUIZ_BANK = {
     "attraction",
     "pull together",
     "they pull together",
-    "they pull towards each other"
+    "they pull towards each other",
+    "attracted",
+    "attracting"
    ],
    "exp": "Opposite charges attract.",
    "id": "ele1pekt",
    "pg": "static"
   },
   {
-   "type": "mc",
+   "type": "short",
    "topic": "energy",
    "tool": "Energy stores",
-   "q": "Which energy store does the petrol in a car have?",
+   "q": "Which energy store is in a tank of petrol?",
    "lv": "ks3",
-   "opts": [
-    "Thermal",
-    "Kinetic",
-    "Chemical",
-    "Gravitational potential"
+   "accept": [
+    "chemical",
+    "chemical store",
+    "chemical energy"
    ],
-   "ans": [
-    2
-   ],
-   "id": "ene1kx7c",
+   "id": "ene1gyxv",
    "pg": "energy"
   },
   {
@@ -25028,7 +25756,11 @@ window.QUIZ_BANK = {
     "attract",
     "attraction",
     "attracted",
-    "attracting"
+    "attracting",
+    "they attract",
+    "pull together",
+    "they pull together",
+    "they pull towards each other"
    ],
    "id": "eleh9xuf",
    "pg": "static"
@@ -25043,7 +25775,12 @@ window.QUIZ_BANK = {
     "repel",
     "repulsion",
     "repelled",
-    "repelling"
+    "repelling",
+    "they repel",
+    "push apart",
+    "they push apart",
+    "push away",
+    "they push each other away"
    ],
    "id": "ele1g2jf",
    "pg": "static"
@@ -25279,7 +26016,7 @@ window.QUIZ_BANK = {
    "type": "num",
    "topic": "electricity",
    "tool": "Paying for electricity",
-   "q": "A toaster has a power rating of 50 W. How many joules of energy does it transfer in 1 second?",
+   "q": "A laptop charger has a power rating of 50 W. How many joules of energy does it transfer in 1 second?",
    "lv": "ks3",
    "num": 50,
    "unit": "J",
@@ -25983,17 +26720,17 @@ window.QUIZ_BANK = {
   {
    "type": "open",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Name as many forces as you can.",
    "lv": "ks3",
    "model": "Any of: weight (gravity), friction, air resistance, water resistance (drag), upthrust, tension, normal contact force (reaction), magnetic force, electrostatic force, thrust, lift.",
    "id": "for1irc7",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "What type of force is gravity?",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -26005,12 +26742,12 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "fors9lum",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "What type of force is friction?",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -26022,12 +26759,12 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "for1rngo",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "What type of force is magnetism?",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -26039,16 +26776,16 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "for1oleu",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "tf",
    "topic": "forces",
    "tool": "Weight on other planets",
-   "q": "A planet with more mass has a weaker gravitational field strength.",
+   "q": "Two planets are the same size. The one with more mass has a weaker gravitational field strength at its surface.",
    "lv": "ks3",
    "ans": false,
-   "exp": "More mass means a stronger gravitational field, so your weight there is bigger.",
+   "exp": "For planets of the same size, more mass means a stronger gravitational field, so your weight there is bigger. The size matters too: Uranus has over 14 times the Earth's mass, but it is so big that g at its surface is less than on Earth.",
    "id": "for1pqbr",
    "pg": "weight"
   },
@@ -26087,7 +26824,7 @@ window.QUIZ_BANK = {
    "ans": [
     0
    ],
-   "exp": "W = m g. On Earth g is about 10 N/kg, but it is different on other planets.",
+   "exp": "W = m g. On Earth g is 9.8 N/kg, but it is different on other planets.",
    "id": "forfrudi",
    "pg": "weight"
   },
@@ -26106,7 +26843,7 @@ window.QUIZ_BANK = {
     "9.8 N/kg",
     "9.81 N/kg"
    ],
-   "exp": "It is about 9.8 N/kg; we usually use 10 N/kg.",
+   "exp": "It is 9.8 N/kg. KS3 questions often round it to 10 N/kg.",
    "id": "for1ltke",
    "pg": "weight"
   },
@@ -26140,21 +26877,22 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
-   "q": "In which direction does friction act?",
+   "tool": "Contact & non-contact forces",
+   "q": "A box is sliding across the floor. In which direction does the friction from the floor act on it?",
    "lv": "both",
    "sp": "4.5.1.2",
    "opts": [
-    "Same direction as the motion",
-    "Opposite direction to the motion",
-    "Towards the centre of the object",
-    "Away from the object"
+    "In the same direction as its motion",
+    "In the opposite direction to its motion",
+    "Towards the centre of the box",
+    "Straight up, away from the floor"
    ],
    "ans": [
     1
    ],
+   "exp": "Friction acts against the sliding, so the box slows down.",
    "id": "for9lz1m",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "tf",
@@ -26171,13 +26909,13 @@ window.QUIZ_BANK = {
   {
    "type": "open",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Name two non-contact forces.",
    "lv": "both",
    "sp": "4.5.1.2",
    "model": "Any two of: weight (gravity), magnetic force, electrostatic force.",
    "id": "forpirmf",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
@@ -26720,7 +27458,7 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Which of these is a non-contact force?",
    "lv": "ks3",
    "opts": [
@@ -26733,7 +27471,7 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "for3tswc",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
@@ -26955,7 +27693,7 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Which of these is a contact force?",
    "lv": "ks3",
    "opts": [
@@ -26968,7 +27706,7 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "for14r4p",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "short",
@@ -27245,7 +27983,7 @@ window.QUIZ_BANK = {
    "topic": "energy",
    "tool": "Conduction, convection & radiation",
    "q": "Conduction can happen in...",
-   "lv": "ks3",
+   "lv": "both",
    "opts": [
     "Solids only",
     "Solids and liquids but not gases",
@@ -27264,7 +28002,8 @@ window.QUIZ_BANK = {
    "topic": "energy",
    "tool": "Conduction, convection & radiation",
    "q": "Explain why a saucepan is made of metal but has a plastic handle.",
-   "lv": "ks3",
+   "lv": "both",
+   "sp": "4.1.2.1",
    "model": "Metal is a good thermal conductor, so energy is transferred quickly to the food. Plastic is a thermal insulator, so the handle stays cool enough to hold.",
    "id": "eneog7zp",
    "pg": "heat"
@@ -27481,7 +28220,7 @@ window.QUIZ_BANK = {
    "topic": "energy",
    "tool": "Conduction, convection & radiation",
    "q": "What is the name for energy transferred by waves, such as infrared?",
-   "lv": "ks3",
+   "lv": "both",
    "accept": [
     "radiation",
     "infrared radiation",
@@ -27547,7 +28286,11 @@ window.QUIZ_BANK = {
     "they repel",
     "push apart",
     "they push apart",
-    "repulsion"
+    "repulsion",
+    "repelled",
+    "repelling",
+    "push away",
+    "they push each other away"
    ],
    "id": "magxyvfi",
    "pg": "magnets"
@@ -27573,7 +28316,10 @@ window.QUIZ_BANK = {
     "they attract",
     "pull together",
     "attraction",
-    "they pull together"
+    "they pull together",
+    "attracted",
+    "attracting",
+    "they pull towards each other"
    ],
    "id": "mag9y65i",
    "pg": "magnets"
@@ -27608,20 +28354,6 @@ window.QUIZ_BANK = {
    ],
    "id": "magduq7i",
    "pg": "magnets"
-  },
-  {
-   "type": "short",
-   "topic": "energy",
-   "tool": "Energy stores",
-   "q": "Which energy store is in a tank of petrol?",
-   "lv": "ks3",
-   "accept": [
-    "chemical",
-    "chemical store",
-    "chemical energy"
-   ],
-   "id": "ene1gyxv",
-   "pg": "energy"
   },
   {
    "type": "open",
@@ -27678,7 +28410,29 @@ window.QUIZ_BANK = {
     "wind power",
     "solar power",
     "the sun",
-    "sunlight"
+    "sunlight",
+    "wind energy",
+    "wind turbines",
+    "solar energy",
+    "solar panels",
+    "tidal power",
+    "tidal energy",
+    "tides",
+    "wave power",
+    "wave energy",
+    "hydroelectricity",
+    "hydroelectric power",
+    "hydroelectric energy",
+    "hydropower",
+    "hydro power",
+    "HEP",
+    "geothermal energy",
+    "geothermal power",
+    "bio-fuel",
+    "bioenergy",
+    "water",
+    "water power",
+    "wood"
    ],
    "id": "ene1lu01",
    "pg": "resources"
@@ -27699,6 +28453,7 @@ window.QUIZ_BANK = {
     "ends",
     "at each pole"
    ],
+   "exp": "The field lines are closest together at the poles.",
    "id": "magv7i7l",
    "pg": "magnets"
   },
@@ -28244,9 +28999,9 @@ window.QUIZ_BANK = {
    "lv": "ks3",
    "opts": [
     "Ruler",
-    "Metre stick",
     "Tape measure",
-    "Trundle wheel"
+    "Trundle wheel",
+    "Stopwatch"
    ],
    "ans": [
     0,
@@ -28427,6 +29182,22 @@ window.QUIZ_BANK = {
    ],
    "id": "for1gidq",
    "pg": "motion-graphs"
+  },
+  {
+   "type": "short",
+   "topic": "electricity",
+   "tool": "Circuit builder",
+   "q": "What is this circuit symbol?",
+   "lv": "ks3",
+   "img": "switch",
+   "accept": [
+    "switch",
+    "a switch",
+    "open switch",
+    "an open switch"
+   ],
+   "id": "ele22t27",
+   "pg": "circuits"
   },
   {
    "type": "tf",
@@ -28811,7 +29582,7 @@ window.QUIZ_BANK = {
   {
    "type": "short",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Name a contact force.",
    "lv": "ks3",
    "accept": [
@@ -28826,10 +29597,24 @@ window.QUIZ_BANK = {
     "upthrust",
     "thrust",
     "push",
-    "pull"
+    "pull",
+    "reaction",
+    "normal",
+    "normal reaction",
+    "normal contact",
+    "contact force from the ground",
+    "lift",
+    "frictional force",
+    "friction force",
+    "drag force",
+    "tension force",
+    "pushing",
+    "pulling",
+    "elastic force",
+    "spring force"
    ],
    "id": "forwcbn4",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "multi",
@@ -29097,19 +29882,20 @@ window.QUIZ_BANK = {
    "type": "mc",
    "topic": "energy",
    "tool": "Energy stores",
-   "q": "Which energy store is associated with a stretched rubber band?",
+   "q": "Which energy store is filled when you stretch a rubber band?",
    "lv": "both",
    "sp": "4.1.1.1",
    "opts": [
-    "Elastic potential",
     "Chemical",
-    "Nuclear",
-    "Thermal"
+    "Thermal",
+    "Elastic potential",
+    "Gravitational potential"
    ],
    "ans": [
-    0
+    2
    ],
-   "id": "ene1soce",
+   "exp": "A stretched (deformed) object stores energy in its elastic potential store.",
+   "id": "enezar1s",
    "pg": "energy"
   },
   {
@@ -29201,7 +29987,17 @@ window.QUIZ_BANK = {
     "in all directions",
     "every direction",
     "all",
-    "everywhere"
+    "everywhere",
+    "in every direction",
+    "every way",
+    "all ways",
+    "in all ways",
+    "all around",
+    "equally in all directions",
+    "the same in all directions",
+    "any direction",
+    "from all directions",
+    "from every direction"
    ],
    "id": "forqm2dr",
    "pg": "fluid-pressure"
@@ -29478,12 +30274,12 @@ window.QUIZ_BANK = {
    "type": "tf",
    "topic": "energy",
    "tool": "Energy stores",
-   "q": "Energy can be created but not destroyed.",
+   "q": "Energy can be created or destroyed.",
    "lv": "both",
    "sp": "4.1.2.1",
    "ans": false,
-   "exp": "Energy can't be created or destroyed, only transferred between stores.",
-   "id": "ene10td1",
+   "exp": "The law of conservation of energy: energy can only be transferred from one store to another.",
+   "id": "ene170az",
    "pg": "energy"
   },
   {
@@ -29666,26 +30462,6 @@ window.QUIZ_BANK = {
    "type": "mc",
    "topic": "energy",
    "tool": "Energy stores",
-   "q": "Which energy store is filled when you stretch a rubber band?",
-   "lv": "both",
-   "sp": "4.1.1.1",
-   "opts": [
-    "Chemical",
-    "Thermal",
-    "Elastic potential",
-    "Gravitational potential"
-   ],
-   "ans": [
-    2
-   ],
-   "exp": "A stretched (deformed) object stores energy in its elastic potential store.",
-   "id": "enezar1s",
-   "pg": "energy"
-  },
-  {
-   "type": "mc",
-   "topic": "energy",
-   "tool": "Energy stores",
    "q": "Which of these transfers energy from a chemical store to a kinetic store?",
    "lv": "both",
    "sp": "4.1.1.1",
@@ -29700,18 +30476,6 @@ window.QUIZ_BANK = {
    ],
    "exp": "The engine burns fuel (chemical store) to make the car move (kinetic store).",
    "id": "ene1v1u5",
-   "pg": "energy"
-  },
-  {
-   "type": "tf",
-   "topic": "energy",
-   "tool": "Energy stores",
-   "q": "Energy can be created or destroyed.",
-   "lv": "both",
-   "sp": "4.1.2.1",
-   "ans": false,
-   "exp": "The law of conservation of energy: energy can only be transferred from one store to another.",
-   "id": "ene170az",
    "pg": "energy"
   },
   {
@@ -29837,19 +30601,19 @@ window.QUIZ_BANK = {
   {
    "type": "tf",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Friction is a non-contact force.",
    "lv": "both",
    "sp": "4.5.1.2",
    "ans": false,
    "exp": "Friction only acts when surfaces touch, so it is a contact force.",
    "id": "forq9yn2",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Air resistance is a...",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -29862,7 +30626,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "The object has to touch the air particles, so air resistance is a contact force.",
    "id": "for9i8id",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "open",
@@ -29943,10 +30707,10 @@ window.QUIZ_BANK = {
    "type": "open",
    "topic": "forces",
    "tool": "Resultant forces",
-   "q": "Which forces always act in the opposite direction to the motion?",
+   "q": "Name two forces that can slow down a moving object by acting in the opposite direction to its motion.",
    "lv": "both",
    "sp": "4.5.1.2",
-   "model": "Friction, air resistance and water resistance (drag).",
+   "model": "Any two of: friction, air resistance, water resistance (drag).",
    "id": "for1m7nh",
    "pg": "resultant-forces"
   },
@@ -30327,7 +31091,9 @@ window.QUIZ_BANK = {
    "accept": [
     "sublimation",
     "subliming",
-    "sublimating"
+    "sublimating",
+    "sublimates",
+    "sublime"
    ],
    "id": "par136td",
    "pg": "states"
@@ -30616,18 +31382,22 @@ window.QUIZ_BANK = {
    "pg": "circuits"
   },
   {
-   "type": "short",
+   "type": "mc",
    "topic": "energy",
    "tool": "Energy stores",
-   "q": "Which energy store does a battery have?",
+   "q": "Which energy store does a battery contain?",
    "lv": "ks4",
    "sp": "4.1.1.1",
-   "accept": [
-    "chemical",
-    "chemical store",
-    "chemical energy"
+   "opts": [
+    "Chemical",
+    "Electrical",
+    "Thermal",
+    "It depends what the battery is used for"
    ],
-   "id": "eneae820",
+   "ans": [
+    0
+   ],
+   "id": "ene1b7u9",
    "pg": "energy"
   },
   {
@@ -30737,6 +31507,46 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "ele1jq7h",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "Which component does this I–V graph represent?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "img": "iv-diode",
+   "opts": [
+    "Diode",
+    "Ohmic resistor",
+    "Filament bulb",
+    "LDR"
+   ],
+   "ans": [
+    0
+   ],
+   "id": "ele89zjv",
+   "pg": "circuits"
+  },
+  {
+   "type": "mc",
+   "topic": "electricity",
+   "tool": "I–V characteristics",
+   "q": "Which component does this I–V graph represent?",
+   "lv": "ks4",
+   "sp": "4.2.1.4",
+   "img": "iv-filament",
+   "opts": [
+    "Diode",
+    "Ohmic resistor",
+    "Filament bulb",
+    "LDR"
+   ],
+   "ans": [
+    2
+   ],
+   "id": "eleslyrl",
    "pg": "circuits"
   },
   {
@@ -31236,7 +32046,7 @@ window.QUIZ_BANK = {
    "type": "mc",
    "topic": "forces",
    "tool": "Pressure on solids",
-   "q": "Pressure = force area",
+   "q": "Which symbol goes in the gap? Pressure = force ___ area",
    "lv": "ks4",
    "sp": "4.5.5.1.1",
    "opts": [
@@ -31410,12 +32220,12 @@ window.QUIZ_BANK = {
    "type": "num",
    "topic": "energy",
    "tool": "Energy stores",
-   "q": "An object of mass 5 kg is raised 2 m. The gravitational field strength is 10 N/kg. What is the gain in gravitational potential energy?",
+   "q": "An object of mass 5 kg is raised 2 m. The gravitational field strength is 9.8 N/kg. What is the gain in gravitational potential energy?",
    "lv": "ks4",
    "sp": "4.1.1.2",
-   "num": 100,
+   "num": 98,
    "unit": "J",
-   "exp": "Ep = m g h = 5 × 10 × 2 = 100 J",
+   "exp": "Ep = m g h = 5 × 9.8 × 2 = 98 J",
    "id": "enelyphy",
    "pg": "energy"
   },
@@ -31429,25 +32239,6 @@ window.QUIZ_BANK = {
    "unit": "g",
    "id": "refi8uqv",
    "pg": "units"
-  },
-  {
-   "type": "mc",
-   "topic": "energy",
-   "tool": "Energy stores",
-   "q": "What is the equation for gravitational potential energy?",
-   "lv": "ks4",
-   "sp": "4.1.1.2",
-   "opts": [
-    "E = m ÷ g ÷ h",
-    "E = m g h",
-    "E = m + g + h",
-    "E = m ÷ (g h)"
-   ],
-   "ans": [
-    1
-   ],
-   "id": "ene56cxz",
-   "pg": "energy"
   },
   {
    "type": "open",
@@ -31650,18 +32441,6 @@ window.QUIZ_BANK = {
    "pg": "terminal"
   },
   {
-   "type": "tf",
-   "topic": "forces",
-   "tool": "Newton's first law & inertia",
-   "q": "A resultant force is always needed to keep an object moving.",
-   "lv": "ks4",
-   "sp": "4.5.6.2.1",
-   "ans": false,
-   "exp": "With no resultant force, a moving object keeps moving at a constant velocity (Newton's first law). A resultant force changes its speed or direction.",
-   "id": "forw7q8g",
-   "pg": "first-law"
-  },
-  {
    "type": "mc",
    "topic": "forces",
    "tool": "Resultant forces",
@@ -31679,25 +32458,6 @@ window.QUIZ_BANK = {
    "exp": "A force has a size and a direction.",
    "id": "fors5ij0",
    "pg": "resultant-forces"
-  },
-  {
-   "type": "mc",
-   "topic": "forces",
-   "tool": "Newton's first law & inertia",
-   "q": "What happens to a moving car with zero resultant force acting on it?",
-   "lv": "ks4",
-   "sp": "4.5.6.2.1",
-   "opts": [
-    "It stops",
-    "Slows down",
-    "Speeds up",
-    "Continues at a constant speed"
-   ],
-   "ans": [
-    3
-   ],
-   "id": "for1a55y",
-   "pg": "first-law"
   },
   {
    "type": "short",
@@ -31820,19 +32580,19 @@ window.QUIZ_BANK = {
   {
    "type": "tf",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "The normal contact force acts perpendicular (at 90°) to a surface.",
    "lv": "ks4",
    "sp": "4.5.1.2",
    "ans": true,
    "exp": "A surface pushes back on an object resting on it, at right angles to the surface.",
    "id": "for8qtk1",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Which of the following is a contact force?",
    "lv": "ks4",
    "sp": "4.5.1.2",
@@ -31846,7 +32606,7 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "for15g2q",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
@@ -32087,7 +32847,7 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Which of the following is an example of a non-contact force?",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -32102,24 +32862,12 @@ window.QUIZ_BANK = {
    ],
    "exp": "Magnetic force acts on objects without touching them.",
    "id": "for1xpn1",
-   "pg": "resultant-forces"
-  },
-  {
-   "type": "tf",
-   "topic": "forces",
-   "tool": "Weight on other planets",
-   "q": "The weight of an object is the same as its mass.",
-   "lv": "both",
-   "sp": "4.5.1.3",
-   "ans": false,
-   "exp": "Weight is the force of gravity on an object (N). Mass is the amount of matter (kg). On Earth, a 5 kg mass weighs about 49 N.",
-   "id": "fordz83a",
-   "pg": "weight"
+   "pg": "contact-forces"
   },
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Which of the following is an example of a contact force?",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -32133,7 +32881,7 @@ window.QUIZ_BANK = {
     3
    ],
    "id": "for1bcgs",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "tf",
@@ -32312,7 +33060,7 @@ window.QUIZ_BANK = {
    "lv": "ks4",
    "sp": "4.6.2.3",
    "ans": false,
-   "exp": "Low-energy radiation such as radio waves and visible light is not harmful at normal levels. Ionising radiation (UV, X-rays, gamma, alpha and beta) can damage cells.",
+   "exp": "Low-energy radiation such as radio waves and visible light is not harmful at normal levels. Ionising radiation (X-rays, gamma rays, alpha and beta) can damage cells, and ultraviolet can damage skin.",
    "id": "wavkqpzx",
    "pg": "em-spectrum"
   },
@@ -32380,17 +33128,6 @@ window.QUIZ_BANK = {
    "type": "open",
    "topic": "magnetism",
    "tool": "Bar magnet fields",
-   "q": "Where is the magnetic field of a bar magnet strongest?",
-   "lv": "both",
-   "sp": "4.7.1.2",
-   "model": "At the poles (the ends of the magnet), where the field lines are closest together.",
-   "id": "mag1vpzx",
-   "pg": "magnets"
-  },
-  {
-   "type": "open",
-   "topic": "magnetism",
-   "tool": "Bar magnet fields",
    "q": "What happens when a piece of iron is placed near a permanent magnet?",
    "lv": "ks4",
    "sp": "4.7.1.1",
@@ -32412,7 +33149,7 @@ window.QUIZ_BANK = {
   {
    "type": "mc",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Which of the following is a non-contact force?",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -32425,23 +33162,23 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "forzxryq",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "open",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "State three forces.",
    "lv": "both",
    "sp": "4.5.1.2",
    "model": "Any three of: weight (gravity), friction, air resistance, drag, upthrust, tension, normal contact force, magnetic force, electrostatic force, thrust.",
    "id": "for1daxn",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "short",
    "topic": "forces",
-   "tool": "Resultant forces",
+   "tool": "Contact & non-contact forces",
    "q": "Name a non-contact force.",
    "lv": "both",
    "sp": "4.5.1.2",
@@ -32458,7 +33195,7 @@ window.QUIZ_BANK = {
     "static"
    ],
    "id": "fort9v0m",
-   "pg": "resultant-forces"
+   "pg": "contact-forces"
   },
   {
    "type": "multi",
@@ -32579,7 +33316,14 @@ window.QUIZ_BANK = {
     "−1",
     "minus one",
     "negative one",
-    "-"
+    "-",
+    "negative charge",
+    "negatively charged",
+    "it is negative",
+    "-1 charge",
+    "1-",
+    "minus",
+    "minus 1"
    ],
    "id": "atou41b1",
    "pg": "atom"
@@ -32816,7 +33560,19 @@ window.QUIZ_BANK = {
     "goes up by 1",
     "increases by one",
     "+1",
-    "increases"
+    "increases",
+    "goes up by one",
+    "it goes up by 1",
+    "it increases by 1",
+    "up by 1",
+    "up by one",
+    "plus 1",
+    "plus one",
+    "goes up",
+    "increase by 1",
+    "gets bigger by 1",
+    "is 1 more",
+    "one more"
    ],
    "id": "atoa4fqj",
    "pg": "nuclear"
@@ -34396,9 +35152,9 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.3h",
    "opts": [
     "Alternating currents",
-    "Radio transmitters",
-    "They are natural, not produced",
-    "Objects at high temperatures"
+    "Changes inside the nucleus of an atom",
+    "Vibrating air particles",
+    "Light shining on a mirror"
    ],
    "ans": [
     0
@@ -34522,14 +35278,14 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.1",
    "opts": [
     "They are all transverse",
-    "They all travel at the same speed through air",
+    "They all have the same wavelength",
     "They are all absorbed by the atmosphere",
     "They transfer matter"
    ],
    "ans": [
     0
    ],
-   "exp": "All EM waves are transverse. They all travel at the same speed in a vacuum (not exactly in air).",
+   "exp": "All EM waves are transverse. They all travel at the same speed through a vacuum or air, but they have different wavelengths and frequencies.",
    "id": "wavf85es",
    "pg": "em-spectrum"
   },
@@ -34581,7 +35337,12 @@ window.QUIZ_BANK = {
    "accept": [
     "gamma",
     "gamma rays",
-    "gamma ray"
+    "gamma ray",
+    "gamma radiation",
+    "gamma waves",
+    "gamma wave",
+    "γ",
+    "γ rays"
    ],
    "id": "wavyiy08",
    "pg": "em-spectrum"
@@ -34632,16 +35393,18 @@ window.QUIZ_BANK = {
    "lv": "ks4",
    "sp": "4.6.2.3",
    "accept": [
-    "UV",
-    "ultraviolet",
+    "gamma rays",
     "gamma",
     "gamma ray",
-    "gamma rays",
-    "x-ray",
+    "gamma radiation",
+    "gamma waves",
     "x-rays",
+    "x-ray",
     "xray",
-    "xrays"
+    "xrays",
+    "x-ray radiation"
    ],
+   "exp": "X-rays and gamma rays are the ionising ones. Ultraviolet can also damage skin and cause skin cancer, but the AQA specification doesn't list it as ionising.",
    "id": "wavgzab4",
    "pg": "em-spectrum"
   },
@@ -34770,25 +35533,6 @@ window.QUIZ_BANK = {
    "pg": "em-spectrum"
   },
   {
-   "type": "mc",
-   "topic": "energy",
-   "tool": "Energy stores",
-   "q": "Which energy store does a battery contain?",
-   "lv": "ks4",
-   "sp": "4.1.1.1",
-   "opts": [
-    "Chemical",
-    "Electrical",
-    "Thermal",
-    "It depends what the battery is used for"
-   ],
-   "ans": [
-    0
-   ],
-   "id": "ene1b7u9",
-   "pg": "energy"
-  },
-  {
    "type": "num",
    "topic": "energy",
    "tool": "Energy stores",
@@ -34853,11 +35597,11 @@ window.QUIZ_BANK = {
    "type": "open",
    "topic": "waves",
    "tool": "Electromagnetic spectrum",
-   "q": "Suggest why gamma radiation cannot be used for an x-ray medical image.",
+   "q": "Why shouldn't we use gamma rays for an image of bones?",
    "lv": "ks4",
    "sp": "4.6.2.4h",
-   "model": "Gamma rays pass through bone as well as soft tissue, so there would be no contrast (no shadow of the bone).",
-   "id": "wavoxhrj",
+   "model": "Gamma rays pass through bone as well as soft tissue, so no shadow of the bone forms (and they are highly ionising).",
+   "id": "wavqi4qb",
    "pg": "em-spectrum"
   },
   {
@@ -35140,18 +35884,17 @@ window.QUIZ_BANK = {
    "type": "mc",
    "topic": "waves",
    "tool": "Transverse & longitudinal waves",
-   "q": "What is the relationship between the frequency and wavelength of a wave?",
+   "q": "A set of waves all travel at the same speed. How is their wavelength related to their frequency?",
    "lv": "ks4",
    "sp": "4.6.1.2",
    "opts": [
-    "Directly proportional",
-    "Indirectly proportional",
-    "Inversely proportional",
-    "Negative correlation",
-    "Positive correlation"
+    "It is inversely proportional: double the frequency, half the wavelength",
+    "It is directly proportional: double the frequency, double the wavelength",
+    "The wavelength is always equal to the frequency",
+    "The wavelength stays the same at every frequency"
    ],
    "ans": [
-    2
+    0
    ],
    "exp": "v = f λ, so for a fixed wave speed, doubling the frequency halves the wavelength.",
    "id": "wavqbj6h",
@@ -35218,17 +35961,6 @@ window.QUIZ_BANK = {
   },
   {
    "type": "open",
-   "topic": "waves",
-   "tool": "Electromagnetic spectrum",
-   "q": "Why shouldn't we use gamma rays for an image of bones?",
-   "lv": "ks4",
-   "sp": "4.6.2.4h",
-   "model": "Gamma rays pass through bone as well as soft tissue, so no shadow of the bone forms (and they are highly ionising).",
-   "id": "wavqi4qb",
-   "pg": "em-spectrum"
-  },
-  {
-   "type": "open",
    "topic": "energy",
    "tool": "Efficiency",
    "q": "A tennis ball has 28 J of gravitational potential energy. Explain why the kinetic energy of the ball will be less than 28 J when it reaches the floor.",
@@ -35261,7 +35993,7 @@ window.QUIZ_BANK = {
    "type": "mc",
    "topic": "reference",
    "tool": "Uncertainty & means",
-   "q": "An apple has a mass of 27 g. When measured on a balance the readings are 26.6 g, 27.5 g and 27 g. These readings are:",
+   "q": "An apple has a mass of 120 g. When it is measured on a balance, the readings are 112 g, 121 g and 127 g. These readings are:",
    "lv": "ks4",
    "opts": [
     "Accurate and precise",
@@ -35272,7 +36004,7 @@ window.QUIZ_BANK = {
    "ans": [
     1
    ],
-   "exp": "The mean (27.0 g) is close to the true value, so they are accurate, but they are spread out, so they are not precise.",
+   "exp": "The mean (120 g) is the true value, so they are accurate, but they are spread out, so they are not precise.",
    "id": "ref1p5a2",
    "pg": "uncertainty"
   }

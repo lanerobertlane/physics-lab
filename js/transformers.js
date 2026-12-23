@@ -43,10 +43,10 @@ function render() {
     <dt>Primary p.d., V<sub>p</sub></dt><dd>${state.vp} V ${state.ac ? 'a.c.' : 'd.c.'}</dd>
     <dt>Secondary p.d., V<sub>s</sub></dt><dd>${PK.ans(`${fmt(c.vs)} V`)}</dd>
     <dt>Secondary current, I<sub>s</sub></dt><dd>${PK.ans(`${fmt(c.is)} A`)}</dd>
-    <dt>Primary current, I<sub>p</sub></dt><dd>${PK.ans(`${fmt(c.ip)} A`)}</dd>
-    <dt>Power (in = out)</dt><dd>${PK.ans(`${fmt(c.p)} W`)}</dd>`;
+    <dt>Primary current, I<sub>p</sub></dt><dd>${state.ac ? PK.ans(`${fmt(c.ip)} A`) : 'steady, not changing'}</dd>
+    <dt>${state.ac ? 'Power (in = out)' : 'Power passed to the secondary'}</dt><dd>${PK.ans(`${fmt(c.p)} W`)}</dd>`;
   if (!state.ac) {
-    $('working').innerHTML = '<p><b>Nothing happens with d.c.</b> A steady current makes a steady magnetic field in the core. The field isn’t changing, so no p.d. is induced in the secondary coil.</p><p>(A p.d. is only induced for a moment when the d.c. is switched on or off, as the field grows or collapses.)</p>';
+    $('working').innerHTML = '<p><b>No output with d.c.</b> A steady current in the primary coil makes a steady magnetic field in the core. The field isn’t changing, so no p.d. is induced in the secondary coil.</p><p>Only the resistance of its wire limits the current in the primary coil, so a real transformer on d.c. can get very hot.</p><p>(A p.d. is only induced for a moment when the d.c. is switched on or off, as the field grows or collapses.)</p>';
     return;
   }
   const A = (x) => PK.ans(x);   // every number hides with the answers
@@ -97,14 +97,14 @@ function coil(x, y0, y1, n, phase, amp, col) {
   }
   return [y0 + gap * 0.5, y1 - gap * 0.5];   // the heights of its first and last turns, where the wires join
 }
-function wire(points, current, phase) {
+function wire(points, current, phase, steady) {
   ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 3; ctx.beginPath();
   points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
-  // Charges moving back and forth (a.c.) to show the current
+  // Charges moving back and forth (a.c.), or steadily one way (d.c.), to show the current
   if (Math.abs(current) < 1e-3) return;
   let total = 0; const seg = [];
   for (let i = 1; i < points.length; i++) { const l = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]); seg.push(l); total += l; }
-  const shift = Math.sin(phase) * 18 * Math.min(1, Math.abs(current));
+  const shift = steady ? (t * 30) % total : Math.sin(phase) * 18 * Math.min(1, Math.abs(current));
   ctx.fillStyle = '#ffd54f';
   for (let d = 10; d < total; d += 26) {
     let s = (d + shift + total) % total, i = 0;
@@ -147,7 +147,7 @@ function draw(dt) {
   label(`secondary: ${state.ns} turns`, 570, 360, { s: 14 });
   label('Drag a coil up or down to change its turns', 400, 385, { s: 14 });
   // Supply and wires
-  wire([[246, p1], [246, 115], [140, 115], [140, 285], [246, 285], [246, p2]], state.ac ? c.ip * 3 : 0.5, phase);
+  wire([[246, p1], [246, 115], [140, 115], [140, 285], [246, 285], [246, p2]], state.ac ? c.ip * 3 : 0.5, phase, !state.ac);
   ctx.fillStyle = FIG.made().room; ctx.strokeStyle = PK.cssVar('--text'); ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(140, 200, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   if (state.ac) { ctx.beginPath(); for (let x = -14; x <= 14; x++) { const y = -Math.sin((x / 14) * Math.PI) * 8; if (x === -14) ctx.moveTo(140 + x, 200 + y); else ctx.lineTo(140 + x, 200 + y); } ctx.stroke(); }

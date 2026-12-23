@@ -122,8 +122,8 @@ function damWork() {
   };
   let html = `<p class="note" style="margin-top:0">The pressure from the ${L.name}. The air above adds about 100 kPa more.</p>` + list.map((s, i) => row(s, 'AB'[i])).join('');
   if (list.length === 2) {
-    const dh = Math.round(depthAt(list[1].y)) - Math.round(depthAt(list[0].y));
-    html += `<p><b>Difference</b> = Δh × ρ × g = ${dh} × ${L.rho} × 9.8 = ${PK.ans(`${big(dh * L.rho * G)} Pa`)}</p>`;
+    const [ha, hb] = list.map((s) => Math.round(depthAt(s.y))), dh = Math.abs(hb - ha);
+    html += `<p><b>Difference in pressure</b> = Δh × ρ × g = ${dh} × ${L.rho} × 9.8 = ${PK.ans(`${big(dh * L.rho * G)} Pa`)}<br>${dh ? `Sensor ${hb > ha ? 'B' : 'A'} is deeper, so the pressure there is bigger.` : 'They are at the same depth, so the pressures are equal.'}</p>`;
   }
   return html;
 }
@@ -371,7 +371,6 @@ function airP(h) {
 const airRho = (h) => (airP(h) * 1000) / (287.05 * (288.15 - 6.5 * Math.min(h, 11)));
 const A = { ground: 420, top: 40, max: 12, packetX: 330 };
 const altY = (h) => A.ground - (h / A.max) * (A.ground - A.top);
-const yAlt = (y) => ((A.ground - y) / (A.ground - A.top)) * A.max;
 const air = { moved: false, dots: [] };
 // Air particles, spread with height the way the density falls off
 (() => {
@@ -391,6 +390,11 @@ function stepAir(dt) {
     if (d.x < 12 || d.x > 538) d.vx = -d.vx;
     if (Math.abs(d.y - d.y0) > 5) d.vy = -d.vy;
   }
+}
+// How much the packet has grown, and where its middle is: it sits on the ground at sea level, and level with its height higher up
+function packetAt(h) {
+  const grow = Math.min(3, airP(0) / airP(h)), ph = 46 * Math.sqrt(grow), up = h / A.max;
+  return { grow, pw: 34 * Math.sqrt(grow), ph, y: altY(h) - (ph / 2 + 8) * (1 - up) + 22 * up };
 }
 function drawAir() {
   // The sky darkens as the air thins
@@ -417,8 +421,7 @@ function drawAir() {
   text('airliner, 11 km', 150, altY(11) + 22, { s: 14, w: 800, col: '#fff' });
   text('Everest, 8.8 km', 445, altY(8.8) - 16, { s: 14, w: 800, col: '#fff' });
   // The crisp packet, sealed at sea level: the air inside keeps it as big as the outside lets it
-  const h = altNow(), p = airP(h), grow = Math.min(3, airP(0) / p);
-  const pw = 34 * Math.sqrt(grow), ph = 46 * Math.sqrt(grow), x = A.packetX, y = altY(h) - ph / 2 - 8;   // it sits just above its height
+  const h = altNow(), p = airP(h), { grow, pw, ph, y } = packetAt(h), x = A.packetX;
   c.save(); c.translate(x, y);
   c.fillStyle = '#f2b632'; c.strokeStyle = '#8a5a00'; c.lineWidth = 2;
   const bulge = 4 + 6 * (grow - 1);
@@ -436,7 +439,8 @@ function drawAir() {
     const ex = x + dx * (pw / 2 + 6), ey = y + dy * (ph / 2 + 6);
     arrow(ex + dx * len, ey + dy * len, ex, ey, PUSH, 3, 9);
   }
-  pill(`${h.toFixed(1)} km up · ${p.toFixed(0)} kPa`, x, y - ph / 2 - len - 20, '#1e3a5f', 13);
+  const over = y - ph / 2 - len - 20;   // its label goes underneath when there's no room above
+  pill(`${h.toFixed(1)} km up · ${p.toFixed(0)} kPa`, x, over < 16 ? y + ph / 2 + len + 20 : over, '#1e3a5f', 13);
   if (!air.moved) pill('← Drag it up and down', x + pw / 2 + len + 84, y);
 
   // A pressure gauge
@@ -467,11 +471,14 @@ function drawAir() {
   arrow(ex + 70, 304, ex + 40, 327, PK.cssVar('--muted'), 2, 8);
 }
 function airHit(p) {
-  const h = altNow(), grow = Math.min(3, airP(0) / airP(h)), y = altY(h) - 23 * Math.sqrt(grow) - 8;
-  return Math.abs(p.x - A.packetX) < 24 * Math.sqrt(grow) + 14 && Math.abs(p.y - y) < 30 * Math.sqrt(grow) + 14 ? { what: 'packet', dy: altY(h) - p.y } : null;
+  const h = altNow(), { grow, y } = packetAt(h);
+  return Math.abs(p.x - A.packetX) < 24 * Math.sqrt(grow) + 14 && Math.abs(p.y - y) < 30 * Math.sqrt(grow) + 14 ? { what: 'packet', dy: y - p.y } : null;
 }
 function airMove(d, p) {
-  PK.setNum('alt', Math.round(clamp(yAlt(p.y + d.dy), 0, A.max) * 10) / 10);   // keeps the packet where you grabbed it
+  // The height that puts the packet where you're holding it
+  let lo = 0, hi = A.max;
+  for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; if (packetAt(mid).y > p.y + d.dy) lo = mid; else hi = mid; }
+  PK.setNum('alt', Math.round(lo * 10) / 10);
   air.moved = true;
   document.querySelectorAll('#places .chip').forEach((b) => b.setAttribute('aria-pressed', 'false'));
 }

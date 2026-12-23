@@ -296,7 +296,7 @@ function drawThrow(c) {
   ctx.fillStyle = c.surface2; ctx.fillRect(0, ground + 5, W, H - ground);
   ruler(c, 90, hand, ppm, 4);
   dashedLine(c, 100, hand, W - 100, hand, 'hand');
-  if (sim.v <= 0) dashedLine(c, 100, hand - sim.peak * ppm, W - 100, hand - sim.peak * ppm, 'highest point');
+  if (sim.v <= 0) dashedLine(c, 100, hand - sim.peak * ppm, W - 100, hand - sim.peak * ppm, 'highest point', sim.peak * ppm < 18 ? W - 210 : 0);   // a low throw: beside “hand”, not over it
   const held = waiting() || sim.done, near = [x, hand];
   paint(FIG.person(x - 0.44 * ppm, ground, tall, { pose: { ...FIG.POSE.stand, arms: [held ? { to: near } : [2.3, 0.35], held ? { to: near } : [2.1, 0.4]] } }).shapes);
   const go = tone('#2e7d32', '#81c784'), len = sim.v * upScale();
@@ -326,7 +326,7 @@ function drawCar(c) {
     const px = x + FRONT + (m - sim.d) * K_CAR;
     if (px > W + 20) break;
     if (px < -20) continue;
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(px - 1.5, H - 46, 3, 14); words(`${m} m`, px + 6, H - 40, { col: '#ffffff', a: 'left', s: 13, halo: false });
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(px - 1.5, H - 46, 3, 14); ctx.globalAlpha = Math.max(0, Math.min(1, (W - 46 - px) / 16)); words(`${m} m`, px + 6, H - 40, { col: '#ffffff', a: 'left', s: 13, halo: false }); ctx.globalAlpha = 1;
   }
   const hitAt = state.cv * WALL, crush = mode === 'crash' ? Math.max(0, Math.min(1, (sim.d - hitAt) / CRUMPLE)) : 0;
   if (mode === 'crash') {

@@ -16,6 +16,10 @@ window.SPEC_INDEX = [
    {
     "code": "4.5.6.1.5",
     "text": "Acceleration = change in velocity ÷ time taken"
+   },
+   {
+    "code": "4.5.6.1.5",
+    "text": "Estimating the size of everyday accelerations"
    }
   ]
  },
@@ -63,6 +67,10 @@ window.SPEC_INDEX = [
     "text": "Radioactive contamination and irradiation; the hazards of each and precautions to protect against them"
    },
    {
+    "code": "4.4.2.4",
+    "text": "Studies into the effects of radiation on humans are published and shared, so that other scientists can check them (peer review)"
+   },
+   {
     "code": "4.4.3.1",
     "text": "Background radiation: natural and man-made sources; the level and dose vary with location and occupation; dose in sieverts",
     "po": 1
@@ -84,7 +92,7 @@ window.SPEC_INDEX = [
     "po": 1
    },
    {
-    "code": "4.6.3.2",
+    "code": "4.6.3.1",
     "text": "A perfect black body absorbs all the radiation that falls on it, and is the best possible emitter",
     "po": 1
    },
@@ -199,6 +207,10 @@ window.SPEC_INDEX = [
     "text": "Power: P = V I and P = I² R"
    },
    {
+    "code": "4.2.4.2",
+    "text": "Work is done when charge flows in a circuit: energy transferred = charge flow × potential difference (E = Q V)"
+   },
+   {
     "code": "KS3",
     "text": "Electric current, potential difference and resistance in series and parallel circuits"
    }
@@ -260,6 +272,37 @@ window.SPEC_INDEX = [
    {
     "code": "KS3",
     "text": "The properties of metals and non-metals"
+   }
+  ]
+ },
+ {
+  "page": "contact-forces",
+  "title": "Contact & non-contact forces",
+  "course": "physics",
+  "spec": [
+   {
+    "code": "4.5.1.2",
+    "text": "A force is a push or a pull that acts on an object because of its interaction with another object"
+   },
+   {
+    "code": "4.5.1.2",
+    "text": "Contact forces, where the objects are touching: friction, air resistance, tension and normal contact force"
+   },
+   {
+    "code": "4.5.1.2",
+    "text": "Non-contact forces, where the objects are separated: gravitational, electrostatic and magnetic force"
+   },
+   {
+    "code": "4.5.1.2",
+    "text": "Describing the interaction between two objects, which produces a force on each of them, shown as vectors"
+   },
+   {
+    "code": "KS3",
+    "text": "Forces as pushes or pulls, arising from the interaction between two objects"
+   },
+   {
+    "code": "KS3",
+    "text": "Non-contact forces: gravity, magnets and static electricity acting at a distance"
    }
   ]
  },
@@ -502,6 +545,11 @@ window.SPEC_INDEX = [
     "text": "Electromagnetism: the field around a wire and a solenoid; electromagnets and iron cores"
    },
    {
+    "code": "4.7.2.1",
+    "text": "Interpreting diagrams of electromagnetic devices, such as an electric bell, to explain how they work",
+    "po": 1
+   },
+   {
     "code": "4.7.2.2",
     "text": "Fleming's left-hand rule and F = B I l",
     "ht": 1
@@ -553,11 +601,21 @@ window.SPEC_INDEX = [
    },
    {
     "code": "4.6.2.3",
-    "text": "Hazards of UV, X-rays and gamma rays (ionising radiation)"
+    "text": "Hazards of ultraviolet, X-rays and gamma rays (X-rays and gamma rays are ionising)"
+   },
+   {
+    "code": "4.6.2.2",
+    "text": "Different substances absorb, transmit, refract or reflect electromagnetic waves in ways that vary with wavelength",
+    "ht": 1
    },
    {
     "code": "4.6.2.4",
     "text": "Uses and applications of each region of the spectrum"
+   },
+   {
+    "code": "4.6.2.4",
+    "text": "Why each type of electromagnetic wave is suitable for its use",
+    "ht": 1
    },
    {
     "code": "KS3",
@@ -895,6 +953,10 @@ window.SPEC_INDEX = [
    {
     "code": "4.1.2.1",
     "text": "The higher the thermal conductivity of a material, the higher the rate of energy transfer by conduction"
+   },
+   {
+    "code": "4.1.2.1",
+    "text": "How the rate of cooling of a building is affected by the thickness and thermal conductivity of its walls"
    }
   ]
  },
@@ -1046,6 +1108,10 @@ window.SPEC_INDEX = [
    {
     "code": "4.7.1.2",
     "text": "Magnetic fields: strongest at the poles, direction from north to south, plotting the field with a compass"
+   },
+   {
+    "code": "4.7.1.2",
+    "text": "Magnetic materials: iron, steel, cobalt and nickel"
    },
    {
     "code": "KS3",
@@ -1342,6 +1408,10 @@ window.SPEC_INDEX = [
     "text": "Radioactive decay and nuclear radiation: alpha, beta and gamma; their penetration through materials, range in air and ionising power; activity and count-rate"
    },
    {
+    "code": "4.4.2.1",
+    "text": "A nucleus can give out alpha particles, beta particles, gamma rays or neutrons as it becomes more stable"
+   },
+   {
     "code": "4.4.2.2",
     "text": "Nuclear equations for alpha and beta decay; gamma emission causes no change in mass or charge"
    },
@@ -1482,6 +1552,10 @@ window.SPEC_INDEX = [
     "text": "National and global energy resources: fossil fuels, nuclear, biofuel, wind, hydro-electricity, geothermal, tides, the Sun and water waves; renewable and non-renewable; reliability and environmental impact"
    },
    {
+    "code": "4.1.3",
+    "text": "How the use of energy resources has changed over time, and the political, social, ethical and economic issues that limit what can be done about their effects"
+   },
+   {
     "code": "KS3",
     "text": "Fuels and energy resources; comparing the costs and benefits of different ways of generating electricity"
    }
@@ -1495,6 +1569,10 @@ window.SPEC_INDEX = [
    {
     "code": "4.5.1.1",
     "text": "Scalar and vector quantities — forces drawn as arrows"
+   },
+   {
+    "code": "4.5.1.2",
+    "text": "Contact forces (friction, air resistance, normal contact force) and non-contact forces (weight), drawn as vectors"
    },
    {
     "code": "4.5.1.4",
@@ -1598,6 +1676,10 @@ window.SPEC_INDEX = [
    {
     "code": "4.1.2.1",
     "text": "Reducing unwanted energy transfers with thermal insulation"
+   },
+   {
+    "code": "4.3.2.2",
+    "text": "The temperature rise of a system depends on its mass, its material and the energy supplied: ΔE = m c Δθ"
    }
   ]
  },
@@ -1636,6 +1718,11 @@ window.SPEC_INDEX = [
    {
     "code": "KS3",
     "text": "Pressure = force ÷ area, in newtons per square metre (N/m²) or newtons per square centimetre (N/cm²)"
+   },
+   {
+    "code": "4.5.5.1.1",
+    "text": "Pressure = force normal to a surface ÷ area of that surface (p = F ÷ A), in pascals (Pa)",
+    "po": 1
    }
   ]
  },
@@ -1741,6 +1828,18 @@ window.SPEC_INDEX = [
    {
     "code": "KS3",
     "text": "Relative motion: trains and cars passing one another"
+   },
+   {
+    "code": "4.5.6.1.2",
+    "text": "Distance travelled = speed × time (s = v t), and average speed when the speed changes"
+   },
+   {
+    "code": "4.5.6.1.2",
+    "text": "Typical speeds for walking, running, cycling, transport and sound, and what a person’s speed depends on: age, terrain, fitness and distance travelled"
+   },
+   {
+    "code": "4.5.6.1.4",
+    "text": "Distance–time graphs: the steeper the line, the faster the speed"
    }
   ]
  },
@@ -1752,6 +1851,14 @@ window.SPEC_INDEX = [
    {
     "code": "4.5.3",
     "text": "Forces and elasticity: elastic and inelastic deformation; F = k e; the limit of proportionality"
+   },
+   {
+    "code": "4.5.3",
+    "text": "Why it takes more than one force to stretch, bend or compress a stationary object"
+   },
+   {
+    "code": "4.5.3",
+    "text": "F = k e also works for compressing a spring, where e is the compression"
    },
    {
     "code": "4.5.3",
@@ -1772,6 +1879,16 @@ window.SPEC_INDEX = [
   "title": "Life cycle of a star",
   "course": "physics",
   "spec": [
+   {
+    "code": "4.8.1.1",
+    "text": "The Sun was formed from a cloud of dust and gas (nebula) pulled together by gravitational attraction",
+    "po": 1
+   },
+   {
+    "code": "4.8.1.1",
+    "text": "Fusion reactions start in the star, and it is stable while the inward pull of gravity is balanced by the expansion due to fusion energy",
+    "po": 1
+   },
    {
     "code": "4.8.1.2",
     "text": "The life cycle of a star: nebula, protostar, main sequence, red giant or red super giant, white dwarf, black dwarf, supernova, neutron star or black hole",
@@ -1806,7 +1923,11 @@ window.SPEC_INDEX = [
   "spec": [
    {
     "code": "4.3.1.2",
-    "text": "Changes of state: melting, freezing, boiling, evaporating, condensing; mass is conserved"
+    "text": "Changes of state: melting, freezing, boiling, evaporating, condensing and sublimating; mass is conserved"
+   },
+   {
+    "code": "4.3.1.2",
+    "text": "A change of state is a physical change: the material recovers its original properties if the change is reversed"
    },
    {
     "code": "4.3.2.1",
@@ -2064,6 +2185,10 @@ window.SPEC_INDEX = [
    {
     "code": "4.5.1.3",
     "text": "Weight and mass are directly proportional; weight is measured using a calibrated spring-balance (a newtonmeter)"
+   },
+   {
+    "code": "4.5.1.3",
+    "text": "The weight of an object can be considered to act at a single point, its centre of mass"
    },
    {
     "code": "KS3",

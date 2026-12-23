@@ -202,6 +202,28 @@ const FIG = (() => {
     rocket: () => { const red = tone('#c0473f', '#a13c35'), body = 'M0 -33C9 -21 10 -8 10 2L9.5 28L-9.5 28L-10 2C-10 -8 -9 -21 0 -33Z'; return svg([fill(poly([-9.5, 14], [-19, 33], [-8.5, 28]), red), fill(poly([9.5, 14], [19, 33], [8.5, 28]), red), fill(poly([-6.5, 28], [6.5, 28], [8.5, 32], [-8.5, 32]), '#5b6770'), fill(body, tone('#f7fafc', '#c9d2da')), stroke(body, tone('#9fb0bd', '#7d8c98'), 1.2), fill('M0 -33C4.5 -28 7 -22 8.5 -16L-8.5 -16C-7 -22 -4.5 -28 0 -33Z', red), fill(circle(0, -8, 4.4), '#5b6770'), fill(circle(0, -8, 3), tone('#8ec9ee', '#6ba6cb'))]); },
   };
   const pentagon = (x, y, r, a) => fill(poly(...[0, 1, 2, 3, 4].map((i) => [x + Math.cos(a + i * 1.2566) * r, y + Math.sin(a + i * 1.2566) * r])), '#263238');
+  // A bar magnet lying on something at y + h: a lighter top, and its ends in the usual red (N) and blue (S).
+  // flip: with its north pole on the right. The letters are added by the tool
+  function magnet(x, y, w, h, flip = false) {
+    const d = h * 0.2, N = [tone('#d93025', '#bd3a30'), tone('#e8726e', '#c95450')], S = [tone('#1f5fd1', '#2f62bd'), tone('#6f9fe0', '#5583c2')], [a, b] = flip ? [S, N] : [N, S];
+    return [fill(oval(x + w / 2, y + h + 1, w * 0.52, 5), '#000', { op: 0.16 }),
+      fill(box(x, y, w / 2, h, 3), a[0]), fill(box(x + w / 2, y, w / 2, h, 3), b[0]), fill(box(x, y, w / 2, d, 3), a[1]), fill(box(x + w / 2, y, w / 2, d, 3), b[1])];
+  }
+  // A table with its top at y, 304 wide and 117 high
+  const table = (x, y) => [fill(oval(x, y + 119, 150, 7), '#000', { op: 0.14 }),
+    fill(poly([x - 128, y + 14], [x - 112, y + 14], [x - 116, y + 117], [x - 125, y + 117]), tone('#8a6242', '#6d4e36')), fill(poly([x + 112, y + 14], [x + 128, y + 14], [x + 125, y + 117], [x + 116, y + 117]), tone('#8a6242', '#6d4e36')),
+    fill(box(x - 136, y + 13, 272, 13), tone('#97704e', '#755640')), fill(box(x - 152, y, 304, 15, 4), tone('#bb8c63', '#94704f')),
+    stroke(line([x - 138, y + 6], [x - 20, y + 6]), tone('#a67a54', '#7d5e42'), 1.5), stroke(line([x + 10, y + 9], [x + 138, y + 9]), tone('#a67a54', '#7d5e42'), 1.5)];
+  // A hardback book lying flat on y, 136 wide and 37 high, with its spine on the left
+  const book = (x, y) => [fill(box(x - 60, y - 33, 122, 30), tone('#fbf5e4', '#cfc8b4')), ...[27, 22, 17, 12, 7].map((d) => stroke(line([x - 52, y - d], [x + 62, y - d]), tone('#e0d6bd', '#aaa38f'), 1)),
+    fill(box(x - 66, y - 37, 134, 6, 2), tone('#a8465a', '#8c3c4d')), fill(box(x - 66, y - 5, 134, 6, 2), tone('#a8465a', '#8c3c4d')), fill(box(x - 68, y - 37, 13, 38, 5), tone('#8f3649', '#742d3c'))];
+  // A red balloon, r in radius. The knot is at the bottom, or at the top if it hangs
+  function balloon(ctx, x, y, r, hangs = false) {
+    const k = r / 44, g = ctx.createRadialGradient(x - 14 * k, y - 18 * k, 4 * k, x, y, r + 8 * k), up = hangs ? -1 : 1;
+    g.addColorStop(0, '#ff8a80'); g.addColorStop(1, '#d32f2f');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, r - 4 * k, r + 6 * k, 0, 0, Math.PI * 2); ctx.fill();
+    paint(ctx, [fill(poly([x - 6 * k, y + up * (r + 8 * k)], [x + 6 * k, y + up * (r + 8 * k)], [x, y + up * (r + k)]), '#b71c1c')]);
+  }
   // A football, r in radius, turned through an angle
   function football(ctx, x, y, r, turn = 0) {
     const k = r / 15, patch = pentagon;
@@ -245,9 +267,16 @@ const FIG = (() => {
     ctx.fillStyle = C.line; if (every) passing(W, every, moved, (x) => ctx.fillRect(x, at - thick / 2, dash, thick));
   }
 
-  // A house standing on y, 126 wide and 128 high when k is 1
-  function house(ctx, x, y, k = 1) {
+  // A house standing on y, 126 wide and 128 high when k is 1. cut: draw it cut open, { t: how thick its walls
+  // are (px), wall: their colour or 'brick', room: the colour of the room }
+  function house(ctx, x, y, k = 1, cut = null) {
     const X = (u) => x + u * k, Y = (v) => y + v * k, pane = tone('#bfe0f5', '#ffe08a');
+    if (cut) {
+      if (cut.wall === 'brick') wall(ctx, X(-50), y, 100 * k, 82 * k, 9); else paint(ctx, [fill(box(X(-50), Y(-82), 100 * k, 82 * k), cut.wall)]);
+      const room = box(X(-50) + cut.t, Y(-74), 100 * k - 2 * cut.t, 74 * k);
+      paint(ctx, [stroke(box(X(-50), Y(-82), 100 * k, 82 * k), 'rgba(0, 0, 0, .3)', 1), fill(room, cut.room), stroke(room, 'rgba(0, 0, 0, .3)', 1), fill(poly([X(-63), Y(-78)], [X(0), Y(-128)], [X(63), Y(-78)]), tone('#b5583f', '#8f4735'))]);
+      return;
+    }
     paint(ctx, [fill(box(X(-50), Y(-82), 100 * k, 82 * k), tone('#f0dfc6', '#a8977d')), fill(poly([X(-63), Y(-78)], [X(0), Y(-128)], [X(63), Y(-78)]), tone('#b5583f', '#8f4735')), fill(box(X(-12), Y(-46), 24 * k, 46 * k), '#6b4a35'), ...[-40, 18].map((u) => fill(box(X(u), Y(-66), 22 * k, 20 * k), pane))]);
   }
 
@@ -333,6 +362,14 @@ const FIG = (() => {
     paint(ctx, [fill(box(x - w / 2, base - h, w, h, 5), tone('#8b99a4', '#5d6b76')), fill(box(x - w / 2 + 6, base - h - 5, w - 12, 7, 3), tone('#c3ccd3', '#8a97a1'))]);
     display(ctx, x - 48 * z, base - (h + dh) / 2, 96 * z, dh, t, 16 * z);
     return base - h - 5;
+  }
+  // Bubbles rising through boiling water from x0, and steam above it. The water is centred on cx, from level down to floor
+  function bubbles(ctx, x0, cx, w, level, floor) {
+    const now = performance.now() / 1000;
+    ctx.save(); ctx.beginPath(); ctx.rect(cx - w / 2 + 2, level, w - 4, floor - level); ctx.clip();
+    for (let i = 0; i < 26; i++) { const u = (now * (0.5 + (i % 5) * 0.12) + i * 0.377) % 1, x = x0 + Math.sin(i * 12.99) * w * (0.12 + 0.36 * u) + Math.sin(now * 4 + i) * 3, from = Math.min(20, (floor - level) / 2); paint(ctx, [fill(circle(x, floor - from - u * (floor - from - level), 2 + u * 4), tone('#ffffff', '#cfe6f5'), { op: 0.75 })]); }
+    ctx.restore();
+    for (let i = 0; i < 9; i++) { const u = (now * 0.32 + i / 9) % 1; paint(ctx, [fill(circle(cx + Math.sin(i * 7.3) * w * 0.3 + Math.sin(now + i) * 6, level - 12 - u * (level + 10), 7 + u * 17), tone('#9fb2c0', '#d5e2ea'), { op: 0.32 * (1 - u) })]); }
   }
   // A glass beaker standing on y, filled to the height level
   function beaker(ctx, x, y, w, h, level, water) {
@@ -528,5 +565,5 @@ const FIG = (() => {
     paint(ctx, [stroke(line([x, y], [x, y - 74]), tone('#2b3138', '#7b8894'), 3), fill(box(x - 16, y - 4, 32, 7, 2), '#4b5661'), fill(box(x - 11, y - 106, 22, 36, 8), '#4b5661'), ...[0, 1, 2, 3].map((i) => stroke(line([x - 9, y - 100 + i * 6], [x + 9, y - 100 + i * 6]), '#c3cad6', 2))]);
   }
 
-  return { small, load, crate, rays, trefoil, tone, ink, made, floors, room, display, readout, meter, supply, balance, beaker, thermometer, probe, heater, jacket, radiant, pulley, bunsen, stand, clamp, mass, trolley, gate, cells, rule, words, pointer, ring, forces, bulb, shadeLamp, PARTICLE, particle, clouds, highSky, parachute, sun, EARTH, earth, device, deviceSvg, mic, car, carBack, football, wall, land, country, road, house, tree, icon, face, line, poly, circle, oval, box, fill, stroke, shade, paint, svg, person, cyclist, POSE, LOOK, STEP, RUN };
+  return { magnet, table, book, balloon, small, load, crate, rays, trefoil, tone, ink, made, floors, room, display, readout, meter, supply, balance, beaker, bubbles, thermometer, probe, heater, jacket, radiant, pulley, bunsen, stand, clamp, mass, trolley, gate, cells, rule, words, pointer, ring, forces, bulb, shadeLamp, PARTICLE, particle, clouds, highSky, parachute, sun, EARTH, earth, device, deviceSvg, mic, car, carBack, football, wall, land, country, road, house, tree, icon, face, line, poly, circle, oval, box, fill, stroke, shade, paint, svg, person, cyclist, POSE, LOOK, STEP, RUN };
 })();

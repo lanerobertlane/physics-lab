@@ -55,7 +55,7 @@ const TOOL_FOR = {
   charge: ['circuits.html', 'Circuit builder'], ohm: ['circuits.html', 'Circuit builder'], 'energy-qv': ['circuits.html', 'Circuit builder'],
   'power-vi': ['mains.html#safe', 'Mains electricity (earth wire & fuse)'], 'energy-pt': ['electricity-cost.html#cost', 'Paying for electricity'], 'power-i2r': ['grid.html', 'The National Grid'],
   pressure: ['solid-pressure.html', 'Pressure on solids'], liquid: ['fluid-pressure.html', 'Pressure in fluids'],
-  density: ['density.html', 'Density'], wave: ['waves.html', 'Waves'], period: ['waves.html', 'Transverse & longitudinal waves'],
+  density: ['density.html', 'Density'], wave: ['waves.html', 'Waves'], magnification: ['light-box.html#s=diagram', 'Light box & lenses (lens diagrams)'], period: ['waves.html', 'Transverse & longitudinal waves'],
   shc: ['shc.html', 'Specific heat capacity'], latent: ['latent-heat.html', 'Specific latent heat'], gas: ['gas.html', 'Gas pressure'],
   fbil: ['electromagnetism.html#m=motor', 'Electromagnets & the motor effect'], 'transformer-ratio': ['transformers.html', 'Transformers'], 'transformer-power': ['transformers.html', 'Transformers'],
 };

@@ -348,7 +348,7 @@ function drawBody() {
   c.fillStyle = '#e7a78a'; c.fillRect(-OX, Y0 - 3, LEFT, 4);
   drawBeam(pos());
   drawProbe(pos());
-  if (!state.moved.body) label('Drag the probe', clamp(pos() + 34, 0, 280), 34, { col: PK.cssVar('--text'), s: 16, w: 800 });
+  if (!state.moved.body && !state.ping) label('Drag the probe', clamp(pos() + 34, 0, 280), 34, { col: PK.cssVar('--text'), s: 16, w: 800 });
   c.restore();
   drawScreen('body');
 }
@@ -375,7 +375,7 @@ function drawMetal() {
   }
   drawBeam(pos());
   drawProbe(pos());
-  if (!state.moved.metal) label('Drag the probe', clamp(pos() + 34, 0, 280), 34, { col: PK.cssVar('--text'), s: 16, w: 800 });
+  if (!state.moved.metal && !state.ping) label('Drag the probe', clamp(pos() + 34, 0, 280), 34, { col: PK.cssVar('--text'), s: 16, w: 800 });
   c.restore();
   drawScreen('metal');
 }
@@ -383,12 +383,13 @@ function drawMetal() {
 function drawScene() {
   const k = scene.width / W;
   c.setTransform(k, 0, 0, k, 0, 0);
+  c.clearRect(0, 0, W, H);   // the gap between the two halves isn't painted, so clear it
   if (state.tab === 'sea') drawSea(); else if (state.tab === 'body') drawBody(); else drawMetal();
   // The stopwatch while a pulse is out
   if (state.ping) {
     const m = mode(), text = `${fmtTime(state.ping.t / m.tFactor, m)} ${m.tUnit}`;
     c.font = `800 20px ${font()}`;
-    const tw = c.measureText(text).width + 22, tx = state.tab === 'sea' ? 12 : LEFT - tw - 8, ty = state.tab === 'sea' ? 12 : 8;
+    const tw = c.measureText(text).width + 22, tx = state.tab === 'sea' || OX + pos() > LEFT - tw - 40 ? 12 : LEFT - tw - 8, ty = state.tab === 'sea' ? 12 : 8;
     c.fillStyle = 'rgba(10, 16, 24, .85)'; c.beginPath(); c.roundRect(tx, ty, tw, 34, 6); c.fill();
     c.fillStyle = '#ffe066'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(text, tx + 11, ty + 18);
   }
@@ -433,13 +434,18 @@ function drawTrace() {
   Scope.end(tc);
 
   // Which echo is which
-  const pick = pickIndex(list), rows = sq < 45 ? 3 : 2;   // names take turns on separate lines, so they don't overlap
+  const pick = pickIndex(list), names = [];   // each name goes on the first line with room for it
   tc.textBaseline = 'alphabetic';
   live.forEach((s) => {
     const x = xOf(s.t), mine = s.i === pick && !state.ping;
     tc.font = `${mine ? 800 : 600} 14px ${font()}`; tc.textAlign = x > L + wide - 150 ? 'right' : 'left';
     tc.fillStyle = mine ? Scope.AMBER : Scope.LABEL;
-    tc.fillText(state.hide ? `Echo ${s.i + 1}` : s.e.tag || s.e.name, x + (tc.textAlign === 'right' ? -3 : 6), T + 18 + (s.i % rows) * 17);
+    const text = state.hide ? `Echo ${s.i + 1}` : s.e.tag || s.e.name, wd = tc.measureText(text).width, right = tc.textAlign === 'right';
+    const from = right ? x - 3 - wd : x + 6, copyBtn = from + wd > TW - 90 ? 1 : 0;   // the Copy button covers the end of the first line
+    let row = copyBtn;
+    while (row < 5 && names.some((n) => n.row === row && from < n.to + 6 && from + wd > n.from - 6)) row++;
+    names.push({ row, from, to: from + wd });
+    tc.fillText(text, x + (right ? -3 : 6), T + 18 + row * 17);
   });
   if (state.ping) { tc.strokeStyle = Scope.AMBER; tc.lineWidth = 2; const x = xOf(limit); tc.beginPath(); tc.moveTo(x, T); tc.lineTo(x, T + h); tc.stroke(); }
 
@@ -492,7 +498,7 @@ const EXPLAIN = {
     <p>The pulse travels <b>there and back</b>, so the depth is <b>half</b> of speed × time. Sailing along and repeating this maps the sea bed. Tick <b>Hide what’s underneath</b> and work out its shape from the echoes alone.</p>`,
   body: `<p><b>Ultrasound</b> is sound with a frequency above 20 kHz, too high for people to hear. At each boundary between two different materials part of the pulse is reflected and the rest carries on, so one pulse gives a whole series of echoes. Each echo’s time shows how deep that boundary is.</p>
     <p>Many lines side by side build up a picture. Ultrasound isn’t ionising, so it is used to scan unborn babies. The echoes here are drawn much bigger than they really are, so you can see them.</p>`,
-  metal: `<p>Ultrasound also travels through solids. A pulse sent into a steel block normally reflects only from the far side. A <b>crack</b> is a boundary, so part of the pulse comes back early. The time of that echo shows how deep the crack is, without cutting the metal open.</p>
+  metal: `<p>Ultrasound also travels through solids. A pulse sent into a steel block normally reflects only from the far side. A <b>crack</b> is a boundary, so part of the pulse comes back early. The time of that echo shows how deep the crack is, without cutting the metal open. Sound travels at about 6000 m/s in a block of steel (a little slower, about 5000 m/s, along a thin rod).</p>
     <p>This is how pipes, rails and aircraft parts are checked. Press <b>New steel block</b>, tick <b>Hide what’s underneath</b> and hunt for the cracks.</p>`,
 };
 

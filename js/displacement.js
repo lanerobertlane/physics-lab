@@ -135,6 +135,7 @@ function go() {
   if (state.t >= T() - 1e-9) state.t = 0;
   state.running = true;
   $('go').textContent = '⏸ Pause';
+  if (state.tab === 'tangent') renderPanel();   // the old gradient goes until the curve reaches the dot
 }
 
 function step(dt) {

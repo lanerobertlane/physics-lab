@@ -6,6 +6,7 @@ PK.header({
   title: 'Alpha, beta & gamma',
   spec: [
     { code: '4.4.2.1', text: 'Radioactive decay and nuclear radiation: alpha, beta and gamma; their penetration through materials, range in air and ionising power; activity and count-rate' },
+    { code: '4.4.2.1', text: 'A nucleus can give out alpha particles, beta particles, gamma rays or neutrons as it becomes more stable' },
     { code: '4.4.2.2', text: 'Nuclear equations for alpha and beta decay; gamma emission causes no change in mass or charge' },
     { code: '4.4.3.1', text: 'Background radiation from natural and man-made sources', po: true },
   ],
@@ -161,7 +162,7 @@ function renderPanel() {
   const eq = {
     alpha: `<div class="eqn">${iso(241, 95, 'Am')} → ${iso(237, 93, 'Np')} + ${iso(4, 2, 'He')}</div><p class="note">Alpha decay: the nucleus loses 2 protons and 2 neutrons, so the mass number goes down by 4 and the atomic number by 2.</p>`,
     beta: `<div class="eqn">${iso(90, 38, 'Sr')} → ${iso(90, 39, 'Y')} + ${iso(0, '−1', 'e')}</div><p class="note">Beta decay: a neutron turns into a proton and an electron. The mass number stays the same and the atomic number goes up by 1.</p>`,
-    gamma: `<div class="eqn">${iso(60, 27, 'Co')} → ${iso(60, 27, 'Co')} + γ</div><p class="note">Gamma emission: the nucleus gets rid of extra energy as an electromagnetic wave. There is no change to the mass or the charge.</p>`,
+    gamma: `<div class="eqn">${iso(60, 28, 'Ni')} → ${iso(60, 28, 'Ni')} + γ</div><p class="note">Gamma emission: the nucleus gets rid of extra energy as an electromagnetic wave. There is no change to the mass or the charge.</p><p class="note">The source is cobalt-60. It gives out a beta particle first, which turns it into nickel-60, and the source’s casing stops the beta. Then the nickel-60 gives out the gamma.</p>`,
     none: '<p class="note" style="margin:0">Choose a source. With no source you only measure background radiation.</p>',
   };
   $('equation').innerHTML = eq[state.source];

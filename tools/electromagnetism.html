@@ -44,6 +44,9 @@
     .setup .chip-group { margin-bottom: 12px; }
     .setup .btn-row { margin-top: 4px; }
     .setup .toggle { margin-top: 8px; }
+    .bell-steps { margin: 0; padding-left: 22px; }
+    .bell-steps li { margin-bottom: 6px; padding: 5px 8px; border-left: 4px solid transparent; line-height: 1.45; }
+    .bell-steps li.now { border-left-color: var(--accent); background: var(--surface-2); }
     .k-field { color: var(--t-magnetism); } .k-current { color: var(--f2); } .k-force { color: var(--f3); }
   </style>
 </head>
@@ -57,6 +60,7 @@
     <div class="chip-group" id="modes" style="margin-bottom:12px" aria-label="Show">
       <button class="chip" data-mode="wire" aria-pressed="true">Wire</button>
       <button class="chip" data-mode="solenoid" aria-pressed="false">Solenoid &amp; electromagnet</button>
+      <button class="chip" data-mode="bell" aria-pressed="false">Electric bell</button>
       <button class="chip" data-mode="motor" aria-pressed="false">Motor effect</button>
       <button class="chip" data-mode="dcmotor" aria-pressed="false">DC motor</button>
       <button class="chip" data-mode="induction" aria-pressed="false">Induction (generator)</button>
@@ -68,6 +72,8 @@
           <canvas id="em" class="drag"></canvas>
           <div class="stage-bar">
             <button class="btn primary" id="switch" data-for="wire solenoid">Switch off</button>
+            <button class="btn primary" id="bell-press" data-for="bell" hidden>Push the switch</button>
+            <button class="btn" id="bell-next" data-for="bell" hidden>Next step ▸</button>
             <button class="btn primary" id="hold" data-for="dcmotor" hidden>⏸ Hold the coil</button>
             <button class="btn" id="step" data-for="dcmotor" hidden>Next quarter turn ▸</button>
             <span class="spacer"></span>
@@ -96,6 +102,11 @@
             <label class="toggle"><input type="checkbox" id="s-core"> Iron core</label>
           </div>
           <div class="btn-row" style="margin-top:10px"><button class="btn" id="s-dir">⇄ Reverse the current</button><button class="btn" id="s-add">＋ Compass</button></div>
+        </div>
+        <div class="panel setup" data-for="bell" hidden>
+          <h2>Set up</h2>
+          <div class="chip-group" id="b-speed" aria-label="Speed"><button class="chip" data-v="slow" aria-pressed="true">Slow motion</button><button class="chip" data-v="fast" aria-pressed="false">Real speed</button></div>
+          <label class="toggle"><input type="checkbox" id="b-sound"> Sound</label>
         </div>
         <div class="panel setup" data-for="motor" hidden>
           <h2>Set up</h2>
@@ -132,6 +143,7 @@
   </main>
 
   <script src="../js/common.js"></script>
+  <script src="../js/figures.js"></script>
   <script src="../js/scene3d.js"></script>
   <script src="../js/hand3d.js"></script>
   <script src="../js/electromagnetism.js"></script>

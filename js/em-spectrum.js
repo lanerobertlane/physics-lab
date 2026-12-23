@@ -9,8 +9,10 @@ PK.header({
     { code: '4.6.2.1', text: 'Types of electromagnetic waves: transverse, continuous spectrum, same speed in a vacuum' },
     { code: '4.6.2.3', text: 'Changes in atoms and nuclei generate EM waves; gamma rays come from the nucleus' },
     { code: '4.6.2.3', text: 'Radio waves produced by oscillations in electrical circuits, and absorbed to create an alternating current', ht: true },
-    { code: '4.6.2.3', text: 'Hazards of UV, X-rays and gamma rays (ionising radiation)' },
+    { code: '4.6.2.3', text: 'Hazards of ultraviolet, X-rays and gamma rays (X-rays and gamma rays are ionising)' },
+    { code: '4.6.2.2', text: 'Different substances absorb, transmit, refract or reflect electromagnetic waves in ways that vary with wavelength', ht: true },
     { code: '4.6.2.4', text: 'Uses and applications of each region of the spectrum' },
+    { code: '4.6.2.4', text: 'Why each type of electromagnetic wave is suitable for its use', ht: true },
     { code: 'KS3', text: 'Light waves travelling through a vacuum; speed of light' },
   ],
 });
@@ -23,6 +25,7 @@ const REGIONS = [
     id: 'radio', name: 'Radio waves', short: 'Radio', colour: '#f5c26b', logMax: 4, logMin: -1,
     range: 'Longer than about 10 cm — up to kilometres',
     uses: ['Television and radio broadcasts', 'Long-wave radio can travel around the curve of the Earth'],
+    why: 'They travel a long way through the air and pass through walls, so they can reach an aerial inside a house.',
     dangers: 'Low risk. Radio waves are not ionising.',
     made: [{ text: 'Produced by oscillations (charges moving back and forth) in electrical circuits.', ht: true }],
     extra: [{ text: 'When absorbed by an aerial, radio waves create an alternating current with the same frequency as the wave.', ht: true }],
@@ -31,6 +34,7 @@ const REGIONS = [
     id: 'micro', name: 'Microwaves', short: 'Micro', colour: '#f7a072', logMax: -1, logMin: -3,
     range: 'About 1 mm to 10 cm',
     uses: ['Satellite communications', 'Cooking food (microwave ovens)', 'Mobile phone signals'],
+    why: 'They pass through the atmosphere, so they can reach satellites. Water in food absorbs them, so the food heats up.',
     dangers: 'Can heat water in body tissue, causing internal heating.',
     made: [{ text: 'Produced electronically, e.g. by oscillating circuits or a magnetron in a microwave oven.' }],
     extra: [{ text: 'Microwaves pass through the atmosphere, which is why they are used to talk to satellites.' }],
@@ -39,6 +43,7 @@ const REGIONS = [
     id: 'ir', name: 'Infrared', short: 'IR', colour: '#f2777a', logMax: -3, logMin: Math.log10(7e-7),
     range: 'About 700 nm to 1 mm',
     uses: ['Electrical heaters', 'Cooking food (grills and toasters)', 'Infrared (thermal imaging) cameras', 'TV remote controls'],
+    why: 'Food and skin absorb infrared and heat up. All objects give it out, so an infrared camera can see warm things in the dark.',
     dangers: 'Too much infrared can cause skin burns.',
     made: [{ text: 'Given off by all objects. The hotter the object, the more infrared it emits.' }],
     extra: [{ text: 'We feel infrared as heat on our skin.' }],
@@ -48,6 +53,7 @@ const REGIONS = [
     logMax: Math.log10(7e-7), logMin: Math.log10(4e-7),
     range: 'About 400 nm (violet) to 700 nm (red)',
     uses: ['Fibre optic communications', 'Seeing, photography and lighting'],
+    why: 'Glass fibres absorb very little of it, so it can carry signals a long way. Our eyes can detect it.',
     dangers: 'Very bright light (the Sun, lasers) can damage the retina of the eye.',
     made: [{ text: 'Very hot objects (the Sun, filament lamps), and electrons in atoms changing energy level (LEDs, neon lights).' }],
     extra: [{ text: 'Red light has the longest wavelength and violet the shortest. White light is a mixture of all the colours.' }],
@@ -56,6 +62,7 @@ const REGIONS = [
     id: 'uv', name: 'Ultraviolet', short: 'UV', colour: '#c4a1ff', logMax: Math.log10(4e-7), logMin: -8,
     range: 'About 10 nm to 400 nm',
     uses: ['Energy-efficient lamps', 'Sun tanning (sunbeds)', 'Security marks on banknotes', 'Sterilising water'],
+    why: 'Some materials absorb ultraviolet and give out visible light, as in the coating inside a lamp or the ink on a banknote. Skin makes a tan when it absorbs it.',
     dangers: 'Causes skin to age prematurely and increases the risk of skin cancer. Can damage the eyes.',
     made: [{ text: 'The Sun and very hot objects, and electrons in atoms changing energy level (e.g. UV lamps).' }],
     extra: [{ text: 'Sun cream and sunglasses absorb UV to protect you.' }],
@@ -64,6 +71,7 @@ const REGIONS = [
     id: 'xray', name: 'X-rays', short: 'X-ray', colour: '#8fb8ff', logMax: -8, logMin: -11,
     range: 'About 0.01 nm to 10 nm',
     uses: ['Medical imaging (seeing broken bones)', 'Medical treatments (radiotherapy)', 'Airport security scanners'],
+    why: 'Bone absorbs them but soft tissue doesn’t, so they make a clear picture of a broken bone. In high doses they can kill cancer cells.',
     dangers: 'Ionising radiation: can cause mutation of genes and cancer.', ionising: true,
     made: [{ text: 'Produced when fast-moving electrons hit a metal target in an X-ray tube.' }],
     extra: [{ text: 'X-rays pass through soft tissue but are absorbed by bone, which shows up white on the image.' }],
@@ -72,6 +80,7 @@ const REGIONS = [
     id: 'gamma', name: 'Gamma rays', short: 'Gamma', colour: '#7fe0c4', logMax: -11, logMin: -13,
     range: 'Shorter than about 0.01 nm',
     uses: ['Medical treatments: killing cancer cells (radiotherapy)', 'Sterilising medical equipment and food', 'Medical tracers'],
+    why: 'They pass easily through the body, so a tracer can be detected from outside. They carry enough energy to kill cancer cells and bacteria.',
     dangers: 'Ionising radiation: can cause mutation of genes and cancer.', ionising: true,
     made: [{ text: 'Come from changes in the nucleus of an atom (radioactive decay).' }],
     extra: [{ text: 'Gamma rays and X-rays overlap — they are named by how they are produced, not just by wavelength.' }],
@@ -81,7 +90,8 @@ const REGIONS = [
 const SIZES = [
   [3, 'a small town'], [2, 'a football pitch'], [1, 'a house'], [0, 'a person'], [-1, 'your hand'],
   [-2, 'a coin'], [-3, 'a pinhead'], [-4, 'the width of a hair'], [-5, 'a human cell'], [-6, 'a bacterium'],
-  [-7, 'a virus'], [-8, 'a large molecule'], [-10, 'an atom'], [-99, 'an atomic nucleus'],
+  [-7, 'a virus'], [-8, 'a large molecule'], [-9, 'a small molecule'], [-10, 'an atom'],
+  [-11, '1/10 of an atom'], [-12, '1/100 of an atom'], [-99, '1/1000 of an atom'],
 ];
 
 const state = { pos: 350, quiz: false };
@@ -207,6 +217,7 @@ function render() {
     <div class="sub">${r.range}</div>
     ${r.ionising ? '<div style="margin-top:8px"><span class="badge bad">Ionising</span></div>' : ''}
     <h4>Uses</h4><ul>${r.uses.map((u) => `<li>${u}</li>`).join('')}</ul>
+    <h4>Why it suits them <span class="tag ht">Higher</span></h4><p>${r.why}</p>
     <h4>Dangers</h4><p>${r.dangers}</p>
     <h4>How it is made</h4><ul>${itemList(r.made)}</ul>
     <h4>Did you know?</h4><ul>${itemList(r.extra)}</ul>`;

@@ -128,14 +128,19 @@ uni.addEventListener('pointerdown', (e) => {
   galaxies.forEach((g, i) => { const d = Math.hypot(CX + g.x * state.scale - px, CY + g.y * state.scale - py); if (d < bd) { bd = d; best = i; } });
   if (bd < 40) { state.sel = best; renderPanel(); }
 });
-$('play').addEventListener('click', () => { state.playing = !state.playing; $('play').textContent = state.playing ? '❚❚ Pause expansion' : '▶ Expand'; });
-$('reset').addEventListener('click', () => { state.scale = 0.3; renderPanel(); });
+const FULL = 1.25;   // as far as the picture goes
+function setPlaying(on) {
+  state.playing = on;
+  $('play').textContent = on ? '❚❚ Pause expansion' : state.scale >= FULL ? '▶ Expand again' : '▶ Expand';
+}
+$('play').addEventListener('click', () => { if (!state.playing && state.scale >= FULL) state.scale = 0.3; setPlaying(!state.playing); renderPanel(); });
+$('reset').addEventListener('click', () => { state.scale = 0.3; setPlaying(state.playing); renderPanel(); });
 
 let last = performance.now(), tick = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (state.playing) { state.scale *= 1 + dt * 0.04; if (state.scale > 1.25) state.scale = 0.3; }
+  if (state.playing) { state.scale = Math.min(FULL, state.scale * (1 + dt * 0.04)); if (state.scale >= FULL) { setPlaying(false); renderPanel(); } }
   drawUniverse();
   if ((tick += dt) > 0.25) { tick = 0; renderPanel(); }
   requestAnimationFrame(frame);

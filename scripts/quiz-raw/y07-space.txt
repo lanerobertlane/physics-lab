@@ -14,7 +14,7 @@ num | space | Planets, moons & satellites | How many planets are in our solar sy
 short | space | Planets, moons & satellites | Which planet is closest to the Sun? | ACCEPT: mercury
 short | energy | Energy resources | Where does almost all the energy we have on Earth come from? | ACCEPT: the sun; sun; the Sun; sunlight; the sun's light
 mc | forces | Resultant forces | What is the unit of force? | Joules; *Newtons; Watts; Amps
-mc | forces | Resultant forces | Which of these is a non-contact force? | Friction; Tension; *Weight; Air resistance
+mc | forces | Contact & non-contact forces | Which of these is a non-contact force? | Friction; Tension; *Weight; Air resistance
 mc | forces | Weight on other planets | What happens to a person's weight on the Moon compared with on Earth? | It increases; *It decreases; It stays the same | EXP: The Moon's gravitational field strength is about 1.6 N/kg, much less than Earth's 10 N/kg. Their mass stays the same.
 
 ## Do now - Seasons
@@ -32,7 +32,7 @@ mc | space | Earth, Sun & Moon | Why is the weather hotter in summer? | The Eart
 open | space | Earth, Sun & Moon | Why are the seasons different in the Northern and Southern hemispheres? | MODEL: The Earth's axis is tilted. When the Northern hemisphere is tilted towards the Sun (summer), the Southern hemisphere is tilted away from it (winter), and the other way round six months later.
 mc | particles | Density | Which piece of equipment measures the mass of an object? | Newtonmeter; *Balance; Ruler; Measuring cylinder
 short | space | Earth, Sun & Moon | How long does it take the Earth to orbit the Sun? | ACCEPT: a year; one year; 1 year; 365 days; 365.25 days; 365¼ days; 365 and a quarter days; 365
-mc | forces | Resultant forces | Which of these is a contact force? | *Air resistance; Weight; Magnetism; Electrostatic force
+mc | forces | Contact & non-contact forces | Which of these is a contact force? | *Air resistance; Weight; Magnetism; Electrostatic force
 
 ## Heating at an angle   (Q4 repeats an earlier question)
 short | waves | Light box & lenses | Which piece of equipment measures angles? {both} {4.6.1.3} | ACCEPT: protractor; a protractor

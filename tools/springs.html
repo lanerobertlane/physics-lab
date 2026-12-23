@@ -32,7 +32,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    #rig { aspect-ratio: 520 / 560; max-width: 460px; margin: 0 auto; }
+    #rig { aspect-ratio: 520 / 560; max-width: min(460px, max(340px, calc((100vh - 350px) * .93))); margin: 0 auto; }
     #fe { width: 100%; aspect-ratio: 270 / 220; display: block; margin-top: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
     .rig-wrap { padding: 10px; }
     .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
@@ -40,13 +40,19 @@
     .results th, .results td { border: 1px solid var(--border-strong); padding: 4px 6px; text-align: center; }
     .results th { background: var(--surface-2); }
     .results td.n { color: var(--answer, inherit); }
+    [data-for][hidden] { display: none; }
   </style>
 </head>
 <body>
   <main class="tool-page">
     <div class="tool-intro">
       <h1>Springs and Hooke's law</h1>
-      <p>Hang masses on the spring and plot force against extension. The gradient of the straight part is the spring constant.</p>
+      <p id="intro">Hang masses on the spring and plot force against extension. The gradient of the straight part is the spring constant.</p>
+    </div>
+
+    <div class="chip-group" id="mode" style="margin-bottom:12px" aria-label="Stretch or compress">
+      <button class="chip" data-v="stretch" aria-pressed="true">Stretch</button>
+      <button class="chip" data-v="compress" aria-pressed="false">Compress</button>
     </div>
 
     <div class="tool-layout">
@@ -62,7 +68,9 @@
               <option value="c">Spring C (mystery)</option>
             </select>
             <button class="btn" id="fresh">New spring</button>
-            <label class="toggle"><input type="checkbox" id="move-ruler"> Movable ruler</label>
+            <label class="toggle" data-for="stretch"><input type="checkbox" id="arrows-s"> Forces on the spring</label>
+            <label class="toggle" data-for="compress" hidden><input type="checkbox" id="arrows-c" checked> Forces on the spring</label>
+            <label class="toggle" data-for="stretch"><input type="checkbox" id="move-ruler"> Movable ruler</label>
             <span class="btn-row" id="ruler-nudge" hidden><button class="btn" id="ruler-up" aria-label="Move the ruler up 1 mm">▲ 1 mm</button><button class="btn" id="ruler-down" aria-label="Move the ruler down 1 mm">▼ 1 mm</button></span>
           </div>
           <p class="note" id="ruler-tip" style="margin:0;padding:0 12px 10px" hidden>Line the ruler's zero up with the bottom of the spring before you add any masses. Then each reading is the extension.</p>
@@ -73,6 +81,7 @@
           <h2>Now</h2>
           <dl class="readout" id="readout"></dl>
           <p class="note" id="warn"></p>
+          <p class="note" id="why" style="margin-bottom:0" hidden>It takes <b>more than one force</b> to stretch, bend or compress an object that stays still. With only one force, the whole object would move instead.</p>
         </div>
         <div class="panel">
           <h2>Results</h2>
@@ -83,6 +92,7 @@
           <label class="toggle" style="margin-top:6px"><input type="checkbox" id="auto-length" checked> Show the length (untick to read the ruler yourself)</label>
           <div id="table"></div>
           <canvas id="fe" aria-label="Force against extension graph"></canvas>
+          <p class="note" id="fe-key" style="margin:6px 0 0" hidden>✕ first stretch &nbsp; ○ after overstretching</p>
           <div class="working" id="kcalc"></div>
         </div>
       </aside>

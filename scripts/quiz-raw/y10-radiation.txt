@@ -2,7 +2,7 @@ SOURCE GRN Science / Year 10 / Physics / Radiation
 
 ## 1. Atoms and isotopes
 open | atomic | Atom builder | What subatomic particles are found in the nucleus of an atom? {both} {4.4.1.1} | MODEL: Protons and neutrons.
-short | atomic | Atom builder | What is the charge of an electron? {both} {4.4.1.1} | ACCEPT: negative; -1; −1; minus one; negative one; -
+short | atomic | Atom builder | What is the charge of an electron? {both} {4.4.1.1} | ACCEPT: negative; -1; −1; minus one; negative one; -; negative charge; negatively charged; it is negative; -1 charge; 1-; minus; minus 1
 short | waves | Transverse & longitudinal waves | What is the name for the part of the wave labelled A? [img: wave-labels] {both} {4.6.1.2} | ACCEPT: peak; crest; the peak; the crest
 open | chemistry | Periodic table | Why does this model show an element and not a compound? [img: element-molecules] {ks3} | MODEL: All the atoms are the same type (the same colour). A compound has two or more different types of atom chemically joined.
 mc | atomic | Atom builder | What subatomic particle is found outside the nucleus of an atom? {both} {4.4.1.1} | Proton; *Electron; Neutron
@@ -20,7 +20,7 @@ short | waves | Transverse & longitudinal waves | Which letter shows the wavelen
 mc | atomic | Nuclear equations | During alpha decay, the mass number of the nucleus... {4.4.2.2} | Increases by 1; Decreases by 1; Increases by 2; Decreases by 2; Increases by 4; *Decreases by 4; Stays the same | EXP: An alpha particle is 2 protons + 2 neutrons, so the mass number falls by 4.
 mc | atomic | Nuclear equations | During beta decay, the mass number of the nucleus... {4.4.2.2} | Increases by 1; Decreases by 1; Increases by 2; Decreases by 2; Increases by 4; Decreases by 4; *Stays the same | EXP: A neutron turns into a proton, so the total number of nucleons is unchanged.
 short | energy | Energy resources | Electricity generated from fossil fuels or nuclear fuel comes from which kind of energy resource? {4.1.3} | ACCEPT: non-renewable; non renewable; nonrenewable
-short | atomic | Nuclear equations | During beta decay, the atomic number of the nucleus... {4.4.2.2} | ACCEPT: increases by 1; goes up by 1; increases by one; +1; increases
+short | atomic | Nuclear equations | During beta decay, the atomic number of the nucleus... {4.4.2.2} | ACCEPT: increases by 1; goes up by 1; increases by one; +1; increases; goes up by one; it goes up by 1; it increases by 1; up by 1; up by one; plus 1; plus one; goes up; increase by 1; gets bigger by 1; is 1 more; one more
 mc | atomic | Nuclear equations | During alpha decay, the atomic number of the nucleus... {4.4.2.2} | Increases by 1; Decreases by 1; Increases by 2; *Decreases by 2; Increases by 4; Decreases by 4; Stays the same
 tf | atomic | Nuclear equations | During gamma decay, the atomic number of the nucleus doesn't change. {4.4.2.2} | TRUE | EXP: Gamma rays are electromagnetic waves with no mass or charge, so neither number changes.
 

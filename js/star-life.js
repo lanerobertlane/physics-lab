@@ -3,6 +3,8 @@
 PK.header({
   title: 'Life cycle of a star',
   spec: [
+    { code: '4.8.1.1', text: 'The Sun was formed from a cloud of dust and gas (nebula) pulled together by gravitational attraction', po: true },
+    { code: '4.8.1.1', text: 'Fusion reactions start in the star, and it is stable while the inward pull of gravity is balanced by the expansion due to fusion energy', po: true },
     { code: '4.8.1.2', text: 'The life cycle of a star: nebula, protostar, main sequence, red giant or red super giant, white dwarf, black dwarf, supernova, neutron star or black hole', po: true },
     { code: '4.8.1.2', text: 'Fusion in stars produces elements up to iron; heavier elements form in supernovae, which distribute them throughout the universe', po: true },
   ],
