@@ -4,9 +4,9 @@
 // copy is saved when it does arrive.
 // Bump VERSION when anything changes, and keep it the same as SITE.version in js/common.js.
 
-const VERSION = 'physkit-v96';
+const VERSION = 'physkit-v97';
 // Written by scripts/build-quiz-bank.js: the pages that have quiz questions for their Practice tab
-const QUIZ_PAGES = ['acceleration', 'atom', 'atom-history', 'background', 'black-body', 'bonding', 'brownian', 'circuits', 'colour', 'conductors', 'contact-forces', 'density', 'displacement', 'earth-field', 'echo', 'efficiency', 'electricity-cost', 'electrolysis', 'electromagnet', 'electromagnetism', 'em-spectrum', 'energy', 'first-law', 'fission', 'fluid-pressure', 'free-body', 'gas', 'generators', 'graph-plotter', 'grid', 'half-life', 'heat', 'infrared', 'insulation', 'latent-heat', 'launcher', 'ldr', 'levers', 'light-box', 'magnets', 'mains', 'moments', 'momentum', 'motion-graphs', 'nuclear', 'orbits', 'periodic-table', 'pinhole', 'planets', 'power', 'radiation', 'rates', 'reaction', 'reaction-profiles', 'redshift', 'resources', 'resultant-forces', 'ripple-tank', 'seismic', 'shc', 'sky', 'solid-pressure', 'solid-waves', 'sound', 'speed', 'speed-of-sound', 'springs', 'star-life', 'stars', 'states', 'static', 'stopping', 'terminal', 'third-law', 'transformers', 'uncertainty', 'units', 'uses', 'waves', 'weight', 'wire-resistance', 'work'];
+const QUIZ_PAGES = ['acceleration', 'atom', 'atom-history', 'background', 'black-body', 'bonding', 'brownian', 'circuits', 'colour', 'conductors', 'contact-forces', 'density', 'displacement', 'earth-field', 'echo', 'efficiency', 'electricity-cost', 'electrolysis', 'electromagnet', 'electromagnetism', 'em-spectrum', 'energy', 'first-law', 'fission', 'fluid-pressure', 'free-body', 'gas', 'generators', 'graph-plotter', 'grid', 'half-life', 'heat', 'infrared', 'insulation', 'latent-heat', 'launcher', 'ldr', 'levers', 'light-box', 'magnets', 'mains', 'moments', 'momentum', 'moon-lander', 'motion-graphs', 'nuclear', 'orbits', 'periodic-table', 'pinhole', 'planets', 'power', 'radiation', 'rates', 'reaction', 'reaction-profiles', 'redshift', 'resources', 'resultant-forces', 'ripple-tank', 'seismic', 'shc', 'sky', 'solid-pressure', 'solid-waves', 'sound', 'speed', 'speed-of-sound', 'springs', 'star-life', 'stars', 'states', 'static', 'stopping', 'terminal', 'third-law', 'transformers', 'uncertainty', 'units', 'uses', 'waves', 'weight', 'wire-resistance', 'work'];
 const FONTS = [
   'bitter-latin', 'bitter-latin-ext', 'dm-sans-latin', 'dm-sans-latin-ext', 'open-sans-greek',
   'open-sans-latin', 'open-sans-latin-ext', 'open-sans-math', 'open-sans-symbols', 'source-sans-3-greek',
@@ -29,6 +29,7 @@ const PRECACHE = [
   'js/third-law.js',
   'js/contact-forces.js',
   'js/first-law.js',
+  'js/moon-lander.js',
   'js/em-spectrum.js',
   'js/equations-data.js',
   'js/equations.js',
@@ -179,6 +180,7 @@ const PRECACHE = [
   'tools/third-law.html',
   'tools/contact-forces.html',
   'tools/first-law.html',
+  'tools/moon-lander.html',
   'tools/em-spectrum.html',
   'tools/equations.html',
   'js/qrcode.min.js',

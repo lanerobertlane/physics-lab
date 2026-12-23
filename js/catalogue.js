@@ -65,6 +65,8 @@ const TOOLS = [
   // 4.5.6.2 Newton's laws
   { topic: 'forces', icon: 'inertia', name: "Newton's first law & inertia", href: 'tools/first-law.html', ks3: true, gcse: true, ht: true,
     desc: 'Give a football, a bowling ball, a box of books and a car the same push, on Earth, the Moon or in deep space, and compare their inertial masses.' },
+  { topic: 'forces', also: ['space'], icon: 'lander', name: 'Moon lander', href: 'tools/moon-lander.html', gcse: true, ks3: true,
+    desc: 'Change the thrust to bring a lander down gently on the Moon, and see that balanced forces don’t stop it: they keep its speed the same.' },
   { topic: 'forces', icon: 'resultant', name: 'Acceleration', href: 'tools/acceleration.html', gcse: true, rp: true,
     desc: 'A trolley pulled by falling masses: how force and mass affect acceleration (F = m a). Plus the size of everyday accelerations.' },
   { topic: 'forces', icon: 'pairs', name: "Newton's third law pairs", href: 'tools/third-law.html', ks3: true, gcse: true,
@@ -265,6 +267,7 @@ const TOOL_ICONS = {
   freebody: '<circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V3M12 14.2V21M14.2 12H20.500M9.800 12H5"/><path d="M10 5l2-2 2 2M10 19l2 2 2-2M18.500 10l2 2-2 2"/>',
   contact: '<rect x="3" y="8" width="6" height="8" rx="1"/><rect x="15" y="8" width="6" height="8" rx="1"/><path d="M12 6v2M12 11v2M12 16v2"/>',
   pairs: '<path d="M3 12h7M21 12h-7"/><path d="M7 9l3 3-3 3M17 9l-3 3 3 3"/>',
+  lander: '<path d="M8 11V8l2-3h4l2 3v3M6 11h12v4H6zM7 15l-3 5M17 15l3 5M2.5 20h3M18.5 20h3M10.5 15l-1 2h5l-1-2"/>',
   inertia: '<rect x="11" y="9" width="9" height="8" rx="1"/><path d="M3 11h5M5 15h3M2 20h20"/>',
   graph: '<path d="M4 20V4M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/>',
   car: '<path d="M3 16v-3l2-5h11l3 5h2v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',

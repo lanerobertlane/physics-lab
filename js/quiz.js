@@ -239,19 +239,27 @@ function startTeacher() {
   let level = PK.store.get('quiz.level', 'all');
   const levelOk = (lv) => level === 'all' || lv === level || lv === 'both' || lv === 'mixed';
 
+  // The questions in a quiz that suit the chosen course and tier, and a note on any left out.
+  // Year 7 and 8 quizzes are for KS3, so nothing is left out of those
+  function forMe(z) {
+    const qs = z.qs.filter((id) => /^Year [78]\b/.test(z.folder) || QZ.fitsCourse(BY_ID.get(id), level)), out = z.qs.map((id) => BY_ID.get(id)).filter((q) => !qs.includes(q.id));
+    const why = [out.some((q) => q.ht && PK.study.tier() === 'foundation') && 'Higher', out.some((q) => q.po && PK.study.course() === 'combined') && 'Physics only'].filter(Boolean).join(' or ');
+    return { ...z, qs, left: out.length ? `${count(out.length, `${why} question`)} left out` : '', whole: !out.length };
+  }
+
   // --- Department quizzes, laid out like the Showbie library: Year › folder › quiz ---
   const opened = new Set(PK.store.get('quiz.open', []) || []);
   const plural = (n) => `${n} quiz${n === 1 ? '' : 'zes'}`;
   const row = (z) => `<div class="qz-row">
-        <div class="qz-row-main"><button class="qz-title" data-preview="${z.id}" aria-haspopup="dialog">${esc(z.title)}</button><span class="note">${z.qs.length} question${z.qs.length === 1 ? '' : 's'} · <button class="linkish" data-preview="${z.id}" aria-haspopup="dialog">See the questions</button></span><div class="qz-tags">${levelTag(z.lv)}${qTopics(z.qs).map(tagHtml).join('')}</div></div>
+        <div class="qz-row-main"><button class="qz-title" data-preview="${z.id}" aria-haspopup="dialog">${esc(z.title)}</button><span class="note">${count(z.qs.length, 'question')}${z.left ? ` (${z.left})` : ''} · <button class="linkish" data-preview="${z.id}" aria-haspopup="dialog">See the questions</button></span><div class="qz-tags">${levelTag(z.lv)}${qTopics(z.qs).map(tagHtml).join('')}</div></div>
         <div class="btn-row"><button class="btn" data-try="${z.id}">Try it</button><button class="btn primary" data-board="${z.id}">Show on board</button></div>
       </div>`;
   function renderList() {
     const term = norm($('qz-search').value);
     const years = new Map();   // "Year 7" → { loose: [quizzes], folders: Map(name → [quizzes]) }
-    for (const z of BANK.quizzes) {
-      const lv = quizLevel(z.qs);
-      if (!levelOk(lv)) continue;
+    for (const all of BANK.quizzes) {
+      const z = forMe(all), lv = quizLevel(all.qs);
+      if (!levelOk(lv) || !z.qs.length) continue;
       const hay = norm(`${z.title} ${z.folder} ${z.qs.map((id) => BY_ID.get(id).q).join(' ')}`);
       if (term && !hay.includes(term)) continue;
       const [year, ...rest] = z.folder.split(' · ');
@@ -290,9 +298,9 @@ function startTeacher() {
   });
   $('qz-list').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    const z = BANK.quizzes.find((x) => x.id === (b.dataset.try || b.dataset.board || b.dataset.preview));
-    if (!z) return;
-    const url = () => playUrl({ play: z.id });
+    const all = BANK.quizzes.find((x) => x.id === (b.dataset.try || b.dataset.board || b.dataset.preview));
+    if (!all) return;
+    const z = forMe(all), url = () => playUrl(z.whole ? { play: z.id } : { play: 'mix', q: z.qs.join('.'), t: z.title });
     if (b.dataset.preview) showPreview(z.title, z.qs, () => { location.href = url(); }, () => showBoard(z.title, z.qs.length, url()), b);
     else if (b.dataset.try) location.href = url(); else showBoard(z.title, z.qs.length, url());
   });
@@ -303,7 +311,7 @@ function startTeacher() {
   function sortByTool() {
     byTool = new Map();
     for (const q of BANK.questions) {
-      if (!QZ.fitsLevel(q, level)) continue;
+      if (!QZ.fitsLevel(q, level) || !QZ.fitsCourse(q, level)) continue;
       const k = `${q.topic}|${q.tool}`;
       if (!byTool.has(k)) byTool.set(k, []);
       byTool.get(k).push(q.id);
@@ -354,9 +362,21 @@ function startTeacher() {
     showPreview(m.title, m.ids, () => { location.href = m.url; }, () => showBoard(m.title, m.ids.length, m.url), e.currentTarget, 'These are picked at random, so you get a different set each time you press Preview.');
   });
 
-  // --- Level: all, KS3 or GCSE ---
+  // --- Level: all, KS3 or GCSE. Then the GCSE course and tier, shared with the Revision checklist ---
   const lvBox = $('qz-level');
-  const showLevel = () => lvBox.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.lv === level)));
+  const mineBox = $('qz-sets').querySelectorAll('[data-study]');
+  const showLevel = () => {
+    lvBox.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.lv === level)));
+    mineBox.forEach((g) => {
+      g.closest('.qz-set').hidden = level === 'ks3';
+      g.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.v === PK.study[g.dataset.study]())));
+    });
+  };
+  mineBox.forEach((g) => g.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    PK.study.set(g.dataset.study, b.dataset.v);
+    showLevel(); renderList(); renderBuild();
+  }));
   lvBox.addEventListener('click', (e) => {
     const b = e.target.closest('.chip'); if (!b) return;
     level = b.dataset.lv; PK.store.set('quiz.level', level);
@@ -373,7 +393,7 @@ function startTeacher() {
     $('qz-pane-build').hidden = b.dataset.t !== 'build';
     const mine = b.dataset.t === 'mistakes';
     $('qz-pane-mine').hidden = !mine;
-    $('qz-class').hidden = $('qz-level').hidden = mine;
+    $('qz-class').hidden = $('qz-sets').hidden = mine;
     // The address opens this list again, and going back to it from a quiz does too
     const u = new URL(location.href);
     u.hash = mine ? 'mistakes' : '';

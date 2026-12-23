@@ -1777,7 +1777,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "ato1fz09",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -1796,7 +1797,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "ato1nxrm",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "short",
@@ -1811,7 +1813,8 @@ window.QUIZ_BANK = {
     "neutrons"
    ],
    "id": "atocpjgd",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "tf",
@@ -1823,7 +1826,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "This is a chain reaction.",
    "id": "ato10ptv",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -1843,7 +1847,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Lowering the rods absorbs more neutrons, so fewer fissions happen.",
    "id": "ato1pc4u",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -1862,7 +1867,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "atoigkkm",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "open",
@@ -1873,7 +1879,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.4.2",
    "model": "Fusion needs extremely high temperatures and pressures to force the nuclei together. It's very hard to reach and contain these conditions, so far it has used more energy than it gives out.",
    "id": "atognf4k",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -2069,7 +2076,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.3.2 4.4.3.3",
    "model": "It stays radioactive long enough to do the scan, but then decays quickly, so the patient isn't exposed to radiation for long.",
    "id": "ato1ftoo",
-   "pg": "half-life"
+   "pg": "half-life",
+   "po": 1
   },
   {
    "type": "mc",
@@ -2140,7 +2148,8 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "atoi6mm1",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "short",
@@ -2154,7 +2163,8 @@ window.QUIZ_BANK = {
     "radon gas"
    ],
    "id": "ato1h21r",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "open",
@@ -2385,7 +2395,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Gamma passes out of the body to the detector and is the least ionising.",
    "id": "ato1x0j5",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "short",
@@ -2400,7 +2411,8 @@ window.QUIZ_BANK = {
     "gamma radiation"
    ],
    "id": "ato1o96j",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "open",
@@ -2411,7 +2423,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.3.2",
    "model": "So it keeps giving out radiation at a steady rate for many years, and doesn't need replacing.",
    "id": "atoseb3t",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "tf",
@@ -2422,7 +2435,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.3.3",
    "ans": true,
    "id": "ato13vhz",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "mc",
@@ -2505,7 +2519,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "spa1tmgc",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "tf",
@@ -2517,7 +2532,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "This means more distant galaxies are moving away faster, which shows the universe is expanding.",
    "id": "spa1i9tj",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -2536,7 +2552,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "spa8smnf",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "short",
@@ -2552,7 +2569,8 @@ window.QUIZ_BANK = {
     "the big bang theory"
    ],
    "id": "spa1dpla",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -2570,7 +2588,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "spamo085",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -2589,7 +2608,8 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "spaxh9x2",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "tf",
@@ -2601,7 +2621,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Its direction keeps changing, and velocity includes direction.",
    "id": "spa1shxb",
-   "pg": "orbits"
+   "pg": "orbits",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -2619,7 +2641,9 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "spa1cu90",
-   "pg": "orbits"
+   "pg": "orbits",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "short",
@@ -2635,7 +2659,8 @@ window.QUIZ_BANK = {
     "natural satellite"
    ],
    "id": "spa1ao1a",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "open",
@@ -2646,7 +2671,9 @@ window.QUIZ_BANK = {
    "sp": "4.8.1.3h",
    "model": "It is falling towards the Earth because of gravity, but it is moving sideways so fast that the Earth's surface curves away beneath it. It keeps falling round the Earth instead of into it.",
    "id": "spawte4p",
-   "pg": "orbits"
+   "pg": "orbits",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -2665,7 +2692,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "spa1r31p",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "mc",
@@ -2684,7 +2712,8 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "spa1ye5h",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "tf",
@@ -2696,7 +2725,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "This is the main sequence stage.",
    "id": "spauzh9j",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "short",
@@ -2710,7 +2740,8 @@ window.QUIZ_BANK = {
     "a supernova"
    ],
    "id": "spa1nlip",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "open",
@@ -2721,7 +2752,8 @@ window.QUIZ_BANK = {
    "sp": "4.8.1.2",
    "model": "They are made in supernova explosions, which also spread them out through the universe.",
    "id": "spau5x9r",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "mc",
@@ -3077,7 +3109,8 @@ window.QUIZ_BANK = {
    "lv": "ks4",
    "model": "Draw a tangent to the curve at 30 s, so it just touches the curve there. Draw a large right-angled triangle on the tangent and divide the change in volume by the change in time. The answer is the rate in cm³/s.",
    "id": "checdld6",
-   "pg": "rates"
+   "pg": "rates",
+   "ht": 1
   },
   {
    "type": "multi",
@@ -3223,7 +3256,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Making bonds gives out energy. The overall energy change is energy in − energy out.",
    "id": "che1chkl",
-   "pg": "reaction-profiles"
+   "pg": "reaction-profiles",
+   "ht": 1
   },
   {
    "type": "num",
@@ -3235,7 +3269,8 @@ window.QUIZ_BANK = {
    "unit": "kJ",
    "exp": "Overall energy change = energy in − energy out = 2648 − 3466 = −818 kJ. It is negative, so the reaction is exothermic.",
    "id": "che1neff",
-   "pg": "reaction-profiles"
+   "pg": "reaction-profiles",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -3413,7 +3448,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Each lead ion gains two electrons: Pb²⁺ + 2e⁻ → Pb. Gaining electrons is reduction.",
    "id": "chedptpf",
-   "pg": "electrolysis"
+   "pg": "electrolysis",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -3475,7 +3511,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Higher up there is less air above, so fewer air particles hit the outside of the balloon. The air inside pushes the rubber further out, until it bursts.",
    "id": "par5n3xl",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "open",
@@ -3585,7 +3622,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The field gets weaker as you move away from the charged object.",
    "id": "eleswm3w",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -3605,7 +3643,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The lines show the direction of the force on a positive charge, which is pushed away from a positive sphere.",
    "id": "ele1f46k",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "tf",
@@ -3617,7 +3656,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The electric force is a non-contact force. It gets stronger as the two charged objects get closer.",
    "id": "ele7d55s",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "num",
@@ -3682,7 +3722,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Work transfers energy to the gas particles, so they move faster. This can make the gas hotter.",
    "id": "parg24ay",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -3702,7 +3744,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The force on the piston does work on the enclosed gas. Its internal energy goes up, and so does its temperature.",
    "id": "par5zaer",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -3722,7 +3766,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Work is done when a force moves something through a distance. Here the force pushes the piston in against the gas.",
    "id": "parvys48",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -3742,7 +3788,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "After 30 years, half of isotope B's nuclei are still left. Isotope A has almost all gone within a few days.",
    "id": "atofotj8",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "tf",
@@ -3754,7 +3801,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Half-lives range from a tiny fraction of a second to billions of years.",
    "id": "atoyiki2",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "mc",
@@ -3774,7 +3822,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "With a short half-life, the nuclei decay in a shorter time, so there are more decays each second at first.",
    "id": "atostuq0",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "open",
@@ -3786,7 +3835,8 @@ window.QUIZ_BANK = {
    "model": "Its activity falls very slowly, so it stays hazardous for thousands of years. It has to be kept sealed away from people and from water supplies for all of that time.",
    "exp": "Isotopes with short half-lives are more active at first, but soon become safe.",
    "id": "ato12pa5",
-   "pg": "half-life"
+   "pg": "half-life",
+   "po": 1
   },
   {
    "type": "mc",
@@ -3879,7 +3929,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The arrows show the size and direction of every force on that one object.",
    "id": "for1ofog",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "num",
@@ -3952,7 +4003,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Area = velocity × time, which is distance. For a curved line you can count squares.",
    "id": "for16rb9",
-   "pg": "motion-graphs"
+   "pg": "motion-graphs",
+   "ht": 1
   },
   {
    "type": "num",
@@ -4083,7 +4135,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The work done by the brakes equals the kinetic energy: F = W ÷ s = 200 000 ÷ 40 = 5000 N.",
    "id": "for1fnlc",
-   "pg": "stopping"
+   "pg": "stopping",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -4144,7 +4197,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "That's 20 Hz to 20 kHz. Sound above 20 kHz is called ultrasound.",
    "id": "wav1c9yv",
-   "pg": "sound"
+   "pg": "sound",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -4164,7 +4219,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The vibrations pass on to other parts of the ear, and this gives the sensation of sound.",
    "id": "wav1syg5",
-   "pg": "sound"
+   "pg": "sound",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -4176,7 +4233,9 @@ window.QUIZ_BANK = {
    "model": "40 kHz is above the range of normal human hearing, which is 20 Hz to 20 kHz. The parts of the ear only turn sound waves into vibrations over a limited range of frequencies.",
    "exp": "Some animals, such as bats and dogs, can hear higher frequencies than people.",
    "id": "wav120j1",
-   "pg": "sound"
+   "pg": "sound",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -4196,7 +4255,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The angle of reflection always equals the angle of incidence. Both are measured from the normal.",
    "id": "wavpd9uc",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -4216,7 +4276,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "First finger = field, second finger = current, thumb = thrust (the force).",
    "id": "mag3vn9c",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "num",
@@ -4229,7 +4290,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "F = B I l = 0.30 × 5.0 × 0.20 = 0.30 N.",
    "id": "mag24ua7",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -4249,7 +4311,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The current flows in opposite directions in the two sides, so one is pushed up and the other is pushed down.",
    "id": "mag1ws9j",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "multi",
@@ -4270,7 +4333,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Both make the force on the coil bigger. Reversing the current makes it turn the other way.",
    "id": "mag1dtc3",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -4282,7 +4346,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The force on each side of the coil changes direction. Swapping the poles of the magnet does the same.",
    "id": "mag1o5vj",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -4302,7 +4367,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The pressure variations in the sound waves push the diaphragm in and out, and the coil is attached to it.",
    "id": "mageneyn",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -4322,7 +4389,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "A loudspeaker does the opposite: it uses the motor effect to turn variations in current into sound.",
    "id": "magob2oe",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -4334,7 +4403,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "This is the generator effect. The coil moves back and forth, so the p.d. alternates at the same frequency as the sound.",
    "id": "mag1dh03",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -4347,7 +4418,8 @@ window.QUIZ_BANK = {
    "unit": "m³",
    "exp": "p V = constant, so 100 × 0.60 = 300 × V and V = 60 ÷ 300 = 0.20 m³.",
    "id": "parg5c0z",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "mc",
@@ -4367,7 +4439,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The temperature hasn't changed, so the particles move at the same average speed. They have further to travel between collisions with the walls.",
    "id": "par13p1c",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "mc",
@@ -4407,7 +4480,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Fallout from weapons tests and nuclear accidents is man-made. Cosmic rays, radon and rocks are natural.",
    "id": "atofhtmc",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "open",
@@ -4419,7 +4493,8 @@ window.QUIZ_BANK = {
    "model": "Cosmic rays come from space. There is less atmosphere above an aeroplane to absorb them, so people who fly often receive a bigger dose.",
    "exp": "This is an example of how the work someone does affects their radiation dose.",
    "id": "ato18bpu",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "tf",
@@ -4431,7 +4506,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "It depends on where you are. It's higher in places with rocks that give out radon gas, such as Cornwall.",
    "id": "aton9kwu",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "mc",
@@ -4451,7 +4527,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The new nucleus has slightly less mass than the two that joined. The difference is converted into the energy of radiation.",
    "id": "atobz8e2",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -4504,7 +4581,8 @@ window.QUIZ_BANK = {
    "unit": "kg m/s",
    "exp": "p = m v = 60 × 4.0 = 240 kg m/s.",
    "id": "forrb0p1",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -4517,7 +4595,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "v = p ÷ m = 4.8 ÷ 0.16 = 30 m/s.",
    "id": "for1j6uq",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -4537,7 +4616,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The total momentum was zero, so it must still be zero. The ball has momentum forwards, so the skater has the same amount backwards.",
    "id": "for17b80",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -4550,7 +4630,9 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "Force = change in momentum ÷ time = 6.0 ÷ 0.050 = 120 N.",
    "id": "for13ogg",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -4650,7 +4732,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The hotter an object is, the more short-wavelength radiation it gives out. Blue light has a shorter wavelength than red.",
    "id": "wavt7zki",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "mc",
@@ -4670,7 +4753,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The peak moves to shorter wavelengths, and the intensity goes up at every wavelength.",
    "id": "wav1r7en",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "mc",
@@ -5100,7 +5184,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The coils are only magnetic while there is a current in them.",
    "id": "mag1u4lg",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "mc",
@@ -5120,7 +5205,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The armature is part of the circuit. Moving it breaks the circuit, so the electromagnet turns off.",
    "id": "magqkpxj",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "mc",
@@ -5140,7 +5226,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The electromagnet is off by then, so the springy strip can pull the armature back and close the contact.",
    "id": "mag1th3j",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "mc",
@@ -5160,7 +5247,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "An electromagnet attracts magnetic materials such as iron and steel.",
    "id": "magt8vl4",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "mc",
@@ -5180,7 +5268,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A stronger electromagnet pulls the armature with a bigger force.",
    "id": "mag1j0qq",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "open",
@@ -5191,7 +5280,8 @@ window.QUIZ_BANK = {
    "sp": "4.7.2.1p",
    "model": "Pushing the switch completes the circuit, so there is a current in the coils and the electromagnet attracts the iron armature. The hammer hits the gong. As the armature moves, the contact opens and breaks the circuit, so the electromagnet turns off. The springy strip pulls the armature back, which closes the contact and completes the circuit again. This repeats over and over.",
    "id": "mag3shq4",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6056,7 +6146,8 @@ window.QUIZ_BANK = {
    "unit": "N m",
    "exp": "M = F d = 12 × 0.80 = 9.6 N m.",
    "id": "form1efv",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "num",
@@ -6069,7 +6160,8 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "d = M ÷ F = 24 ÷ 60 = 0.40 m.",
    "id": "for1x9bu",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6089,7 +6181,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The moments are 20 × 0.3 = 6 N m on the left and 10 × 0.5 = 5 N m on the right. The left is bigger.",
    "id": "for1lfom",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "short",
@@ -6106,7 +6199,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Moment = force × perpendicular distance from the pivot.",
    "id": "for169q3",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "open",
@@ -6117,7 +6211,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.4",
    "model": "The wheel is the pivot. Long handles mean that the lifting force acts a long way from the pivot, so a smaller force gives the same moment. The load is close to the pivot, so its moment is quite small.",
    "id": "for1hnqw",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6137,7 +6232,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It has a quarter of the teeth, so it goes round 4 times for each turn of the big gear. Gears that touch turn in opposite directions.",
    "id": "for1atx6",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "num",
@@ -6150,7 +6246,8 @@ window.QUIZ_BANK = {
    "unit": "",
    "exp": "6 turns move 60 teeth past. 60 ÷ 20 = 3 turns.",
    "id": "for2l7te",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6170,7 +6267,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The screwdriver turns about the rim, and its tip pushes up on the lid.",
    "id": "forg5etf",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "num",
@@ -6183,7 +6281,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The moments are equal: 50 × 0.30 = F × 0.10. F = 15 ÷ 0.10 = 150 N.",
    "id": "for1vs87",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "num",
@@ -6196,7 +6295,8 @@ window.QUIZ_BANK = {
    "unit": "Pa",
    "exp": "p = F ÷ A = 24 ÷ 0.0060 = 4000 Pa.",
    "id": "for5zmvj",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6216,7 +6316,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The same force acts on a smaller area, so the pressure is bigger.",
    "id": "for4n6rh",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "open",
@@ -6227,7 +6328,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.5.1.1",
    "model": "The studs have a small area, so the player's weight makes a high pressure on the ground. The studs sink into the grass, which gives a better grip and stops the player from slipping.",
    "id": "for12zg0",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6247,7 +6349,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It is thin compared with the size of the Earth, and it gets less dense higher up.",
    "id": "for1n2gj",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6267,7 +6370,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "There is less air above the top of a mountain, so less weight of air pushes down.",
    "id": "for33xc4",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6287,7 +6391,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The pressure outside is much bigger than the pressure under the sucker.",
    "id": "for10hqk",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -6300,7 +6405,8 @@ window.QUIZ_BANK = {
    "unit": "Pa",
    "exp": "p = F ÷ A = 150 ÷ 0.00050 = 300 000 Pa.",
    "id": "forb7lrw",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "tf",
@@ -6312,7 +6418,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Both can flow, and both push on the surfaces that they touch.",
    "id": "for1bihw",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6332,7 +6439,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The pressure in a fluid makes a force at right angles (normal) to any surface.",
    "id": "for11kg9",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -6583,7 +6691,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The 50 N forces up and down balance. Sideways, 40 − 15 = 25 N to the right.",
    "id": "forwsque",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6604,7 +6713,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The resultant force is to the right, the same way as the box is moving.",
    "id": "for1ngeg",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6624,7 +6734,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "They are the same size and in opposite directions, so the resultant force is zero.",
    "id": "for1xldo",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6637,7 +6748,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The lamp isn't moving, so the tension upwards balances the weight downwards.",
    "id": "for1mthw",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6657,7 +6769,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The resultant force is backwards, against the way the car is moving.",
    "id": "for1pdn9",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "open",
@@ -6668,7 +6781,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.1.4h",
    "model": "The three forces are its weight, which acts straight down, the normal contact force, which acts at right angles to the slope, and friction, which acts up the slope. The speed and direction are steady, so the resultant force is zero.",
    "id": "for1gmp7",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6682,7 +6796,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The arrow goes 8 squares across: 8 × 2 = 16 N.",
    "id": "for17ny6",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6696,7 +6811,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The arrow goes 6 squares up: 6 × 2 = 12 N.",
    "id": "formdhoe",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6710,7 +6826,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "10 × 2 = 20 N.",
    "id": "for1r397",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6723,7 +6840,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The components are at right angles, so the force is the long side of a triangle: 5² + 12² = 169, and √169 = 13 N. A scale drawing gives the same answer.",
    "id": "for1ki5z",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6743,7 +6861,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It has no effect sideways. All of the force is vertical.",
    "id": "for1yrwz",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6763,7 +6882,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The force now points more upwards than along.",
    "id": "for7hify",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6777,7 +6897,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "The tangent goes from (3 s, 0 m) to (8 s, 30 m). Gradient = 30 ÷ 5 = 6 m/s.",
    "id": "for13z3r",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6791,7 +6912,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "The tangent goes from (0 s, 10 m) to (10 s, 50 m). Gradient = 40 ÷ 10 = 4 m/s.",
    "id": "for1utjq",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6811,7 +6933,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A less steep tangent means a lower speed.",
    "id": "for1qlcj",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6824,7 +6947,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "Gradient = (40 − 10) ÷ (8 − 2) = 30 ÷ 6 = 5 m/s.",
    "id": "for1k3yo",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6837,7 +6961,8 @@ window.QUIZ_BANK = {
    "unit": "m/s²",
    "exp": "a = Δv ÷ t = (6.5 − 2.5) ÷ (8 − 4) = 4.0 ÷ 4 = 1.0 m/s².",
    "id": "forb7ytg",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "num",
@@ -6850,7 +6975,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "1.2 km = 1200 m. Gradient = 1200 ÷ 60 = 20 m/s.",
    "id": "for90xge",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -6862,7 +6988,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Its gradient then gives the speed at that instant.",
    "id": "forwvrxa",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6882,7 +7009,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "To find the speed at one instant, you need the gradient of the tangent at that point.",
    "id": "for1eklj",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6902,7 +7030,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A horizontal line has a gradient of zero.",
    "id": "for10ac4",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -6922,7 +7051,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The gradient of the tangent is the speed.",
    "id": "for1t9g7",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "open",
@@ -6933,7 +7063,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.6.1.4h",
    "model": "They judged the slope of the curve by eye, so their tangents have slightly different gradients. They could use a sharp pencil and a long ruler, draw a large triangle to find the gradient, then repeat it and work out a mean.",
    "id": "forxgwmd",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "short",
@@ -6953,7 +7084,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It is the speed at that one instant, not the average speed.",
    "id": "for16g71",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "num",
@@ -7250,7 +7382,9 @@ window.QUIZ_BANK = {
    "unit": "V",
    "exp": "Vs = Vp × ns ÷ np = 240 × 48 ÷ 960 = 12 V.",
    "id": "eleh5tiu",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -7263,7 +7397,9 @@ window.QUIZ_BANK = {
    "unit": "A",
    "exp": "Vs Is = Vp Ip, so Is = 230 × 0.50 ÷ 11.5 = 10 A.",
    "id": "ele1ee22",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -7283,7 +7419,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The changing field passes through the secondary coil and induces an alternating p.d. there.",
    "id": "ele1tj50",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -7295,7 +7433,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The coils are insulated from the core. They are linked only by the changing magnetic field.",
    "id": "ele1my26",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -7603,7 +7743,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Reversing the movement reverses the direction of the induced p.d.",
    "id": "mag1yzi6",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -7623,7 +7765,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The wire doesn't cut any field lines, so nothing is induced.",
    "id": "magdtoue",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -7635,7 +7779,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The changing field induces a p.d. in the coil, but a current flows only if the circuit is complete.",
    "id": "magimp5s",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "multi",
@@ -7657,7 +7803,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The other three make the p.d. bigger but don't change its direction.",
    "id": "maghj6cs",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -7668,7 +7816,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.1",
    "model": "Moving the magnet induces a p.d. in the coil. The circuit is complete, so a current flows. This current makes its own magnetic field, which opposes the movement of the magnet and repels it. A bigger force is needed, so more work is done.",
    "id": "mag136lh",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -7688,7 +7838,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The magnetic field through the coil changes more quickly, so the induced p.d. is bigger.",
    "id": "magn471g",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -8090,7 +8242,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Some ultrasound is reflected each time it reaches a boundary between two materials.",
    "id": "wavobggm",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -8103,7 +8257,9 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "The pulse travels 1500 × 0.00012 = 0.18 m there and back. The depth is half of this: 0.090 m.",
    "id": "wavka1ce",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -8123,7 +8279,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The pulse is reflected by the crack before it reaches the far side of the block.",
    "id": "wav6qpap",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -8202,7 +8360,9 @@ window.QUIZ_BANK = {
    "unit": "minutes",
    "exp": "The P-waves arrive at 3 minutes and the S-waves arrive at 7 minutes.",
    "id": "wav9uh71",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -8223,7 +8383,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Both start at the same time and place. The gap between them gets bigger further from the earthquake.",
    "id": "wav1bqhs",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -8243,7 +8405,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "S-waves are transverse, and transverse waves can't travel through the inside of a liquid.",
    "id": "wavy3zq3",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -8256,7 +8420,9 @@ window.QUIZ_BANK = {
    "unit": "s",
    "exp": "2400 km = 2 400 000 m. t = 2 400 000 ÷ 8000 = 300 s.",
    "id": "wav14wh2",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "short",
@@ -8274,7 +8440,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "P-waves can travel through solids and liquids.",
    "id": "wav1mri1",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -8500,7 +8668,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Only blue light gets through the filter, and the green book absorbs it.",
    "id": "wav1ya6v",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "tf",
@@ -8512,7 +8681,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Red light has the longest wavelengths and violet has the shortest.",
    "id": "wavzf0cc",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -8532,7 +8702,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A perfect black body is the best possible absorber and the best possible emitter.",
    "id": "wavft5se",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "short",
@@ -8550,7 +8721,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Our bodies aren't hot enough to give out visible light.",
    "id": "wav1uyas",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "mc",
@@ -8570,7 +8742,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "All objects emit infrared, and hotter objects emit more of it in a given time.",
    "id": "wav177o9",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "mc",
@@ -8590,7 +8763,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The hotter the object, the greater the intensity of the radiation it emits.",
    "id": "wavlz6f2",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "tf",
@@ -8602,7 +8776,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "They absorb some of the infrared that the Earth gives out, and send part of it back down.",
    "id": "wav1alvh",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -8622,7 +8798,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Burning the wood also releases carbon dioxide.",
    "id": "wav1kky6",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -8634,7 +8812,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "A good absorber is also a good emitter, and a perfect black body absorbs all of the radiation that reaches it.",
    "id": "wav5mbzf",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "num",
@@ -9068,7 +9247,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It is a gas giant, with more mass than all the other planets put together.",
    "id": "spaxnwmy",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9088,7 +9268,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Planets and dwarf planets both orbit the Sun.",
    "id": "spa18p1h",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9108,7 +9289,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The solar system is the Sun and everything that orbits it.",
    "id": "spa30nfl",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9170,7 +9352,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Gravity keeps changing the direction the planet is moving in.",
    "id": "spa1gqx9",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9190,7 +9373,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A natural satellite is a moon. The space station and the weather satellite were made by people.",
    "id": "spa1oqsi",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9210,7 +9394,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The Earth's gravity keeps the Moon in orbit. The Sun's gravity keeps the Earth in orbit.",
    "id": "spaxsji4",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "num",
@@ -9223,7 +9408,8 @@ window.QUIZ_BANK = {
    "unit": "km/h",
    "exp": "v = distance ÷ time = 42 000 ÷ 1.5 = 28 000 km/h.",
    "id": "spa1cd80",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "multi",
@@ -9246,7 +9432,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Artificial satellites are made by people and put into orbit round the Earth.",
    "id": "spa1p6na",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "tf",
@@ -9258,7 +9445,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Gravity gets weaker further from the Earth, but it still keeps satellites and the Moon in orbit.",
    "id": "spa7nu3c",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9278,7 +9466,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The Moon is a satellite of the Earth. It goes round the Sun only because the Earth does.",
    "id": "spa1yczg",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9298,7 +9487,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "There would be no force to keep changing its direction.",
    "id": "spa1xdaf",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "num",
@@ -9311,7 +9501,8 @@ window.QUIZ_BANK = {
    "unit": "million km",
    "exp": "940 ÷ 365 = 2.58, which is 2.6 million km to 2 significant figures.",
    "id": "spab50g1",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9331,7 +9522,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Both orbit a planet, and both are kept in orbit by gravity.",
    "id": "spa1fsf2",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9351,7 +9543,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The further away a galaxy is, the faster it is moving away from us.",
    "id": "spaw2hxv",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -9371,7 +9564,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Scientists use the theory that best explains the evidence they have so far.",
    "id": "spa1786c",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "tf",
@@ -9383,7 +9577,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "It shows that distant galaxies are moving away from us, so the universe is expanding.",
    "id": "spa10odu",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -10699,7 +10894,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Q's temperature fell by 12 °C in 10 minutes and P's fell by 24 °C.",
    "id": "ene1jj04",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "num",
@@ -10713,7 +10909,8 @@ window.QUIZ_BANK = {
    "unit": "°C",
    "exp": "It fell from 80 °C to 56 °C.",
    "id": "enedqext",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "mc",
@@ -10733,7 +10930,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The independent variable is the one you choose to change.",
    "id": "ene1cbi4",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "open",
@@ -10744,7 +10942,8 @@ window.QUIZ_BANK = {
    "sp": "4.1.2.1p",
    "model": "Put the same volume of hot water in identical beakers, each wrapped in a different number of layers of newspaper. Leave one with no newspaper as a control. Put a lid on each beaker. Record the starting temperature, which should be the same for all of them. Measure the temperature of each one after the same time, such as 15 minutes. Work out the temperature drops and compare them.",
    "id": "ene7dj1l",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "num",
@@ -10869,7 +11068,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Less work is done against friction, so more of the energy supplied is used usefully.",
    "id": "enel3i8k",
-   "pg": "efficiency"
+   "pg": "efficiency",
+   "ht": 1
   },
   {
    "type": "open",
@@ -10880,7 +11080,8 @@ window.QUIZ_BANK = {
    "sp": "4.1.2.2h",
    "model": "Any two of: lubricate the moving parts to reduce friction. Use wires with a lower resistance so they waste less energy by heating. Make the moving parts lighter, so less energy is used to lift them.",
    "id": "eneromne",
-   "pg": "efficiency"
+   "pg": "efficiency",
+   "ht": 1
   },
   {
    "type": "num",
@@ -12072,7 +12273,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Only electrons move. Gaining electrons makes the rod negative.",
    "id": "elef6b09",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -12092,7 +12294,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The electrons the rod gained came from the cloth, so the two charges are equal and opposite.",
    "id": "ele1h09r",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -12103,7 +12306,8 @@ window.QUIZ_BANK = {
    "sp": "4.2.5.1",
    "model": "Friction between their shoes and the carpet transfers electrons, so the person becomes charged. This makes a potential difference between them and the door handle. When they reach for the handle, electrons flow through the air as a spark, or through the metal, and they feel a shock.",
    "id": "ele1np34",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "tf",
@@ -12115,7 +12319,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Metal is a conductor, so the charge flows away through the hand to the ground.",
    "id": "elewhb7h",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -12135,7 +12340,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The charge on the balloon pushes or pulls the electrons in the wall's surface, so the nearest part of the wall has the opposite charge.",
    "id": "ele6e3i9",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -12155,7 +12361,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The electric field is stronger close to the sphere, where the field lines are closer together.",
    "id": "ele1cvz7",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -12175,7 +12382,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A negative charge feels a force in the opposite direction.",
    "id": "ele1payz",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -12186,7 +12394,8 @@ window.QUIZ_BANK = {
    "sp": "4.2.5.2",
    "model": "There is a strong electric field between the objects. The field pulls electrons off the air particles, so the air is ionised. Ionised air conducts, so charge flows through it as a spark.",
    "id": "elejgzve",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "short",
@@ -12201,7 +12410,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A magnetic field affects magnets and magnetic materials. An electric field affects charges.",
    "id": "elet4ijn",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "num",
@@ -12705,7 +12915,8 @@ window.QUIZ_BANK = {
    "unit": "kPa",
    "exp": "p V is constant. 200 × 0.030 = p × 0.12, so p = 6 ÷ 0.12 = 50 kPa.",
    "id": "par1vwb3",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "num",
@@ -12718,7 +12929,8 @@ window.QUIZ_BANK = {
    "unit": "cm³",
    "exp": "p V is constant. 100 × 60 = 150 × V, so V = 40 cm³.",
    "id": "parj7ygu",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "mc",
@@ -12738,7 +12950,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "p V = constant, so a third of the volume means 3 times the pressure.",
    "id": "parr5x32",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "open",
@@ -12749,7 +12962,8 @@ window.QUIZ_BANK = {
    "sp": "4.3.3.2",
    "model": "The particles are in a smaller space, so they hit the walls more often. The temperature is the same, so they hit at the same average speed. More collisions each second on each square metre means a bigger force on each square metre, so the pressure is higher.",
    "id": "parprarr",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "mc",
@@ -12769,7 +12983,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The pressure makes a net force at right angles to the surface of the container.",
    "id": "par1le0b",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "mc",
@@ -12789,7 +13004,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Work done by the gas is a transfer of energy out of it, so its internal energy and its temperature go down.",
    "id": "par23mwn",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -12802,7 +13019,9 @@ window.QUIZ_BANK = {
    "unit": "J",
    "exp": "W = F s = 250 × 0.12 = 30 J. If no energy escapes, the internal energy of the gas goes up by 30 J.",
    "id": "par1t9k8",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -12813,7 +13032,9 @@ window.QUIZ_BANK = {
    "sp": "4.3.3.3",
    "model": "A force pushes the piston through a distance, so work is done on the gas. This increases the internal energy of the gas. The particles have more kinetic energy, so the temperature goes up.",
    "id": "par1jsxj",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -13329,7 +13550,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "½ × ½ × ½ × ½ = 1/16.",
    "id": "ato2kyjj",
-   "pg": "half-life"
+   "pg": "half-life",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -13349,7 +13571,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The activity halves 3 times: 1/2 × 1/2 × 1/2 = 1/8.",
    "id": "ato13oz4",
-   "pg": "half-life"
+   "pg": "half-life",
+   "ht": 1
   },
   {
    "type": "num",
@@ -13362,7 +13585,8 @@ window.QUIZ_BANK = {
    "unit": "hours",
    "exp": "12.5% is 1/8, which is 3 half-lives. 36 ÷ 3 = 12 hours.",
    "id": "ato14mu7",
-   "pg": "half-life"
+   "pg": "half-life",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -13461,7 +13685,8 @@ window.QUIZ_BANK = {
    "unit": "counts/min",
    "exp": "Take away the background count: 85 − 25 = 60.",
    "id": "ato12b28",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "num",
@@ -13474,7 +13699,8 @@ window.QUIZ_BANK = {
    "unit": "",
    "exp": "2.7 ÷ 0.005 = 540.",
    "id": "ato8kui1",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13494,7 +13720,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Granite, as in parts of Cornwall, contains uranium, which decays and gives off radon.",
    "id": "ato15ng0",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "short",
@@ -13510,7 +13737,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The prefix milli means a thousandth.",
    "id": "atozn4ol",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13530,7 +13758,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The others would have decayed almost completely by then.",
    "id": "ato1o9gf",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "open",
@@ -13541,7 +13770,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.3.2",
    "model": "Source A has a high activity at first, because its nuclei decay quickly, so it is very hazardous for a short time. Its activity soon falls to almost nothing. Source B has a much lower activity, but it stays radioactive for hundreds of years, so it is a hazard for a very long time and has to be stored safely.",
    "id": "ato11ddz",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13561,7 +13791,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Gamma is also less ionising. Alpha would be absorbed inside the body, where it would damage cells.",
    "id": "atox6xk8",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13581,7 +13812,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It has to last long enough for the scan, but then decay quickly to keep the dose low.",
    "id": "atorq4i3",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "open",
@@ -13592,7 +13824,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.3.3",
    "model": "Benefit: the gamma rays can kill the cancer cells and may save the patient's life without surgery. Risk: gamma rays can also damage healthy cells, and may cause another cancer. The risk is reduced by aiming beams from several directions, so the dose is high only where they cross at the tumour.",
    "id": "ato1wzvu",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "open",
@@ -13603,7 +13836,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.4.1",
    "model": "A uranium or plutonium nucleus absorbs a neutron and becomes unstable. It splits into two smaller nuclei, and releases two or three neutrons, gamma rays and energy. The neutrons can be absorbed by other nuclei, which split too. Control rods absorb some of the neutrons, so that on average only one neutron from each fission goes on to cause another.",
    "id": "atoswnhn",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13623,7 +13857,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "All the fission products have kinetic energy.",
    "id": "atoryj73",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13643,7 +13878,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The energy is released very quickly, which causes the explosion.",
    "id": "atoa3p58",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "num",
@@ -13656,7 +13892,8 @@ window.QUIZ_BANK = {
    "unit": "",
    "exp": "1 → 3 → 9 → 27.",
    "id": "ato19s42",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "tf",
@@ -13668,7 +13905,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Spontaneous fission is rare. Usually the nucleus has to absorb a neutron first.",
    "id": "ato14nxr",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13688,7 +13926,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Nuclei are all positively charged, so they repel each other. They have to be moving very fast to get close enough to join.",
    "id": "ato1g45x",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "open",
@@ -13699,7 +13938,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.4.2",
    "model": "In fission, a large unstable nucleus splits into two smaller nuclei. In fusion, two light nuclei join to make a heavier nucleus. Both release energy. Fission is used in nuclear power stations, and fusion happens in stars. Fusion needs a very high temperature.",
    "id": "atoylmcb",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "short",
@@ -13714,7 +13954,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Two light nuclei join to make a heavier one.",
    "id": "ato11948",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "mc",
@@ -13985,7 +14226,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The forces are 40 N and 30 N. The diagonal of the rectangle is 5 squares long: 5 × 10 = 50 N.",
    "id": "for7ipnr",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -13999,7 +14241,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The horizontal arrow is 4 squares long: 4 × 10 = 40 N.",
    "id": "forrsn43",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "open",
@@ -14010,7 +14253,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.1.4h",
    "model": "Choose a scale, such as 1 cm for 1 N. Draw an arrow 6 cm long to the east. From its tip, draw an arrow 8 cm long to the north. Draw the resultant from the start of the first arrow to the tip of the second. Measure its length, 10 cm, so the resultant is 10 N. Measure its angle with a protractor to give the direction.",
    "id": "for130gc",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -14030,7 +14274,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The components are at right angles, and together they replace the single force.",
    "id": "for1e75g",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -14291,7 +14536,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "Anticlockwise moment = 300 × 1.2 = 360 N m. Clockwise: F × 0.9 = 360, so F = 400 N.",
    "id": "for2iucz",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "num",
@@ -14304,7 +14550,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "F = M ÷ d = 15 ÷ 0.25 = 60 N.",
    "id": "for12lf3",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "mc",
@@ -14324,7 +14571,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It has to be measured at right angles to the force.",
    "id": "fork8zrn",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "mc",
@@ -14344,7 +14592,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A bigger distance from the pivot gives a bigger moment for the same force.",
    "id": "for1x3ap",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "tf",
@@ -14356,7 +14605,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The smaller force has to move further, so the work done can't be more than the energy put in.",
    "id": "forafgll",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "mc",
@@ -14376,7 +14626,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The force on the teeth is the same for both gears, but it acts further from the centre of the larger gear.",
    "id": "for1vve3",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "num",
@@ -14389,7 +14640,8 @@ window.QUIZ_BANK = {
    "unit": "Pa",
    "exp": "p = F ÷ A = 480 ÷ 0.60 = 800 Pa.",
    "id": "forwtpdf",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -14402,7 +14654,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "200 kPa = 200 000 Pa. F = p A = 200 000 × 0.015 = 3000 N.",
    "id": "for1r1yb",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -14415,7 +14668,8 @@ window.QUIZ_BANK = {
    "unit": "m²",
    "exp": "A = F ÷ p = 90 ÷ 45 000 = 0.0020 m².",
    "id": "for1vpuy",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -14428,7 +14682,9 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "h = p ÷ (ρ g) = 24 500 ÷ (1000 × 9.8) = 2.5 m.",
    "id": "fora5off",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -14441,7 +14697,9 @@ window.QUIZ_BANK = {
    "unit": "Pa",
    "exp": "p = h ρ g = 1.5 × 900 × 9.8 = 13 230 Pa.",
    "id": "forqyha0",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -14461,7 +14719,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The weight of the liquid above a point pushes down on it.",
    "id": "foru5wih",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -14472,7 +14732,9 @@ window.QUIZ_BANK = {
    "sp": "4.5.5.1.2",
    "model": "The ship is hollow and full of air, so its average density is less than the density of water. It can push aside enough water for the upthrust to equal its weight, so it floats. The density of the solid block is greater than that of water. Even when it is completely under water, the upthrust is less than its weight, so it sinks.",
    "id": "for1hyjz",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -14485,7 +14747,8 @@ window.QUIZ_BANK = {
    "unit": "Pa",
    "exp": "p = F ÷ A = 250 ÷ 0.0025 = 100 000 Pa.",
    "id": "ford2yyd",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "open",
@@ -14496,7 +14759,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.5.2",
    "model": "Steam pushes most of the air out of the can. When the can cools, the steam condenses, so there is much less gas inside and the pressure inside falls. The atmospheric pressure outside is now much bigger than the pressure inside, so the air outside crushes the can.",
    "id": "fortec0y",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -14651,7 +14915,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.6.1.3h",
    "model": "Velocity is a vector, so it has a direction as well as a size. The satellite's direction is always changing as it goes round the circle. The velocity is changing even though the speed is steady.",
    "id": "for3hqha",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "num",
@@ -14742,7 +15007,8 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "Distance is the area under the line: 12 × 6 = 72 m.",
    "id": "forjyhmx",
-   "pg": "motion-graphs"
+   "pg": "motion-graphs",
+   "ht": 1
   },
   {
    "type": "num",
@@ -14756,7 +15022,8 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "The area under the line: ½ × 4 × 12 + 6 × 12 + ½ × 4 × 12 = 24 + 72 + 24 = 120 m.",
    "id": "for1nxe5",
-   "pg": "motion-graphs"
+   "pg": "motion-graphs",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -14863,7 +15130,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The velocity drops quickly because the parachute gives a much bigger air resistance.",
    "id": "forr8bxz",
-   "pg": "terminal"
+   "pg": "terminal",
+   "po": 1
   },
   {
    "type": "mc",
@@ -14884,7 +15152,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The line is horizontal, so the velocity is constant. D is the second, slower terminal velocity.",
    "id": "forphfoi",
-   "pg": "terminal"
+   "pg": "terminal",
+   "po": 1
   },
   {
    "type": "open",
@@ -15232,7 +15501,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "F = m a = 1600 × 6.0 = 9600 N.",
    "id": "for2jlc9",
-   "pg": "stopping"
+   "pg": "stopping",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -15265,7 +15535,8 @@ window.QUIZ_BANK = {
    "unit": "kg m/s",
    "exp": "p = m v = 7500 × 12 = 90 000 kg m/s.",
    "id": "for1xwxm",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -15278,7 +15549,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "Momentum of the van = 3000 × 8.0 = 24 000 kg m/s. v = 24 000 ÷ 1200 = 20 m/s.",
    "id": "fortqn9r",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -15291,7 +15563,9 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "Momentum before = 2.0 × 3.0 = 6.0 kg m/s. After: 3.0 × v = 6.0, so v = 2.0 m/s.",
    "id": "forelcz",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -15304,7 +15578,9 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "The total momentum stays zero, so 80 × v = 60 × 2.0. v = 120 ÷ 80 = 1.5 m/s, in the opposite direction.",
    "id": "forthr65",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -15317,7 +15593,9 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "Momentum of the bullet = 0.010 × 400 = 4.0 kg m/s. Speed of the gun = 4.0 ÷ 4.0 = 1.0 m/s.",
    "id": "foriz8ni",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -15328,7 +15606,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.7.2",
    "model": "In a closed system, where no external forces act, the total momentum before an event, such as a collision, is equal to the total momentum after it.",
    "id": "for19puo",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -15341,7 +15620,9 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The change in velocity is 20 + 30 = 50 m/s. F = m Δv ÷ Δt = 0.060 × 50 ÷ 0.0050 = 600 N.",
    "id": "forthfdr",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -15354,7 +15635,9 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "F = m Δv ÷ Δt = 70 × 14 ÷ 0.20 = 4900 N.",
    "id": "for102ym",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -15365,7 +15648,9 @@ window.QUIZ_BANK = {
    "sp": "4.5.7.3",
    "model": "The foam in the helmet squashes when it hits the ground. This increases the time taken for the head to stop. The change in momentum is the same, but the rate of change of momentum is smaller, so the force on the head is smaller.",
    "id": "for10ykw",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -15637,7 +15922,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The frequency is set by the source. v = f λ, so a higher speed means a longer wavelength.",
    "id": "wav2hauu",
-   "pg": "speed-of-sound"
+   "pg": "speed-of-sound",
+   "po": 1
   },
   {
    "type": "num",
@@ -15683,7 +15969,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Often some of the wave does each one.",
    "id": "wavts9wh",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -15703,7 +15990,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The normal is drawn at right angles to the surface.",
    "id": "wavhsy21",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "num",
@@ -15716,7 +16004,8 @@ window.QUIZ_BANK = {
    "unit": "°",
    "exp": "The angle of incidence is measured from the normal: 90° − 30° = 60°. The angle of reflection is the same.",
    "id": "wavw9th1",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "open",
@@ -15727,7 +16016,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.1.3",
    "model": "Draw a straight line on paper and stand a mirror on it. Draw a normal at right angles to the line. Shine a narrow ray from a ray box at the point where the normal meets the mirror. Mark the incident ray and the reflected ray with crosses, take the ray box away and join the crosses with a ruler. Measure the angles from the normal with a protractor. Repeat for other angles of incidence.",
    "id": "wav1vil2",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -15747,7 +16037,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It is hard to tell where the middle of a wide ray is.",
    "id": "wav1g2j9",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -15767,7 +16058,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The process of turning sound waves into vibrations of a solid only works over a limited range of frequencies.",
    "id": "wav1so0m",
-   "pg": "sound"
+   "pg": "sound",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "multi",
@@ -15789,7 +16082,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The normal range is from 20 Hz to 20 kHz.",
    "id": "wav1qf1q",
-   "pg": "sound"
+   "pg": "sound",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -15800,7 +16095,9 @@ window.QUIZ_BANK = {
    "sp": "4.6.1.4",
    "model": "The sound wave makes the ear drum vibrate at the same frequency. The vibrations pass through small bones and other parts of the ear, and are turned into electrical signals that go to the brain.",
    "id": "wav19wf0",
-   "pg": "sound"
+   "pg": "sound",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -15813,7 +16110,9 @@ window.QUIZ_BANK = {
    "unit": "s",
    "exp": "The pulse travels there and back: 1800 m. t = s ÷ v = 1800 ÷ 1500 = 1.2 s.",
    "id": "wav1ha2p",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -15833,7 +16132,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "X-rays are ionising and could harm the baby.",
    "id": "wavhjdnh",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -15846,7 +16147,9 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "The pulse travels 2 × 0.24 = 0.48 m. v = 0.48 ÷ 0.000080 = 6000 m/s.",
    "id": "wav1w7id",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -15866,7 +16169,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "S-waves are transverse and can't travel through a liquid.",
    "id": "wavgpw3e",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -15886,7 +16191,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "They give evidence about parts of the Earth that nobody can see directly.",
    "id": "wavz5eao",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16009,7 +16316,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.2h",
    "model": "Light travels more slowly in glass than in air. The part of each wave front that reaches the glass first slows down first. The rest is still in the air and is travelling faster. This makes the wave front turn, so the direction of the light changes towards the normal.",
    "id": "wav12ea3",
-   "pg": "light-box"
+   "pg": "light-box",
+   "ht": 1
   },
   {
    "type": "open",
@@ -16091,7 +16399,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The current is made in the electrical circuit connected to the aerial. This is how a radio or a television receives a signal.",
    "id": "wav1b5j9",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -16177,7 +16486,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.4h",
    "model": "X-rays pass through soft tissue, such as muscle, but are absorbed by bone. The X-rays that pass through reach a detector or film, so the bones show up as a shadow. A break lets more X-rays through, so it can be seen.",
    "id": "wav12a87",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -16190,7 +16500,8 @@ window.QUIZ_BANK = {
    "unit": "",
    "exp": "Magnification = image height ÷ object height = 7.0 ÷ 2.0 = 3.5. It has no unit.",
    "id": "wav1710r",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "num",
@@ -16203,7 +16514,8 @@ window.QUIZ_BANK = {
    "unit": "cm",
    "exp": "Image height = magnification × object height = 0.25 × 12 = 3.0 cm.",
    "id": "wav1t6vz",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "num",
@@ -16216,7 +16528,8 @@ window.QUIZ_BANK = {
    "unit": "",
    "exp": "2.8 cm = 28 mm. Magnification = 28 ÷ 4 = 7.",
    "id": "wav8czcx",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16237,7 +16550,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The rays really meet, so it is real. It is upside down and smaller than the object.",
    "id": "wav173xs",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16257,7 +16571,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The rays spread out, so they only seem to come from the image.",
    "id": "wav1jam0",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16277,7 +16592,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Rays that are parallel to the axis are brought together at the principal focus.",
    "id": "wav2itqu",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "open",
@@ -16288,7 +16604,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.5",
    "model": "Draw the axis, the lens and the principal focus on each side. Draw the object as an upright arrow on the axis. From its tip, draw a ray parallel to the axis to the lens, then through the principal focus on the far side. Draw a second ray from the tip straight through the centre of the lens. The tip of the image is where the two rays meet.",
    "id": "wav1lupy",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "tf",
@@ -16300,7 +16617,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The light rays really do meet at a real image. They don't at a virtual image.",
    "id": "wav1qxhj",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16320,7 +16638,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The colour of an opaque object depends on the wavelengths it reflects.",
    "id": "wav1ttjf",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16340,7 +16659,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The apple reflects green light, but the red filter absorbs green, so no light reaches the eye.",
    "id": "wav1q08m",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "open",
@@ -16351,7 +16671,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.6",
    "model": "A transparent object lets light through so that you can see clearly through it. A translucent object lets light through but scatters it, so you can't see clearly through it. An opaque object doesn't let light through: it reflects or absorbs it.",
    "id": "wav1l6br",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16371,7 +16692,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The paper has a rough surface, so it scatters the light in all directions. This is diffuse reflection.",
    "id": "wav1sp2n",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16391,7 +16713,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The hotter an object is, the more infrared radiation it gives out in a given time.",
    "id": "wav11j3d",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "tf",
@@ -16403,7 +16726,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "It doesn't reflect or transmit any. It is also the best possible emitter.",
    "id": "wavt9ibk",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "open",
@@ -16414,7 +16738,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.3.1",
    "model": "Matt black surfaces are the best absorbers of infrared radiation. The panel absorbs more of the energy from the Sun and reflects less, so more energy is transferred to the water.",
    "id": "wav46jqz",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "mc",
@@ -16434,7 +16759,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "More energy goes in than comes out each second.",
    "id": "wavz6i2j",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -16445,7 +16772,9 @@ window.QUIZ_BANK = {
    "sp": "4.6.3.2h",
    "model": "At first the drink is colder than the room, so it absorbs radiation faster than it emits it, and its temperature goes up. As it warms up, it emits radiation faster. When it emits at the same rate as it absorbs, its temperature stays constant.",
    "id": "wav1d9s0",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "multi",
@@ -16468,7 +16797,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The temperature depends on the balance between the radiation absorbed and emitted.",
    "id": "wav16xgj",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16633,7 +16964,8 @@ window.QUIZ_BANK = {
    "sp": "4.7.2.1p",
    "model": "When the button is pressed, a current flows and the electromagnet attracts the iron arm. The arm hits the bell. This movement breaks the circuit, so the electromagnet loses its magnetism and a spring pulls the arm back. The circuit is complete again, so the current flows and the cycle repeats.",
    "id": "mag1pigb",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "open",
@@ -16644,7 +16976,8 @@ window.QUIZ_BANK = {
    "sp": "4.7.2.1p",
    "model": "The low current flows through the coil of an electromagnet. The iron core becomes magnetic and attracts an iron arm. The arm turns and pushes the contacts in the second circuit together. This completes the circuit, so a large current flows through the motor. The two circuits are not joined.",
    "id": "magzxl6v",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "po": 1
   },
   {
    "type": "num",
@@ -16657,7 +16990,8 @@ window.QUIZ_BANK = {
    "unit": "A",
    "exp": "I = F ÷ (B l) = 0.060 ÷ (0.40 × 0.050) = 3.0 A.",
    "id": "mag13jg3",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "num",
@@ -16670,7 +17004,8 @@ window.QUIZ_BANK = {
    "unit": "T",
    "exp": "15 cm = 0.15 m. B = F ÷ (I l) = 0.12 ÷ (4.0 × 0.15) = 0.20 T.",
    "id": "mag1aka2",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -16690,7 +17025,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "F = B I l is for a wire at right angles to the field. There is no force on a wire along the field.",
    "id": "mag7z6yt",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -16710,7 +17046,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Reversing one reverses the force. Reversing both brings it back to the same direction.",
    "id": "magx4zhg",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "short",
@@ -16726,7 +17063,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It is named after Nikola Tesla.",
    "id": "mag1ld31",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "open",
@@ -16737,7 +17075,8 @@ window.QUIZ_BANK = {
    "sp": "4.7.2.3",
    "model": "There is a current in the coil, which is in a magnetic field, so there is a force on each side of it. The currents in the two sides are in opposite directions, so one side is pushed up and the other is pushed down. This turns the coil. Every half turn, the split-ring commutator reverses the current in the coil, so the forces keep turning it the same way.",
    "id": "mag1nn65",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -16757,7 +17096,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Each change on its own would reverse it. Both together cancel out.",
    "id": "magd3uod",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -16777,7 +17117,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The force on the coil has to keep changing direction so that the cone moves in and out.",
    "id": "mag1kp0a",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16797,7 +17139,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The cone vibrates at the same frequency as the current.",
    "id": "magb6oj5",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -16808,7 +17152,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.1",
    "model": "As the magnet falls into the coil, the magnetic field through the coil changes, so a potential difference is induced. The circuit is complete, so a current flows and the needle moves. As the magnet leaves the coil, the needle moves the other way, because the change in the field is reversed. When the magnet has gone, the reading is zero.",
    "id": "mag1a8it",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16828,7 +17174,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The induced current always makes a field that opposes the change that caused it. This is why work has to be done to push the magnet in.",
    "id": "magqxjey",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16849,7 +17197,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "P's p.d. changes direction, so it is alternating. Q's p.d. never goes below zero, so it is direct.",
    "id": "magxn44s",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16869,7 +17219,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Turning faster changes the field through the coil more quickly, so the p.d. is bigger, and the frequency doubles.",
    "id": "magnjqfl",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -16880,7 +17232,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.3",
    "model": "Both have a coil in a magnetic field. In a loudspeaker, an alternating current in the coil makes a force on it (the motor effect), so the cone vibrates and makes a sound. A microphone works the other way round: sound makes the coil vibrate in the field, which induces an alternating potential difference (the generator effect).",
    "id": "magdrnre",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16900,7 +17254,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The coil moves further and faster, so the field through it changes more quickly.",
    "id": "magxl83e",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -16913,7 +17269,9 @@ window.QUIZ_BANK = {
    "unit": "turns",
    "exp": "ns = np × Vs ÷ Vp = 1200 × 11.5 ÷ 230 = 60 turns.",
    "id": "eleo09ud",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -16926,7 +17284,9 @@ window.QUIZ_BANK = {
    "unit": "A",
    "exp": "Vp Ip = Vs Is, so Ip = 12 × 2.3 ÷ 230 = 0.12 A.",
    "id": "eleqeucq",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -16939,7 +17299,9 @@ window.QUIZ_BANK = {
    "unit": "V",
    "exp": "Vp = Vs × np ÷ ns = 500 × 400 ÷ 8000 = 25 V.",
    "id": "elecr8vw",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16959,7 +17321,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The core carries the changing magnetic field from the primary coil to the secondary coil.",
    "id": "ele19zcn",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -16970,7 +17334,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.4",
    "model": "A steady direct current in the primary coil makes a magnetic field that doesn't change. A potential difference is only induced in the secondary coil when the magnetic field through it is changing. An alternating current makes the changing field that is needed.",
    "id": "ele6ch91",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -16990,7 +17356,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The Sun is one of billions of stars in the Milky Way.",
    "id": "spa6mo0u",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -17010,7 +17377,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Pluto is a dwarf planet that orbits the Sun.",
    "id": "spawcykn",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "open",
@@ -17021,7 +17389,8 @@ window.QUIZ_BANK = {
    "sp": "4.8.1.1",
    "model": "A cloud of dust and gas, called a nebula, was pulled together by gravity. As it collapsed, it got hotter and denser and became a protostar. When the temperature was high enough, hydrogen nuclei began to fuse to make helium. The energy released by fusion made an outward pressure that balanced the pull of gravity, so the Sun became a stable star.",
    "id": "spae0cma",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "mc",
@@ -17041,7 +17410,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Only stars much more massive than the Sun become red super giants and explode.",
    "id": "spavfj73",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "mc",
@@ -17061,7 +17431,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The most massive stars leave a black hole.",
    "id": "spaaje9u",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "open",
@@ -17072,7 +17443,8 @@ window.QUIZ_BANK = {
    "sp": "4.8.1.2",
    "model": "In a main sequence star, the inward pull of gravity is balanced by the outward pressure from fusion. When the hydrogen in the core starts to run out, the forces are no longer balanced. The star expands and cools. It becomes a red giant, or a red super giant if it is much more massive than the Sun.",
    "id": "spa1f0jq",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "tf",
@@ -17084,7 +17456,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The explosion also spreads the elements through the universe.",
    "id": "spa1t5cc",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "open",
@@ -17095,7 +17468,8 @@ window.QUIZ_BANK = {
    "sp": "4.8.1.2",
    "model": "Elements heavier than iron are only made in a supernova. The supernova spread these elements into space. The nebula that the solar system formed from must have contained material from an earlier star that exploded.",
    "id": "spa11ef3",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "num",
@@ -17108,7 +17482,8 @@ window.QUIZ_BANK = {
    "unit": "km/h",
    "exp": "v = distance ÷ time = 264 000 ÷ 24 = 11 000 km/h.",
    "id": "spa54okj",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -17128,7 +17503,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "A slower satellite needs a weaker gravitational force, which is found further from the Earth.",
    "id": "spau85u7",
-   "pg": "orbits"
+   "pg": "orbits",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -17139,7 +17516,9 @@ window.QUIZ_BANK = {
    "sp": "4.8.1.3h",
    "model": "Gravity pulls the planet towards the Sun, at right angles to the way it is moving. This force changes the direction of the planet but not its speed. Velocity includes direction, so the velocity changes.",
    "id": "spa1se1t",
-   "pg": "orbits"
+   "pg": "orbits",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -17159,7 +17538,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Both are kept in orbit by gravity.",
    "id": "spaa7oca",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "mc",
@@ -17180,7 +17560,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The lines from Y are shifted further towards the red end, so Y has the bigger red-shift.",
    "id": "spa1qim7",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "open",
@@ -17191,7 +17572,8 @@ window.QUIZ_BANK = {
    "sp": "4.8.2",
    "model": "Light from distant galaxies is red-shifted: its wavelength has increased. This shows that the galaxies are moving away from us. The more distant galaxies have a bigger red-shift, so they are moving away faster. This means that the universe is expanding. Working backwards, it must have started from a very small, very hot and very dense region.",
    "id": "spagomay",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -17211,7 +17593,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Scientists don't yet understand why. Dark energy is one idea.",
    "id": "spagsyew",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "short",
@@ -17226,7 +17609,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "There is still much about the universe that isn't understood, such as dark mass and dark energy.",
    "id": "spa1t285",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -17246,7 +17630,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Different materials absorb, transmit, refract or reflect electromagnetic waves by different amounts, depending on the wavelength.",
    "id": "wav1ptho",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "short",
@@ -17825,7 +18210,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Protons are held in the nucleus, so they don't move.",
    "id": "ele1n3ry",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "tf",
@@ -17837,7 +18223,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "It has lost electrons. Protons stay in the nucleus.",
    "id": "elejbane",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "tf",
@@ -17849,7 +18236,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The field lines spread out as they get further away.",
    "id": "eleonwmo",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "short",
@@ -17962,7 +18350,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "p V = constant.",
    "id": "parlljx5",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "short",
@@ -17978,7 +18367,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Doing work on a gas increases its internal energy.",
    "id": "par94rwe",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -18191,7 +18582,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Rocks, radon and cosmic rays are natural sources.",
    "id": "ato1ciwg",
-   "pg": "background"
+   "pg": "background",
+   "po": 1
   },
   {
    "type": "tf",
@@ -18203,7 +18595,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "It should be a few hours, so that it lasts for the scan but the patient isn't irradiated for long.",
    "id": "ato1atu6",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "short",
@@ -18219,7 +18612,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "In a reactor it is controlled. In a nuclear weapon it isn't.",
    "id": "ato1oqcg",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "tf",
@@ -18231,7 +18625,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The new nucleus has slightly less mass than the nuclei that joined to make it.",
    "id": "ato3hwu5",
-   "pg": "fission"
+   "pg": "fission",
+   "po": 1
   },
   {
    "type": "short",
@@ -18248,7 +18643,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It has a direction as well as a size.",
    "id": "for1o0yu",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "short",
@@ -18318,7 +18714,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "This is true about any pivot.",
    "id": "for184i5",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "tf",
@@ -18330,7 +18727,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The weight is the same, but it is spread over a bigger area, so the pressure is smaller.",
    "id": "forsypij",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "short",
@@ -18355,7 +18753,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "There are fewer air molecules above you, so there is less weight of air pushing down.",
    "id": "foro3jnz",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "tf",
@@ -18429,7 +18828,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Count the squares, or split the area into triangles and rectangles.",
    "id": "for1xk7h",
-   "pg": "motion-graphs"
+   "pg": "motion-graphs",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -18467,7 +18867,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A bigger mass has more inertia, so its velocity is harder to change.",
    "id": "forq34yv",
-   "pg": "first-law"
+   "pg": "first-law",
+   "ht": 1
   },
   {
    "type": "short",
@@ -18483,7 +18884,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A bigger inertial mass needs a bigger force for the same acceleration.",
    "id": "for4qip8",
-   "pg": "acceleration"
+   "pg": "acceleration",
+   "ht": 1
   },
   {
    "type": "short",
@@ -18567,7 +18969,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "v = p ÷ m = 6.0 ÷ 0.40 = 15 m/s.",
    "id": "for15jy4",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -18579,7 +18982,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The lorry's velocity is zero, so its momentum is zero.",
    "id": "fors9vv0",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -18591,7 +18995,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Their momentums are the same size in opposite directions, so they cancel out.",
    "id": "for1b43c",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -18603,7 +19008,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The change in momentum is the same. The air bag makes it happen over a longer time, so the force is smaller.",
    "id": "for12bwf",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -18640,7 +19047,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Both are measured from the normal.",
    "id": "wav5u6ip",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "short",
@@ -18656,7 +19064,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "It is too high for people to hear.",
    "id": "wav2wsbn",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "short",
@@ -18674,7 +19084,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "S-waves are transverse. This is evidence that the Earth has a liquid outer core.",
    "id": "wavwlica",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -18820,7 +19232,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Its distance from the lens is the focal length.",
    "id": "wav1imlg",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "tf",
@@ -18832,7 +19245,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "It is one height divided by another, so it has no unit.",
    "id": "wav1vv6z",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "short",
@@ -18847,7 +19261,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The filter absorbs the other colours.",
    "id": "wav15hjl",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "tf",
@@ -18859,7 +19274,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "It reflects all wavelengths of visible light equally. A black object absorbs them all.",
    "id": "wavrnobi",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "tf",
@@ -18871,7 +19287,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "If it absorbed faster than it emitted, it would warm up.",
    "id": "wavphzox",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "short",
@@ -18969,7 +19387,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "F = B I l. Reversing the current or the field only changes the direction of the force.",
    "id": "mag19dj3",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "short",
@@ -18986,7 +19405,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The first finger shows the field and the thumb shows the force.",
    "id": "mag1b1jo",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "short",
@@ -19001,7 +19421,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "A dynamo has a commutator and produces a direct current.",
    "id": "magaqmv4",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "short",
@@ -19018,7 +19440,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The p.d. across the secondary coil is bigger.",
    "id": "ele1fjxp",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -19030,7 +19454,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The p.d. goes up but the current goes down. Even if it is 100% efficient, the power out only equals the power in.",
    "id": "ele1qzpa",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "short",
@@ -19046,7 +19472,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Gravity pulls the dust and gas together.",
    "id": "spaa1th3",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "tf",
@@ -19058,7 +19485,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "It isn't massive enough. It will become a red giant, then a white dwarf, then a black dwarf.",
    "id": "spakt20e",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "short",
@@ -19077,7 +19505,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It always acts towards the Sun.",
    "id": "spa14o2p",
-   "pg": "orbits"
+   "pg": "orbits",
+   "po": 1
   },
   {
    "type": "tf",
@@ -19089,7 +19518,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The gravitational force is stronger closer to the Earth, so a higher speed is needed.",
    "id": "spa1a2dh",
-   "pg": "orbits"
+   "pg": "orbits",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -19101,7 +19532,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The wavelength is longer, so the light is shifted towards the red end of the spectrum.",
    "id": "spabcthx",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -19173,7 +19605,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Friction from the card is the only sideways force on the coin, and a quick flick gives it almost no time to act. The coin stays put, then falls.",
    "id": "for1bo1l",
-   "pg": "first-law"
+   "pg": "first-law",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -19193,7 +19626,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The AQA specification defines inertia as the tendency of objects to continue in their state of rest or of uniform motion.",
    "id": "forcl7qz",
-   "pg": "first-law"
+   "pg": "first-law",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -19213,7 +19647,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "This is inertia. A seat belt gives the resultant force needed to slow the passenger down with the bus.",
    "id": "for1pieq",
-   "pg": "first-law"
+   "pg": "first-law",
+   "ht": 1
   },
   {
    "type": "num",
@@ -19226,7 +19661,8 @@ window.QUIZ_BANK = {
    "unit": "kg",
    "exp": "Inertial mass = force ÷ acceleration = 12 N ÷ 4 m/s² = 3 kg.",
    "id": "for14z2k",
-   "pg": "first-law"
+   "pg": "first-law",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -19246,7 +19682,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Inertial mass doesn't depend on gravity, so it's just as hard to get moving. Weight depends on the gravitational field strength, which is smaller on the Moon.",
    "id": "for1f1xs",
-   "pg": "first-law"
+   "pg": "first-law",
+   "ht": 1
   },
   {
    "type": "open",
@@ -19257,7 +19694,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.6.2.2h",
    "model": "The full trolley has a bigger (inertial) mass. Inertial mass is a measure of how difficult it is to change an object's velocity, so the same push gives it a smaller acceleration (a = F ÷ m).",
    "id": "for157l0",
-   "pg": "first-law"
+   "pg": "first-law",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -19452,7 +19890,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Momentum = mass × velocity, so its unit is kg × m/s.",
    "id": "for10afi",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -19465,7 +19904,8 @@ window.QUIZ_BANK = {
    "unit": "kg m/s",
    "exp": "p = m v = 0.5 × 0.6 = 0.3 kg m/s.",
    "id": "for1pjao",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -19477,7 +19917,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Momentum is a vector, because velocity is a vector. Motion one way is positive and the other way is negative.",
    "id": "forv1d1t",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -19497,7 +19938,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "This is conservation of momentum: total momentum before = total momentum after.",
    "id": "for1x081",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -19510,7 +19952,9 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "Momentum before = 0.4 × 0.8 = 0.32 kg m/s. Afterwards 0.32 = 0.8 × v, so v = 0.4 m/s.",
    "id": "for1sfs7",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -19530,7 +19974,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The total momentum was zero before, so it is zero after. They have equal momentum in opposite directions.",
    "id": "foripglm",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -19550,7 +19995,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Momentum is conserved, so the gun and bullet have equal and opposite momentum. The gun's bigger mass means a smaller velocity.",
    "id": "foreh8w0",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1
   },
   {
    "type": "open",
@@ -19561,7 +20007,9 @@ window.QUIZ_BANK = {
    "sp": "4.5.7.3",
    "model": "The crumple zone increases the time it takes the car to stop. The change in momentum is the same, so the rate of change of momentum is smaller, which means a smaller force on the people.",
    "id": "formr1a1",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "multi",
@@ -19583,7 +20031,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "They all make the momentum change over a longer time, so the force is smaller.",
    "id": "forhvt6a",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -19596,7 +20046,9 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "F = m Δv ÷ Δt = 1200 × 15 ÷ 0.12 = 150 000 N.",
    "id": "forckkmd",
-   "pg": "momentum"
+   "pg": "momentum",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -19624,7 +20076,8 @@ window.QUIZ_BANK = {
     "the fulcrum"
    ],
    "id": "for1fw5p",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "mc",
@@ -19644,7 +20097,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Moment = force × distance, so a bigger distance means a smaller force gives the same moment.",
    "id": "for1tdte",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "multi",
@@ -19666,7 +20120,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A lever turns about a pivot. A ramp is a simple machine, but it doesn't turn.",
    "id": "fori363i",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "num",
@@ -19679,7 +20134,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "Moment of the load = 600 × 0.2 = 120 N m. Effort = 120 ÷ 1.2 = 100 N.",
    "id": "forkxvc2",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "tf",
@@ -19691,7 +20147,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "You get a bigger force at the expense of a smaller movement of the load.",
    "id": "forn782c",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "open",
@@ -19702,7 +20159,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.4",
    "model": "The crowbar is a lever. You push a long way from the pivot, so a small force makes a large moment. The rock is close to the pivot, so the same moment gives a much bigger force on the rock.",
    "id": "forp0z7k",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "tf",
@@ -19713,7 +20171,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.4",
    "ans": true,
    "id": "for1mwbk",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "mc",
@@ -19733,7 +20192,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The driven gear has 3 times the teeth, so it turns 3 times more slowly with 3 times the moment.",
    "id": "foruuuor",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "num",
@@ -19746,7 +20206,8 @@ window.QUIZ_BANK = {
    "unit": "N m",
    "exp": "The driven gear has 4 times the teeth, so it has 4 times the radius and 4 times the moment: 5 × 4 = 20 N m.",
    "id": "forpkcqr",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "mc",
@@ -19766,7 +20227,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Each pair of meshed gears reverses the direction. The extra gear doesn't change the speed or moment of the last gear.",
    "id": "for1exeh",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "open",
@@ -19777,7 +20239,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.4",
    "model": "The teeth of the driving gear push on the teeth of the next gear, so a force is passed on. The moment on each gear is that force × its radius, so a bigger gear has a bigger moment but turns more slowly.",
    "id": "for19il1",
-   "pg": "levers"
+   "pg": "levers",
+   "po": 1
   },
   {
    "type": "mc",
@@ -20187,7 +20650,8 @@ window.QUIZ_BANK = {
    "unit": "N m",
    "exp": "Moment = force × perpendicular distance = 20 × 0.5 = 10 N m.",
    "id": "for9b312",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "short",
@@ -20205,7 +20669,8 @@ window.QUIZ_BANK = {
     "N·m"
    ],
    "id": "for14inq",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "mc",
@@ -20225,7 +20690,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "This is the principle of moments.",
    "id": "for1xve0",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "num",
@@ -20238,7 +20704,8 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "400 × 1.5 = 600 × d, so d = 600 ÷ 600 = 1 m.",
    "id": "for1f5qb",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "mc",
@@ -20267,7 +20734,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.4",
    "model": "The longer spanner increases the distance from the pivot (the nut). Moment = force × distance, so the same moment can be made with a smaller force.",
    "id": "for11bsm",
-   "pg": "moments"
+   "pg": "moments",
+   "po": 1
   },
   {
    "type": "short",
@@ -20433,7 +20901,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "A changing current is needed to make a changing magnetic field, which induces a p.d. in the other coil.",
    "id": "eleu7mjn",
-   "pg": "grid"
+   "pg": "grid",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -20465,7 +20935,9 @@ window.QUIZ_BANK = {
    "unit": "W",
    "exp": "A 100% efficient transformer gives out all the power it takes in: V_p I_p = V_s I_s.",
    "id": "ele1niv0",
-   "pg": "grid"
+   "pg": "grid",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -20484,7 +20956,9 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "ele1nwx8",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -20504,7 +20978,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Iron is easily magnetised, so it carries the changing magnetic field from one coil to the other.",
    "id": "ele1ho5t",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -20517,7 +20993,9 @@ window.QUIZ_BANK = {
    "unit": "V",
    "exp": "V_s ÷ V_p = n_s ÷ n_p, so V_s = 12 × 500 ÷ 100 = 60 V.",
    "id": "ele11kvv",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -20530,7 +21008,9 @@ window.QUIZ_BANK = {
    "unit": "",
    "exp": "n_s = n_p × V_s ÷ V_p = 2000 × 23 ÷ 230 = 200.",
    "id": "ele1ffpk",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -20542,7 +21022,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Direct current makes a steady magnetic field, which doesn't induce a p.d. in the secondary coil.",
    "id": "ele10m7z",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -20553,7 +21035,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.4",
    "model": "An alternating current in the primary coil makes a changing magnetic field in the iron core. This changing field passes through the secondary coil and induces an alternating p.d. across it.",
    "id": "ele8p9h1",
-   "pg": "transformers"
+   "pg": "transformers",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -20888,7 +21372,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The dome gains electrons, so it becomes negatively charged.",
    "id": "ele68s3k",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -20908,7 +21393,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Rubbing two materials together transfers electrons from one to the other.",
    "id": "ele1auoh",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -20919,7 +21405,8 @@ window.QUIZ_BANK = {
    "sp": "4.2.5.1",
    "model": "Electrons spread from the dome onto the person and into each hair. Every hair has the same negative charge, so the hairs repel each other and stand up.",
    "id": "ele1f1ol",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -20939,7 +21426,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "An insulator stops the charge flowing to the ground, so it stays on the person.",
    "id": "eleak3ok",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "tf",
@@ -20951,7 +21439,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The electric field across a smaller gap is stronger, so it is strong enough to make a spark sooner.",
    "id": "elerx2o9",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -20962,7 +21451,8 @@ window.QUIZ_BANK = {
    "sp": "4.2.5.1 4.2.5.2",
    "model": "The charged dome has an electric field around it, which is strongest in the small gap. When the field is strong enough it pulls electrons off air particles, so the air conducts and electrons jump across to the sphere and away to earth.",
    "id": "ele1k94p",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "mc",
@@ -20982,7 +21472,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Field lines show the direction of the force on a small positive charge, which is attracted to the negative dome.",
    "id": "elebmg2j",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -20993,7 +21484,9 @@ window.QUIZ_BANK = {
    "sp": "4.5.5.1.2",
    "model": "The pressure in water increases with depth, because there is a taller column of water above pushing down. The water pushes hardest at the bottom, so the dam needs to be strongest there.",
    "id": "for1i776",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21013,7 +21506,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The bottom hole has the most water above it, so the pressure there is greatest and the water comes out fastest.",
    "id": "fore9byx",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21033,7 +21528,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The pressure in a fluid causes a force at right angles to any surface.",
    "id": "for1vo46",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -21046,7 +21542,9 @@ window.QUIZ_BANK = {
    "unit": "Pa",
    "exp": "p = h ρ g = 20 × 1000 × 9.8 = 196 000 Pa",
    "id": "for1um42",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -21059,7 +21557,9 @@ window.QUIZ_BANK = {
    "unit": "Pa",
    "exp": "Difference = Δh × ρ × g = 20 × 1000 × 9.8 = 196 000 Pa",
    "id": "foregk5c",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21079,7 +21579,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "An object floats in a liquid that is denser than it is.",
    "id": "forsmdb5",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21099,7 +21601,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The forces on a floating object are balanced.",
    "id": "for1p42k",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -21110,7 +21614,9 @@ window.QUIZ_BANK = {
    "sp": "4.5.5.1.2",
    "model": "The bottom of the object is deeper than its top, so the water pressure on the bottom is greater than on the top. This gives a resultant force upwards, which is the upthrust.",
    "id": "for1cvfj",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21130,7 +21636,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Higher up there is less air above you. The air is also less dense, so fewer particles hit each square centimetre every second.",
    "id": "forbgfk6",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "tf",
@@ -21142,7 +21649,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Each collision pushes on the surface. Together they make a pressure that acts at right angles to the surface.",
    "id": "for3xtsp",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -21162,7 +21670,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The air sealed inside keeps pushing out, but the air outside pushes in less, so the packet puffs up.",
    "id": "for127wk",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "tf",
@@ -21174,7 +21683,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "There are fewer air molecules in each cubic metre higher up, which is one reason the pressure is lower.",
    "id": "for1bwt1",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -21187,7 +21697,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "F = p × A = 100 000 × 2 = 200 000 N. The air pushes up from underneath too, so the forces balance.",
    "id": "for1lrd2",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "open",
@@ -21198,7 +21709,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.5.2",
    "model": "Atmospheric pressure is caused by air molecules colliding with surfaces. At the top of the mountain there is less air above, so less weight of air pushing down. The air is also less dense, so there are fewer collisions each second on each square metre.",
    "id": "for1395e",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -21211,7 +21723,8 @@ window.QUIZ_BANK = {
    "unit": "N/cm²",
    "exp": "Pressure = force ÷ area = 600 ÷ 1 = 600 N/cm²",
    "id": "for15h1t",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "num",
@@ -21224,7 +21737,8 @@ window.QUIZ_BANK = {
    "unit": "N/cm²",
    "exp": "Pressure = force ÷ area = 600 ÷ 1500 = 0.4 N/cm²",
    "id": "forcmtrg",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "open",
@@ -21235,7 +21749,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.5.1.1",
    "model": "The force is the same at both ends. The head has a large area, so the pressure on your thumb is small. The point has a tiny area, so the pressure there is very large, big enough to push into the board.",
    "id": "for1fxop",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -21254,7 +21769,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "forksb8d",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -21274,7 +21790,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The two parts are called components. Together they have exactly the same effect as the single force.",
    "id": "for3gtiv",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -21286,7 +21803,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "A force is split into two components at 90° to each other, such as horizontal and vertical.",
    "id": "for1bnvi",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -21299,7 +21817,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "6 squares × 5 N = 30 N.",
    "id": "for1uzjz",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "num",
@@ -21312,7 +21831,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The force and its two components make a right-angled triangle: √(10² − 8²) = √36 = 6 N.",
    "id": "for8diw7",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21332,7 +21852,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The sledge moves horizontally, so only the horizontal (forward) component pulls it along.",
    "id": "for140gm",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "open",
@@ -21343,7 +21864,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.1.4h",
    "model": "Only the horizontal component of the pull moves the sledge forward. With the rope nearly horizontal, more of the force is horizontal, so the forward component is bigger for the same pull.",
    "id": "for1awui",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21363,7 +21885,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "While the box stays still, friction balances the component down the slope, and the normal contact force balances the component into the slope.",
    "id": "for10qmy",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21383,7 +21906,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The steeper the slope, the more of the weight acts down the slope, and the less acts into it.",
    "id": "for82f4q",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "multi",
@@ -21404,7 +21928,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Measure the length of each component and multiply by the scale, for example 1 cm = 5 N.",
    "id": "for1wegf",
-   "pg": "resultant-forces"
+   "pg": "resultant-forces",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21520,7 +22045,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Velocity includes direction. Going round in a circle, the direction keeps changing, so the velocity changes even though the speed doesn't.",
    "id": "for1ppzc",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "open",
@@ -21591,7 +22117,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The tangent just touches the curve at that point. Its gradient (change in distance ÷ change in time) is the speed at that instant.",
    "id": "for1ru2h",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "num",
@@ -21604,7 +22131,8 @@ window.QUIZ_BANK = {
    "unit": "m/s",
    "exp": "Gradient = 40 ÷ 4 = 10 m/s.",
    "id": "forjhcdn",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -21627,7 +22155,8 @@ window.QUIZ_BANK = {
    "sp": "4.5.6.1.4h",
    "model": "Put a ruler against the curve at 5 s so it just touches it there and is as steep as the curve, and draw the tangent. Draw a large right-angled triangle on the tangent, then divide the change in distance by the change in time.",
    "id": "for1mrj9",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21647,7 +22176,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "With bigger changes in distance and time, small reading errors matter less.",
    "id": "for1l7nn",
-   "pg": "displacement"
+   "pg": "displacement",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21667,7 +22197,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A free body diagram only shows the forces acting on that one object. The push of the book on the table acts on the table.",
    "id": "fory0l5p",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21687,7 +22218,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The kick ended when the foot stopped touching the ball, so it isn't on the diagram.",
    "id": "forfn8c6",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21727,7 +22259,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It is slowing down, so the resultant force points the opposite way to its motion: downwards.",
    "id": "forhl3n8",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "num",
@@ -21740,7 +22273,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "Backwards: 1200 + 800 = 2000 N. Then 5000 − 2000 = 3000 N forwards.",
    "id": "for64rp8",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "num",
@@ -21753,7 +22287,8 @@ window.QUIZ_BANK = {
    "unit": "N",
    "exp": "The box stays still, so the forces up and down are balanced: 60 + 25 = 85 N.",
    "id": "for12gqh",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -21765,7 +22300,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "The length shows the size of the force. Velocity isn't drawn on a free body diagram.",
    "id": "for6df7l",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "multi",
@@ -21786,7 +22322,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Only draw the forces that act on the object itself.",
    "id": "for13p2l",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21806,7 +22343,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The resultant force is upwards but they are still moving downwards, so they slow down.",
    "id": "for1f3a8",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "open",
@@ -21818,7 +22356,8 @@ window.QUIZ_BANK = {
    "model": "Draw a dot or a box for the car. Draw its weight downwards and the normal contact force upwards, with arrows of the same length. Draw the driving force forwards and the air resistance and friction backwards. The total length of the backwards arrows is the same as the forwards arrow, because the resultant force is zero.",
    "exp": "The speed is steady, so the forces are balanced.",
    "id": "for5hx32",
-   "pg": "free-body"
+   "pg": "free-body",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -21903,7 +22442,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Slip rings keep each end of the coil connected to the same brush, so the output reverses every half turn: a.c.",
    "id": "mag1j2h1",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21923,7 +22464,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "It swaps the connections just as the induced p.d. reverses, so the output is always the same way round.",
    "id": "magqx9co",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21943,7 +22486,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The sides cut the field lines faster, inducing a bigger p.d., and there are more turns each second, so more waves each second.",
    "id": "magjqy4g",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -21955,7 +22500,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The commutator stops it reversing, but the coil still moves at different angles to the field as it turns.",
    "id": "mag1pwso",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21975,7 +22522,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The p.d. is biggest when the sides cut across the field lines fastest.",
    "id": "mag9xwq1",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -21995,7 +22544,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Sound moves a coil in a magnetic field, which induces a p.d.: the generator effect.",
    "id": "magkyt7b",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -22015,7 +22566,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "This is the motor effect. As the current reverses, so does the force, so the coil and cone move in and out.",
    "id": "mag1bx5d",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -22026,7 +22579,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.2.4",
    "model": "An alternating current passes through a coil in the field of a permanent magnet. A current in a magnetic field feels a force (the motor effect), and as the current reverses so does the force, so the coil vibrates. The coil is attached to a cone, which vibrates too and makes compressions and rarefactions in the air: a sound wave.",
    "id": "mag10e0o",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -22037,7 +22592,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.3",
    "model": "The pressure variations in a sound wave make the diaphragm vibrate. The diaphragm is attached to a coil in a magnetic field, so the coil moves through the field and a p.d. is induced across it (the generator effect). The p.d. varies in the same way as the pressure of the sound.",
    "id": "mage7e9c",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -23032,6 +23589,298 @@ window.QUIZ_BANK = {
   },
   {
    "type": "mc",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander is moving down towards the Moon. The thrust of its engine is changed so that it equals the weight. What happens to its speed?",
+   "lv": "both",
+   "sp": "4.5.6.2.1",
+   "opts": [
+    "It stays the same",
+    "It drops to zero straight away",
+    "It gets slower and slower",
+    "It gets faster and faster"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Equal and opposite forces give a resultant force of zero, so the lander carries on at the same speed.",
+   "id": "formzb5v",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A spacecraft needs a resultant force to keep moving at a steady speed in a straight line.",
+   "lv": "both",
+   "sp": "4.5.6.2.1",
+   "ans": false,
+   "exp": "With no resultant force, a moving object carries on at the same velocity. A resultant force is only needed to change its velocity.",
+   "id": "for51bb6",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander is moving down towards the Moon. How big must the thrust be to slow it down?",
+   "lv": "both",
+   "sp": "4.5.1.4 4.5.6.2.1",
+   "opts": [
+    "Greater than the weight",
+    "Equal to the weight",
+    "Less than the weight, but not zero",
+    "Zero"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "To slow down, it needs a resultant force in the opposite direction to its motion, which is upwards here.",
+   "id": "for1mq01",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander has a mass of 5000 kg. The gravitational field strength on the Moon is 1.6 N/kg. Calculate the weight of the lander on the Moon.",
+   "lv": "ks4",
+   "sp": "4.5.1.3",
+   "num": 8000,
+   "unit": "N",
+   "exp": "W = m g = 5000 × 1.6 = 8000 N.",
+   "id": "for1g87h",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander above the Moon has a weight of 12 000 N. Its engine gives a thrust of 15 000 N upwards. Calculate the size of the resultant force on the lander.",
+   "lv": "ks4",
+   "sp": "4.5.1.4",
+   "num": 3000,
+   "unit": "N",
+   "exp": "The forces are in opposite directions, so subtract: 15 000 − 12 000 = 3000 N, upwards.",
+   "id": "fordpuro",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander has a weight of 8000 N. The thrust of its engine is 6000 N upwards. What is the resultant force on it?",
+   "lv": "both",
+   "sp": "4.5.1.4",
+   "opts": [
+    "2000 N downwards",
+    "2000 N upwards",
+    "14 000 N downwards",
+    "14 000 N upwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The forces are in opposite directions, so subtract the smaller one from the bigger one. The weight is bigger, so the resultant is downwards.",
+   "id": "for13hcy",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "The resultant force on a 7500 kg lander is 6000 N. Calculate its acceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "num": 0.8,
+   "unit": "m/s²",
+   "exp": "a = F ÷ m = 6000 ÷ 7500 = 0.8 m/s².",
+   "id": "foro4x5e",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander with a mass of 4000 kg decelerates at 0.5 m/s². Calculate the size of the resultant force on it.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "num": 2000,
+   "unit": "N",
+   "exp": "F = m a = 4000 × 0.5 = 2000 N.",
+   "id": "for17yka",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "num",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander slows down from 10 m/s to 2 m/s in 20 seconds. Calculate the size of its deceleration.",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5",
+   "num": 0.4,
+   "unit": "m/s²",
+   "exp": "Change in velocity ÷ time = (10 − 2) ÷ 20 = 0.4 m/s².",
+   "id": "for16ohx",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "Why would a parachute be no use for landing on the Moon?",
+   "lv": "both",
+   "sp": "4.5.1.2",
+   "opts": [
+    "The Moon has no air, so there would be no air resistance",
+    "The Moon has no gravity",
+    "The parachute would have no mass",
+    "The lander moves too slowly"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A parachute slows an object down because air pushes up on it. With no air, nothing pushes.",
+   "id": "forxivop",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "tf",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "There is no gravity on the Moon.",
+   "lv": "both",
+   "sp": "4.5.1.3",
+   "ans": false,
+   "exp": "The Moon's gravitational field strength is about 1.6 N/kg. It's weaker than the Earth's, but it still gives every object there a weight.",
+   "id": "for57fso",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander is standing on the Moon with its engine off. Which two forces on the lander are balanced?",
+   "lv": "both",
+   "sp": "4.5.1.4",
+   "opts": [
+    "Its weight and the normal contact force",
+    "Its weight and the thrust",
+    "Its weight and air resistance",
+    "The thrust and friction"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "The surface pushes up on the lander with a normal contact force that is the same size as its weight.",
+   "id": "for1jbv7",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "The velocity–time graph for a lander is a horizontal line above zero. What does this show?",
+   "lv": "ks4",
+   "sp": "4.5.6.1.5 4.5.6.2.1",
+   "opts": [
+    "The resultant force on the lander is zero",
+    "The lander is not moving",
+    "The lander is getting faster",
+    "The lander has no weight"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "A horizontal line means the velocity isn't changing, so there's no acceleration and no resultant force.",
+   "id": "fore495i",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "mc",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander's engine is switched off above the Moon, where the gravitational field strength is 1.6 N/kg. What is the lander's acceleration?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.2",
+   "opts": [
+    "1.6 m/s² downwards",
+    "9.8 m/s² downwards",
+    "0 m/s²",
+    "1.6 m/s² upwards"
+   ],
+   "ans": [
+    0
+   ],
+   "exp": "Its weight is the only force, so a = F ÷ m = m g ÷ m = g. In free fall, the acceleration in m/s² is the same number as the field strength in N/kg.",
+   "id": "forsob74",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "short",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A spacecraft is moving in a straight line at a steady speed. What is the size of the resultant force on it, in newtons?",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "accept": [
+    "0",
+    "zero",
+    "0 N",
+    "0 newtons",
+    "zero newtons",
+    "nothing",
+    "none"
+   ],
+   "exp": "Its velocity isn't changing, so the forces on it are balanced.",
+   "id": "fors6c4i",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "multi",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A lander is slowing down on its way to the Moon's surface. Which statements are true? (tick 2)",
+   "lv": "ks4",
+   "sp": "4.5.1.4 4.5.6.2.1",
+   "opts": [
+    "The resultant force on it is upwards",
+    "The thrust is greater than the weight",
+    "The lander is moving upwards",
+    "The weight is zero"
+   ],
+   "ans": [
+    0,
+    1
+   ],
+   "exp": "It's still moving down, but a resultant force upwards is making it slower.",
+   "id": "forjex2m",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "A student says, “If the forces on a lander are balanced, it must be hovering in one place.” Explain why the student could be wrong.",
+   "lv": "ks4",
+   "sp": "4.5.6.2.1",
+   "model": "Balanced forces mean the resultant force is zero. The velocity of the lander then doesn't change. If it was already moving, it carries on at the same speed in the same direction. It only hovers if it wasn't moving to begin with.",
+   "id": "for1k98u",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "open",
+   "topic": "forces",
+   "tool": "Moon lander",
+   "q": "Explain why a lander has a smaller weight on the Moon than on the Earth, even though its mass is the same.",
+   "lv": "both",
+   "sp": "4.5.1.3",
+   "model": "Weight is the force on an object due to gravity. The Moon's gravitational field strength is smaller than the Earth's (about 1.6 N/kg compared with 9.8 N/kg). Weight = mass × gravitational field strength, so the same mass has a smaller weight.",
+   "id": "for13dsp",
+   "pg": "moon-lander"
+  },
+  {
+   "type": "mc",
    "topic": "space",
    "tool": "Planets, moons & satellites",
    "q": "What is a moon?",
@@ -23048,7 +23897,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Moons are natural satellites: they orbit planets (or dwarf planets).",
    "id": "spa531w8",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23068,7 +23918,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Pluto orbits the Sun and is round, but it shares its part of space with many other icy objects.",
    "id": "spa1q3b4",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23088,7 +23939,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The Sun's gravity pulls each planet towards it, which keeps it moving in a (nearly) circular path.",
    "id": "spa16aea",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "tf",
@@ -23100,7 +23952,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Ganymede orbits Jupiter, so it's a moon. Whether something is a planet or a moon depends on what it orbits, not on its size.",
    "id": "spa1naqc",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23120,7 +23973,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "It orbits above the equator once in the time the Earth takes to spin once, in the same direction, so it stays above the same place.",
    "id": "spa1tymm",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23140,7 +23994,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A polar orbit passes over the North and South Poles, and the Earth turns beneath it.",
    "id": "spa1joal",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "multi",
@@ -23161,7 +24016,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Artificial satellites are made by people. The Moon and Titan are natural satellites (moons).",
    "id": "spavs10f",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23181,7 +24037,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Higher satellites move more slowly and have further to go: about 90 minutes at 400 km, and a day at 36 000 km.",
    "id": "spahdkz8",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23200,7 +24057,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "spa1tzvk",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "tf",
@@ -23212,7 +24070,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The Milky Way has hundreds of billions of stars. The Sun is just one of them.",
    "id": "spa1aj2c",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "open",
@@ -23223,7 +24082,8 @@ window.QUIZ_BANK = {
    "sp": "4.8.1.3",
    "model": "Similarities: both orbit the Earth, and both are kept in orbit by the Earth's gravity. Differences: the Moon is natural but artificial satellites are made by people; the Moon is much bigger; the Moon is much further away and takes about 27 days to go round, while artificial satellites take between about 90 minutes and a day.",
    "id": "spai9ojo",
-   "pg": "planets"
+   "pg": "planets",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23819,7 +24679,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "In a P wave the particles vibrate along the direction the wave travels.",
    "id": "wav16dpn",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -23838,7 +24700,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "In an S wave the particles vibrate at right angles to the direction the wave travels.",
    "id": "wavinru9",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -23850,7 +24714,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "S waves are transverse and can only travel through solids.",
    "id": "wav1u54n",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -23869,7 +24735,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "P waves are faster, so they arrive first (P for primary).",
    "id": "wav17jie",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -23889,7 +24757,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "S waves can't travel through liquids. No S waves reach the far side of the Earth, so part of the core must be liquid.",
    "id": "wav1l8z5",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -23909,7 +24779,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "P waves slow down as they enter the liquid outer core and refract, so none arrive directly in part of the far side.",
    "id": "wavmfkle",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -23920,7 +24792,9 @@ window.QUIZ_BANK = {
    "sp": "4.6.1.5",
    "model": "S waves are transverse and cannot travel through a liquid. Seismometers on the far side of the Earth from an earthquake do not detect any S waves (the S-wave shadow zone), so something must be stopping them: the outer core must be liquid.",
    "id": "wav1nha5",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -23940,7 +24814,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A filter transmits its own colour and absorbs the rest.",
    "id": "wav1t25k",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23960,7 +24835,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The red card only reflects red light. There is no red light in blue light, so it reflects nothing and looks black.",
    "id": "waviz7kh",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -23980,7 +24856,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A white card reflects all colours, so it reflects the red light.",
    "id": "wav111mc",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24000,7 +24877,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Red is about 700 nm; violet is about 400 nm.",
    "id": "wav1rm5g",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24020,7 +24898,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A rough surface reflects each ray in a different direction.",
    "id": "wavwu5mf",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24040,7 +24919,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A smooth surface, like a mirror, reflects all the rays in the same direction, making a clear image.",
    "id": "wav3aker",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24060,7 +24940,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Translucent materials transmit light but scatter it.",
    "id": "wav1yi6l",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "tf",
@@ -24072,7 +24953,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "That's why it looks black: it reflects no light.",
    "id": "waviunw2",
-   "pg": "colour"
+   "pg": "colour",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24459,7 +25341,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.3.1",
    "model": "Shiny silver surfaces are poor emitters and good reflectors of infrared, so less energy is transferred by radiation into or out of the drink.",
    "id": "wavt09qm",
-   "pg": "infrared"
+   "pg": "infrared",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24503,7 +25386,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "When they slow down, their wavelength gets shorter and they can change direction (refract).",
    "id": "wavsq5ay",
-   "pg": "ripple-tank"
+   "pg": "ripple-tank",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -24593,7 +25477,8 @@ window.QUIZ_BANK = {
    "unit": "°",
    "exp": "The angle of incidence equals the angle of reflection.",
    "id": "wav1umvs",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24612,7 +25497,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "wav1sztf",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "short",
@@ -24725,7 +25611,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "eneil9n0",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "multi",
@@ -24747,7 +25634,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The type of material is the independent variable, which you change.",
    "id": "ene15lk9",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "tf",
@@ -24758,7 +25646,8 @@ window.QUIZ_BANK = {
    "sp": "4.1.2.1p",
    "ans": true,
    "id": "eneali11",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "short",
@@ -24775,7 +25664,8 @@ window.QUIZ_BANK = {
     "data logger"
    ],
    "id": "ene1tq48",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "open",
@@ -24786,7 +25676,8 @@ window.QUIZ_BANK = {
    "sp": "4.1.2.1p",
    "model": "A lid reduces energy lost by evaporation and convection from the top of the water, so the results mainly depend on the insulating material.",
    "id": "ene1rz22",
-   "pg": "insulation"
+   "pg": "insulation",
+   "po": 1
   },
   {
    "type": "mc",
@@ -24855,7 +25746,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The particles hit the walls more often.",
    "id": "parh10qp",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "num",
@@ -24868,7 +25760,8 @@ window.QUIZ_BANK = {
    "unit": "kPa",
    "exp": "p V = constant, so p = 100 × 2.0 ÷ 1.0 = 200 kPa.",
    "id": "par1mhn5",
-   "pg": "gas"
+   "pg": "gas",
+   "po": 1
   },
   {
    "type": "tf",
@@ -24891,7 +25784,9 @@ window.QUIZ_BANK = {
    "sp": "4.3.3.3",
    "model": "You do work on the gas by pushing the piston. This energy is transferred to the gas particles, increasing their kinetic energy, so the temperature rises.",
    "id": "par1afgf",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -24921,7 +25816,9 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "mag1c8q1",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "multi",
@@ -24942,7 +25839,9 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "mag1ibjm",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -24954,7 +25853,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "There must be movement (or a changing magnetic field) to induce a p.d.",
    "id": "magphvaj",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "short",
@@ -24970,7 +25871,9 @@ window.QUIZ_BANK = {
     "induction"
    ],
    "id": "maglanfy",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -24989,7 +25892,9 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "mag1i4xw",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -25000,7 +25905,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.2",
    "model": "As the coil turns, each side moves up through the magnetic field and then down, so the induced p.d. keeps reversing direction.",
    "id": "mag1qawx",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -25013,7 +25920,9 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "There and back: s = v × t = 1500 × 4 = 6000 m. The depth is half of that, 3000 m.",
    "id": "wavr7twm",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -25026,7 +25935,9 @@ window.QUIZ_BANK = {
    "unit": "m",
    "exp": "There and back: s = 1500 × 0.00008 = 0.12 m. The depth is half of that, 0.06 m (6 cm).",
    "id": "wav1f41o",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -25045,7 +25956,9 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "wav154mm",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -25064,7 +25977,9 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "wav1w793",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -25083,7 +25998,9 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "wav86jp8",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -25094,7 +26011,9 @@ window.QUIZ_BANK = {
    "sp": "4.6.1.5",
    "model": "A pulse of ultrasound is sent into the metal. Part of it reflects from the crack and comes back before the echo from the far side of the block. The time of the early echo gives the depth of the crack: depth = speed × time ÷ 2.",
    "id": "wav1idaa",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -25106,7 +26025,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Ultrasound has a frequency above 20 kHz, which is the upper limit of human hearing.",
    "id": "wav1opwl",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "num",
@@ -25368,7 +26289,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A perfect black body absorbs all the radiation that falls on it, and it is also the best possible emitter.",
    "id": "wav1u6bk",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "tf",
@@ -25380,7 +26302,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Every object emits and absorbs infrared radiation. The hotter it is, the more it emits each second.",
    "id": "wavz0mmm",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "mc",
@@ -25400,7 +26323,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "That’s why it glows red, then orange, then white as it gets hotter.",
    "id": "wavn1leu",
-   "pg": "black-body"
+   "pg": "black-body",
+   "po": 1
   },
   {
    "type": "mc",
@@ -25420,7 +26344,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "If it absorbed faster than it emitted, its temperature would rise.",
    "id": "wavntk9p",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "multi",
@@ -25452,7 +26378,9 @@ window.QUIZ_BANK = {
    "sp": "4.6.3.2h",
    "model": "Short-wavelength radiation from the Sun passes through the atmosphere and warms the Earth. The Earth gives out longer-wavelength infrared radiation. Greenhouse gases absorb some of this and give it out again in all directions, including back towards the Earth, so less energy escapes to space.",
    "id": "wavpr3gg",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -25472,7 +26400,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Less sunlight is reflected, so more is absorbed. The Earth warms until it emits as fast as it absorbs.",
    "id": "wavdn4zu",
-   "pg": "black-body"
+   "pg": "black-body",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -25671,7 +26601,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Like charges repel.",
    "id": "elei9672",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "short",
@@ -25692,7 +26623,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Opposite charges attract.",
    "id": "ele1pekt",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "short",
@@ -26637,7 +27569,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The particles in a solid are closest together, so the vibrations pass along fastest.",
    "id": "wav1xsvj",
-   "pg": "sound"
+   "pg": "sound",
+   "po": 1
   },
   {
    "type": "num",
@@ -26650,7 +27583,9 @@ window.QUIZ_BANK = {
    "unit": "Hz",
    "exp": "Humans can hear up to about 20 000 Hz (20 kHz). Ultrasound is higher than that.",
    "id": "wav3t48r",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -26661,7 +27596,9 @@ window.QUIZ_BANK = {
    "sp": "4.6.1.5",
    "model": "Scanning unborn babies (pre-natal scans). Also: scanning organs, cleaning jewellery, and echo sounding to find the depth of the sea.",
    "id": "wavf4yht",
-   "pg": "echo"
+   "pg": "echo",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -27720,7 +28657,8 @@ window.QUIZ_BANK = {
     "a protractor"
    ],
    "id": "wavpmxkl",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -27738,7 +28676,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "In ray diagrams, the normal is drawn perpendicular to the surface.",
    "id": "wav1xx68",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "open",
@@ -29789,7 +30728,8 @@ window.QUIZ_BANK = {
    "sp": "4.2.5.1",
    "model": "They repel (push each other apart), because like charges repel.",
    "id": "ele8no2f",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -29973,7 +30913,8 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "for1axdh",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "short",
@@ -30000,7 +30941,8 @@ window.QUIZ_BANK = {
     "from every direction"
    ],
    "id": "forqm2dr",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -30019,7 +30961,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "wav14qh9",
-   "pg": "ripple-tank"
+   "pg": "ripple-tank",
+   "po": 1
   },
   {
    "type": "short",
@@ -30119,7 +31062,8 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "wav19dyh",
-   "pg": "echo"
+   "pg": "echo",
+   "po": 1
   },
   {
    "type": "multi",
@@ -30406,7 +31350,8 @@ window.QUIZ_BANK = {
    "model": "The large area spreads the tractor's weight out, so the pressure on the ground is lower and the tractor doesn't sink into soft mud.",
    "exp": "pressure = force ÷ area, so a bigger area gives a smaller pressure.",
    "id": "for19evz",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -31476,7 +32421,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "ele1aneh",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -32059,7 +33005,8 @@ window.QUIZ_BANK = {
     3
    ],
    "id": "forut1wm",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "short",
@@ -32080,7 +33027,8 @@ window.QUIZ_BANK = {
     "newtons per centimetre squared"
    ],
    "id": "for1296r",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -32145,7 +33093,9 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "for1x6r6",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -32283,7 +33233,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Electrons cannot move freely through insulators, so they don't conduct. This is why charge can build up on them.",
    "id": "ele1cikz",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "open",
@@ -32368,7 +33319,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The deeper you go, the greater the weight of liquid above pushing down.",
    "id": "fory7lbt",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -32380,7 +33333,8 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "Pressure = force ÷ area, so a bigger area gives a smaller pressure.",
    "id": "for1d3wb",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -32472,7 +33426,9 @@ window.QUIZ_BANK = {
     "buoyancy"
    ],
    "id": "for171vw",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -32484,7 +33440,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "1 N/m² is 1 pascal (Pa).",
    "id": "fornp3a9",
-   "pg": "solid-pressure"
+   "pg": "solid-pressure",
+   "po": 1
   },
   {
    "type": "mc",
@@ -33082,7 +34039,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Americium-241 emits alpha particles, which ionise the air so a small current flows. Smoke absorbs the alpha particles, the current falls and the alarm sounds.",
    "id": "ato1w8zg",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "tf",
@@ -34269,7 +35227,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.1.3",
    "model": "It bounces back off a surface and we hear an echo.",
    "id": "wavolmh2",
-   "pg": "echo"
+   "pg": "echo",
+   "po": 1
   },
   {
    "type": "open",
@@ -34302,7 +35261,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.1.3",
    "model": "Soft materials absorb sound rather than reflecting it, so there are fewer echoes and the sound is clearer.",
    "id": "wavbwwh4",
-   "pg": "echo"
+   "pg": "echo",
+   "po": 1
   },
   {
    "type": "mc",
@@ -34538,7 +35498,8 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The motor effect is the force experienced by a current-carrying conductor in a magnetic field.",
    "id": "mags00bf",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -34581,7 +35542,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Compressing a gas increases its internal energy as work is done on the gas, raising its temperature.",
    "id": "parzl0x7",
-   "pg": "gas"
+   "pg": "gas",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "tf",
@@ -34593,7 +35556,9 @@ window.QUIZ_BANK = {
    "ans": false,
    "exp": "A generator uses electromagnetic induction, not the motor effect, to produce electricity.",
    "id": "magvbv89",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -34604,7 +35569,9 @@ window.QUIZ_BANK = {
    "sp": "4.7.3.1",
    "model": "The induced current reverses direction.",
    "id": "mag103v3",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -34624,7 +35591,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "Swapping the poles reverses the direction of the induced p.d. but not its size.",
    "id": "magahzg2",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -34644,7 +35613,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The motor effect is the force experienced by a current-carrying wire in a magnetic field, which is the basis for motor operation.",
    "id": "magppbn3",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -34656,7 +35626,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "Loudspeakers use the motor effect to convert electrical signals into sound by moving a diaphragm.",
    "id": "magus9a2",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -34688,7 +35660,9 @@ window.QUIZ_BANK = {
    "ans": true,
    "exp": "The diaphragm in a loudspeaker moves because of the interaction between the magnetic field of the coil and the permanent magnet.",
    "id": "magj13xg",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "open",
@@ -34699,7 +35673,8 @@ window.QUIZ_BANK = {
    "sp": "4.7.2.3",
    "model": "The split-ring commutator reverses the current in the coil every half turn, so the coil keeps turning in the same direction.",
    "id": "mag105o6",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "mc",
@@ -34719,7 +35694,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "A current-carrying conductor in a magnetic field experiences a force due to the motor effect, which is used in motors.",
    "id": "mag155v6",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "tf",
@@ -34751,7 +35727,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "The diaphragm (cone) in a loudspeaker vibrates to produce sound waves, driven by the motor effect.",
    "id": "mag4wqem",
-   "pg": "generators"
+   "pg": "generators",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -34813,7 +35791,9 @@ window.QUIZ_BANK = {
     3
    ],
    "id": "for1scth",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -34832,7 +35812,9 @@ window.QUIZ_BANK = {
     0
    ],
    "id": "for148hs",
-   "pg": "fluid-pressure"
+   "pg": "fluid-pressure",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "mc",
@@ -34852,7 +35834,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The Sun is not massive enough to become a supernova, so it will not form a neutron star. It will become a white dwarf.",
    "id": "spa10xam",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "short",
@@ -34867,7 +35850,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Elements heavier than iron are made in a supernova.",
    "id": "spasuskp",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "short",
@@ -34882,7 +35866,8 @@ window.QUIZ_BANK = {
     "nucleur fusion"
    ],
    "id": "spa1ygw8",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "mc",
@@ -34937,7 +35922,8 @@ window.QUIZ_BANK = {
     3
    ],
    "id": "spaoovql",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -34956,7 +35942,8 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "spaob5rq",
-   "pg": "redshift"
+   "pg": "redshift",
+   "po": 1
   },
   {
    "type": "mc",
@@ -34976,7 +35963,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The Sun will become a red giant, then a white dwarf, which slowly cools and fades into a black dwarf.",
    "id": "spagfmt6",
-   "pg": "star-life"
+   "pg": "star-life",
+   "po": 1
   },
   {
    "type": "short",
@@ -34991,7 +35979,8 @@ window.QUIZ_BANK = {
     "the motor effect"
    ],
    "id": "mag1a8e0",
-   "pg": "electromagnetism"
+   "pg": "electromagnetism",
+   "ht": 1
   },
   {
    "type": "open",
@@ -35127,7 +36116,8 @@ window.QUIZ_BANK = {
     2
    ],
    "id": "wav7z2gu",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "short",
@@ -35161,7 +36151,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Oscillations of charges in an alternating current in an electrical circuit produce radio waves.",
    "id": "wavz52cg",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "open",
@@ -35172,7 +36163,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.4h",
    "model": "Microwaves can pass through the Earth's atmosphere (they are not absorbed or reflected by it), so they can reach satellites in space.",
    "id": "wav4cm5h",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "open",
@@ -35203,7 +36195,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "The hotter an object is, the more infrared radiation it emits in a given time.",
    "id": "wav1cu1v",
-   "pg": "infrared"
+   "pg": "infrared",
+   "po": 1
   },
   {
    "type": "mc",
@@ -35514,7 +36507,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Waves change speed when they cross a boundary between materials, which can change their direction.",
    "id": "wav1d4t7",
-   "pg": "light-box"
+   "pg": "light-box",
+   "ht": 1
   },
   {
    "type": "short",
@@ -35602,7 +36596,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.4h",
    "model": "Gamma rays pass through bone as well as soft tissue, so no shadow of the bone forms (and they are highly ionising).",
    "id": "wavqi4qb",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "num",
@@ -35714,7 +36709,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "wave73zb",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "mc",
@@ -35731,7 +36727,8 @@ window.QUIZ_BANK = {
     1
    ],
    "id": "wav1d4es",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "open",
@@ -35742,7 +36739,8 @@ window.QUIZ_BANK = {
    "sp": "4.6.2.4h",
    "model": "Microwaves, because they pass through the atmosphere to reach the satellite.",
    "id": "wav1lcug",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "open",
@@ -35773,7 +36771,8 @@ window.QUIZ_BANK = {
     3
    ],
    "id": "wav4mn0x",
-   "pg": "light-box"
+   "pg": "light-box",
+   "po": 1
   },
   {
    "type": "open",
@@ -35834,7 +36833,8 @@ window.QUIZ_BANK = {
     3
    ],
    "id": "ele12wm0",
-   "pg": "static"
+   "pg": "static",
+   "po": 1
   },
   {
    "type": "multi",
@@ -35856,7 +36856,9 @@ window.QUIZ_BANK = {
    ],
    "exp": "P waves are longitudinal and faster. S waves are transverse and can only travel through solids, so they don't pass through the liquid outer core.",
    "id": "wav41pu5",
-   "pg": "seismic"
+   "pg": "seismic",
+   "ht": 1,
+   "po": 1
   },
   {
    "type": "multi",
@@ -35909,7 +36911,8 @@ window.QUIZ_BANK = {
    "sp": "4.4.3.3",
    "model": "Alpha and beta are very ionising, so they damage the cancer cells, but they only travel a short distance in the body, so they don't reach much healthy tissue. (Gamma from outside the body is also used, aimed at the tumour from different directions.)",
    "id": "ato1psb0",
-   "pg": "uses"
+   "pg": "uses",
+   "po": 1
   },
   {
    "type": "open",
@@ -35957,7 +36960,8 @@ window.QUIZ_BANK = {
    ],
    "exp": "Microwaves pass through the atmosphere. Many longer radio waves are reflected back to Earth by the ionosphere.",
    "id": "wav168gr",
-   "pg": "em-spectrum"
+   "pg": "em-spectrum",
+   "ht": 1
   },
   {
    "type": "open",

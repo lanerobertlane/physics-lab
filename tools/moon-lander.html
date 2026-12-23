@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moon lander · KS3 &amp; GCSE Physics · Mr Lane's Physics Lab</title>
+  <!-- About this page, for search engines and school web filters -->
+  <meta name="description" content="Change the thrust to bring a lander down gently on the Moon, and see that balanced forces don’t stop it: they keep its speed the same.">
+  <meta name="rating" content="general">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Robert Lane">
+  <meta name="keywords" content="physics, forces, Moon landing, resultant force, balanced forces, F = ma, education, school, KS3, GCSE, AQA, science, simulation, revision, teacher">
+  <link rel="canonical" href="https://lanerobertlane.space/tools/moon-lander.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr Lane’s Physics Lab">
+  <meta property="og:title" content="Moon lander">
+  <meta property="og:description" content="Change the thrust to bring a lander down gently on the Moon, and see that balanced forces don’t stop it: they keep its speed the same.">
+  <meta property="og:url" content="https://lanerobertlane.space/tools/moon-lander.html">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://lanerobertlane.space/icons/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mr Lane’s Physics Lab: free interactive physics for KS3 and GCSE">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Moon lander", "description": "Change the thrust to bring a lander down gently on the Moon, and see that balanced forces don’t stop it: they keep its speed the same.", "url": "https://lanerobertlane.space/tools/moon-lander.html", "inLanguage": "en-GB", "isAccessibleForFree": true, "isFamilyFriendly": true, "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Secondary school students (ages 11–16) and their teachers"}, "educationalLevel": ["Key Stage 3", "GCSE"], "about": {"@type": "Thing", "name": "Physics"}, "author": {"@type": "Person", "name": "Robert Lane", "jobTitle": "Physics teacher"}, "publisher": {"@type": "Organization", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}, "learningResourceType": "Interactive simulation", "educationalUse": ["Lesson", "Revision", "Homework"], "isPartOf": {"@type": "WebSite", "name": "Mr Lane’s Physics Lab", "url": "https://lanerobertlane.space/"}}</script>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Physics Lab">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #scene { aspect-ratio: 800 / 420; }
+    .stage-bar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .thrust { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+    #info p { margin: 0 0 8px; }
+    #info { min-height: 6em; }
+    .facts { margin: 0; padding-left: 20px; }
+    .facts li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <main class="tool-page">
+    <div class="tool-intro">
+      <h1>Moon lander</h1>
+      <p>Set the thrust to land at 3 m/s or less, and watch what the resultant force does to the speed.</p>
+    </div>
+
+    <div class="tool-layout wide">
+      <div class="main-col">
+        <div class="panel stage">
+          <canvas id="scene" data-copy-at="bar" aria-label="A lander above the Moon, with arrows for its weight, the thrust of its engine and the resultant force"></canvas>
+          <div class="stage-bar">
+            <button class="btn primary" id="go">▶ Start</button>
+            <button class="btn" id="again">↺ Start again</button>
+            <div class="thrust"><b>Thrust</b><div class="chip-group" id="thrust" aria-label="Thrust"><button class="chip" data-v="0" aria-pressed="true">Off</button><button class="chip" data-v="6000" aria-pressed="false">6000 N</button><button class="chip" data-v="12000" aria-pressed="false">12 000 N</button><button class="chip" data-v="15000" aria-pressed="false">15 000 N</button><button class="chip" data-v="18000" aria-pressed="false">18 000 N</button><button class="chip" data-v="24000" aria-pressed="false">24 000 N</button></div></div>
+          </div>
+        </div>
+        <div class="panel gpanel after-aside">
+          <h2>Velocity–time graph</h2>
+          <canvas id="graph" aria-label="Velocity of the lander against time"></canvas>
+          <p class="note" style="margin-bottom:0">The gradient is the acceleration. Where the line is flat, the resultant force is zero. Below zero, the lander is going up.</p>
+        </div>
+      </div>
+      <aside>
+        <div class="panel side1">
+          <h2>What’s happening</h2>
+          <div id="info" aria-live="polite"></div>
+          <dl class="readout" id="readout"></dl>
+        </div>
+        <div class="panel">
+          <h2>Set-up</h2>
+          <div class="num-row"><label for="start">Starting speed</label><div class="stepper" data-num><button data-step="-1" aria-label="Less: starting speed">−</button><input type="number" id="start" min="0" max="20" step="any" data-inc="1" value="10" inputmode="decimal"><span class="unit">m/s</span><button data-step="1" aria-label="More: starting speed">+</button></div></div>
+          <p class="note" style="margin-bottom:0">It starts 200 m up, going straight down. Its mass is 7500 kg and the Moon’s gravitational field strength is 1.6 N/kg.</p>
+        </div>
+        <div class="panel">
+          <h2>About landing on the Moon</h2>
+          <ul class="facts">
+            <li><b>Balanced forces don’t stop it.</b> With no resultant force, a moving lander carries on at the same speed. This is Newton’s first law.</li>
+            <li><b>A parachute wouldn’t work.</b> The Moon has no air, so there’s no air resistance and no terminal velocity.</li>
+            <li><b>On Earth</b> the same lander would weigh 73 500 N. That’s more than the engine’s biggest thrust, so it couldn’t slow down at all.</li>
+          </ul>
+          <p class="note" style="margin-bottom:0">A real lander gets lighter as it burns fuel. Here its mass stays the same.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/figures.js"></script>
+  <script src="../js/moon-lander.js"></script>
+  <script src="../js/equations-data.js"></script>
+  <script src="../js/practice-core.js"></script>
+  <script src="../js/circuit-symbols.js"></script>
+  <script src="../js/quiz-images.js"></script>
+  <script src="../js/quiz-core.js"></script>
+  <script src="../js/quiz-pages/moon-lander.js"></script>
+  <script src="../js/practice-tab.js" data-eqs="weight newton2"></script>
+</body>
+</html>

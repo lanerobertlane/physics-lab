@@ -447,13 +447,10 @@ window.CHECKLIST = [
 window.PKCheck = (() => {
   const NAMES = { r: 'Red', a: 'Amber', g: 'Green' };
   const MEANS = { r: 'I don’t know this yet', a: 'I know some of it', g: 'I know this' };
-  // Someone who has chosen GCSE Combined on the home page starts on Combined here too
-  const course = () => PK.store.get('check.course', PK.store.get('home.level', '') === 'combined' ? 'combined' : 'physics');
-  const tier = () => (PK.store.get('check.tier', 'higher') === 'foundation' ? 'foundation' : 'higher');
+  const course = () => PK.study.course(), tier = () => PK.study.tier();
   const marks = () => { const m = PK.store.get('check.rag', {}); return m && typeof m === 'object' ? m : {}; };
   function mark(code, v) { const m = marks(); if (v) m[code] = v; else delete m[code]; PK.store.set('check.rag', m); PK.keep(); }
-  // Is something flagged Physics only or Higher in this student's course?
-  const fits = (po, ht) => !(po && course() === 'combined') && !(ht && tier() === 'foundation');
+  const fits = (po, ht) => PK.study.fits(po, ht);
   // A line of the checklist: { text, po, ht, rp }
   function line(s) {
     const o = { text: s };

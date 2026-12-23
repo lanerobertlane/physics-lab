@@ -4,7 +4,7 @@
 const SITE = {
   name: "Mr Lane's Physics Lab",
   byline: 'KS3 & AQA GCSE Physics · Beta', // shown under the name in the header
-  version: 96,   // shown in the footer; keep it the same as VERSION in sw.js
+  version: 97,   // shown in the footer; keep it the same as VERSION in sw.js
   bugEmail: 'bug@lanerobertlane.space',
 };
 
@@ -499,6 +499,16 @@ const PK = (() => {
     try { if (!(await navigator.storage.persisted())) await navigator.storage.persist(); } catch { /* not allowed here */ }
   }
 
+  // The student's GCSE course and tier. Chosen on the Revision checklist, in Quick quizzes or on a tool's
+  // Practice tab, and used by all three. Choosing GCSE Combined on the home page starts them on Combined.
+  const study = {
+    course: () => store.get('check.course', store.get('home.level', '') === 'combined' ? 'combined' : 'physics'),
+    tier: () => (store.get('check.tier', 'higher') === 'foundation' ? 'foundation' : 'higher'),
+    set(what, v) { store.set(`check.${what}`, v); },
+    // Is something flagged Physics only (po) or Higher (ht) in their course?
+    fits: (po, ht) => !(po && study.course() === 'combined') && !(ht && study.tier() === 'foundation'),
+  };
+
   // Questions answered wrong, kept on this device for Practise my mistakes (tools/quiz.html#mistakes),
   // the newest last. Each is { id } for a question in the bank. A question a tool made up is kept whole
   // as { id, q }, and a calculation as { id, c, pg } (see PQ.keepMistake), as it comes back with new numbers.
@@ -518,5 +528,5 @@ const PK = (() => {
   extras.src = `${root}js/extras.js`;
   document.head.appendChild(extras);
 
-  return { root, store, keep, mistakes, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn, isWide, fitScene, fitGraph };
+  return { root, store, keep, study, mistakes, header, toast, copyLink, cssVar, sig, sigText, big, isDark, ans, ansText, answersShown, toggleFullscreen, fullscreenEnabled: fsEnabled, initialHash, num, setNum, beyondShown, chips, dragOn, isWide, fitScene, fitGraph };
 })();

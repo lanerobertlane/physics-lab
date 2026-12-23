@@ -41,7 +41,7 @@ const IMG = {
 // The spec points on the Revision checklist, to check each question's tags
 const ck = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'js', 'checklist-data.js'), 'utf8'), ck);
-const SPEC = new Set(ck.window.CHECKLIST.map((p) => p.c));
+const POINTS = new Map(ck.window.CHECKLIST.map((p) => [p.c, p])), SPEC = new Set(POINTS.keys());
 
 const quizzes = [], questions = [], seen = new Map(), problems = [];
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -139,6 +139,15 @@ if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 const pageOf = new Map(cat.TOOLS.filter((t) => t.href).map((t) => [`${t.topic}|${t.name}`, t.href.replace(/^tools\//, '').replace(/\.html.*$/, '')]));
 for (const q of questions) { const pg = pageOf.get(`${q.topic}|${q.tool}`); if (pg) q.pg = pg; }
 
+// Questions that are Higher only (ht) or Physics only (po), so Quick quizzes and the Practice tabs can leave them
+// out for a student's tier and course. It's from their spec points, or from "Higher:" at the start of a question
+for (const q of questions) {
+  if (q.lv === 'ks3') continue;
+  const s = (q.sp || '').split(' ').filter(Boolean).map((x) => { const flags = x.match(/[hp]*$/)[0], p = POINTS.get(x.slice(0, x.length - flags.length)); return { ht: p.ht || flags.includes('h'), po: p.po || flags.includes('p') }; });
+  if (/^Higher:/.test(q.q) || (s.length && s.every((x) => x.ht))) q.ht = 1;
+  if (s.length && s.every((x) => x.po)) q.po = 1;
+}
+
 const head = '// Built by scripts/build-quiz-bank.js from scripts/quiz-raw/*.txt. Don\'t edit by hand.\n';
 fs.writeFileSync(path.join(root, 'js', 'quiz-bank.js'), `${head}window.QUIZ_BANK = ${JSON.stringify({ quizzes, questions }, null, 1)};\n`);
 
@@ -181,13 +190,11 @@ if (few.length) console.log(`Fewer than 4 questions on: ${few.join(', ')}`);
 // and KS3 ones count on a tool with no GCSE content). Reference pages with no questions of their own are left out
 const HIGHER_ONLY = new Set(['Free body diagrams', 'Resolving forces', 'Tangents on distance–time graphs', 'Momentum & collisions', 'Transformers',
   'Electromagnetic induction', 'Generators, loudspeakers & microphones', 'Echo sounding & ultrasound scans', 'Seismic waves']);
-const HT = new Set(ck.window.CHECKLIST.filter((p) => p.ht).map((p) => p.c));
-const isHigher = (q) => /^Higher:/.test(q.q) || Boolean(q.sp) && q.sp.split(' ').every((s) => /h/.test(s.match(/[hp]*$/)[0]) || HT.has(s.replace(/[hp]+$/, '')));
 for (const t of cat.TOOLS) {
   const qs = questions.filter((q) => q.topic === t.topic && q.tool === t.name);
   if (!qs.length && t.topic === 'reference') continue;
   const gcse = qs.filter((q) => q.lv !== 'ks3');
-  const [n, kind] = HIGHER_ONLY.has(t.name) ? [gcse.filter(isHigher).length, 'Higher'] : t.gcse ? [gcse.filter((q) => !isHigher(q)).length, 'Foundation'] : [qs.length, 'KS3'];
+  const [n, kind] = HIGHER_ONLY.has(t.name) ? [gcse.filter((q) => q.ht).length, 'Higher'] : t.gcse ? [gcse.filter((q) => !q.ht).length, 'Foundation'] : [qs.length, 'KS3'];
   if (n < 15) console.log(`Fewer than 15 ${kind} questions: ${t.name} (${n})`);
 }
 const untagged = questions.filter((q) => q.lv !== 'ks3' && !q.sp && !['chemistry', 'reference'].includes(q.topic));

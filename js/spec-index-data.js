@@ -1194,6 +1194,37 @@ window.SPEC_INDEX = [
   ]
  },
  {
+  "page": "moon-lander",
+  "title": "Moon lander",
+  "course": "physics",
+  "spec": [
+   {
+    "code": "4.5.1.4",
+    "text": "Resultant forces: calculating the resultant of two forces in a straight line"
+   },
+   {
+    "code": "4.5.6.2.1",
+    "text": "Newton’s first law: if the resultant force on a moving object is zero, it continues to move at the same speed and in the same direction"
+   },
+   {
+    "code": "4.5.6.2.2",
+    "text": "Newton’s second law: the acceleration of an object is proportional to the resultant force on it. F = m a"
+   },
+   {
+    "code": "4.5.1.3",
+    "text": "The weight of an object depends on the gravitational field strength at the point where the object is: W = m g"
+   },
+   {
+    "code": "4.5.6.1.5",
+    "text": "Velocity–time graphs: the gradient is the acceleration"
+   },
+   {
+    "code": "KS3",
+    "text": "Forces: balanced and unbalanced forces, and how they change the speed of an object. Weight = mass × gravitational field strength"
+   }
+  ]
+ },
+ {
   "page": "motion-graphs",
   "title": "Motion graphs",
   "course": "physics",

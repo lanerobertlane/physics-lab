@@ -34,6 +34,9 @@
   <link rel="stylesheet" href="../css/style.css">
   <style>
     /* Teacher view */
+    .qz-sets { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+    .qz-set { display: flex; align-items: center; gap: 10px; }
+    .set-label { font-size: .88rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
     .qz-search { width: 100%; min-height: 44px; font-size: 1rem; padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
     /* Year › folder › quiz, like the Showbie library */
     .qz-year { border-top: 1px solid var(--border); }
@@ -126,10 +129,10 @@
         <button class="chip" data-t="build" aria-pressed="false">Build a quiz by topic</button>
         <button class="chip" data-t="mistakes" aria-pressed="false">My mistakes<span id="qz-mine-n"></span></button>
       </div>
-      <div class="chip-group" id="qz-level" aria-label="Level" style="margin-bottom:12px">
-        <button class="chip" data-lv="all" aria-pressed="true">KS3 and GCSE</button>
-        <button class="chip" data-lv="ks3" aria-pressed="false">KS3</button>
-        <button class="chip" data-lv="ks4" aria-pressed="false">GCSE</button>
+      <div class="qz-sets" id="qz-sets">
+        <div class="qz-set"><span class="set-label">Level</span><div class="chip-group" id="qz-level" aria-label="Level"><button class="chip" data-lv="all" aria-pressed="true">KS3 and GCSE</button><button class="chip" data-lv="ks3" aria-pressed="false">KS3</button><button class="chip" data-lv="ks4" aria-pressed="false">GCSE</button></div></div>
+        <div class="qz-set"><span class="set-label">GCSE course</span><div class="chip-group" data-study="course" aria-label="GCSE course"><button class="chip" data-v="combined" aria-pressed="false">Combined Science</button><button class="chip" data-v="physics" aria-pressed="true">GCSE Physics</button></div></div>
+        <div class="qz-set"><span class="set-label">Tier</span><div class="chip-group" data-study="tier" aria-label="Tier"><button class="chip" data-v="foundation" aria-pressed="false">Foundation</button><button class="chip" data-v="higher" aria-pressed="true">Higher</button></div></div>
       </div>
       <div class="panel" id="qz-pane-mine" hidden>
         <h2>Practise my mistakes</h2>
@@ -160,6 +163,7 @@
             <h2>Options</h2>
             <label class="toggle"><input type="checkbox" id="qz-order"> Mix up the question order</label>
             <p class="note">Answer options are always shuffled. At the end you can redo the ones you got wrong.</p>
+            <p class="note"><b>Foundation</b> leaves out the Higher questions, and <b>Combined Science</b> leaves out the Physics only ones. Your course and tier are shared with the <a href="checklist.html">Revision checklist</a>.</p>
             <p class="note" id="qz-total"></p>
           </div>
         </aside>

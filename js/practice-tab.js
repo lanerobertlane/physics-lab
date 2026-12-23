@@ -24,6 +24,13 @@
   const el = (id) => document.getElementById(`pq-${id}`);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+  // Course and tier choices, on tools where they'd leave some questions out but not nearly all of them. A topic
+  // that is all Higher or all Physics only has no use for them, so everything is shown there.
+  const gcse = [...bank.filter((q) => q.lv !== 'ks3'), ...eqs];
+  const worth = (flag) => gcse.some((q) => q[flag]) && gcse.filter((q) => !q[flag]).length >= 5;
+  const byTier = worth('ht'), byCourse = worth('po');
+  const fitsMe = (q) => state.level === 'ks3' || q.lv === 'ks3' || PK.study.fits(byCourse && q.po, byTier && q.ht);
+
   // ---------- Styles (kept with the widget, like Calculation practice) ----------
   const css = document.createElement('style');
   css.textContent = `
@@ -133,6 +140,8 @@
         <div class="panel">
           <h2>Questions</h2>
           <label class="setting">Level<select class="select" id="pq-level"><option value="all">KS3 and GCSE</option><option value="ks3">KS3</option><option value="ks4">GCSE</option></select></label>
+          ${byCourse ? '<label class="setting">GCSE course<select class="select" data-study="course"><option value="combined">Combined Science</option><option value="physics">GCSE Physics</option></select></label>' : ''}
+          ${byTier ? '<label class="setting">Tier<select class="select" data-study="tier"><option value="foundation">Foundation</option><option value="higher">Higher</option></select></label>' : ''}
           ${gen && gen.choice ? `<label class="setting">${gen.choice.label}<select class="select" id="pq-choice">${gen.choice.opts.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>` : ''}
           ${both ? '<label class="toggle"><input type="checkbox" id="pq-calcOnly"> Calculation questions only</label>' : ''}
           ${eqs.length ? `<div id="pq-calcopts">
@@ -183,8 +192,9 @@
     keep: false,
     q: null, b: null, bres: null, tries: 0, score: PQ.loadScore(`tab.${page}`),
   };
-  const list = () => (state.eqId === 'any' ? eqs : eqs.filter((e) => e.id === state.eqId));
-  const bankPool = () => bank.filter((q) => QZ.fitsLevel(q, state.level));
+  const list = () => eqs.filter((e) => fitsMe(e) && (state.eqId === 'any' || e.id === state.eqId));
+  const calcOnly = () => state.calcOnly && list().length > 0;
+  const bankPool = () => bank.filter((q) => QZ.fitsLevel(q, state.level) && fitsMe(q));
   // Bank questions come from a shuffled deck, so every one is seen before any comes round again,
   // and none comes back until at least GAP other questions have been shown.
   const GAP = 8;
@@ -211,7 +221,7 @@
   // many there are (half at most), and the same bank question never comes up twice running.
   function next() {
     // A question the tool makes for itself, new every time
-    if (genOn() && !state.calcOnly && (Math.random() < (gen.share || 0.75) || (!bankPool().length && !eqs.length))) {
+    if (genOn() && !calcOnly() && (Math.random() < (gen.share || 0.75) || (!bankPool().length && !list().length))) {
       if (tools) tools.clear();
       const before = state.b && state.b.id;
       for (let i = 0; i < 8; i++) { state.b = gen.make(el('choice') ? el('choice').value : undefined); if (state.b.id !== before) break; }
@@ -220,9 +230,9 @@
       render();
       return;
     }
-    const canCalc = eqs.length > 0;
-    const n = state.calcOnly ? 0 : bankPool().length;
-    const fresh = state.calcOnly ? 0 : freshBank().length;
+    const canCalc = list().length > 0;
+    const n = calcOnly() ? 0 : bankPool().length;
+    const fresh = calcOnly() ? 0 : freshBank().length;
     const keepCalc = state.keep && state.q && !state.b;
     // Only a fresh bank question, unless the tool has nothing else to ask
     const useBank = n > 0 && (canCalc ? fresh > 0 && !keepCalc && Math.random() < Math.min(0.5, n / (n + 4)) : true);
@@ -259,7 +269,7 @@
     state.tries = 0;
     el('feedback').innerHTML = ''; el('feedback').className = 'pq-feedback';
     el('hint').hidden = true; el('answer').value = '';
-    if (!q && !eqs.length) {   // a tool with bank questions only, and none at this level
+    if (!q && !list().length) {   // no calculations here, and no other questions at this level
       el('calc').hidden = true; el('bank').hidden = false;
       el('bank').innerHTML = `<p class="note">There are no ${state.level === 'ks3' ? 'KS3' : 'GCSE'} questions on this tool yet. Choose <b>KS3 and GCSE</b> under Level to see them all.</p>`;
       return;
@@ -302,12 +312,12 @@
     el('score').innerHTML = `<b>${s.right}</b> out of <b>${s.total}</b> right first time${s.streak >= 3 ? ` · streak <b>${s.streak}</b> 🔥` : ''}`;
   }
   function renderNotes() {
-    if (el('calcopts')) el('calcopts').hidden = false;
+    if (el('calcopts')) el('calcopts').hidden = el('print-sheet').hidden = !list().length;
     if (!el('banknote')) return;
     const n = bankPool().length;
-    el('banknote').textContent = state.calcOnly ? `${n} other question${n === 1 ? '' : 's'} on this topic are switched off.`
+    el('banknote').textContent = calcOnly() ? `${n} other question${n === 1 ? '' : 's'} on this topic are switched off.`
       : genOn() ? `New questions every time${n ? `, mixed with ${n} from the question bank` : ''}.`
-        : `${n} question${n === 1 ? '' : 's'} on this topic${eqs.length ? ', mixed with calculations' : ''}. Written answers have a model answer to mark yourself against.`;
+        : `${n} question${n === 1 ? '' : 's'} on this topic${list().length ? ', mixed with calculations' : ''}. Written answers have a model answer to mark yourself against.`;
   }
 
   // ---------- Presentation view ----------
@@ -371,8 +381,18 @@
   el('level').addEventListener('change', (e) => {
     state.level = e.target.value; state.ks3 = state.level === 'ks3';
     PK.store.set('practice.level', state.level); PK.store.set('calc.ks3', state.ks3);
-    deck = []; renderNotes(); next();
+    showStudy(); deck = []; renderNotes(); next();
   });
+  const studyBoxes = pane.querySelectorAll('[data-study]');
+  // The Equation menu only has the ones on their course
+  function showStudy() {
+    studyBoxes.forEach((s) => { s.value = PK.study[s.dataset.study](); s.closest('.setting').hidden = state.level === 'ks3'; });
+    if (!multi) return;
+    if (state.eqId !== 'any' && !fitsMe(eqs.find((e) => e.id === state.eqId))) { state.eqId = 'any'; el('eq').value = 'any'; }
+    [...el('eq').options].forEach((o) => { o.hidden = o.disabled = o.value !== 'any' && !fitsMe(eqs.find((e) => e.id === o.value)); });
+  }
+  studyBoxes.forEach((s) => s.addEventListener('change', () => { PK.study.set(s.dataset.study, s.value); showStudy(); deck = []; renderNotes(); next(); }));
+  showStudy();
   if (el('calcOnly')) {
     el('calcOnly').checked = state.calcOnly;
     el('calcOnly').addEventListener('change', (e) => { state.calcOnly = e.target.checked; PK.store.set('practice.calcOnly', state.calcOnly); renderNotes(); next(); });

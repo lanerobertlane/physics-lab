@@ -111,6 +111,8 @@ window.QZ = (() => {
   const levelName = (lv) => ({ ks3: 'KS3', ks4: 'GCSE', both: 'KS3 and GCSE' }[lv] || '');
   // Does a question suit the chosen level? 'all', 'ks3' or 'ks4'
   const fitsLevel = (q, level) => level === 'all' || !level || q.lv === 'both' || q.lv === level;
+  // And the student's course and tier? KS3 has neither, so nothing is left out there
+  const fitsCourse = (q, level) => level === 'ks3' || q.lv === 'ks3' || PK.study.fits(q.po, q.ht);
 
   // ---------- Random order (seeded, so a refresh keeps the same order) ----------
   function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 1e9) / 1e9; }; }
@@ -259,5 +261,5 @@ window.QZ = (() => {
     else if (input && opts.focus !== false) setTimeout(() => input.focus({ preventScroll: true }), 50);
   }
 
-  return { esc, norm, markShort, markNum, answerText, gapsOf, levelName, fitsLevel, rng, shuffled, imgHtml, fillImgs, card };
+  return { esc, norm, markShort, markNum, answerText, gapsOf, levelName, fitsLevel, fitsCourse, rng, shuffled, imgHtml, fillImgs, card };
 })();

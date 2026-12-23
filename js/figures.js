@@ -284,7 +284,7 @@ const FIG = (() => {
   const css = (name) => PK.cssVar(name);
   function words(ctx, t, x, y, { col, s = 14, a = 'center', halo = true } = {}) {
     ctx.font = `700 ${s}px ${css('--font-body') || 'sans-serif'}`; ctx.textAlign = a; ctx.textBaseline = 'middle';
-    if (halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = css('--surface'); ctx.strokeText(t, x, y); }
+    if (halo) { ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = halo === true ? css('--surface') : halo; ctx.strokeText(t, x, y); }
     ctx.fillStyle = col || css('--text'); ctx.fillText(t, x, y);
   }
   function pointer(ctx, x1, y1, x2, y2, col, w = 5) {

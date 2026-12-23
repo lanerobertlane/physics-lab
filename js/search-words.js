@@ -6,6 +6,7 @@ window.SEARCH_WORDS = {
   'Free body diagrams': 'force diagram, force arrows, forces on an object, balanced forces, unbalanced, weight, normal contact force, reaction, tension, driving force, friction, air resistance, elevator, parachute, terminal velocity, book on a table, steady speed',
   'Contact & non-contact forces': 'contact force, non contact force, noncontact, normal contact force, friction, tension, air resistance, drag, gravity, gravitational, magnetic, electrostatic, push, pull, interaction, touching, types of force',
   "Newton's third law pairs": 'action reaction, equal and opposite, interaction pair, newton',
+  'Moon lander': 'moon landing, lunar, lander, apollo, rocket, thrust, weight, resultant force, balanced forces, unbalanced, steady speed, constant velocity, F = m a, first law, second law, deceleration, slow down, spacecraft, parachute, no air',
   "Newton's first law & inertia": 'first law, newton, constant velocity, steady speed, keeps moving, heavy, hard to move, F = m a',
   'Motion graphs': 'suvat, v² − u² = 2 a s, equation of motion, uniform acceleration, distance time graph, velocity time graph, speed time graph, gradient, area under the graph, journey, car',
   'Stopping distances': 'thinking distance, braking distance, reaction time, car, road safety, brakes, wet road, icy road, tired, alcohol, speed limit',
