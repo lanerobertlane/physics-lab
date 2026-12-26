@@ -278,6 +278,7 @@ window.CHECKLIST = [
   { c: '4.5.6.2.2', t: 'Newton’s second law', s: [
     'use F = m a',
     'say how acceleration depends on the resultant force and on the mass',
+    'estimate the speed, acceleration and forces of everyday road vehicles',
     '[H] say what inertial mass means',
     '[RP] describe how to investigate the effect of force and mass on acceleration',
   ] },
