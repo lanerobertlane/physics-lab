@@ -42,6 +42,10 @@ let info = null, metalElectrons = [];
 
 // ---------- What kind of bonding? ----------
 
+// Aluminium with N, P, S, Cl or Br: ionic at GCSE, but really partly covalent. The tool says so, and no questions are made on them.
+const AL_PARTLY = [7, 15, 16, 17, 35];
+const partly = (I) => I.type === 'ionic' && I.m === 13 && AL_PARTLY.includes(I.x);
+
 function analyse(a, b) {
   const ma = EL.isMetal(a), mb = EL.isMetal(b);
   if (ma && mb) {
@@ -385,7 +389,8 @@ function renderSummary() {
   const badge = { ionic: ['Ionic bonding', '#c2410c', 'metal + non-metal: electrons are transferred'], covalent: ['Covalent bonding', '#1d4ed8', 'non-metal + non-metal: electrons are shared'], metallic: ['Metallic bonding', '#7c3aed', 'a metal: delocalised electrons'], none: ['No simple bond to show', '#6b7280', ''] }[I.type];
   $('summary').innerHTML = `<span class="type-badge" style="background:${badge[1]}">${badge[0]}</span>
     ${I.formula ? `<div class="formula">${I.formula}</div><div>${EL.cap(I.name)}</div>` : I.type === 'metallic' ? `<div class="formula">${S(I.m)}</div><div>${NN(I.m)}</div>` : ''}
-    ${badge[2] ? `<p class="note" style="margin:6px 0 0">${badge[2]}</p>` : ''}`;
+    ${badge[2] ? `<p class="note" style="margin:6px 0 0">${badge[2]}</p>` : ''}
+    ${partly(I) ? '<p class="note" style="margin:6px 0 0"><b>Treat this as ionic at GCSE.</b> The bonding is really partly covalent, which you’d meet at A level.</p>' : ''}`;
 }
 
 // ---------- Choosing elements ----------
@@ -513,8 +518,9 @@ const gap = (o, a) => ({ o, a: String(a) });
 
 function makePair(kind) {
   const k = kind === 'ionic' || kind === 'covalent' ? kind : pickOne(['ionic', 'covalent']);
-  const [a, b] = k === 'ionic' ? [pickOne(GEN_IONIC.metals), pickOne(GEN_IONIC.nons)] : pickOne(GEN_COV);
-  return { a, b };
+  if (k === 'covalent') { const [a, b] = pickOne(GEN_COV); return { a, b }; }
+  const a = pickOne(GEN_IONIC.metals);
+  return { a, b: pickOne(GEN_IONIC.nons.filter((z) => a !== 13 || !AL_PARTLY.includes(z))) };
 }
 const pairOk = (o) => Boolean(o) && ((GEN_IONIC.metals.includes(o.a) && GEN_IONIC.nons.includes(o.b)) || GEN_COV.some(([a, b]) => a === o.a && b === o.b));
 function gapsQ({ a, b }) {

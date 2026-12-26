@@ -86,7 +86,7 @@ mc | electricity | The National Grid | Where are step-down transformers used? {k
 short | electricity | The National Grid | What is the network of cables and transformers that links power stations to homes called? {ks4} {4.2.4.3} | ACCEPT: the national grid; national grid; the grid; grid
 tf | electricity | The National Grid | Transformers in the National Grid only work with alternating current. {ks4} {4.7.3.4} | TRUE | EXP: A changing current is needed to make a changing magnetic field, which induces a p.d. in the other coil.
 mc | electricity | The National Grid | What is the p.d. of the mains supply to UK homes? {ks4} {4.2.3.1} | 12 V; 110 V; *230 V; 400 000 V
-num | electricity | The National Grid | A transformer has an input power of 2000 W. Assuming it is 100% efficient, what is its output power? {ks4} {4.7.3.4} | NUM: 2000 W | EXP: A 100% efficient transformer gives out all the power it takes in: V_p I_p = V_s I_s.
+num | electricity | The National Grid | A transformer has an input power of 2000 W. Assuming it is 100% efficient, what is its output power? {ks4} {4.2.4.3h 4.7.3.4} | NUM: 2000 W | EXP: A 100% efficient transformer gives out all the power it takes in: V_p I_p = V_s I_s.
 
 ## Transformers
 mc | electricity | Transformers | A transformer has more turns on its secondary coil than on its primary coil. What type is it? {ks4} {4.7.3.4} | *Step-up; Step-down; Isolating; It isn't a transformer

@@ -6,7 +6,7 @@ PK.header({
   title: 'Uses of radiation',
   answers: true,
   spec: [
-    { code: '4.4.2.1', text: 'Alpha, beta and gamma: penetration through materials, range in air and ionising power' },
+    { code: '4.4.2.1', text: 'Alpha, beta and gamma: penetration through materials, range in air and ionising power; choosing the best source for a job' },
     { code: '4.4.3.2', text: 'Radioactive isotopes have a very wide range of half-life values', po: true },
     { code: '4.4.3.3', text: 'Uses of nuclear radiation: medical tracers, and controlling or destroying unwanted tissue; choosing a source by its type and half-life', po: true },
   ],

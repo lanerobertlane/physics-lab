@@ -94,6 +94,7 @@ window.CHECKLIST = [
   { c: '4.2.4.3', t: 'The National Grid', s: [
     'describe the National Grid, and what step-up and step-down transformers do in it',
     'explain why a high potential difference makes it efficient',
+    '[H] use Vₛ Iₛ = Vₚ Iₚ for a transformer that is 100% efficient',
   ] },
   { c: '4.2.5.1', t: 'Static charge', po: 1, s: [
     'explain how rubbing insulators together charges them, by moving electrons',
@@ -160,6 +161,7 @@ window.CHECKLIST = [
     'say that decay is random, and what activity and count-rate mean',
     'describe what alpha, beta and gamma are, and say that a nucleus can also give out a neutron',
     'compare how far they travel in air, what stops them and how ionising they are',
+    'choose the best type of radiation for a job, and say why',
   ] },
   { c: '4.4.2.2', t: 'Nuclear equations', s: [
     'balance nuclear equations for alpha and beta decay',
@@ -285,7 +287,7 @@ window.CHECKLIST = [
   ] },
   { c: '4.5.6.3.1', t: 'Stopping distance', s: [
     'use stopping distance = thinking distance + braking distance',
-    '[P] estimate stopping distances at different speeds, and read graphs of them',
+    '[P] read graphs of speed against stopping distance',
   ] },
   { c: '4.5.6.3.2', t: 'Reaction time', s: [
     'recall typical reaction times (0.2 s to 0.9 s), and what makes them longer',
@@ -294,6 +296,7 @@ window.CHECKLIST = [
   { c: '4.5.6.3.3', t: 'What affects braking distance', s: [
     'explain how the weather, the road, the brakes and the tyres affect braking distance',
     'explain what this means for road safety',
+    'estimate how a vehicle’s stopping distance changes with its speed',
   ] },
   { c: '4.5.6.3.4', t: 'Braking and energy', s: [
     'describe the work done by the brakes, and why they get hot',
@@ -351,6 +354,7 @@ window.CHECKLIST = [
   { c: '4.6.2.3', t: 'Properties of electromagnetic waves 2', s: [
     'say where electromagnetic waves come from, including gamma rays from the nucleus',
     'describe the dangers of ultraviolet waves, X-rays and gamma rays',
+    'use data on radiation dose, in sieverts, to judge the risk of harm',
     '[H] explain how radio waves are produced and received',
   ] },
   { c: '4.6.2.4', t: 'Uses of electromagnetic waves', s: [

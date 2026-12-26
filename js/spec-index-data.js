@@ -72,8 +72,12 @@ window.SPEC_INDEX = [
    },
    {
     "code": "4.4.3.1",
-    "text": "Background radiation: natural and man-made sources; the level and dose vary with location and occupation; dose in sieverts",
+    "text": "Background radiation: natural and man-made sources; the level and dose vary with location and occupation",
     "po": 1
+   },
+   {
+    "code": "4.6.2.3",
+    "text": "Radiation dose, in sieverts, is a measure of the risk of harm to the body; using data to judge the risk"
    },
    {
     "code": "4.4.2.1",
@@ -873,8 +877,13 @@ window.SPEC_INDEX = [
     "text": "Power: P = V I and P = I² R"
    },
    {
+    "code": "4.2.4.3",
+    "text": "V_s I_s = V_p I_p for a 100% efficient transformer",
+    "ht": 1
+   },
+   {
     "code": "4.7.3.4",
-    "text": "Transformers: V_p ÷ V_s = n_p ÷ n_s and V_s I_s = V_p I_p",
+    "text": "Transformers: V_p ÷ V_s = n_p ÷ n_s",
     "ht": 1,
     "po": 1
    }
@@ -2026,8 +2035,12 @@ window.SPEC_INDEX = [
     "ht": 1
    },
    {
+    "code": "4.5.6.3.3",
+    "text": "Estimating how the stopping distance varies over a range of typical speeds"
+   },
+   {
     "code": "4.5.6.3.1",
-    "text": "Estimating how the stopping distance varies over a range of typical speeds, and using graphs of speed against stopping distance",
+    "text": "Using graphs of speed against stopping distance",
     "po": 1
    }
   ]
@@ -2097,14 +2110,13 @@ window.SPEC_INDEX = [
     "text": "The National Grid: step-up transformers increase the potential difference and step-down transformers decrease it"
    },
    {
-    "code": "4.7.3.4",
-    "text": "Transformers: a primary and a secondary coil on an iron core; an alternating current induces an alternating p.d.; Vp / Vs = np / ns",
-    "ht": 1,
-    "po": 1
+    "code": "4.2.4.3",
+    "text": "Vs × Is = Vp × Ip for a 100% efficient transformer",
+    "ht": 1
    },
    {
     "code": "4.7.3.4",
-    "text": "Vs × Is = Vp × Ip for a 100% efficient transformer",
+    "text": "Transformers: a primary and a secondary coil on an iron core; an alternating current induces an alternating p.d.; Vp / Vs = np / ns",
     "ht": 1,
     "po": 1
    }
@@ -2167,7 +2179,7 @@ window.SPEC_INDEX = [
   "spec": [
    {
     "code": "4.4.2.1",
-    "text": "Alpha, beta and gamma: penetration through materials, range in air and ionising power"
+    "text": "Alpha, beta and gamma: penetration through materials, range in air and ionising power; choosing the best source for a job"
    },
    {
     "code": "4.4.3.2",

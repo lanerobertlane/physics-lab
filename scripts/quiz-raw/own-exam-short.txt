@@ -132,7 +132,7 @@ multi | magnetism | Electromagnets & the motor effect | Which changes increase t
 short | magnetism | Electromagnets & the motor effect | In Fleming's left-hand rule, what does the second finger show? {ks4} {4.7.2.2} | ACCEPT: current; the current; direction of the current; the direction of the current | EXP: The first finger shows the field and the thumb shows the force.
 short | magnetism | Generators, loudspeakers & microphones | Which type of generator produces an alternating current: an alternator or a dynamo? {ks4} {4.7.3.2} | ACCEPT: alternator; an alternator | EXP: A dynamo has a commutator and produces a direct current.
 short | electricity | Transformers | A transformer has more turns on its secondary coil than on its primary coil. Is it a step-up or a step-down transformer? {ks4} {4.7.3.4} | ACCEPT: step-up; step up; step-up transformer; step up transformer | EXP: The p.d. across the secondary coil is bigger.
-tf | electricity | Transformers | A step-up transformer gives out more power than is put into it. {ks4} {4.7.3.4} | FALSE | EXP: The p.d. goes up but the current goes down. Even if it is 100% efficient, the power out only equals the power in.
+tf | electricity | Transformers | A step-up transformer gives out more power than is put into it. {ks4} {4.2.4.3h 4.7.3.4} | FALSE | EXP: The p.d. goes up but the current goes down. Even if it is 100% efficient, the power out only equals the power in.
 
 ## Space physics: short answers and true or false
 short | space | Life cycle of a star | What is a cloud of dust and gas in space, which stars form from, called? {ks4} {4.8.1.1} | ACCEPT: nebula; a nebula; nebulae | EXP: Gravity pulls the dust and gas together.

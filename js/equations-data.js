@@ -115,7 +115,7 @@ const EQUATIONS = [
   { id: 'latent', topic: 'Particle model', recall: false, lhs: 'Eth', rhs: [['m', 1], ['L', 1]] },
   { id: 'transformer-ratio', topic: 'Magnetism', recall: false, po: true, ht: true, lhs: 'Vp', rhs: [['Vs', 1], ['np', 1], ['ns', -1]],
     html: 'V<sub>p</sub> / V<sub>s</sub> = n<sub>p</sub> / n<sub>s</sub>', word: 'p.d. across primary ÷ p.d. across secondary = turns on primary ÷ turns on secondary' },
-  { id: 'transformer-power', topic: 'Magnetism', recall: false, po: true, ht: true, lhs: 'Vs', rhs: [['Vp', 1], ['Ip', 1], ['Is', -1]],
+  { id: 'transformer-power', topic: 'Magnetism', recall: false, ht: true, lhs: 'Vs', rhs: [['Vp', 1], ['Ip', 1], ['Is', -1]],
     html: 'V<sub>s</sub> I<sub>s</sub> = V<sub>p</sub> I<sub>p</sub>', word: 'p.d. across secondary × current in secondary = p.d. across primary × current in primary' },
   { id: 'gas', topic: 'Particle model', recall: false, po: true, lhs: 'p1', rhs: [['p2', 1], ['V2', 1], ['V1', -1]],
     html: 'p V = constant', word: 'pressure × volume = constant (for a fixed mass of gas at constant temperature)', note: 'The calculator uses p₁V₁ = p₂V₂ — the "before" and "after" values.' },

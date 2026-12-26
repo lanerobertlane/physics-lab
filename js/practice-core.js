@@ -60,9 +60,9 @@ const PQ = (() => {
       c('A train travels between two stations.', { v: r(20, 60, 1), t: r(60, 1800, 60) }),
       c('A snail crawls across a path.', { v: r(0.001, 0.005, 0.001), t: r(60, 1200, 60) }),
       c('Sound travels from a firework to someone watching.', { v: [330], t: r(0.5, 5, 0.5) }),
-      c('A car drives along a motorway at a steady speed.', { v: r(25, 35, 1), t: r(60, 3600, 60) }),
+      c('A car drives along a motorway at a steady speed.', { v: r(25, 31, 1), t: r(60, 3600, 60) }),
     ] },
-    accel: { free: { dv: r(2, 30, 1), t: r(2, 20, 0.5) }, contexts: [
+    accel: { free: { dv: r(5, 30, 1), t: r(5, 20, 0.5) }, contexts: [
       c('A car speeds up along a straight road.'),
       c('A sprinter accelerates from the starting blocks.', { dv: r(5, 10, 0.5), t: r(1, 4, 0.5) }),
       c('A plane accelerates along the runway.', { dv: r(50, 90, 5), t: r(20, 60, 5) }),
@@ -173,10 +173,10 @@ const PQ = (() => {
       c('A stone is found on a beach.', { rho: r(2000, 3000, 100), vol: r(0.0001, 0.002, 0.0001) }),
       c('A block of wood floats on a pond.', { rho: r(400, 800, 50), vol: r(0.001, 0.02, 0.001) }),
     ] },
-    wave: { free: { f: r(0.5, 20, 0.5), lam: r(0.05, 5, 0.05) }, contexts: [
+    wave: { free: { f: r(4, 10, 1), lam: r(0.02, 0.06, 0.005) }, contexts: [
       c('A wave travels across the surface of some water.'),
       c('A guitar plays a note, and the sound travels through the air.', { v: [330], f: r(100, 2000, 50) }),
-      c('Ocean waves roll in towards a beach.', { f: r(0.05, 0.3, 0.05), lam: r(10, 100, 5) }),
+      c('Ocean waves roll in towards a beach.', { f: [0.1, 0.15, 0.2], lam: r(20, 80, 5) }),
       c('A radio station broadcasts its signal.', { v: [300000000], f: r(88e6, 108e6, 1e6) }, { ks3: false }),
       c('An ultrasound scanner sends pulses into the body.', { v: [1500], f: r(1e6, 10e6, 0.5e6) }, { ks3: false }),
       c('A wave travels along a slinky spring.', { f: r(1, 5, 0.5), lam: r(0.2, 2, 0.1) }),
@@ -187,7 +187,7 @@ const PQ = (() => {
       c('A camera lens forms an image of a tree.', { ho: r(200, 1000, 50), mag: r(0.01, 0.05, 0.01) }),
       c('A projector shows a slide on a screen.', { ho: r(1, 5, 0.5), mag: r(20, 100, 5) }),
     ] },
-    suvat: { free: { u: r(2, 20, 1), a: r(0.5, 5, 0.5), s: r(5, 200, 5) }, contexts: [
+    suvat: { free: { u: r(2, 15, 1), a: r(0.5, 3, 0.5), s: r(5, 100, 5) }, contexts: [
       c('A car accelerates along a straight road.'),
       c('A ball is thrown straight down from a bridge.', { u: r(2, 10, 1), a: [9.8], s: r(5, 40, 1) }),
       c('A train speeds up as it leaves a station.', { u: r(2, 10, 1), a: r(0.2, 1, 0.1), s: r(100, 1000, 50) }),
@@ -231,14 +231,14 @@ const PQ = (() => {
     ] },
     'transformer-ratio': { free: { Vp: [12, 230, 400, 11000], np: r(100, 5000, 100), ns: r(10, 2000, 10) }, contexts: [
       c('A transformer changes the size of an alternating p.d.'),
-      c('A phone charger contains a step-down transformer.', { Vp: [230], np: r(1000, 5000, 100), ns: r(10, 100, 10) }),
-      c('A step-up transformer at a power station feeds the National Grid.', { Vp: [25000], np: r(100, 1000, 50), ns: r(1500, 16000, 500) }),
-      c('A transformer powers a 12 V model railway from the mains.', { Vp: [230], np: r(500, 2500, 100), ns: r(20, 200, 10) }),
+      c('A phone charger contains a step-down transformer.', { Vp: [230], Vs: [5], ns: r(20, 80, 5) }),
+      c('A step-up transformer at a power station feeds the National Grid.', { Vp: [25000], Vs: [275000, 400000], np: r(100, 900, 50) }),
+      c('A transformer powers a 12 V model railway from the mains.', { Vp: [230], Vs: [12], ns: [30, 36, 42, 48, 60, 72, 84, 96, 108, 120] }),
     ] },
-    'transformer-power': { free: { Vp: [230, 400, 11000], Ip: r(0.5, 10, 0.5), Vs: [6, 12, 24, 110] }, contexts: [
+    'transformer-power': { free: { Vp: [230, 400], Ip: r(0.1, 2, 0.1), Vs: [12, 24, 110] }, contexts: [
       c('A transformer is 100% efficient.'),
       c('A step-down transformer in a substation supplies a town.', { Vp: [11000, 33000], Ip: r(1, 20, 1), Vs: [230, 400] }),
-      c('A doorbell runs from a small transformer.', { Vp: [230], Ip: r(0.05, 0.5, 0.05), Vs: [8, 12] }),
+      c('A doorbell runs from a small transformer.', { Vp: [230], Ip: r(0.01, 0.05, 0.01), Vs: [8, 12] }),
       c('A step-up transformer at a power station is 100% efficient.', { Vp: [25000], Ip: r(100, 1000, 50), Vs: [275000, 400000] }),
     ] },
     gas: { free: { p1: r(100000, 300000, 10000), V1: r(0.002, 0.01, 0.0005), V2: r(0.0005, 0.0019, 0.0001) }, contexts: [
@@ -328,7 +328,7 @@ const PQ = (() => {
     list = list.filter((eq) => SETUPS[eq.id] && contextsFor(eq, ks3).length);
     if (keep && !list.includes(keep.eq)) keep = null;
     if (!list.length) return null;
-    const tries = ks3 ? 400 : 60;
+    const tries = ks3 ? 400 : 200;
     let fallback = null;
     for (let n = 0; n < tries; n++) {
       const eq = keep ? keep.eq : pick(list);
@@ -354,6 +354,8 @@ const PQ = (() => {
       const q = { eq, subject, given, x, shown, answer, ctx: ctx.ctx, ci: ctx.i, ks3 };
       // KS3: keep going until every number, and the answer, is a round one
       if (ks3 && !(nice(answer) && Object.values(x).every(nice))) { fallback = fallback || q; continue; }
+      // A coil has a whole number of turns
+      if (['np', 'ns'].includes(subject) && !Number.isInteger(Number(answer.toPrecision(6)))) { fallback = fallback || q; continue; }
       return q;
     }
     return fallback;

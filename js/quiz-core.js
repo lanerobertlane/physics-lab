@@ -8,11 +8,11 @@ window.QZ = (() => {
   // ---------- Marking ----------
   // Everything is put into one plain form before comparing. Signs that change the meaning are kept: + and −
   // (the charge of an electron is −1, not +1) and ÷ or / ("per" and "divided by" read the same). × can be left out,
-  // as in N m. Ω is read as "ohm", and subscripts and superscripts as ordinary digits (CO₂, m²).
+  // as in N m. Ω is read as "ohm", γ as "gamma", and subscripts and superscripts as ordinary digits (CO₂, m²).
   const SUBS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '¹': '1', '²': '2', '³': '3', '⁻': '-', '⁺': '+', '½': '1/2', '¼': '1/4', '¾': '3/4' };
   const norm = (s) => {
     let t = String(s).toLowerCase()
-      .replace(/[₀-₄¹²³⁻⁺½¼¾]/g, (c) => SUBS[c]).replace(/[ω]/g, ' ohm ').replace(/[−–]/g, '-')
+      .replace(/[₀-₄¹²³⁻⁺½¼¾]/g, (c) => SUBS[c]).replace(/[ωαβγ]/g, (c) => ({ 'ω': ' ohm ', 'α': ' alpha ', 'β': ' beta ', 'γ': ' gamma ' }[c])).replace(/[−–]/g, '-')
       .replace(/[‘’'^]/g, '').replace(/&/g, ' and ').replace(/%|\bper ?cent\b/g, ' ')
       .replace(/÷|\/|\bdivided by\b|\bper\b/g, ' / ').replace(/[×*·]|\bmultiplied by\b/g, ' ')
       .replace(/\.(?!\d)/g, ' ').replace(/[^a-z0-9.+\-/]+/g, ' ')
@@ -65,11 +65,11 @@ window.QZ = (() => {
     const core = /\bstores?\b/i.test(q.q) ? String(given).replace(/(\s+energy)?\s+stores?\s*\.?\s*$/i, '') : given;
     return match(given) || (core !== given ? match(core) : null);
   }
-  // A typed number, with or without its unit: "2.5", "2.5 m/s²", "10 000 J", "3 × 10^8 m/s". Returns { v, unit }, or null
+  // A typed number, with or without its unit: "2.5", "2.5 m/s²", "10 000 J", "0.000 478", "3 × 10^8 m/s". Returns { v, unit }, or null
   const UNIT = /^\/?\s*(?:[a-zµμωΩ°%]+(?![a-zµμωΩ°%])(?:\^?[-⁻]?[1-3¹²³])?[\s/.·×()]*)*$/i;
   function readNum(given) {
     const m = String(given).replace(/[−–]/g, '-').replace(/^[\s£=]+|[\s.]+$/g, '')
-      .match(/^([-+]?\s*(?:\d[\d\s,]*(?:\.\d+)?|\.\d+))\s*(?:(?:[x×*]\s*10\s*\^?|e(?=\s*[-+]?\d))\s*([-+]?\s*\d+|[⁻⁺]?[⁰¹²³⁴-⁹]+))?\s*(.*)$/i);
+      .match(/^([-+]?\s*(?:\d[\d\s,]*(?:\.(?:\d{3}\s)*\d+)?|\.(?:\d{3}\s)*\d+))\s*(?:(?:[x×*]\s*10\s*\^?|e(?=\s*[-+]?\d))\s*([-+]?\s*\d+|[⁻⁺]?[⁰¹²³⁴-⁹]+))?\s*(.*)$/i);
     if (!m || !UNIT.test(m[3])) return null;
     const pow = (m[2] || '0').replace(/[⁰¹²³⁴-⁹⁻⁺]/g, (c) => ('⁰¹²³⁴⁵⁶⁷⁸⁹'.includes(c) ? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c) : c === '⁻' ? '-' : '')).replace(/\s/g, '');
     return { v: Number(`${m[1].replace(/[\s,]/g, '')}e${Number(pow)}`), unit: m[3].trim() };

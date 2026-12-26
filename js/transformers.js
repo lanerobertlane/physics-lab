@@ -6,8 +6,8 @@ PK.header({
   answers: true,
   spec: [
     { code: '4.2.4.3', text: 'The National Grid: step-up transformers increase the potential difference and step-down transformers decrease it' },
+    { code: '4.2.4.3', text: 'Vs × Is = Vp × Ip for a 100% efficient transformer', ht: true },
     { code: '4.7.3.4', text: 'Transformers: a primary and a secondary coil on an iron core; an alternating current induces an alternating p.d.; Vp / Vs = np / ns', po: true, ht: true },
-    { code: '4.7.3.4', text: 'Vs × Is = Vp × Ip for a 100% efficient transformer', po: true, ht: true },
   ],
 });
 

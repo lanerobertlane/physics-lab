@@ -26,6 +26,12 @@ const spaced = (x, dp = 0) => {
   return `${x < 0 ? '−' : ''}${i.length > 4 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : i}${f ? `.${f}` : ''}`;
 };
 const sig = (x, n = 3) => (x === 0 ? '0' : Math.abs(x) >= 1e6 ? spaced(Number(x.toPrecision(n))) : String(parseFloat(x.toPrecision(n))));
+// For the steps of a working: a long decimal keeps its first figures (0.16666…), so each step multiplies out
+const full = (x) => {
+  if (x >= 1e4 || Math.abs(Number(x.toPrecision(5)) - x) <= x * 1e-9) return x >= 1e4 ? spaced(x) : String(Number(x.toPrecision(5)));
+  const dp = 4 - Math.floor(Math.log10(x));
+  return `${(Math.floor(x * 10 ** dp) / 10 ** dp).toFixed(dp)}…`;
+};
 const watts = (p) => (p >= 1000 ? `${sig(p / 1000)} kW` : `${sig(p)} W`);
 // 3 significant figures that keep their zeros (12.0, not 12), so a display that counts up
 // doesn't jump between 2 and 3 figures
@@ -199,13 +205,13 @@ const WHY_POWER = `<p><b>Power</b> is the rate at which energy is transferred: t
 function working() {
   const P = PK.num('pw'), u = pressed('tunit'), tv = PK.num('time'), t = jobT(), E = P * t, k = E / 3.6e6, cost = k * price();
   const tS = u === 's' ? `${tv} s` : `${tv} ${UNIT_WORD[u]} = ${tv} × ${SEC[u]} = ${spaced(t)} s`;
-  const tH = u === 'h' ? `${tv} h` : `${tv} ${UNIT_WORD[u]} = ${tv} ÷ ${SEC[u] === 60 ? 60 : 3600} = ${sig(t / 3600)} h`;
+  const tH = u === 'h' ? `${tv} h` : `${tv} ${UNIT_WORD[u]} = ${tv} ÷ ${SEC[u] === 60 ? 60 : 3600} = ${full(t / 3600)} h`;
   return `<div class="working">
     <p><span class="eq">E = P t</span> &nbsp; energy transferred = power × time</p>
     <p><b>In joules</b>, use power in W and time in seconds.<br>Time: ${tS}<br>E = ${spaced(P)} W × ${spaced(t)} s = <b>${PK.ans(joules(E))}</b></p>
-    <p><b>In kilowatt-hours</b>, use power in kW and time in hours.<br>Power: ${spaced(P)} W = ${spaced(P)} ÷ 1000 = ${sig(P / 1000)} kW<br>Time: ${tH}<br>E = ${sig(P / 1000)} kW × ${sig(t / 3600)} h = <b>${PK.ans(`${sig(k)} kWh`)}</b></p>
-    <p><b>Cost</b> = energy in kWh × price per kWh = ${PK.ans(`${sig(k)} × ${price()}p = ${pence(cost)}`)}</p>
-    <p class="note" style="margin-bottom:0">Check: 1 kWh = 3 600 000 J, so ${PK.ans(`${joules(E)} ÷ 3 600 000 = ${sig(k)} kWh`)}.</p>
+    <p><b>In kilowatt-hours</b>, use power in kW and time in hours.<br>Power: ${spaced(P)} W = ${spaced(P)} ÷ 1000 = ${full(P / 1000)} kW<br>Time: ${tH}<br>E = ${full(P / 1000)} kW × ${full(t / 3600)} h = ${full(k) === sig(k) ? '' : `${PK.ans(full(k))} = `}<b>${PK.ans(`${sig(k)} kWh`)}</b></p>
+    <p><b>Cost</b> = energy in kWh × price per kWh = ${PK.ans(`${full(k)} × ${price()}p = ${pence(cost)}`)}</p>
+    <p class="note" style="margin-bottom:0">Check: 1 kWh = 3 600 000 J, so ${PK.ans(`${spaced(E)} J ÷ 3 600 000 = ${full(k)}${full(k) === sig(k) ? '' : ` = ${sig(k)}`} kWh`)}.</p>
   </div>`;
 }
 
@@ -278,18 +284,18 @@ function buildQ(p) {
     const opts = [`${more[0][0].toUpperCase()}${more[0].slice(1)}`, `${(more === A ? B : A)[0][0].toUpperCase()}${(more === A ? B : A)[0].slice(1)}`, 'They cost the same'];
     const words = (x) => `${x[2]} ${x[3] === 'h' ? (x[2] === 1 ? 'hour' : 'hours') : 'minutes'}`;
     return { ...base, type: 'mc', q: `Which costs more to run: ${A[0]} used for ${words(A)}, or ${B[0]} used for ${words(B)}?`, opts, ans: [0],
-      exp: `Energy = power × time. ${A[0][0].toUpperCase()}${A[0].slice(1)}: ${A[1]} kW × ${sig(e(A) / A[1])} h = ${sig(eA)} kWh. ${B[0][0].toUpperCase()}${B[0].slice(1)}: ${B[1]} kW × ${sig(e(B) / B[1])} h = ${sig(eB)} kWh. The cost depends on the energy, not just the power.` };
+      exp: `Energy = power × time. ${A[0][0].toUpperCase()}${A[0].slice(1)}: ${A[1]} kW × ${full(e(A) / A[1])} h = ${sig(eA)} kWh. ${B[0][0].toUpperCase()}${B[0].slice(1)}: ${B[1]} kW × ${full(e(B) / B[1])} h = ${sig(eB)} kWh. The cost depends on the energy, not just the power.` };
   }
   const [what] = GEN[p.g], kW = p.p / 1000, h = p.u === 'h' ? p.t : p.t / 60, E = kW * h;
   const tw = p.u === 'h' ? `${p.t} ${p.t === 1 ? 'hour' : 'hours'}` : `${p.t} minutes`;
-  const tStep = p.u === 'h' ? '' : `${p.t} minutes = ${p.t} ÷ 60 = ${sig(h)} h. `;
+  const tStep = p.u === 'h' ? '' : `${p.t} minutes = ${p.t} ÷ 60 = ${full(h)} h. `;
   if (p.k === 'kwh') {
     return { ...base, type: 'num', q: `${what} has a power of ${spaced(p.p)} W. It is switched on for ${tw}. How much energy does it transfer, in kWh?`, num: E, numText: sig(E), unit: 'kWh',
-      exp: `${spaced(p.p)} W = ${sig(kW)} kW. ${tStep}E = P t = ${sig(kW)} kW × ${sig(h)} h = ${sig(E)} kWh.` };
+      exp: `${spaced(p.p)} W = ${full(kW)} kW. ${tStep}E = P t = ${full(kW)} kW × ${full(h)} h = ${sig(E)} kWh.` };
   }
   const cost = E * p.c;
   return { ...base, type: 'num', q: `${what} has a power of ${spaced(p.p)} W. It is switched on for ${tw}. Electricity costs ${p.c}p per kWh. How much does this cost, in pence?`, num: cost, numText: sig(cost), unit: 'p',
-    exp: `${spaced(p.p)} W = ${sig(kW)} kW. ${tStep}Energy = ${sig(kW)} kW × ${sig(h)} h = ${sig(E)} kWh. Cost = ${sig(E)} kWh × ${p.c}p = ${sig(cost)}p.` };
+    exp: `${spaced(p.p)} W = ${full(kW)} kW. ${tStep}Energy = ${full(kW)} kW × ${full(h)} h = ${full(E)} kWh. Cost = ${full(E)} kWh × ${p.c}p = ${sig(cost)}p.` };
 }
 function validParams(o) {
   const int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;

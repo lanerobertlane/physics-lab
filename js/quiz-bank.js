@@ -2384,7 +2384,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which radiation is used as a medical tracer that is detected outside the body?",
    "lv": "ks4",
-   "sp": "4.4.3.3",
+   "sp": "4.4.2.1 4.4.3.3",
    "opts": [
     "Alpha",
     "Beta",
@@ -2395,8 +2395,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "Gamma passes out of the body to the detector and is the least ionising.",
    "id": "ato1x0j5",
-   "pg": "uses",
-   "po": 1
+   "pg": "uses"
   },
   {
    "type": "short",
@@ -2404,15 +2403,14 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which type of radiation is used to kill bacteria on surgical instruments?",
    "lv": "ks4",
-   "sp": "4.4.3.3",
+   "sp": "4.4.2.1 4.4.3.3",
    "accept": [
     "gamma",
     "gamma rays",
     "gamma radiation"
    ],
    "id": "ato1o96j",
-   "pg": "uses",
-   "po": 1
+   "pg": "uses"
   },
   {
    "type": "open",
@@ -7392,14 +7390,13 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A transformer is 100% efficient. The primary coil has a p.d. of 230 V and a current of 0.50 A. The p.d. across the secondary coil is 11.5 V. What is the current in the secondary coil?",
    "lv": "ks4",
-   "sp": "4.7.3.4",
+   "sp": "4.2.4.3h 4.7.3.4",
    "num": 10,
    "unit": "A",
    "exp": "Vs Is = Vp Ip, so Is = 230 × 0.50 ÷ 11.5 = 10 A.",
    "id": "ele1ee22",
    "pg": "transformers",
-   "ht": 1,
-   "po": 1
+   "ht": 1
   },
   {
    "type": "mc",
@@ -13694,13 +13691,12 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "One dental X-ray gives a dose of 0.005 mSv. A person's background dose is about 2.7 mSv a year. How many of these X-rays give the same dose as a year of background radiation?",
    "lv": "ks4",
-   "sp": "4.4.3.1",
+   "sp": "4.4.3.1 4.6.2.3",
    "num": 540,
    "unit": "",
    "exp": "2.7 ÷ 0.005 = 540.",
    "id": "ato8kui1",
-   "pg": "background",
-   "po": 1
+   "pg": "background"
   },
   {
    "type": "mc",
@@ -13729,7 +13725,7 @@ window.QUIZ_BANK = {
    "tool": "Contamination, irradiation & background",
    "q": "Radiation dose is measured in sieverts. How many millisieverts are in 1 sievert?",
    "lv": "ks4",
-   "sp": "4.4.3.1",
+   "sp": "4.4.3.1 4.6.2.3",
    "accept": [
     "1000",
     "1 000",
@@ -13737,8 +13733,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "The prefix milli means a thousandth.",
    "id": "atozn4ol",
-   "pg": "background",
-   "po": 1
+   "pg": "background"
   },
   {
    "type": "mc",
@@ -13779,7 +13774,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "A medical tracer gives out gamma rays. Why is gamma used, not alpha?",
    "lv": "ks4",
-   "sp": "4.4.3.3",
+   "sp": "4.4.2.1 4.4.3.3",
    "opts": [
     "Gamma can pass out of the body and be detected",
     "Gamma is stopped by the skin, so it stays inside",
@@ -13791,8 +13786,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "Gamma is also less ionising. Alpha would be absorbed inside the body, where it would damage cells.",
    "id": "atox6xk8",
-   "pg": "uses",
-   "po": 1
+   "pg": "uses"
   },
   {
    "type": "mc",
@@ -17279,14 +17273,13 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A transformer has a p.d. of 230 V across its primary coil and 12 V across its secondary coil. The current in the secondary coil is 2.3 A. Calculate the current in the primary coil. Assume it is 100% efficient.",
    "lv": "ks4",
-   "sp": "4.7.3.4",
+   "sp": "4.2.4.3h 4.7.3.4",
    "num": 0.12,
    "unit": "A",
    "exp": "Vp Ip = Vs Is, so Ip = 12 × 2.3 ÷ 230 = 0.12 A.",
    "id": "eleqeucq",
    "pg": "transformers",
-   "ht": 1,
-   "po": 1
+   "ht": 1
   },
   {
    "type": "num",
@@ -19450,13 +19443,12 @@ window.QUIZ_BANK = {
    "tool": "Transformers",
    "q": "A step-up transformer gives out more power than is put into it.",
    "lv": "ks4",
-   "sp": "4.7.3.4",
+   "sp": "4.2.4.3h 4.7.3.4",
    "ans": false,
    "exp": "The p.d. goes up but the current goes down. Even if it is 100% efficient, the power out only equals the power in.",
    "id": "ele1qzpa",
    "pg": "transformers",
-   "ht": 1,
-   "po": 1
+   "ht": 1
   },
   {
    "type": "short",
@@ -20930,14 +20922,13 @@ window.QUIZ_BANK = {
    "tool": "The National Grid",
    "q": "A transformer has an input power of 2000 W. Assuming it is 100% efficient, what is its output power?",
    "lv": "ks4",
-   "sp": "4.7.3.4",
+   "sp": "4.2.4.3h 4.7.3.4",
    "num": 2000,
    "unit": "W",
    "exp": "A 100% efficient transformer gives out all the power it takes in: V_p I_p = V_s I_s.",
    "id": "ele1niv0",
    "pg": "grid",
-   "ht": 1,
-   "po": 1
+   "ht": 1
   },
   {
    "type": "mc",
@@ -34027,7 +34018,7 @@ window.QUIZ_BANK = {
    "tool": "Uses of radiation",
    "q": "Which type of radiation is used in household smoke detectors?",
    "lv": "ks4",
-   "sp": "4.4.3.3",
+   "sp": "4.4.2.1 4.4.3.3",
    "opts": [
     "X-rays",
     "Gamma rays",
@@ -34039,8 +34030,7 @@ window.QUIZ_BANK = {
    ],
    "exp": "Americium-241 emits alpha particles, which ionise the air so a small current flows. Smoke absorbs the alpha particles, the current falls and the alarm sounds.",
    "id": "ato1w8zg",
-   "pg": "uses",
-   "po": 1
+   "pg": "uses"
   },
   {
    "type": "tf",

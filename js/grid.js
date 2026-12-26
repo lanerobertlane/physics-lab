@@ -8,7 +8,8 @@ PK.header({
   spec: [
     { code: '4.2.4.3', text: 'The National Grid: step-up transformers increase the p.d. so the current is lower and less energy is lost; step-down transformers make it safe for homes' },
     { code: '4.2.4.1', text: 'Power: P = V I and P = I² R' },
-    { code: '4.7.3.4', text: 'Transformers: V_p ÷ V_s = n_p ÷ n_s and V_s I_s = V_p I_p', ht: true, po: true },
+    { code: '4.2.4.3', text: 'V_s I_s = V_p I_p for a 100% efficient transformer', ht: true },
+    { code: '4.7.3.4', text: 'Transformers: V_p ÷ V_s = n_p ÷ n_s', ht: true, po: true },
   ],
 });
 

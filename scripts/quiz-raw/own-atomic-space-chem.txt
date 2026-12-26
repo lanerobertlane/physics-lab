@@ -46,8 +46,8 @@ mc | atomic | Contamination, irradiation & background | Surgical instruments in 
 ## Uses of radiation
 mc | atomic | Uses of radiation | Which type of radiation is used in a smoke detector? {ks4} {4.4.3.3 4.4.2.1} | *Alpha; Beta; Gamma | EXP: Alpha ionises the air so a small current flows. Smoke absorbs the alpha particles and the current drops, setting off the alarm.
 mc | atomic | Uses of radiation | Which radiation is used to check the thickness of paper in a factory? {ks4} {4.4.3.3 4.4.2.1} | Alpha; *Beta; Gamma | EXP: Alpha would be stopped completely and gamma would pass straight through. The amount of beta getting through changes with the thickness.
-mc | atomic | Uses of radiation | Which radiation is used as a medical tracer that is detected outside the body? {ks4} {4.4.3.3} | Alpha; Beta; *Gamma | EXP: Gamma passes out of the body to the detector and is the least ionising.
-short | atomic | Uses of radiation | Which type of radiation is used to kill bacteria on surgical instruments? {ks4} {4.4.3.3} | ACCEPT: gamma; gamma rays; gamma radiation
+mc | atomic | Uses of radiation | Which radiation is used as a medical tracer that is detected outside the body? {ks4} {4.4.2.1 4.4.3.3} | Alpha; Beta; *Gamma | EXP: Gamma passes out of the body to the detector and is the least ionising.
+short | atomic | Uses of radiation | Which type of radiation is used to kill bacteria on surgical instruments? {ks4} {4.4.2.1 4.4.3.3} | ACCEPT: gamma; gamma rays; gamma radiation
 open | atomic | Uses of radiation | Why should a source used in a smoke detector have a long half-life? {ks4} {4.4.3.2} | MODEL: So it keeps giving out radiation at a steady rate for many years, and doesn't need replacing.
 tf | atomic | Uses of radiation | Radiotherapy uses radiation to kill cancer cells. {ks4} {4.4.3.3} | TRUE
 

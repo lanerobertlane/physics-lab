@@ -10,7 +10,8 @@ PK.header({
     { code: '4.5.6.3.3', text: 'Factors affecting braking distance: wet or icy roads, poor brakes or tyres; the braking force does work to transfer kinetic energy' },
     { code: '4.5.6.3.4', text: 'Large decelerations and the work done by the brakes (W = F s = ½ m v²)' },
     { code: '4.5.6.3.4', text: 'Estimating the forces involved in the deceleration of road vehicles', ht: true },
-    { code: '4.5.6.3.1', text: 'Estimating how the stopping distance varies over a range of typical speeds, and using graphs of speed against stopping distance', po: true },
+    { code: '4.5.6.3.3', text: 'Estimating how the stopping distance varies over a range of typical speeds' },
+    { code: '4.5.6.3.1', text: 'Using graphs of speed against stopping distance', po: true },
   ],
 });
 
